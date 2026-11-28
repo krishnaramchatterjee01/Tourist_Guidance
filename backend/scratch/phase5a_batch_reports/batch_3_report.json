@@ -1,0 +1,170 @@
+[
+  {
+    "stateName": "Madhya Pradesh",
+    "slug": "madhya-pradesh",
+    "primary": {
+      "imageId": 1814,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg/1280px-Kandariya_Mahadeva_Temple%2C_Khajuraho%2C_Madhya_Pradesh%2C_India_002.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 263
+      }
+    },
+    "hero": {
+      "imageId": 1856,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/0010322_Saraswati_ghat%2C_Narmada_river%2C_Bhedaghat_Madhya_Pradesh_01.jpg/1920px-0010322_Saraswati_ghat%2C_Narmada_river%2C_Bhedaghat_Madhya_Pradesh_01.jpg",
+      "score": 98,
+      "action": "UPGRADED_TO_CINEMATIC_ASSET",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 956
+      }
+    }
+  },
+  {
+    "stateName": "Maharashtra",
+    "slug": "maharashtra",
+    "primary": {
+      "imageId": 1857,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Four_Stone_Lions_atop_the_Cave_no_16_alias_Kaliash_Temple%2C_Ellora_Caves%2C_Aurangabad_district%2C_Maharashtra%2C_India.jpg/1280px-Four_Stone_Lions_atop_the_Cave_no_16_alias_Kaliash_Temple%2C_Ellora_Caves%2C_Aurangabad_district%2C_Maharashtra%2C_India.jpg",
+      "score": 100,
+      "action": "UPGRADED_TO_CINEMATIC_ASSET",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 400
+      }
+    },
+    "hero": {
+      "imageId": 783,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Chatrapati_shivaji_Maharaj_Statue_at_Gateway_Of_India%2C_Mumbai.JPG/1920px-Chatrapati_shivaji_Maharaj_Statue_at_Gateway_Of_India%2C_Mumbai.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 362
+      }
+    }
+  },
+  {
+    "stateName": "Manipur",
+    "slug": "manipur",
+    "primary": {
+      "imageId": 856,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Kangla_Sanathong_%28Kangla_Grand_Gate_or_Kangla_Royal_Gate%29_-_Classical_Meitei_architecture_-_in_the_western_side_of_the_Kangla_Fort_%28Kangla_Palace%29_in_Imphal_West_district_of_Manipur_state_%28Kangleipak%29_02.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 195
+      }
+    },
+    "hero": {
+      "imageId": 855,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Loktak_Lake_Manipur_01.jpg/960px-Loktak_Lake_Manipur_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 115
+      }
+    }
+  },
+  {
+    "stateName": "Meghalaya",
+    "slug": "meghalaya",
+    "primary": {
+      "imageId": 1858,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Living_root_bridges_of_Nongriat_village_in_East_Khasi_Hills_district%2C_Meghalaya_JEG7387.jpg/1280px-Living_root_bridges_of_Nongriat_village_in_East_Khasi_Hills_district%2C_Meghalaya_JEG7387.jpg",
+      "score": 100,
+      "action": "UPGRADED_TO_CINEMATIC_ASSET",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 474
+      }
+    },
+    "hero": {
+      "imageId": 889,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Nohkalikai_Falls_Cherrapunji.JPG/960px-Nohkalikai_Falls_Cherrapunji.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 243
+      }
+    }
+  },
+  {
+    "stateName": "Mizoram",
+    "slug": "mizoram",
+    "primary": {
+      "imageId": 1851,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Chaltlang_veng_view_%2C_Aizawl_city_Mizoram_-_panoramio.jpg/1280px-Chaltlang_veng_view_%2C_Aizawl_city_Mizoram_-_panoramio.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 314
+      }
+    },
+    "hero": {
+      "imageId": 913,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Vantawng_Falls%2C_Mizoram.jpg/960px-Vantawng_Falls%2C_Mizoram.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 97,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 269
+      }
+    }
+  },
+  {
+    "stateName": "Nagaland",
+    "slug": "nagaland",
+    "primary": {
+      "imageId": 1852,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg/1280px-Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_%28edit%29.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 239
+      }
+    },
+    "hero": {
+      "imageId": 936,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Dz%C3%BCkou_Valley%2C_Viswema%2C_Nagaland_12.jpg/960px-Dz%C3%BCkou_Valley%2C_Viswema%2C_Nagaland_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 92,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 275
+      }
+    }
+  }
+]

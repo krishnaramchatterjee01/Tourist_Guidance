@@ -1,0 +1,170 @@
+[
+  {
+    "stateName": "Gujarat",
+    "slug": "gujarat",
+    "primary": {
+      "imageId": 1810,
+      "url": "https://live.staticflickr.com/65535/52746751472_f1310e3ef9_b.jpg",
+      "score": 94,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 165
+      }
+    },
+    "hero": {
+      "imageId": 1849,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Somnath_Temple_Gujarat.jpg/1920px-Somnath_Temple_Gujarat.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 328
+      }
+    }
+  },
+  {
+    "stateName": "Haryana",
+    "slug": "haryana",
+    "primary": {
+      "imageId": 1850,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Brahma_Sarovar%2C_Kurukshetra.jpg/1280px-Brahma_Sarovar%2C_Kurukshetra.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 208
+      }
+    },
+    "hero": {
+      "imageId": 1811,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Pinjore_Gardens%2C_Panchkula%2C_Haryana.jpg/1280px-Pinjore_Gardens%2C_Panchkula%2C_Haryana.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 357
+      }
+    }
+  },
+  {
+    "stateName": "Himachal Pradesh",
+    "slug": "himachal-pradesh",
+    "primary": {
+      "imageId": 522,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Steps_in_Key_Gompa_monastery%2C_Spiti_Valley%2C_Himachal_Pradesh%2C_India.jpg/1280px-Steps_in_Key_Gompa_monastery%2C_Spiti_Valley%2C_Himachal_Pradesh%2C_India.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 263
+      }
+    },
+    "hero": {
+      "imageId": 1812,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/Hills_of_Manali.jpg/1920px-Hills_of_Manali.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 478
+      }
+    }
+  },
+  {
+    "stateName": "Jharkhand",
+    "slug": "jharkhand",
+    "primary": {
+      "imageId": 1831,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Hundru_Falls%2C_Jharkhand%2C_India_2.jpg/1280px-Hundru_Falls%2C_Jharkhand%2C_India_2.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 508
+      }
+    },
+    "hero": {
+      "imageId": 533,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Hundru_Falls%2C_Jharkhand%2C_India_9.jpg/1280px-Hundru_Falls%2C_Jharkhand%2C_India_9.jpg",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 565
+      }
+    }
+  },
+  {
+    "stateName": "Karnataka",
+    "slug": "karnataka",
+    "primary": {
+      "imageId": 1813,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/15th-16th_century_Vaishnavism_Vitthala_temple_Garuda_stone_chariot%2C_Hampi_Hindu_monuments_Karnataka_2.jpg/1280px-15th-16th_century_Vaishnavism_Vitthala_temple_Garuda_stone_chariot%2C_Hampi_Hindu_monuments_Karnataka_2.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 319
+      }
+    },
+    "hero": {
+      "imageId": 626,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Mysore_palace_at_night_01.jpg/1920px-Mysore_palace_at_night_01.jpg",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 463
+      }
+    }
+  },
+  {
+    "stateName": "Kerala",
+    "slug": "kerala",
+    "primary": {
+      "imageId": 1832,
+      "url": "https://live.staticflickr.com/3789/10944368005_9b0ba25104_b.jpg",
+      "score": 75,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 146
+      }
+    },
+    "hero": {
+      "imageId": 645,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Munnar_tea_gardens.jpg/1920px-Munnar_tea_gardens.jpg",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 177
+      }
+    }
+  }
+]
