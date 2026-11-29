@@ -1,0 +1,167 @@
+[
+  {
+    "stateName": "Andhra Pradesh",
+    "slug": "andhra-pradesh",
+    "primary": {
+      "imageId": 1803,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Gandikota_Fort_Cuddapah_Andhra_Pradesh_PIC_0156.JPG/1280px-Gandikota_Fort_Cuddapah_Andhra_Pradesh_PIC_0156.JPG",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": false
+      }
+    },
+    "hero": {
+      "imageId": 1804,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_01.jpg/1920px-Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_01.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 724
+      }
+    }
+  },
+  {
+    "stateName": "Arunachal Pradesh",
+    "slug": "arunachal-pradesh",
+    "primary": {
+      "imageId": 124,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg/960px-An_Apatani_Old_lady_in_Ziro_valley_of_Arunachal_Pradesh.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 99,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 201
+      }
+    },
+    "hero": {
+      "imageId": 1805,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Wild_flowers_at_Sela_Pass.jpg/1920px-Wild_flowers_at_Sela_Pass.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 459
+      }
+    }
+  },
+  {
+    "stateName": "Assam",
+    "slug": "assam",
+    "primary": {
+      "imageId": 178,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Majuli_Island_%28117%29.jpg/960px-Majuli_Island_%28117%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 175
+      }
+    },
+    "hero": {
+      "imageId": 177,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Kamakhya_Temple%2C_Guwahati.jpg/960px-Kamakhya_Temple%2C_Guwahati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 202
+      }
+    }
+  },
+  {
+    "stateName": "Bihar",
+    "slug": "bihar",
+    "primary": {
+      "imageId": 1806,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Mahabodhi_temple_complex%2C_Bodhgaya_23.jpg/1280px-Mahabodhi_temple_complex%2C_Bodhgaya_23.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 442
+      }
+    },
+    "hero": {
+      "imageId": 1807,
+      "url": "https://live.staticflickr.com/3531/3946578949_ec9aa2fe8c_b.jpg",
+      "score": 94,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 178
+      }
+    }
+  },
+  {
+    "stateName": "Chhattisgarh",
+    "slug": "chhattisgarh",
+    "primary": {
+      "imageId": 1845,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Sunset_at_Chirakoot_Waterfall_%2C_District-_Bastar_%2C_City-_Jagdalpur_%2C_Chhattisgarh_%2C_India.jpeg/1280px-Sunset_at_Chirakoot_Waterfall_%2C_District-_Bastar_%2C_City-_Jagdalpur_%2C_Chhattisgarh_%2C_India.jpeg",
+      "score": 100,
+      "action": "UPGRADED_TO_CINEMATIC_ASSET",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 143
+      }
+    },
+    "hero": {
+      "imageId": 1845,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Sunset_at_Chirakoot_Waterfall_%2C_District-_Bastar_%2C_City-_Jagdalpur_%2C_Chhattisgarh_%2C_India.jpeg/1280px-Sunset_at_Chirakoot_Waterfall_%2C_District-_Bastar_%2C_City-_Jagdalpur_%2C_Chhattisgarh_%2C_India.jpeg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 143
+      }
+    }
+  },
+  {
+    "stateName": "Goa",
+    "slug": "goa",
+    "primary": {
+      "imageId": 384,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Basilica_of_Bom_Jesus_%28Goa%29_Front_View.jpg/1280px-Basilica_of_Bom_Jesus_%28Goa%29_Front_View.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 335
+      }
+    },
+    "hero": {
+      "imageId": 383,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Dudhsagar%2C_the_milky_waterfall%2C_Goa.JPG/1280px-Dudhsagar%2C_the_milky_waterfall%2C_Goa.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 97,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 432
+      }
+    }
+  }
+]

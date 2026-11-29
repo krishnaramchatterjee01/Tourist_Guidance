@@ -1,0 +1,170 @@
+[
+  {
+    "stateName": "Tripura",
+    "slug": "tripura",
+    "primary": {
+      "imageId": 1839,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/2%29Neermahal-The_marvelous_water_palace_of_Tripura.jpg/1280px-2%29Neermahal-The_marvelous_water_palace_of_Tripura.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 99
+      }
+    },
+    "hero": {
+      "imageId": 1844,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Left_Facade_of_Ujjayanta_Palace%2C_Agartala%2C_Tripura_02.JPG/1920px-Left_Facade_of_Ujjayanta_Palace%2C_Agartala%2C_Tripura_02.JPG",
+      "score": 99,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 799
+      }
+    }
+  },
+  {
+    "stateName": "Uttar Pradesh",
+    "slug": "uttar-pradesh",
+    "primary": {
+      "imageId": 1825,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Taj_Mahal_-Agra_-Uttar_Pradesh_-DSC_0002.jpg/1280px-Taj_Mahal_-Agra_-Uttar_Pradesh_-DSC_0002.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 176
+      }
+    },
+    "hero": {
+      "imageId": 1333,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Taj_Mahal_in_March_2004.jpg/1280px-Taj_Mahal_in_March_2004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 78,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 376
+      }
+    }
+  },
+  {
+    "stateName": "Uttarakhand",
+    "slug": "uttarakhand",
+    "primary": {
+      "imageId": 1853,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Kedarnath_Temple_in_Uttarakhand%2C_India%2C_photo_by_Yogabrata_Chakraborty.jpg/1280px-Kedarnath_Temple_in_Uttarakhand%2C_India%2C_photo_by_Yogabrata_Chakraborty.jpg",
+      "score": 99,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 216
+      }
+    },
+    "hero": {
+      "imageId": 1826,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Valley_of_flowers%28VOF%29.JPG/1920px-Valley_of_flowers%28VOF%29.JPG",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 861
+      }
+    }
+  },
+  {
+    "stateName": "West Bengal",
+    "slug": "west-bengal",
+    "primary": {
+      "imageId": 1840,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/Victoria_Memorial_of_Kolkata.jpg/1280px-Victoria_Memorial_of_Kolkata.jpg",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 372
+      }
+    },
+    "hero": {
+      "imageId": 26,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/Victoria_Memorial_Hall_Kolkata.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "score": 69,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 142
+      }
+    }
+  },
+  {
+    "stateName": "Andaman and Nicobar Islands",
+    "slug": "andaman-and-nicobar-islands",
+    "primary": {
+      "imageId": 1859,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg/1280px-Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg",
+      "score": 100,
+      "action": "UPGRADED_TO_CINEMATIC_ASSET",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 167
+      }
+    },
+    "hero": {
+      "imageId": 1511,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Havelock_Island%2C_Radhanagar_Beach%2C_Andaman_Islands.jpg/960px-Havelock_Island%2C_Radhanagar_Beach%2C_Andaman_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 180
+      }
+    }
+  },
+  {
+    "stateName": "Chandigarh",
+    "slug": "chandigarh",
+    "primary": {
+      "imageId": 1520,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Chandigarh_Rock_Garden_4.jpg/1280px-Chandigarh_Rock_Garden_4.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 241
+      }
+    },
+    "hero": {
+      "imageId": 1518,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sunset_view_at_Sukhna_lake_Chandigarh%2C_India.JPG/960px-Sunset_view_at_Sukhna_lake_Chandigarh%2C_India.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 118
+      }
+    }
+  }
+]

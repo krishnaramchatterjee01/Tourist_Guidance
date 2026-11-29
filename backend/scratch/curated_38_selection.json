@@ -1,0 +1,1834 @@
+[
+  {
+    "slug": "andhra-pradesh",
+    "role": "primary",
+    "targetLocation": "Araku Valley Coffee Plantations, Ananthagiri Hills",
+    "targetSubject": "Araku Valley rolling emerald hills and coffee plantations in Ananthagiri Hills",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "147183730",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg/1280px-Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg/1280px-Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Araku_Valley_coffee_plantations_in_Ananthagiri_hills_in_Andhra_Pradesh_04.jpg",
+      "title": "Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh 04",
+      "description": "Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh",
+      "altText": "Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh 04 travel photography",
+      "photographerName": "Pinakpani",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Araku Valley coffee plantations in Ananthagiri hills in Andhra Pradesh 04 by Pinakpani (CC BY 4.0) via Wikimedia Commons",
+      "width": 6000,
+      "height": 4000,
+      "format": "image/jpeg",
+      "qualityScore": 95,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "araku",
+        "valley",
+        "hills",
+        "andhra"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 522929,
+        "kb": 511,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "andhra-pradesh",
+    "role": "hero",
+    "targetLocation": "Gandikota Grand Canyon & Pennar River Gorge",
+    "targetSubject": "Sunset panoramic view of Gandikota canyon and Pennar River gorge",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "61625221",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8e/A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg/1920px-A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg/1920px-A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:A_sunset_view_of_Gandikota_canyon_River_Pennar_Andhra_Pradesh_India.jpg",
+      "title": "A sunset view of Gandikota canyon River Pennar Andhra Pradesh India",
+      "description": "Canyon formed by the river Pennar in Kadapa\n\nAndhra Pradesh, India 2017",
+      "altText": "A sunset view of Gandikota canyon River Pennar Andhra Pradesh India travel photography",
+      "photographerName": "solarisgirl from Pune, India",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attributionText": "A sunset view of Gandikota canyon River Pennar Andhra Pradesh India by solarisgirl from Pune, India (CC BY-SA 2.0) via Wikimedia Commons",
+      "width": 1733,
+      "height": 1045,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 8,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "gandikota",
+        "canyon",
+        "pennar",
+        "andhra"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 338013,
+        "kb": 330,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "goa",
+    "role": "primary",
+    "targetLocation": "Palolem Beach, South Goa",
+    "targetSubject": "Palolem Beach crescent shoreline with leaning coconut palms at golden hour",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "112934523",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/64/Palolem_Beach_sunset_-_Goa_%2846052828755%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Palolem_Beach_sunset_-_Goa_%2846052828755%29.jpg/1280px-Palolem_Beach_sunset_-_Goa_%2846052828755%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Palolem_Beach_sunset_-_Goa_%2846052828755%29.jpg/1280px-Palolem_Beach_sunset_-_Goa_%2846052828755%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Palolem_Beach_sunset_-_Goa_(46052828755).jpg",
+      "title": "Palolem Beach sunset - Goa (46052828755)",
+      "description": "Palolem Beach sunset - Goa",
+      "altText": "Palolem Beach sunset - Goa (46052828755) travel photography",
+      "photographerName": "Maciej Kraus",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "Palolem Beach sunset - Goa (46052828755) by Maciej Kraus (CC BY 2.0) via Wikimedia Commons",
+      "width": 5145,
+      "height": 3430,
+      "format": "image/jpeg",
+      "qualityScore": 99,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "palolem",
+        "beach",
+        "goa"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 91888,
+        "kb": 90,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "goa",
+    "role": "hero",
+    "targetLocation": "Goan Coastal Beach & Sunset Horizon",
+    "targetSubject": "Wide panoramic sunset over the Goan coastline with rolling Arabian Sea waves",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "37803943",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Yoga_at_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Yoga_at_Sunset.jpg/1920px-Yoga_at_Sunset.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a8/Yoga_at_Sunset.jpg/1920px-Yoga_at_Sunset.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Yoga_at_Sunset.jpg",
+      "title": "Yoga at Sunset",
+      "description": "Yoga at Sunset at Agonda beach, Goa",
+      "altText": "Yoga at Sunset travel photography",
+      "photographerName": "Dennis Yang from San Francisco, CA, USA",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "Yoga at Sunset by Dennis Yang from San Francisco, CA, USA (CC BY 2.0) via Wikimedia Commons",
+      "width": 3456,
+      "height": 2304,
+      "format": "image/jpeg",
+      "qualityScore": 99,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "goa",
+        "beach",
+        "sunset"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 467472,
+        "kb": 457,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "kerala",
+    "role": "primary",
+    "targetLocation": "Alleppey (Alappuzha) Backwaters",
+    "targetSubject": "Traditional Kettuvallam houseboat gliding on palm-fringed Alleppey backwaters",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "137729896",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/20/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg/1280px-Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg/1280px-Houseboat_on_Alleppey_backwaters_%28Kerala%2C_India_2023%29_%2852704577484%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Houseboat_on_Alleppey_backwaters_(Kerala,_India_2023)_(52704577484).jpg",
+      "title": "Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484)",
+      "description": "Houseboat on Alleppey backwaters (Kerala, India 2023)",
+      "altText": "Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484) travel photography",
+      "photographerName": "Paul Arps from The Netherlands",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "Houseboat on Alleppey backwaters (Kerala, India 2023) (52704577484) by Paul Arps from The Netherlands (CC BY 2.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 3024,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "alleppey",
+        "backwaters",
+        "houseboat",
+        "kerala"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 463206,
+        "kb": 452,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "kerala",
+    "role": "hero",
+    "targetLocation": "Vembanad Lake & Kumarakom Backwaters",
+    "targetSubject": "Panoramic Vembanad sunset over calm backwater channels and coconut groves",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "3353034",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Vembanad_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Vembanad_Sunset.jpg/1920px-Vembanad_Sunset.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Vembanad_Sunset.jpg/1920px-Vembanad_Sunset.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Vembanad_Sunset.jpg",
+      "title": "Vembanad Sunset",
+      "description": "Sunset at Kumarakom on Vembanad Lake. The time shown is GMT.",
+      "altText": "Vembanad Sunset travel photography",
+      "photographerName": "Sourav Niyogi",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 3.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "attributionText": "Vembanad Sunset by Sourav Niyogi (CC BY-SA 3.0) via Wikimedia Commons",
+      "width": 2560,
+      "height": 1681,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 9,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "kumarakom",
+        "vembanad"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 554915,
+        "kb": 542,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "karnataka",
+    "role": "primary",
+    "targetLocation": "Vijaya Vittala Temple Complex, Hampi",
+    "targetSubject": "Iconic monolithic Stone Chariot with intricate Dravidian stone carvings in Hampi",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "72596972",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/THE_STONE_CHARIOT%2C_HAMPI_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/THE_STONE_CHARIOT%2C_HAMPI_01.jpg/1280px-THE_STONE_CHARIOT%2C_HAMPI_01.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/THE_STONE_CHARIOT%2C_HAMPI_01.jpg/1280px-THE_STONE_CHARIOT%2C_HAMPI_01.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:THE_STONE_CHARIOT,_HAMPI_01.jpg",
+      "title": "THE STONE CHARIOT, HAMPI 01",
+      "description": "The chariot was built by King Krishnadevaraya of the Vijayanagara Empire during the 16th century, who got fascinated with the Konark Sun temple chariot while fighting a battle in Odissa. The chariot is meant to represent the beauty and artistic perfection of the Empire. An interesting folklore emanates from the Hampi chariot as villagers believe that the world would come to a halt when the chariot moves from its place. It has come to have a sacrosanct presence and is internationally recognized as a world heritage site even by the UNESCO.\nArchitecture\nInspired by the Dravidian style of architecture, the chariot is a colossal structure which shows the skill of the earlier craftsmen and architects. The beauty of the chariot lies in the fact that it looks like one solid structure but in fact, has been built by slabs of granite whose linkages have been cleverly hidden with artistic designs.\nThe base on which the chariot rests depicts beautiful mythical battle scenes in intricate details. There were sculptures of horses where presently elephants are seated. Visitors can actually spot the hind legs and tails of the horses behind the elephants. There are also the remnants of the ladder in between the two elephants, using which priests used to climb up to the inner sanctum to pay homage to the sculpture of Garuda.\n\nA beautiful illumination of the chariot happens in the evening from the floodlights installed in the Vittala Complex. The spectacular view of the chariot and its detailed designing in the glow of the lights from the complex makes for a mesmerizing experience.",
+      "altText": "THE STONE CHARIOT, HAMPI 01 travel photography",
+      "photographerName": "Naveekadamphotography",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "THE STONE CHARIOT, HAMPI 01 by Naveekadamphotography (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 7920,
+      "height": 5680,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "hampi",
+        "stone chariot",
+        "vittala"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 253788,
+        "kb": 248,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "karnataka",
+    "role": "hero",
+    "targetLocation": "Hampi Boulder Landscape & Tungabhadra Valley",
+    "targetSubject": "Sunset panoramic view of Hampi boulder-strewn terrain and Vijayanagara ruins",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "72701311",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/df/Sunset_View_point_hampi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sunset_View_point_hampi.jpg/1920px-Sunset_View_point_hampi.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sunset_View_point_hampi.jpg/1920px-Sunset_View_point_hampi.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_View_point_hampi.jpg",
+      "title": "Sunset View point hampi",
+      "description": "Matanga hill is close to Hampi bazar and exact opposite to Virupaksha Temple. It is height point in Hampi and mainly famous for Sunrise and sunset. a magnificent view of sun set",
+      "altText": "Sunset View point hampi travel photography",
+      "photographerName": "Vaishakh k p",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Sunset View point hampi by Vaishakh k p (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 5184,
+      "height": 2710,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "hampi",
+        "sunset"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 173991,
+        "kb": 170,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "jharkhand",
+    "role": "primary",
+    "targetLocation": "Hundru Falls, Ranchi",
+    "targetSubject": "Hundru Falls cascading over granite cliffs on the Subarnarekha River",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "153644869",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Hundru_Falls%2C_Jharkhand%2C_India_9.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Hundru_Falls%2C_Jharkhand%2C_India_9.jpg/1280px-Hundru_Falls%2C_Jharkhand%2C_India_9.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Hundru_Falls%2C_Jharkhand%2C_India_9.jpg/1280px-Hundru_Falls%2C_Jharkhand%2C_India_9.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hundru_Falls,_Jharkhand,_India_9.jpg",
+      "title": "Hundru Falls, Jharkhand, India 9",
+      "description": "The Hundru Falls is a waterfall located in Ranchi district in the Indian state of Jharkhand. It is the 34th highest waterfall in India",
+      "altText": "Hundru Falls, Jharkhand, India 9 travel photography",
+      "photographerName": "Kingshuk Mondal",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Hundru Falls, Jharkhand, India 9 by Kingshuk Mondal (CC BY 4.0) via Wikimedia Commons",
+      "width": 4000,
+      "height": 3000,
+      "format": "image/jpeg",
+      "qualityScore": 95,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "hundru",
+        "falls",
+        "waterfall",
+        "jharkhand"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 578261,
+        "kb": 565,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "jharkhand",
+    "role": "hero",
+    "targetLocation": "Netarhat Hills & Magnolia Point",
+    "targetSubject": "Magnolia Sunset Point at Netarhat overlooking dense Sal forests and rolling plateau",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "196501158",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Statue_at_Magnolia_Sunset_Point%2C_Netarhat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Statue_at_Magnolia_Sunset_Point%2C_Netarhat.jpg/1920px-Statue_at_Magnolia_Sunset_Point%2C_Netarhat.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Statue_at_Magnolia_Sunset_Point%2C_Netarhat.jpg/1920px-Statue_at_Magnolia_Sunset_Point%2C_Netarhat.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Statue_at_Magnolia_Sunset_Point,_Netarhat.jpg",
+      "title": "Statue at Magnolia Sunset Point, Netarhat",
+      "description": "Statue located at Magnolia Sunset Point in Netarhat, Jharkhand, India. The monument commemorates the local colonial-era legend of Magnolia, the daughter of a British official, and Batuk, a local tribal shepherd boy, whose love story is associated with this viewpoint overlooking the valley.",
+      "altText": "Statue at Magnolia Sunset Point, Netarhat travel photography",
+      "photographerName": "HER studio",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Statue at Magnolia Sunset Point, Netarhat by HER studio (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4496,
+      "height": 3000,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "netarhat",
+        "sunset",
+        "jharkhand"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 226132,
+        "kb": 221,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "maharashtra",
+    "role": "primary",
+    "targetLocation": "Sinhagad / Raigad Sahyadri Hill Fort",
+    "targetSubject": "Historic stone ramparts and bastions of Sahyadri hill fort overlooking rugged Western Ghats",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "192870414",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Sinhagad_Fort_%2875834%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Sinhagad_Fort_%2875834%29.jpg/1280px-Sinhagad_Fort_%2875834%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Sinhagad_Fort_%2875834%29.jpg/1280px-Sinhagad_Fort_%2875834%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sinhagad_Fort_(75834).jpg",
+      "title": "Sinhagad Fort (75834)",
+      "description": "Sinhagad Fort, originally known as Kondhana, is an iconic hill fortress perched on a solitary cliff of the Bhuleshwar range in the Sahyadri Mountains, located about 35 kilometers southwest of Pune. Perched at an altitude of roughly 1,312 meters above sea level, the fort is deeply rooted in Maratha history, most notably as the site of the fierce Battle of Sinhagad in 1670, where the legendary military commander Tanaji Malusare laid down his life to recapture it for Chhatrapati Shivaji Maharaj. Its massive stone gateways like the prominent Pune Darwaza fortified bastions, and the memorial of Tanaji stand as testaments to extraordinary valor and strategic military architecture. Today, Sinhagad is not only a revered historical landmark but also a highly popular trekking destination that offers visitors breathtaking panoramic views of the surrounding lush green valleys and the rolling Western Ghats.",
+      "altText": "Sinhagad Fort (75834) travel photography",
+      "photographerName": "Suraj Digrase",
+      "photographerUrl": null,
+      "licenseName": "CC0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "attributionText": "Sinhagad Fort (75834) by Suraj Digrase (CC0) via Wikimedia Commons",
+      "width": 4000,
+      "height": 2252,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "sinhagad",
+        "fort",
+        "sahyadri"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 288331,
+        "kb": 282,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "maharashtra",
+    "role": "hero",
+    "targetLocation": "Sahyadri Range & Western Ghats Panorama",
+    "targetSubject": "Expansive panoramic mountain vistas of the Sahyadri Western Ghats escarpments",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "17215445",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Sahyadri_Pano_Scj.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sahyadri_Pano_Scj.jpg/1920px-Sahyadri_Pano_Scj.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Sahyadri_Pano_Scj.jpg/1920px-Sahyadri_Pano_Scj.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sahyadri_Pano_Scj.jpg",
+      "title": "Sahyadri Pano Scj",
+      "description": "Panorama of Sahyadri Mountain range,Pictured in Tahmini Ghat,Maharashtra",
+      "altText": "Sahyadri Pano Scj travel photography",
+      "photographerName": "User:Cj.samson",
+      "photographerUrl": null,
+      "licenseName": "GFDL 1.2",
+      "licenseVersion": "4.0",
+      "licenseUrl": "http://www.gnu.org/licenses/old-licenses/fdl-1.2.html",
+      "attributionText": "Sahyadri Pano Scj by User:Cj.samson (GFDL 1.2) via Wikimedia Commons",
+      "width": 6297,
+      "height": 2798,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "sahyadri",
+        "maharashtra",
+        "panorama"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 504348,
+        "kb": 493,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "madhya-pradesh",
+    "role": "primary",
+    "targetLocation": "Great Stupa at Sanchi (UNESCO World Heritage)",
+    "targetSubject": "Hemispherical dome and ornately carved Torana gateways of the Great Stupa at Sanchi",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "33567533",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/36/Stupa_1%2C_Sanchi_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Stupa_1%2C_Sanchi_01.jpg/1280px-Stupa_1%2C_Sanchi_01.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Stupa_1%2C_Sanchi_01.jpg/1280px-Stupa_1%2C_Sanchi_01.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Stupa_1,_Sanchi_01.jpg",
+      "title": "Stupa 1, Sanchi 01",
+      "description": "Stupa 1, Sanchi, India",
+      "altText": "Stupa 1, Sanchi 01 travel photography",
+      "photographerName": "Bernard Gagnon",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 3.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionText": "Stupa 1, Sanchi 01 by Bernard Gagnon (CC BY-SA 3.0) via Wikimedia Commons",
+      "width": 4647,
+      "height": 3263,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 9
+      },
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 423050,
+        "kb": 413,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "madhya-pradesh",
+    "role": "hero",
+    "targetLocation": "Khajuraho Temple Complex at Sunset",
+    "targetSubject": "Panoramic sunset silhouette of Kandariya Mahadeva and Devi Jagadambi temples at Khajuraho",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "73099843",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Kandariya_temple_%28L%29_and_Devi_Jagadambi_temple_%28R%29_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kandariya_temple_%28L%29_and_Devi_Jagadambi_temple_%28R%29_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg/1920px-Kandariya_temple_%28L%29_and_Devi_Jagadambi_temple_%28R%29_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Kandariya_temple_%28L%29_and_Devi_Jagadambi_temple_%28R%29_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg/1920px-Kandariya_temple_%28L%29_and_Devi_Jagadambi_temple_%28R%29_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Kandariya_temple_(L)_and_Devi_Jagadambi_temple_(R)_in_silhouette_at_Khajuraho_in_Madhya_Pradesh_during_Sunset.jpg",
+      "title": "Kandariya temple (L) and Devi Jagadambi temple (R) in silhouette at Khajuraho in Madhya Pradesh during Sunset",
+      "description": "This is a photo of ASI monument number",
+      "altText": "Kandariya temple (L) and Devi Jagadambi temple (R) in silhouette at Khajuraho in Madhya Pradesh during Sunset travel photography",
+      "photographerName": "Amitabha Gupta",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Kandariya temple (L) and Devi Jagadambi temple (R) in silhouette at Khajuraho in Madhya Pradesh during Sunset by Amitabha Gupta (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4320,
+      "height": 2646,
+      "format": "image/jpeg",
+      "qualityScore": 99,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "khajuraho",
+        "temple",
+        "sunset",
+        "madhya pradesh"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 359718,
+        "kb": 351,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "odisha",
+    "role": "primary",
+    "targetLocation": "Konark Sun Temple Carved Chariot Wheel",
+    "targetSubject": "Exquisitely carved 13th-century stone sundial wheel at the Konark Sun Temple",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "64178581",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/1280px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/1280px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa,_India.jpg",
+      "title": "Stone wheel engraved in the 13th century built Konark Sun Temple in Orissa, India",
+      "description": "This is a wheel engraved in the 13th century built Konark Sun Temple in Orissa, India. The temple is designed as a chariot consisting of 24 such wheels. Each wheel has a diameter of 9 feet 9 inches with 8 spokes. Each wheel acts as a sun dial and the various engravings shows the daily activity of people at different hours of the day. This is a UNESCO World Heritage site.",
+      "altText": "Stone wheel engraved in the 13th century built Konark Sun Temple in Orissa, India travel photography",
+      "photographerName": "Subhrajyoti07",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Stone wheel engraved in the 13th century built Konark Sun Temple in Orissa, India by Subhrajyoti07 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4984,
+      "height": 3638,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "konark",
+        "sun temple",
+        "wheel"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 601754,
+        "kb": 588,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "odisha",
+    "role": "hero",
+    "targetLocation": "Sun Temple Complex Konark / Chilika Lake",
+    "targetSubject": "Majestic monumental architecture of the 13th-century Konark Sun Temple complex",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "73447678",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Sun_Temple_Main_Structure%2C_Konark%2C_Orissa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sun_Temple_Main_Structure%2C_Konark%2C_Orissa.jpg/1920px-Sun_Temple_Main_Structure%2C_Konark%2C_Orissa.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Sun_Temple_Main_Structure%2C_Konark%2C_Orissa.jpg/1920px-Sun_Temple_Main_Structure%2C_Konark%2C_Orissa.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sun_Temple_Main_Structure,_Konark,_Orissa.jpg",
+      "title": "Sun Temple Main Structure, Konark, Orissa",
+      "description": "Konark Sun Temple is a 13th century Sun Temple (also known as the Black Pagoda), at Konark, in Orissa. It was constructed from oxidized and weathered ferruginous sandstone by King Narasimhadeva I (1238-1250 CE) of the Eastern Ganga Dynasty. The temple is an example of architecture of Orissa from Ganga dynasty . The temple is one of the most renowned temples in India and is a World Heritage Site.",
+      "altText": "Sun Temple Main Structure, Konark, Orissa travel photography",
+      "photographerName": "Subhrajyoti07",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Sun Temple Main Structure, Konark, Orissa by Subhrajyoti07 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 3494,
+      "height": 4514,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 9
+      },
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 1111633,
+        "kb": 1086,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "rajasthan",
+    "role": "primary",
+    "targetLocation": "Hawa Mahal (Palace of Winds), Jaipur",
+    "targetSubject": "Intricate pink sandstone jharokhas and latticework of Hawa Mahal facade in Jaipur",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "120441070",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg/1280px-Hawa_Mahal_east_facade_%2814-07-2022%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Hawa_Mahal_east_facade_%2814-07-2022%29.jpg/1280px-Hawa_Mahal_east_facade_%2814-07-2022%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_east_facade_(14-07-2022).jpg",
+      "title": "Hawa Mahal east facade (14-07-2022)",
+      "description": "Facade of Jaipur Hawa Mahal from Tattoo Cafe",
+      "altText": "Hawa Mahal east facade (14-07-2022) travel photography",
+      "photographerName": "Chainwit.",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Hawa Mahal east facade (14-07-2022) by Chainwit. (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 3024,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "hawa mahal",
+        "jaipur"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 469527,
+        "kb": 459,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "rajasthan",
+    "role": "hero",
+    "targetLocation": "Amer Fort & Maota Lake Panorama, Jaipur",
+    "targetSubject": "Panoramic dusk landscape of Amer Fort illuminated along rugged Aravalli hill ridges",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "5615052",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Amer_Fort_dusk_panorama.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Amer_Fort_dusk_panorama.jpg/1920px-Amer_Fort_dusk_panorama.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Amer_Fort_dusk_panorama.jpg/1920px-Amer_Fort_dusk_panorama.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Amer_Fort_dusk_panorama.jpg",
+      "title": "Amer Fort dusk panorama",
+      "description": "A panoramic view of en:Amer Fort, en:Jaipur during sunset",
+      "altText": "Amer Fort dusk panorama travel photography",
+      "photographerName": "This Image was created by User:PlaneMad.\nIf you are using the image under the creative commons share alike license please credit the photo CC-by-sa PlaneMad/Wikimedia and include a link to this page. No explicit permission is needed from me, but id appreciate an email if my work has been of help to you.\nIf you dont want to release your work under a creative commons license, please mail me at arun.planemad@gmail.com or catch me at my Website to negotiate a custom license as per your needs.",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 3.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "attributionText": "Amer Fort dusk panorama by This Image was created by User:PlaneMad.\nIf you are using the image under the creative commons share alike license please credit the photo CC-by-sa PlaneMad/Wikimedia and include a link to this page. No explicit permission is needed from me, but id appreciate an email if my work has been of help to you.\nIf you dont want to release your work under a creative commons license, please mail me at arun.planemad@gmail.com or catch me at my Website to negotiate a custom license as per your needs. (CC BY-SA 3.0) via Wikimedia Commons",
+      "width": 3881,
+      "height": 957,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "jaipur",
+        "sunset"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 164714,
+        "kb": 161,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "punjab",
+    "role": "primary",
+    "targetLocation": "Harmandir Sahib (Golden Temple), Amritsar",
+    "targetSubject": "Gilded sanctum of Harmandir Sahib reflecting in the sacred Amrit Sarovar waters",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "75895036",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Golden_Temple%2C_Amritsar_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Golden_Temple%2C_Amritsar_03.jpg/1280px-Golden_Temple%2C_Amritsar_03.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Golden_Temple%2C_Amritsar_03.jpg/1280px-Golden_Temple%2C_Amritsar_03.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Golden_Temple,_Amritsar_03.jpg",
+      "title": "Golden Temple, Amritsar 03",
+      "description": "Golden Temple (Sri Harmandir Sahib), Amritsar, India",
+      "altText": "Golden Temple, Amritsar 03 travel photography",
+      "photographerName": "Bernard Gagnon",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Golden Temple, Amritsar 03 by Bernard Gagnon (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4327,
+      "height": 2885,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "golden temple",
+        "amritsar",
+        "harmandir"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 285189,
+        "kb": 279,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "punjab",
+    "role": "hero",
+    "targetLocation": "Golden Temple Complex Illuminated at Night",
+    "targetSubject": "Panoramic twilight view of the Golden Temple complex illuminated against deep blue skies",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "72245037",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Night_View_of_The_Golden_Temple.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Night_View_of_The_Golden_Temple.jpg/1920px-Night_View_of_The_Golden_Temple.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Night_View_of_The_Golden_Temple.jpg/1920px-Night_View_of_The_Golden_Temple.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Night_View_of_The_Golden_Temple.jpg",
+      "title": "Night View of The Golden Temple",
+      "description": "This UNESCO declared heritage site is none other than The Golden Temple or Harmandir Sahib (meaning The House of god) completed in 1577 in Amritsar, Punjab. Built by Guru Ram Das the temple is the most significant place of worship of the Sikhs. Its stands proud after the Operation Blue Star in 1984. The night time view is mesmerizing in the most dreamlike way. Once you look it at night you are completely swayed away by the elegamce and sheer charisma. The temple stands right in the middle of the lake which glitters in the golden reflection. It appears to be always in a festive mood.\nBut what makes this 441 year old structure so special is the absolute secularism it offers. The temple welcomes people from all religions without any bar. Beautifully disciplined system governs the visitors. In the common area one can find men and women equally volunteering to work for different temple duties. I was very impressed to find a group of men cleanimg and scrubbing the stairs while some women diced vegetables for the mass feeding. \n\nThere is no pressure for donation and one can simply on his own to sit and seek solace.",
+      "altText": "Night View of The Golden Temple travel photography",
+      "photographerName": "Panchali1989",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Night View of The Golden Temple by Panchali1989 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 5325,
+      "height": 3004,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "golden temple",
+        "amritsar",
+        "harmandir",
+        "night"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 380478,
+        "kb": 372,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "telangana",
+    "role": "primary",
+    "targetLocation": "Charminar Monument, Old Hyderabad",
+    "targetSubject": "Four grand minarets and ornate stucco arches of the iconic Charminar in Hyderabad",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "170207124",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Charminar_Evening_View_Hyderabad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Charminar_Evening_View_Hyderabad.jpg/1280px-Charminar_Evening_View_Hyderabad.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Charminar_Evening_View_Hyderabad.jpg/1280px-Charminar_Evening_View_Hyderabad.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Charminar_Evening_View_Hyderabad.jpg",
+      "title": "Charminar Evening View Hyderabad",
+      "description": "A Evening View of Charminar at Hyderabad, India",
+      "altText": "Charminar Evening View Hyderabad travel photography",
+      "photographerName": "Saishna96",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Charminar Evening View Hyderabad by Saishna96 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 2843,
+      "height": 3790,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 9,
+        "role": 8
+      },
+      "matchedKeywords": [
+        "charminar",
+        "hyderabad"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 426902,
+        "kb": 417,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "telangana",
+    "role": "hero",
+    "targetLocation": "Golconda Fort Citadel & Sunset Skyline",
+    "targetSubject": "Sunset panoramic view across the fortified ramparts of Golconda Fort towards Hyderabad skyline",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "49770738",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Golconda_sunset_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Golconda_sunset_view.jpg/1920px-Golconda_sunset_view.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Golconda_sunset_view.jpg/1920px-Golconda_sunset_view.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Golconda_sunset_view.jpg",
+      "title": "Golconda sunset view",
+      "description": "The beautiful view of Golconda during sunset.",
+      "altText": "Golconda sunset view travel photography",
+      "photographerName": "Prasanth Kanna",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Golconda sunset view by Prasanth Kanna (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 3920,
+      "height": 2204,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "golconda",
+        "sunset"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 334177,
+        "kb": 326,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "uttar-pradesh",
+    "role": "primary",
+    "targetLocation": "Taj Mahal White Marble Monument, Agra",
+    "targetSubject": "Symmetrical ivory-white marble architecture of the Taj Mahal in crisp morning light",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "169890699",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Taj_Mahal_in_Morning_Light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1280px-Taj_Mahal_in_Morning_Light.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Taj_Mahal_in_Morning_Light.jpg/1280px-Taj_Mahal_in_Morning_Light.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_in_Morning_Light.jpg",
+      "title": "Taj Mahal in Morning Light",
+      "description": "A front view of the Taj Mahal in Agra, Uttar Pradesh, India. The monument, built by Mughal emperor Shah Jahan in memory of his wife Mumtaz Mahal, is renowned for its white marble construction and perfect symmetry. Photographed in golden hour light.",
+      "altText": "Taj Mahal in Morning Light travel photography",
+      "photographerName": "Mbigul",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Taj Mahal in Morning Light by Mbigul (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 3024,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "taj mahal",
+        "agra",
+        "uttar pradesh",
+        "marble"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 285028,
+        "kb": 278,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "uttar-pradesh",
+    "role": "hero",
+    "targetLocation": "Taj Mahal Sunrise & Reflecting Pool Panorama",
+    "targetSubject": "Wide cinematic sunrise composition of the Taj Mahal reflecting in Yamuna lotus pool",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "123590056",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/79/When_taj_rises.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/When_taj_rises.jpg/1920px-When_taj_rises.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/When_taj_rises.jpg/1920px-When_taj_rises.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:When_taj_rises.jpg",
+      "title": "When taj rises",
+      "description": "I woke up early in the morning & than ran 7-8 km so I could go at backyards of Taj Mahal before sunrise . And it made me disappointed when I found it covered fully by the fog . I waited there so I can get a dreamy view of taj. Suddenly I saw that the sun was breaking through & I decided the best angle & waited there. However the light wasn't so clear and suddenly a moment came when I saw upper tomb of taj. And finally after a long wait and huge efforts I got a dreamy view of taj . \nSo for me the warm glow of sun, & the fog certainly made this photo different. It's everyone's dream to see tajmahal once and to see tajmahal rise in middle of the fog is my dream . And I fulfilled it too .",
+      "altText": "When taj rises travel photography",
+      "photographerName": "Sunil109097",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "When taj rises by Sunil109097 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 2036,
+      "height": 2546,
+      "format": "image/jpeg",
+      "qualityScore": 97,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 9,
+        "role": 8
+      },
+      "matchedKeywords": [
+        "taj mahal",
+        "sunrise"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 299139,
+        "kb": 292,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "tripura",
+    "role": "primary",
+    "targetLocation": "Neermahal Water Palace, Melaghar",
+    "targetSubject": "White and red royal pavilions of Neermahal palace surrounded by Rudrasagar Lake waters",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "177638393",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg/1280px-Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg/1280px-Neer_Mahal%2C_the_water_palace_of_Tripura_02.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Neer_Mahal,_the_water_palace_of_Tripura_02.jpg",
+      "title": "Neer Mahal, the water palace of Tripura 02",
+      "description": "Neermahal, or Twijilikma Nuyung, is a former royal palace of the Tripura Kingdom, situated in the middle of Rudrasagar Lake. Built as a summer residence by Maharaja Bir Bikram Kishore Manikya Bahadur in 1930 (construction began in 1921), it is the largest water palace in India.\nThe Maharaja commissioned the British company, Martin and Burns, to construct this unique palace, which took nine years and blends Hindu and Mughal architectural styles. It features balconies, towers, pavilions, and dome-shaped minars. The palace is divided into the Andar Mahal (for the royal family) and an eastern side with an open-air theatre. It has 24 rooms and is 53 kilometers from Agartala.",
+      "altText": "Neer Mahal, the water palace of Tripura 02 travel photography",
+      "photographerName": "Kingshuk Mondal",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Neer Mahal, the water palace of Tripura 02 by Kingshuk Mondal (CC BY 4.0) via Wikimedia Commons",
+      "width": 5904,
+      "height": 3936,
+      "format": "image/jpeg",
+      "qualityScore": 95,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "neermahal",
+        "palace",
+        "tripura",
+        "rudrasagar"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 227957,
+        "kb": 223,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "tripura",
+    "role": "hero",
+    "targetLocation": "Neermahal & Rudrasagar Lake Sunset Vista",
+    "targetSubject": "Atmospheric sunset view across the shimmering waters of Rudrasagar Lake towards Neermahal",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "146072306",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Susnset_view_from_Neermahal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Susnset_view_from_Neermahal.jpg/1920px-Susnset_view_from_Neermahal.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Susnset_view_from_Neermahal.jpg/1920px-Susnset_view_from_Neermahal.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Susnset_view_from_Neermahal.jpg",
+      "title": "Susnset view from Neermahal",
+      "description": "Neermahal is India's largest water palace.",
+      "altText": "Susnset view from Neermahal travel photography",
+      "photographerName": "Bdm166",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Susnset view from Neermahal by Bdm166 (CC BY 4.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 3024,
+      "format": "image/jpeg",
+      "qualityScore": 92,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 18,
+        "tour": 15,
+        "res": 10,
+        "role": 8
+      },
+      "matchedKeywords": [
+        "neermahal"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 398119,
+        "kb": 389,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "uttarakhand",
+    "role": "primary",
+    "targetLocation": "Kedarnath Temple & Snow-Capped Himalayan Peaks",
+    "targetSubject": "Ancient stone sanctum of Kedarnath Temple framed by towering Himalayan snow peaks at dawn",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "180943697",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg/1280px-The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg/1280px-The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:The_spiritual_radiance_of_Kedarnath_Temple_at_sunrise.jpg",
+      "title": "The spiritual radiance of Kedarnath Temple at sunrise",
+      "description": "This picture captures the ethereal beauty of the Kedarnath Temple in the first rays of the morning sun. Located in Uttarakhand, the Kedarnath Temple is one of the Char Dham pilgrimage sites. As the sun begins to rise, its golden rays illuminate the towering Himalayan peaks, creating a stunning contrast with the cool, blue shadows that still linger in the valley.",
+      "altText": "The spiritual radiance of Kedarnath Temple at sunrise travel photography",
+      "photographerName": "Gul-Wiki",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "The spiritual radiance of Kedarnath Temple at sunrise by Gul-Wiki (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 3072,
+      "height": 4080,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 8
+      },
+      "matchedKeywords": [
+        "uttarakhand",
+        "himalaya"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 687504,
+        "kb": 671,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "uttarakhand",
+    "role": "hero",
+    "targetLocation": "High Himalayan Peaks Panorama, Garhwal",
+    "targetSubject": "Grand panoramic expanse of snow-covered Himalayan peaks in Uttarkashi Garhwal region",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "39136898",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand%2C_India.jpg/1920px-View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand%2C_India.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand%2C_India.jpg/1920px-View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand%2C_India.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:View_from_Kalindi_Peak_of_Himalayas_located_at_Uttarkashi_district_of_Uttarakhand,_India.jpg",
+      "title": "View from Kalindi Peak of Himalayas located at Uttarkashi district of Uttarakhand, India",
+      "description": "View from Kalindi Peak of Himalayas located at Uttarkashi district of Uttarakhand, India.",
+      "altText": "View from Kalindi Peak of Himalayas located at Uttarkashi district of Uttarakhand, India travel photography",
+      "photographerName": "Sharada Prasad CS from Berkeley, India",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "View from Kalindi Peak of Himalayas located at Uttarkashi district of Uttarakhand, India by Sharada Prasad CS from Berkeley, India (CC BY 2.0) via Wikimedia Commons",
+      "width": 13880,
+      "height": 3613,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "himalaya",
+        "uttarakhand"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 225780,
+        "kb": 220,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "andaman-and-nicobar-islands",
+    "role": "primary",
+    "targetLocation": "Radhanagar Beach (Beach No. 7), Havelock Island",
+    "targetSubject": "Pristine white sand curve and gentle turquoise waves at Radhanagar Beach before sunset",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "102119668",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg/1280px-Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg/1280px-Havelock_Island%2C_Radhanagar_Beach_before_sunset%2C_Andaman_Islands.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Radhanagar_Beach_before_sunset,_Andaman_Islands.jpg",
+      "title": "Havelock Island, Radhanagar Beach before sunset, Andaman Islands",
+      "description": "Havelock Island, Andaman Sea, Andaman and Nicobar Islands, India.",
+      "altText": "Havelock Island, Radhanagar Beach before sunset, Andaman Islands travel photography",
+      "photographerName": "Vyacheslav Argenberg",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Havelock Island, Radhanagar Beach before sunset, Andaman Islands by Vyacheslav Argenberg (CC BY 4.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 2688,
+      "format": "image/jpeg",
+      "qualityScore": 99,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "radhanagar",
+        "beach",
+        "havelock",
+        "andaman"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 171468,
+        "kb": 167,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "andaman-and-nicobar-islands",
+    "role": "hero",
+    "targetLocation": "Havelock Island Coastline & Tropical Lagoon",
+    "targetSubject": "Panoramic tropical island coastline with coastal Mahua trees and crystal turquoise lagoon",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "102119645",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Havelock_Island%2C_Tree_on_the_beach%2C_Andaman_Islands.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Havelock_Island%2C_Tree_on_the_beach%2C_Andaman_Islands.jpg/1920px-Havelock_Island%2C_Tree_on_the_beach%2C_Andaman_Islands.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/Havelock_Island%2C_Tree_on_the_beach%2C_Andaman_Islands.jpg/1920px-Havelock_Island%2C_Tree_on_the_beach%2C_Andaman_Islands.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Havelock_Island,_Tree_on_the_beach,_Andaman_Islands.jpg",
+      "title": "Havelock Island, Tree on the beach, Andaman Islands",
+      "description": "Ethereal mangrove trees rising out of crystal clear turquoise water on the tropical beach of Havelock Island, Andaman Sea, Andaman and Nicobar Islands, India.",
+      "altText": "Havelock Island, Tree on the beach, Andaman Islands travel photography",
+      "photographerName": "Vyacheslav Argenberg",
+      "photographerUrl": null,
+      "licenseName": "CC BY 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "attributionText": "Havelock Island, Tree on the beach, Andaman Islands by Vyacheslav Argenberg (CC BY 4.0) via Wikimedia Commons",
+      "width": 4032,
+      "height": 2688,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "andaman",
+        "beach",
+        "turquoise"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 454778,
+        "kb": 444,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "chandigarh",
+    "role": "primary",
+    "targetLocation": "Nek Chand Rock Garden, Chandigarh",
+    "targetSubject": "Whimsical recycled ceramic sculptures and mosaic courtyards at Nek Chand Rock Garden",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "87673780",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden%2C_Chandigarh_%2843555060824%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden%2C_Chandigarh_%2843555060824%29.jpg/1280px-This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden%2C_Chandigarh_%2843555060824%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden%2C_Chandigarh_%2843555060824%29.jpg/1280px-This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden%2C_Chandigarh_%2843555060824%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:This_pile_of_rocks_marks_the_entrance_to_Nek_Chand%27s_Rock_Garden,_Chandigarh_(43555060824).jpg",
+      "title": "This pile of rocks marks the entrance to Nek Chand's Rock Garden, Chandigarh (43555060824)",
+      "description": "This pile of rocks marks the entrance to Nek Chand's Rock Garden, Chandigarh. This is one of the city's main attractions and showcases one man's quirky and at times eccentric but nonetheless ingenious use of junk and discarded material to create art. The facility was technically illegal as Nek Chand simply cleared an area of the city for himself to create art out of junk, but the facility soon became a big attraction, even gaining international acclaim that the authorities had to sit up and take notice. Some corrupt officials did try to destroy the property but better sense prevailed. More notes as we go along- please refer to subsequent captions in this album. (Chandigarh, north India, Nov. 2017)",
+      "altText": "This pile of rocks marks the entrance to Nek Chand's Rock Garden, Chandigarh (43555060824) travel photography",
+      "photographerName": "shankar s. from Poona (pune), India, India",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "This pile of rocks marks the entrance to Nek Chand's Rock Garden, Chandigarh (43555060824) by shankar s. from Poona (pune), India, India (CC BY 2.0) via Wikimedia Commons",
+      "width": 6000,
+      "height": 4000,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "rock garden",
+        "chandigarh",
+        "nek chand"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 445032,
+        "kb": 435,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "chandigarh",
+    "role": "hero",
+    "targetLocation": "Sukhna Lake Promenade & Shivalik Sunset",
+    "targetSubject": "Serene sunset panoramic view across Sukhna Lake reflecting the distant Shivalik foothill range",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "175595605",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/12/Sunset_at_Sukhna_Lake%2C_Chandigarh%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Sunset_at_Sukhna_Lake%2C_Chandigarh%2C_India.jpg/1920px-Sunset_at_Sukhna_Lake%2C_Chandigarh%2C_India.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Sunset_at_Sukhna_Lake%2C_Chandigarh%2C_India.jpg/1920px-Sunset_at_Sukhna_Lake%2C_Chandigarh%2C_India.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_Sukhna_Lake,_Chandigarh,_India.jpg",
+      "title": "Sunset at Sukhna Lake, Chandigarh, India",
+      "description": "Panorama of a monsoon sunset at Sukhna Lake in the northern Indian city of Chandigarh.",
+      "altText": "Sunset at Sukhna Lake, Chandigarh, India travel photography",
+      "photographerName": "UnpetitproleX",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Sunset at Sukhna Lake, Chandigarh, India by UnpetitproleX (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 19883,
+      "height": 4824,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "sukhna",
+        "lake",
+        "chandigarh",
+        "sunset"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 138936,
+        "kb": 136,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "delhi",
+    "role": "primary",
+    "targetLocation": "India Gate Memorial, Central Vista, New Delhi",
+    "targetSubject": "Majestic 42-meter triumphal arch of India Gate in clear daylight along Kartavya Path",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "47414050",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Delhi%2C_India_Gate_%289713630068%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Delhi%2C_India_Gate_%289713630068%29.jpg/1280px-Delhi%2C_India_Gate_%289713630068%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Delhi%2C_India_Gate_%289713630068%29.jpg/1280px-Delhi%2C_India_Gate_%289713630068%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Delhi,_India_Gate_(9713630068).jpg",
+      "title": "Delhi, India Gate (9713630068)",
+      "description": "Delhi, India Gate\nSee also www.flickr.com/photos/azwegers/6255043174\nDelhi, officially the National Capital Territory of Delhi, is the capital territory of India. It has a population of about 11 million and a metropolitan population of about 16.3 million, making it the second most populous city and second most populous urban agglomeration in India. Such is the nature of urban expansion in Delhi that its growth has expanded beyond the NCT to incorporate towns in neighbouring states and at its largest extent can count a population of about 25 million residents as of 2014.\nThe NCT and its urban region have been given the special status of National Capital Region (NCR). The NCR includes the several neighbouring cities. A union territory, the political administration of the NCT of Delhi today more closely resembles that of a state of India, with its own legislature, high court and an executive council of ministers headed by a Chief Minister. New Delhi is jointly administered by the federal government of India and the local government of Delhi, and is the capital of the NCT of Delhi.\nDelhi has been continuously inhabited since the 6th century BC. Through most of its history, Delhi has served as a capital of various kingdoms and empires. It has been captured, ransacked and rebuilt several times, particularly during the medieval period, and modern Delhi is a cluster of a number of cities spread across the metropolitan region.\nThe India Gate, originally called the All India War Memorial, is a war memorial located astride the Rajpath, on the eastern edge of the ‘ceremonial axis’ of New Delhi, formerly called Kingsway. India gate is a memorial to 82,000 soldiers of the undivided British Indian Army who died in the period 1914–21 in the First World War, in France, Flanders, Mesopotamia, Persia, East Africa, Gallipoli and elsewhere in the Near and the Far East, and the Third Anglo-Afghan War. 13,300 servicemen's names, including some soldiers and officers from the United Kingdom, are inscribed on the gate. The India Gate, even though a war memorial, evokes the architectural style of the triumphal arch like the Arch of Constantine, outside the Colosseum in Rome, and is often compared to the Arc de Triomphe in Paris, and the Gateway of India in Bombay. It was designed by Sir Edwin Lutyens.\nIn 1971, following the Bangladesh Liberation war, a small simple structure, consisting of a black marble plinth, with reversed rifle, capped by war helmet, bounded by four eternal flames, was built beneath the soaring Memorial Archway. This structure, called Amar Jawan Jyoti, or the Flame of the Immortal Soldier, since 1971 has served as India’s Tomb of the Unknown Soldier.\n\n(source: en.wikipedia.org/wiki/Delhi and en.wikipedia.org/wiki/India_Gate)",
+      "altText": "Delhi, India Gate (9713630068) travel photography",
+      "photographerName": "Arian Zwegers from Brussels, Belgium",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "Delhi, India Gate (9713630068) by Arian Zwegers from Brussels, Belgium (CC BY 2.0) via Wikimedia Commons",
+      "width": 4081,
+      "height": 3355,
+      "format": "image/jpeg",
+      "qualityScore": 96,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "india gate",
+        "delhi"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 208559,
+        "kb": 204,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "delhi",
+    "role": "hero",
+    "targetLocation": "India Gate Sunset Benchmark Photography",
+    "targetSubject": "Approved Reference: India Gate at sunset with warm amber skies and sharp monumental silhouette",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "File:India_Gate_Sunset.jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/India_Gate_Sunset.jpg",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/India_Gate_Sunset.jpg/1920px-India_Gate_Sunset.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/India_Gate_Sunset.jpg/1920px-India_Gate_Sunset.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:India_Gate_Sunset.jpg",
+      "title": "India Gate Sunset",
+      "description": "Beautiful sunset at India Gate in New Delhi with golden sky reflections and sharp monumental details",
+      "altText": "India Gate Sunset New Delhi architectural travel photography",
+      "photographerName": "Vinitsharma98",
+      "licenseName": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "India Gate Sunset by Vinitsharma98 (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 5350,
+      "height": 3567,
+      "format": "image/jpeg",
+      "qualityScore": 100,
+      "scores": {
+        "comp": 25,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "isBenchmark": true,
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 503609,
+        "kb": 492,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+    "role": "primary",
+    "targetLocation": "Diu Portuguese Sea Fort Ramparts",
+    "targetSubject": "Historic Portuguese sea fort bastions and cannons overlooking the crashing Arabian Sea",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "45526588",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Diu_fort_Sea_View.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Diu_fort_Sea_View.JPG/1280px-Diu_fort_Sea_View.JPG",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Diu_fort_Sea_View.JPG/1280px-Diu_fort_Sea_View.JPG",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Diu_fort_Sea_View.JPG",
+      "title": "Diu fort Sea View",
+      "description": "Diu Fort Sea View",
+      "altText": "Diu fort Sea View travel photography",
+      "photographerName": "Aditya Mahar",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 4.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "attributionText": "Diu fort Sea View by Aditya Mahar (CC BY-SA 4.0) via Wikimedia Commons",
+      "width": 4896,
+      "height": 3672,
+      "format": "image/jpeg",
+      "qualityScore": 95,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 16,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "diu",
+        "fort",
+        "sea"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 277387,
+        "kb": 271,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+    "role": "hero",
+    "targetLocation": "Nagoa Beach Crescent & Diu Coastline",
+    "targetSubject": "Panoramic horseshoe-shaped Nagoa Beach with unique Hoka palm trees and clear blue coastal waters",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "8150072",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Diu_Fortress%2C_overlook%2C_Nov._2005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Diu_Fortress%2C_overlook%2C_Nov._2005.jpg/1920px-Diu_Fortress%2C_overlook%2C_Nov._2005.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Diu_Fortress%2C_overlook%2C_Nov._2005.jpg/1920px-Diu_Fortress%2C_overlook%2C_Nov._2005.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Diu_Fortress,_overlook,_Nov._2005.jpg",
+      "title": "Diu Fortress, overlook, Nov. 2005",
+      "description": "Looking out into the sea from Fort ramparts.",
+      "altText": "Diu Fortress, overlook, Nov. 2005 travel photography",
+      "photographerName": "Ed Sentner",
+      "photographerUrl": null,
+      "licenseName": "CC BY-SA 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "attributionText": "Diu Fortress, overlook, Nov. 2005 by Ed Sentner (CC BY-SA 2.0) via Wikimedia Commons",
+      "width": 448,
+      "height": 336,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 9
+      },
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 258121,
+        "kb": 252,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "puducherry",
+    "role": "primary",
+    "targetLocation": "French Quarter (White Town), Puducherry",
+    "targetSubject": "Classic French colonial streetscape with vibrant mustard-yellow facade and bougainvillea",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "69739910",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5a/French_Quarter%2C_Pondicherry_%283%29_%2837256081210%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/French_Quarter%2C_Pondicherry_%283%29_%2837256081210%29.jpg/1280px-French_Quarter%2C_Pondicherry_%283%29_%2837256081210%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/French_Quarter%2C_Pondicherry_%283%29_%2837256081210%29.jpg/1280px-French_Quarter%2C_Pondicherry_%283%29_%2837256081210%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:French_Quarter,_Pondicherry_(3)_(37256081210).jpg",
+      "title": "French Quarter, Pondicherry (3) (37256081210)",
+      "description": "French Quarter, Pondicherry (3)",
+      "altText": "French Quarter, Pondicherry (3) (37256081210) travel photography",
+      "photographerName": "Richard Mortel from Riyadh, Saudi Arabia",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "French Quarter, Pondicherry (3) (37256081210) by Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0) via Wikimedia Commons",
+      "width": 6000,
+      "height": 4000,
+      "format": "image/jpeg",
+      "qualityScore": 98,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 25,
+        "light": 19,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 9
+      },
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 480645,
+        "kb": 469,
+        "format": "jpeg"
+      }
+    }
+  },
+  {
+    "slug": "puducherry",
+    "role": "hero",
+    "targetLocation": "Promenade Beach Seafront at Evening",
+    "targetSubject": "Atmospheric evening view along the Goubert Avenue Promenade Beach seafront in Puducherry",
+    "candidate": {
+      "providerName": "wikimedia",
+      "providerImageId": "69739985",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Evening_falls_on_the_Pondicherry_seafront_%282%29_%2837514489341%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "displayUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Evening_falls_on_the_Pondicherry_seafront_%282%29_%2837514489341%29.jpg/1920px-Evening_falls_on_the_Pondicherry_seafront_%282%29_%2837514489341%29.jpg",
+      "thumbnailUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Evening_falls_on_the_Pondicherry_seafront_%282%29_%2837514489341%29.jpg/1920px-Evening_falls_on_the_Pondicherry_seafront_%282%29_%2837514489341%29.jpg",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Evening_falls_on_the_Pondicherry_seafront_(2)_(37514489341).jpg",
+      "title": "Evening falls on the Pondicherry seafront (2) (37514489341)",
+      "description": "Evening falls on the Pondicherry seafront (2)",
+      "altText": "Evening falls on the Pondicherry seafront (2) (37514489341) travel photography",
+      "photographerName": "Richard Mortel from Riyadh, Saudi Arabia",
+      "photographerUrl": null,
+      "licenseName": "CC BY 2.0",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "attributionText": "Evening falls on the Pondicherry seafront (2) (37514489341) by Richard Mortel from Riyadh, Saudi Arabia (CC BY 2.0) via Wikimedia Commons",
+      "width": 6000,
+      "height": 4000,
+      "format": "image/jpeg",
+      "qualityScore": 99,
+      "geographicConfidence": "district_headquarters",
+      "scores": {
+        "comp": 24,
+        "light": 20,
+        "geo": 20,
+        "tour": 15,
+        "res": 10,
+        "role": 10
+      },
+      "matchedKeywords": [
+        "pondicherry",
+        "sea"
+      ],
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "contentType": "image/jpeg",
+        "bytes": 329230,
+        "kb": 322,
+        "format": "jpeg"
+      }
+    }
+  }
+]

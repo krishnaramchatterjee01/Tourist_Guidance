@@ -1,0 +1,170 @@
+[
+  {
+    "stateName": "Odisha",
+    "slug": "odisha",
+    "primary": {
+      "imageId": 1835,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Suntemple_eapupal.jpg/1280px-Suntemple_eapupal.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 634
+      }
+    },
+    "hero": {
+      "imageId": 969,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg/960px-Stone_wheel_engraved_in_the_13th_century_built_Konark_Sun_Temple_in_Orissa%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 338
+      }
+    }
+  },
+  {
+    "stateName": "Punjab",
+    "slug": "punjab",
+    "primary": {
+      "imageId": 1846,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Golden_Temple_%28Harmandir_Sahib%29_at_night%2C_Amritsar%2C_Punjab%2C_India_%282017%29_2.jpg/1280px-Golden_Temple_%28Harmandir_Sahib%29_at_night%2C_Amritsar%2C_Punjab%2C_India_%282017%29_2.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 315
+      }
+    },
+    "hero": {
+      "imageId": 1817,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Golden_Temple_%28Harmandir_Sahib%29_at_night%2C_Amritsar%2C_Punjab%2C_India_%282017%29.jpg/1920px-Golden_Temple_%28Harmandir_Sahib%29_at_night%2C_Amritsar%2C_Punjab%2C_India_%282017%29.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 639
+      }
+    }
+  },
+  {
+    "stateName": "Rajasthan",
+    "slug": "rajasthan",
+    "primary": {
+      "imageId": 1818,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Amber_Fort_Jaipur_india.jpg/1280px-Amber_Fort_Jaipur_india.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 121
+      }
+    },
+    "hero": {
+      "imageId": 1819,
+      "url": "https://pd.w.org/2024/10/169671ce0e7bc9338.86480131-2048x1424.jpg",
+      "score": 99,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 807
+      }
+    }
+  },
+  {
+    "stateName": "Sikkim",
+    "slug": "sikkim",
+    "primary": {
+      "imageId": 1820,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Tsomgo_Lake%2C_Sikkim.jpg/1280px-Tsomgo_Lake%2C_Sikkim.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 273
+      }
+    },
+    "hero": {
+      "imageId": 1161,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Gurudongmar_Lake_in_May_2015.jpg/960px-Gurudongmar_Lake_in_May_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 85
+      }
+    }
+  },
+  {
+    "stateName": "Tamil Nadu",
+    "slug": "tamil-nadu",
+    "primary": {
+      "imageId": 1821,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Meenakshi_Temple_%286357534075%29.jpg/1280px-Meenakshi_Temple_%286357534075%29.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 325
+      }
+    },
+    "hero": {
+      "imageId": 1837,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Shore_Temple_Mamallapuram_ASI.jpg/1280px-Shore_Temple_Mamallapuram_ASI.jpg",
+      "score": 94,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 182
+      }
+    }
+  },
+  {
+    "stateName": "Telangana",
+    "slug": "telangana",
+    "primary": {
+      "imageId": 1822,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Charminar%2C_Hyderabad_2023.jpg/1280px-Charminar%2C_Hyderabad_2023.jpg",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 511
+      }
+    },
+    "hero": {
+      "imageId": 1838,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/A_Majestic_Relic_of_Hyderabad%27s_Golconda_Fort.jpg/1920px-A_Majestic_Relic_of_Hyderabad%27s_Golconda_Fort.jpg",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 1128
+      }
+    }
+  }
+]

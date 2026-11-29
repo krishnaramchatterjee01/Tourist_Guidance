@@ -1,0 +1,170 @@
+[
+  {
+    "stateName": "Dadra and Nagar Haveli and Daman and Diu",
+    "slug": "dadra-and-nagar-haveli-and-daman-and-diu",
+    "primary": {
+      "imageId": 1523,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Freedom_Memorial_in_Moti_Daman_Fort.jpg/960px-Freedom_Memorial_in_Moti_Daman_Fort.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 79,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 416
+      }
+    },
+    "hero": {
+      "imageId": 1522,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Diu_Fort.JPG/960px-Diu_Fort.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 113
+      }
+    }
+  },
+  {
+    "stateName": "Delhi",
+    "slug": "delhi",
+    "primary": {
+      "imageId": 1828,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/India_Gate%2C_New_Delhi%2C_India%2C_IMG-20180913.jpg/1280px-India_Gate%2C_New_Delhi%2C_India%2C_IMG-20180913.jpg",
+      "score": 88,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 150
+      }
+    },
+    "hero": {
+      "imageId": 1842,
+      "url": "https://live.staticflickr.com/5536/9710410947_eed27a8179_b.jpg",
+      "score": 94,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 139
+      }
+    }
+  },
+  {
+    "stateName": "Jammu and Kashmir",
+    "slug": "jammu-and-kashmir",
+    "primary": {
+      "imageId": 1829,
+      "url": "https://live.staticflickr.com/5498/10434926295_49bb0bb52e_b.jpg",
+      "score": 75,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 165
+      }
+    },
+    "hero": {
+      "imageId": 1847,
+      "url": "https://live.staticflickr.com/3234/2776565130_b36db504af_b.jpg",
+      "score": 75,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 191
+      }
+    }
+  },
+  {
+    "stateName": "Ladakh",
+    "slug": "ladakh",
+    "primary": {
+      "imageId": 1843,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Panoramic_view_of_Pnagong_lake%2C_Pangong_Tso%2C_view_form_Pangong_Lake_Rd%2C_194201.jpg/1280px-Panoramic_view_of_Pnagong_lake%2C_Pangong_Tso%2C_view_form_Pangong_Lake_Rd%2C_194201.jpg",
+      "score": 98,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 158
+      }
+    },
+    "hero": {
+      "imageId": 1848,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Heaven_at_Earth.jpg/1920px-Heaven_at_Earth.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 500
+      }
+    }
+  },
+  {
+    "stateName": "Lakshadweep",
+    "slug": "lakshadweep",
+    "primary": {
+      "imageId": 1602,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Agatti_island%2C_Lakshadweep.jpg/960px-Agatti_island%2C_Lakshadweep.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "score": 94,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 104
+      }
+    },
+    "hero": {
+      "imageId": 1854,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Lakshadweep_-_Agatti_Islands.jpg/1920px-Lakshadweep_-_Agatti_Islands.jpg",
+      "score": 100,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 648
+      }
+    }
+  },
+  {
+    "stateName": "Puducherry",
+    "slug": "puducherry",
+    "primary": {
+      "imageId": 1611,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/French_Quarter%2C_Pondicherry_%285%29_%2836845125313%29.jpg/1280px-French_Quarter%2C_Pondicherry_%285%29_%2836845125313%29.jpg",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 318
+      }
+    },
+    "hero": {
+      "imageId": 1855,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Matrimandir_Auroville_Pondicherry.jpg/1920px-Matrimandir_Auroville_Pondicherry.jpg",
+      "score": 81,
+      "action": "RETAINED_HIGH_QUALITY",
+      "liveCheck": {
+        "ok": true,
+        "status": 200,
+        "format": "jpeg",
+        "kb": 507
+      }
+    }
+  }
+]

@@ -1,4 +1,30 @@
+# Dependencies
 node_modules/
+
+# Production build outputs
 dist/
-.DS_Store
+build/
+coverage/
+
+# Environment configurations & secrets
+.env
+.env.*
+!.env.example
+
+# Logs and system files
+*.log
 *.local
+.DS_Store
+Thumbs.db
+n# Private database backupsnbackend /database /backups /
+n# Private backups and JSON logs
+backend/database/backups/
+*_log.json
+*.log.json
+log.json
+
+# Private backups and JSON logs
+backend/database/backups/
+*_log.json
+*.log.json
+log.json
