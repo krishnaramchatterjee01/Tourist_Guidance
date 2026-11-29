@@ -1,0 +1,4294 @@
+{
+  "completedDistrictIds": [
+    26,
+    24,
+    27,
+    29,
+    35,
+    33,
+    36,
+    45,
+    42,
+    47,
+    46,
+    49,
+    57,
+    69,
+    66,
+    64,
+    74,
+    78,
+    83,
+    86,
+    89,
+    88,
+    90,
+    92,
+    94,
+    102,
+    103,
+    104,
+    114,
+    115,
+    116,
+    117,
+    120,
+    121,
+    125,
+    126,
+    127,
+    128,
+    130,
+    133,
+    132,
+    137,
+    135,
+    138,
+    139,
+    147,
+    148,
+    149,
+    151,
+    150,
+    168,
+    169,
+    172,
+    170,
+    173,
+    177,
+    176,
+    184,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    196,
+    195,
+    194,
+    198,
+    199,
+    201,
+    202,
+    203,
+    205,
+    206,
+    208,
+    207,
+    211,
+    210,
+    209,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    223,
+    224,
+    225,
+    226,
+    227,
+    229,
+    231,
+    232,
+    233,
+    236,
+    237,
+    238,
+    239,
+    240,
+    242,
+    243,
+    244,
+    245,
+    255,
+    256,
+    257,
+    268,
+    260,
+    263,
+    264,
+    267,
+    269,
+    270,
+    271,
+    272,
+    274,
+    275,
+    277,
+    280,
+    281,
+    282,
+    285,
+    289,
+    290,
+    293,
+    295,
+    294,
+    297,
+    298,
+    300,
+    303,
+    306,
+    307,
+    309,
+    311,
+    316,
+    317,
+    322,
+    323,
+    324,
+    326,
+    327,
+    328,
+    330,
+    331,
+    334,
+    340,
+    338,
+    342,
+    343,
+    345,
+    346,
+    347,
+    349,
+    348,
+    381,
+    382,
+    383,
+    386,
+    389,
+    392,
+    390,
+    394,
+    393,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    404,
+    407,
+    405,
+    406,
+    408,
+    409,
+    410,
+    412,
+    415,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    425,
+    426,
+    427,
+    429,
+    430,
+    432,
+    439,
+    440,
+    442,
+    449,
+    451,
+    452,
+    455,
+    454,
+    457,
+    462,
+    463,
+    465,
+    472,
+    473,
+    474,
+    476,
+    477,
+    478,
+    480,
+    481,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    495,
+    498,
+    499,
+    500,
+    501,
+    502,
+    506,
+    507,
+    508,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    522,
+    521,
+    524,
+    525,
+    528,
+    529,
+    530,
+    531,
+    532,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    541,
+    543,
+    544,
+    546,
+    549,
+    551,
+    552,
+    554,
+    555,
+    558,
+    563,
+    568,
+    578,
+    579,
+    581,
+    584,
+    585,
+    586,
+    592,
+    593,
+    594,
+    595,
+    597,
+    600,
+    601,
+    603,
+    605,
+    609,
+    610,
+    614,
+    615,
+    617,
+    618,
+    619,
+    621,
+    622,
+    623,
+    624,
+    625,
+    627,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    638,
+    640,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    677,
+    678,
+    679,
+    680,
+    681,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    698,
+    699,
+    701,
+    703,
+    704,
+    705,
+    707,
+    708,
+    706,
+    709,
+    711,
+    710,
+    715,
+    716,
+    717,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    737,
+    738,
+    739,
+    1,
+    2,
+    3,
+    4,
+    6,
+    7,
+    8,
+    10,
+    11,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    23,
+    22,
+    740,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    766,
+    764,
+    768,
+    767,
+    778,
+    783,
+    781
+  ],
+  "replacedCount": 411,
+  "retainedCount": 22,
+  "log": [
+    {
+      "districtId": 26,
+      "districtName": "Ananthapuramu",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1895,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/RASASIDDULA_GUTTA_%28JAINA_SITE%29_Konakondla_%28V%29%2C_Vajrakarur_%28M%29%2C_Ananthapuramu_%28D%29.jpg/1280px-RASASIDDULA_GUTTA_%28JAINA_SITE%29_Konakondla_%28V%29%2C_Vajrakarur_%28M%29%2C_Ananthapuramu_%28D%29.jpg"
+    },
+    {
+      "districtId": 24,
+      "districtName": "Alluri Sitharama Raju",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2459,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Aerial_view_of_a_river_near_Sitapalli.jpg/1280px-Aerial_view_of_a_river_near_Sitapalli.jpg"
+    },
+    {
+      "districtId": 27,
+      "districtName": "Annamayya",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1896,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Annamayya_Librery_of_Guntur-7.JPG/1280px-Annamayya_Librery_of_Guntur-7.JPG"
+    },
+    {
+      "districtId": 29,
+      "districtName": "Chittoor",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 66,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Chandragiri-Chittoor-Andhra_Pradesh-N-AP-24.jpg/1280px-Chandragiri-Chittoor-Andhra_Pradesh-N-AP-24.jpg"
+    },
+    {
+      "districtId": 35,
+      "districtName": "Krishna",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1900,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/14th_century_Ahobila_Narasimha_Swamy_temple%2C_Upper_Ahobilam%2C_Andhra_Pradesh_India_-_8.jpg/1280px-14th_century_Ahobila_Narasimha_Swamy_temple%2C_Upper_Ahobilam%2C_Andhra_Pradesh_India_-_8.jpg"
+    },
+    {
+      "districtId": 33,
+      "districtName": "Guntur",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1898,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Ethipothala_waterfall_guntur.jpg/1280px-Ethipothala_waterfall_guntur.jpg"
+    },
+    {
+      "districtId": 36,
+      "districtName": "Kurnool",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2460,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/16th_century_Lakshmi_Narasimha_Swamy_temple%2C_Lower_Ahobilam%2C_Andhra_Pradesh_India_-_88.jpg/1280px-16th_century_Lakshmi_Narasimha_Swamy_temple%2C_Lower_Ahobilam%2C_Andhra_Pradesh_India_-_88.jpg"
+    },
+    {
+      "districtId": 45,
+      "districtName": "Tirupati",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2461,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/The_Vice_President%2C_Shri_M._Venkaiah_Naidu_inaugurating_the_Indian_Culinary_Institute%2C_in_Tirupati%2C_Andhra_Pradesh.JPG/1280px-The_Vice_President%2C_Shri_M._Venkaiah_Naidu_inaugurating_the_Indian_Culinary_Institute%2C_in_Tirupati%2C_Andhra_Pradesh.JPG"
+    },
+    {
+      "districtId": 42,
+      "districtName": "Sri Potti Sriramulu Nellore",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1906,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India.jpeg/1280px-The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India.jpeg"
+    },
+    {
+      "districtId": 47,
+      "districtName": "Vizianagaram",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1910,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/View_of_Eastern_Ghats_from_Ramatheertham_Hills.jpg/1280px-View_of_Eastern_Ghats_from_Ramatheertham_Hills.jpg"
+    },
+    {
+      "districtId": 46,
+      "districtName": "Visakhapatnam",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2462,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Psittacula_eupatria_-Kambalakonda_Park%2C_Andhra_Pradesh%2C_India-4a.jpg/1280px-Psittacula_eupatria_-Kambalakonda_Park%2C_Andhra_Pradesh%2C_India-4a.jpg"
+    },
+    {
+      "districtId": 49,
+      "districtName": "YSR Kadapa",
+      "stateName": "Andhra Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1912,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/Dr.YSR_Kadapa_district.jpg/1280px-Dr.YSR_Kadapa_district.jpg"
+    },
+    {
+      "districtId": 57,
+      "districtName": "East Siang",
+      "stateName": "Arunachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2463,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/East_Siang_Bulup-JN_Museum_SMI_441.jpg/1280px-East_Siang_Bulup-JN_Museum_SMI_441.jpg"
+    },
+    {
+      "districtId": 69,
+      "districtName": "Pakke Kessang",
+      "stateName": "Arunachal Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/View_from_Pakke_Jungle_Camp_over_Pakke_River_and_Tiger_Reserve_%287158146500%29.jpg/960px-View_from_Pakke_Jungle_Camp_over_Pakke_River_and_Tiger_Reserve_%287158146500%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 66,
+      "districtName": "Lower Siang",
+      "stateName": "Arunachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1917,
+      "score": 81,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Elderly_Adi_people_and_their_skilled_craftmanship%2C_Simong_village%2C_Upper_Siang_district.jpg/1280px-Elderly_Adi_people_and_their_skilled_craftmanship%2C_Simong_village%2C_Upper_Siang_district.jpg"
+    },
+    {
+      "districtId": 64,
+      "districtName": "Longding",
+      "stateName": "Arunachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1915,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Malayan_Sun_Bear_skin_and_Serow_IMG_8642.jpg/1280px-Malayan_Sun_Bear_skin_and_Serow_IMG_8642.jpg"
+    },
+    {
+      "districtId": 74,
+      "districtName": "Tirap",
+      "stateName": "Arunachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1922,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Kiren_Rijiju_paying_tributes_to_Kamlesh_Joshi%2C_an_IAS_Officer_of_2010_batch%2C_AGMUT_Cadre%2C_who_was_killed_in_a_recent_helicopter_crash_in_Tirap_district_of_Arunachal_Pradesh%2C_at_Nigambodh_Ghat_crematorium%2C_in_Delhi.jpg/1280px-Kiren_Rijiju_paying_tributes_to_Kamlesh_Joshi%2C_an_IAS_Officer_of_2010_batch%2C_AGMUT_Cadre%2C_who_was_killed_in_a_recent_helicopter_crash_in_Tirap_district_of_Arunachal_Pradesh%2C_at_Nigambodh_Ghat_crematorium%2C_in_Delhi.jpg"
+    },
+    {
+      "districtId": 78,
+      "districtName": "West Siang",
+      "stateName": "Arunachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1924,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Portrait_of_Adi_Tribals_from_Arunachal_Pradesh.jpg/1280px-Portrait_of_Adi_Tribals_from_Arunachal_Pradesh.jpg"
+    },
+    {
+      "districtId": 83,
+      "districtName": "Bongaigaon",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1927,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Front_view_of_Bongaigaon_District_Library.jpg/1280px-Front_view_of_Bongaigaon_District_Library.jpg"
+    },
+    {
+      "districtId": 86,
+      "districtName": "Chirang",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 2464,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Pranab_Mukherjee_addressing_the_students_attending_Operation_Sadbhavana_Tour_from_Baidam_District%2C_J%26K_organized_by_the_105_Air_Defence_Regt.%2C_Kokrajhar_%26_Chirang_Districts.jpg/1280px-Pranab_Mukherjee_addressing_the_students_attending_Operation_Sadbhavana_Tour_from_Baidam_District%2C_J%26K_organized_by_the_105_Air_Defence_Regt.%2C_Kokrajhar_%26_Chirang_Districts.jpg"
+    },
+    {
+      "districtId": 89,
+      "districtName": "Dhubri",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1932,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Floods_in_the_Dhubri_district%2C_Assam%2C_India_%28Lat-_25_86787%2C_Lng-_90_14282%29_-_July_13th%2C_2020_%2850119586196%29.jpg/1280px-Floods_in_the_Dhubri_district%2C_Assam%2C_India_%28Lat-_25_86787%2C_Lng-_90_14282%29_-_July_13th%2C_2020_%2850119586196%29.jpg"
+    },
+    {
+      "districtId": 88,
+      "districtName": "Dhemaji",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1931,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Gogamukh%2C_Dhemaji%2C_Assam.jpg/1280px-Gogamukh%2C_Dhemaji%2C_Assam.jpg"
+    },
+    {
+      "districtId": 90,
+      "districtName": "Dibrugarh",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1933,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Sasoni_Merbil_Eco-Tourism_Park%2C_Dibrugarh.jpg/1280px-Sasoni_Merbil_Eco-Tourism_Park%2C_Dibrugarh.jpg"
+    },
+    {
+      "districtId": 92,
+      "districtName": "Goalpara",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1934,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Urpad_Beel_Eco-tourism_Park.jpg/1280px-Urpad_Beel_Eco-tourism_Park.jpg"
+    },
+    {
+      "districtId": 94,
+      "districtName": "Hailakandi",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 208,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Beautiful_side_of_Hailakandi.jpg/1280px-Beautiful_side_of_Hailakandi.jpg"
+    },
+    {
+      "districtId": 102,
+      "districtName": "Lakhimpur",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1941,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Dullung_Reserve_Forest.jpg/1280px-Dullung_Reserve_Forest.jpg"
+    },
+    {
+      "districtId": 103,
+      "districtName": "Majuli",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1942,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/The_Union_Minister_for_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Sushri_Uma_Bharti%2C_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation.jpg/1280px-The_Union_Minister_for_Water_Resources%2C_River_Development_and_Ganga_Rejuvenation%2C_Sushri_Uma_Bharti%2C_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation.jpg"
+    },
+    {
+      "districtId": 104,
+      "districtName": "Morigaon",
+      "stateName": "Assam",
+      "status": "REPLACED",
+      "newImageId": 1943,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Nellie_village_in_the_Morigaon_district_of_central_Assam_01.jpg/1280px-Nellie_village_in_the_Morigaon_district_of_central_Assam_01.jpg"
+    },
+    {
+      "districtId": 114,
+      "districtName": "Araria",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1952,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/WV_banner_Araria_district_Kangchenjunga.jpg/1280px-WV_banner_Araria_district_Kangchenjunga.jpg"
+    },
+    {
+      "districtId": 115,
+      "districtName": "Arwal",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 251,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Son_River_Arwal_Bihar.jpg/1280px-Son_River_Arwal_Bihar.jpg"
+    },
+    {
+      "districtId": 116,
+      "districtName": "Aurangabad",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2465,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Interiors_of_the_fort_of_Daud_Khan_at_Daud_Nagar_in_Aurangabad_district_in_the_state_of_Bihar%2C_India_13.jpg/1280px-Interiors_of_the_fort_of_Daud_Khan_at_Daud_Nagar_in_Aurangabad_district_in_the_state_of_Bihar%2C_India_13.jpg"
+    },
+    {
+      "districtId": 117,
+      "districtName": "Banka",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2466,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Chandan_village_in_Banka_District_of_Bihar_01.jpg/1280px-Chandan_village_in_Banka_District_of_Bihar_01.jpg"
+    },
+    {
+      "districtId": 120,
+      "districtName": "Bhojpur",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2467,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Lingam_of_Bhojpur_temple%2C_Raisen_district%2C_MP%2C_India.jpg/1280px-Lingam_of_Bhojpur_temple%2C_Raisen_district%2C_MP%2C_India.jpg"
+    },
+    {
+      "districtId": 121,
+      "districtName": "Buxar",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1957,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Landscape_of_Paddy_Fields_near_Buxar_Town%2C_Bihar.jpg/1280px-Landscape_of_Paddy_Fields_near_Buxar_Town%2C_Bihar.jpg"
+    },
+    {
+      "districtId": 125,
+      "districtName": "Gopalganj",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1960,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Gopalganj-_Thawe_mela%2C_India%2C_ca._1906_%28IMP-CSCNWW33-OS14-31%29.jpg/1280px-Gopalganj-_Thawe_mela%2C_India%2C_ca._1906_%28IMP-CSCNWW33-OS14-31%29.jpg"
+    },
+    {
+      "districtId": 126,
+      "districtName": "Jamui",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 271,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f3/Kali_Mandir_jamui_district.jpg/1280px-Kali_Mandir_jamui_district.jpg"
+    },
+    {
+      "districtId": 127,
+      "districtName": "Jehanabad",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1961,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Lomas_Rishi_Cave_at_Barabar_hills_of_Jehanabad_district_in_Bihar%2C_India_01.jpg/1280px-Lomas_Rishi_Cave_at_Barabar_hills_of_Jehanabad_district_in_Bihar%2C_India_01.jpg"
+    },
+    {
+      "districtId": 128,
+      "districtName": "Kaimur",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1962,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/KohiraDamKaimurBihar.jpg/1280px-KohiraDamKaimurBihar.jpg"
+    },
+    {
+      "districtId": 130,
+      "districtName": "Khagaria",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2468,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Vishwajeet_Kumar_%28CPI%29.jpg/1280px-Vishwajeet_Kumar_%28CPI%29.jpg"
+    },
+    {
+      "districtId": 133,
+      "districtName": "Madhepura",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1966,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Rajnath_Singh_reviewing_the_situation_of_cyclone_affected_districts_of_Madhepura_and_Purnia_of_Bihar_with_the_Chief_Minister%2C_Shri_Nitish_Kumar%2C_in_Madhepura%2C_Bihar._The_Union_Minister_for_Agriculture.jpg/1280px-Rajnath_Singh_reviewing_the_situation_of_cyclone_affected_districts_of_Madhepura_and_Purnia_of_Bihar_with_the_Chief_Minister%2C_Shri_Nitish_Kumar%2C_in_Madhepura%2C_Bihar._The_Union_Minister_for_Agriculture.jpg"
+    },
+    {
+      "districtId": 132,
+      "districtName": "Lakhisarai",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1965,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Gec_lakhisarai_campus.jpg/1280px-Gec_lakhisarai_campus.jpg"
+    },
+    {
+      "districtId": 137,
+      "districtName": "Nalanda",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1967,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Shree_Gadh_Mahdev_Temple_Rajgir_Nalanda_.jpg/1280px-Shree_Gadh_Mahdev_Temple_Rajgir_Nalanda_.jpg"
+    },
+    {
+      "districtId": 135,
+      "districtName": "Munger",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2469,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/MungerGovindPurLandscape.jpg/1280px-MungerGovindPurLandscape.jpg"
+    },
+    {
+      "districtId": 138,
+      "districtName": "Nawada",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1968,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Orro_station%2Cnawada%2Cbihar.jpg/1280px-Orro_station%2Cnawada%2Cbihar.jpg"
+    },
+    {
+      "districtId": 139,
+      "districtName": "Patna",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2470,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Bridge_over_Ganga_river.jpg/1280px-Bridge_over_Ganga_river.jpg"
+    },
+    {
+      "districtId": 147,
+      "districtName": "Sitamarhi",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1975,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Bairgania_Railway_Station.jpg/1280px-Bairgania_Railway_Station.jpg"
+    },
+    {
+      "districtId": 148,
+      "districtName": "Siwan",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1976,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Pakari_Siwan_Bihar.jpg/1280px-Pakari_Siwan_Bihar.jpg"
+    },
+    {
+      "districtId": 149,
+      "districtName": "Supaul",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 2471,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Shiva_temple_Dharhara_Supaul.jpg/1280px-Shiva_temple_Dharhara_Supaul.jpg"
+    },
+    {
+      "districtId": 151,
+      "districtName": "West Champaran",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1977,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Chhath_Puja_Koshi_West_Champaran_Bihar_India.jpg/1280px-Chhath_Puja_Koshi_West_Champaran_Bihar_India.jpg"
+    },
+    {
+      "districtId": 150,
+      "districtName": "Vaishali",
+      "stateName": "Bihar",
+      "status": "REPLACED",
+      "newImageId": 1969,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Between_Mahua_and_Patna.jpg/1280px-Between_Mahua_and_Patna.jpg"
+    },
+    {
+      "districtId": 168,
+      "districtName": "Kondagaon",
+      "stateName": "Chhattisgarh",
+      "status": "REPLACED",
+      "newImageId": 1986,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/The_School_children_from_Kondagaon_district_of_Chhattisgarh%2C_during_an_excursion_tour_organised_by_ITBP%2C_calling_on_the_Union_Home_Minister%2C_Shri_Rajnath_Singh%2C_in_New_Delhi.jpg/1280px-The_School_children_from_Kondagaon_district_of_Chhattisgarh%2C_during_an_excursion_tour_organised_by_ITBP%2C_calling_on_the_Union_Home_Minister%2C_Shri_Rajnath_Singh%2C_in_New_Delhi.jpg"
+    },
+    {
+      "districtId": 169,
+      "districtName": "Korba",
+      "stateName": "Chhattisgarh",
+      "status": "REPLACED",
+      "newImageId": 1987,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/BALCO%2C_Aluminium_power_plant%2C_Korba_%2C_Chhattisgarh.jpg/1280px-BALCO%2C_Aluminium_power_plant%2C_Korba_%2C_Chhattisgarh.jpg"
+    },
+    {
+      "districtId": 172,
+      "districtName": "Manendragarh-Chirmiri-Bharatpur",
+      "stateName": "Chhattisgarh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Haldibadi_2008.jpg/960px-Haldibadi_2008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 170,
+      "districtName": "Koriya",
+      "stateName": "Chhattisgarh",
+      "status": "REPLACED",
+      "newImageId": 1988,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Amritdhara_Waterfall_on_Hasdeo_River_in_Koriya_Distt%2C_Chhattisgarh_-_panoramio.jpg/1280px-Amritdhara_Waterfall_on_Hasdeo_River_in_Koriya_Distt%2C_Chhattisgarh_-_panoramio.jpg"
+    },
+    {
+      "districtId": 173,
+      "districtName": "Mohla-Manpur-Ambagarh Chowki",
+      "stateName": "Chhattisgarh",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/23/AMBAGARH_CHOWKI_%2C_BHARAT_MATA_CHOWK.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "districtId": 177,
+      "districtName": "Raipur",
+      "stateName": "Chhattisgarh",
+      "status": "REPLACED",
+      "newImageId": 1991,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Pranab_Mukherjee_presenting_with_the_students_at_the_4th_Annual_Convocation_of_Indian_Institute_of_Management_%28IIM%29_Raipur%2C_at_Raipur%2C_Chhattisgarh._The_Governor_of_Chhattisgarh%2C_Shri_Balram_Das_Tandon.jpg/1280px-Pranab_Mukherjee_presenting_with_the_students_at_the_4th_Annual_Convocation_of_Indian_Institute_of_Management_%28IIM%29_Raipur%2C_at_Raipur%2C_Chhattisgarh._The_Governor_of_Chhattisgarh%2C_Shri_Balram_Das_Tandon.jpg"
+    },
+    {
+      "districtId": 176,
+      "districtName": "Raigarh",
+      "stateName": "Chhattisgarh",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Raigarh_Railway_Station.jpg/1280px-Raigarh_Railway_Station.jpg"
+    },
+    {
+      "districtId": 184,
+      "districtName": "Uttar Bastar Kanker",
+      "stateName": "Chhattisgarh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Kanker_view_from_DIET.jpg/960px-Kanker_view_from_DIET.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 187,
+      "districtName": "South Goa",
+      "stateName": "Goa",
+      "status": "REPLACED",
+      "newImageId": 1996,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Landscape_of_South_Goa.jpg/1280px-Landscape_of_South_Goa.jpg"
+    },
+    {
+      "districtId": 188,
+      "districtName": "Ahmedabad",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 1997,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Tourism_board.JPG/1280px-Tourism_board.JPG"
+    },
+    {
+      "districtId": 189,
+      "districtName": "Amreli",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 1998,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/Flood_Affected_Areas_of_Amreli_District_Gujarat_India_on_24_June_2015_1.jpg/1280px-Flood_Affected_Areas_of_Amreli_District_Gujarat_India_on_24_June_2015_1.jpg"
+    },
+    {
+      "districtId": 190,
+      "districtName": "Anand",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 1999,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Anand_railway_station.jpg/1280px-Anand_railway_station.jpg"
+    },
+    {
+      "districtId": 191,
+      "districtName": "Aravalli",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2000,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Idar_hills.jpg/1280px-Idar_hills.jpg"
+    },
+    {
+      "districtId": 192,
+      "districtName": "Banaskantha",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2001,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Vishweshwar_Mahadev_Mandir%2C_Banaskantha.jpg/1280px-Vishweshwar_Mahadev_Mandir%2C_Banaskantha.jpg"
+    },
+    {
+      "districtId": 196,
+      "districtName": "Chhota Udaipur",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2005,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Bixa_orellana_fruit_in_Gujarat.jpg/1280px-Bixa_orellana_fruit_in_Gujarat.jpg"
+    },
+    {
+      "districtId": 195,
+      "districtName": "Botad",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2004,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Hanumantpuri%2C_Botad%2C_Gujarat_364710%2C_India_-_panoramio.jpg/1280px-Hanumantpuri%2C_Botad%2C_Gujarat_364710%2C_India_-_panoramio.jpg"
+    },
+    {
+      "districtId": 194,
+      "districtName": "Bhavnagar",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2003,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Hathab_Beach%2C_Bhavnagar_District%2C_Gujarat%2C_India.jpg/1280px-Hathab_Beach%2C_Bhavnagar_District%2C_Gujarat%2C_India.jpg"
+    },
+    {
+      "districtId": 198,
+      "districtName": "Dang",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2006,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Dang_Gujarat_3.jpg/1280px-Dang_Gujarat_3.jpg"
+    },
+    {
+      "districtId": 199,
+      "districtName": "Devbhumi Dwarka",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2007,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Nageswar_mahadev.jpg/1280px-Nageswar_mahadev.jpg"
+    },
+    {
+      "districtId": 201,
+      "districtName": "Gir Somnath",
+      "stateName": "Gujarat",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Somnath_temple_in_Gujarat_converted_into_a_mosque%2C_sketched_by_Captain_Postans_and_lithograph_by_Thomas_Dibdin%2C_published_in_1850.jpg/960px-Somnath_temple_in_Gujarat_converted_into_a_mosque%2C_sketched_by_Captain_Postans_and_lithograph_by_Thomas_Dibdin%2C_published_in_1850.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 202,
+      "districtName": "Jamnagar",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2008,
+      "score": 97,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/G21S39_Sunset_view_of_Jamnagar_Lakhota_Lake_Fort_3D.jpg/1280px-G21S39_Sunset_view_of_Jamnagar_Lakhota_Lake_Fort_3D.jpg"
+    },
+    {
+      "districtId": 203,
+      "districtName": "Junagadh",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2009,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/G21R34_From_Girnar_View_Junagadh_and_Jain_Temples_3D.jpg/1280px-G21R34_From_Girnar_View_Junagadh_and_Jain_Temples_3D.jpg"
+    },
+    {
+      "districtId": 205,
+      "districtName": "Kheda",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2010,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Traditional_folk_dance_Kheda_Gujarat_2.jpg/1280px-Traditional_folk_dance_Kheda_Gujarat_2.jpg"
+    },
+    {
+      "districtId": 206,
+      "districtName": "Mahisagar",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 429,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Kaleshwari_Art_Fair_2017.jpg/1280px-Kaleshwari_Art_Fair_2017.jpg"
+    },
+    {
+      "districtId": 208,
+      "districtName": "Morbi",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2012,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Mani_mandir_at_morbi.jpg/1280px-Mani_mandir_at_morbi.jpg"
+    },
+    {
+      "districtId": 207,
+      "districtName": "Mehsana",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2011,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Rajmahal_Mehsana_Gujarat_India.jpg/1280px-Rajmahal_Mehsana_Gujarat_India.jpg"
+    },
+    {
+      "districtId": 211,
+      "districtName": "Panchmahal",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2015,
+      "score": 97,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Pavagadh_Hills%2C_Panchmahal%2C_Gujarat.jpg/1280px-Pavagadh_Hills%2C_Panchmahal%2C_Gujarat.jpg"
+    },
+    {
+      "districtId": 210,
+      "districtName": "Navsari",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2014,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Eru_Circle_Navsari.jpg/1280px-Eru_Circle_Navsari.jpg"
+    },
+    {
+      "districtId": 209,
+      "districtName": "Narmada",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2013,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/A_Foggy_moring_over_river_Narmada%2C_Gujarat%2C_India.jpg/1280px-A_Foggy_moring_over_river_Narmada%2C_Gujarat%2C_India.jpg"
+    },
+    {
+      "districtId": 212,
+      "districtName": "Patan",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 391,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/GJ25K-31-N-Patan_Rani-ki-Vav_view_from_entrance_3D.jpg/1280px-GJ25K-31-N-Patan_Rani-ki-Vav_view_from_entrance_3D.jpg"
+    },
+    {
+      "districtId": 213,
+      "districtName": "Porbandar",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2016,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/G21P25_Gandhis_at_Kirti_Mandir_Porbandar_3D.jpg/1280px-G21P25_Gandhis_at_Kirti_Mandir_Porbandar_3D.jpg"
+    },
+    {
+      "districtId": 214,
+      "districtName": "Rajkot",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2017,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Rashtriya_Shala%2C_Rajkot_%28Gujarat%29.jpg/1280px-Rashtriya_Shala%2C_Rajkot_%28Gujarat%29.jpg"
+    },
+    {
+      "districtId": 215,
+      "districtName": "Sabarkantha",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2018,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Gujarat_Sabarkantha_district.png/1280px-Gujarat_Sabarkantha_district.png"
+    },
+    {
+      "districtId": 216,
+      "districtName": "Surat",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2019,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fb/Cable_Bridge_Surat%2C_India.jpg/1280px-Cable_Bridge_Surat%2C_India.jpg"
+    },
+    {
+      "districtId": 217,
+      "districtName": "Surendranagar",
+      "stateName": "Gujarat",
+      "status": "REPLACED",
+      "newImageId": 2020,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Surendranagar%2C_Gujarat%2C_India_-_panoramio.jpg/1280px-Surendranagar%2C_Gujarat%2C_India_-_panoramio.jpg"
+    },
+    {
+      "districtId": 223,
+      "districtName": "Bhiwani",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2023,
+      "score": 85,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Bhiwani_banner.jpg/1280px-Bhiwani_banner.jpg"
+    },
+    {
+      "districtId": 224,
+      "districtName": "Charkhi Dadri",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 465,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/BABA_BANDEV_MAHARAJ.jpg/1280px-BABA_BANDEV_MAHARAJ.jpg"
+    },
+    {
+      "districtId": 225,
+      "districtName": "Faridabad",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2024,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/The_Speaker%2C_Lok_Sabha%2C_Smt._Meira_Kumar_lighting_the_lamp_to_inaugurate_the_26th_Surajkund_Crafts_Mela%2C_at_Surajkund%2C_Faridabad._The_Union_Tourism_Minister%2C_Shri_Subodh_Kant_Sahai_and_the_Chief_Minister_of_Haryana.jpg/1280px-The_Speaker%2C_Lok_Sabha%2C_Smt._Meira_Kumar_lighting_the_lamp_to_inaugurate_the_26th_Surajkund_Crafts_Mela%2C_at_Surajkund%2C_Faridabad._The_Union_Tourism_Minister%2C_Shri_Subodh_Kant_Sahai_and_the_Chief_Minister_of_Haryana.jpg"
+    },
+    {
+      "districtId": 226,
+      "districtName": "Fatehabad",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2025,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Flood_in_outskirts_and_fields_of_Fatehabad_District%2C_Haryana%2C_India%2C_2023.jpg/1280px-Flood_in_outskirts_and_fields_of_Fatehabad_District%2C_Haryana%2C_India%2C_2023.jpg"
+    },
+    {
+      "districtId": 227,
+      "districtName": "Gurugram",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2026,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Playground_and_Staff_Quarters_at_Institute_of_Food_Security%2C_Gurugram_%28Haryana%29.jpg/1280px-Playground_and_Staff_Quarters_at_Institute_of_Food_Security%2C_Gurugram_%28Haryana%29.jpg"
+    },
+    {
+      "districtId": 229,
+      "districtName": "Hisar",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2028,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Bhupender_Singh_Hooda_Celibration_in_Hisar_Haryana.jpg/1280px-Bhupender_Singh_Hooda_Celibration_in_Hisar_Haryana.jpg"
+    },
+    {
+      "districtId": 231,
+      "districtName": "Jind",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2029,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Jind_Junction.jpeg/1280px-Jind_Junction.jpeg"
+    },
+    {
+      "districtId": 232,
+      "districtName": "Kaithal",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2030,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Guru_Teg_Bahadur_Chowk%2C_Kaithal_-_2.jpg/1280px-Guru_Teg_Bahadur_Chowk%2C_Kaithal_-_2.jpg"
+    },
+    {
+      "districtId": 233,
+      "districtName": "Karnal",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2472,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Balu%2C_Karnal_Haryana_India_21.jpg/1280px-Balu%2C_Karnal_Haryana_India_21.jpg"
+    },
+    {
+      "districtId": 236,
+      "districtName": "Nuh",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2033,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Law_College_Rewari%2C_Dr._Raj_Kumar_with_Mr._Ranjeet_at_Nuh%2C_Mewat.jpg/1280px-Law_College_Rewari%2C_Dr._Raj_Kumar_with_Mr._Ranjeet_at_Nuh%2C_Mewat.jpg"
+    },
+    {
+      "districtId": 237,
+      "districtName": "Palwal",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2034,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Palwal_railway_station.jpg/1280px-Palwal_railway_station.jpg"
+    },
+    {
+      "districtId": 238,
+      "districtName": "Panchkula",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2035,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_1.jpeg/1280px-Morni_Hills_and_Tikkar_Taal%2C_Haryana%2C_India_-_1.jpeg"
+    },
+    {
+      "districtId": 239,
+      "districtName": "Panipat",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2036,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/The_Transport%2C_Tourism_and_Civil_Aviation_Minister%2C_Haryana%2C_Shri_Om_Prakash_Jain_addressing_at_the_Bharat_Nirman_Jan_Soochna_Abhiyan%2C_organized_by_the_Press_Information_Bureau%2C_Chandigarh%2C_in_Israna%2C_District_Panipat.jpg/1280px-The_Transport%2C_Tourism_and_Civil_Aviation_Minister%2C_Haryana%2C_Shri_Om_Prakash_Jain_addressing_at_the_Bharat_Nirman_Jan_Soochna_Abhiyan%2C_organized_by_the_Press_Information_Bureau%2C_Chandigarh%2C_in_Israna%2C_District_Panipat.jpg"
+    },
+    {
+      "districtId": 240,
+      "districtName": "Rewari",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2037,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Rewari%2C_Haryana%2C_India_-_panoramio.jpg/1280px-Rewari%2C_Haryana%2C_India_-_panoramio.jpg"
+    },
+    {
+      "districtId": 242,
+      "districtName": "Sirsa",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2038,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Takhatmal_Sirsa_Bakhra.jpg/1280px-Takhatmal_Sirsa_Bakhra.jpg"
+    },
+    {
+      "districtId": 243,
+      "districtName": "Sonipat",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2039,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Mohd._Hamid_Ansari_at_the_%E2%80%9CConference_on_Federalisms_and_Localisms_at_O.P._Jindal_Global_University%2C_Sonipat_and_Europaeum%2C_Oxford_%28U.K.%29%E2%80%9D%2C_at_Sonipat%2C_in_Haryana._The_Governor_of_Haryana%2C_Shri_Jagannath_Pahadia.jpg/1280px-Mohd._Hamid_Ansari_at_the_%E2%80%9CConference_on_Federalisms_and_Localisms_at_O.P._Jindal_Global_University%2C_Sonipat_and_Europaeum%2C_Oxford_%28U.K.%29%E2%80%9D%2C_at_Sonipat%2C_in_Haryana._The_Governor_of_Haryana%2C_Shri_Jagannath_Pahadia.jpg"
+    },
+    {
+      "districtId": 244,
+      "districtName": "Yamunanagar",
+      "stateName": "Haryana",
+      "status": "REPLACED",
+      "newImageId": 2040,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation_%2841%29.jpg/1280px-The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation_%2841%29.jpg"
+    },
+    {
+      "districtId": 245,
+      "districtName": "Bilaspur",
+      "stateName": "Himachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2041,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Bilaspur_submerged_Ranganatha_temples%2C_Gobind_Sagar_Bhakra_Dam%2C_Himachal_Pradesh.jpg/1280px-Bilaspur_submerged_Ranganatha_temples%2C_Gobind_Sagar_Bhakra_Dam%2C_Himachal_Pradesh.jpg"
+    },
+    {
+      "districtId": 255,
+      "districtName": "Solan",
+      "stateName": "Himachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2046,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/ShimlA.jpg/1280px-ShimlA.jpg"
+    },
+    {
+      "districtId": 256,
+      "districtName": "Una",
+      "stateName": "Himachal Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2047,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Amb_%28town%29%2C_Una%2C_Himachal_Pradesh%2C_India_%282009%29.jpg/1280px-Amb_%28town%29%2C_Una%2C_Himachal_Pradesh%2C_India_%282009%29.jpg"
+    },
+    {
+      "districtId": 257,
+      "districtName": "Bokaro",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2048,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Bokaro_Mall_IMG_20240915_181131_732.jpg/1280px-Bokaro_Mall_IMG_20240915_181131_732.jpg"
+    },
+    {
+      "districtId": 268,
+      "districtName": "Jamtara",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2055,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Mihijam_town_in_Jamtara_district_03.jpg/1280px-Mihijam_town_in_Jamtara_district_03.jpg"
+    },
+    {
+      "districtId": 260,
+      "districtName": "Dhanbad",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2050,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Dhanbad_Junction_railway_station_in_Dhanbad_03.jpg/1280px-Dhanbad_Junction_railway_station_in_Dhanbad_03.jpg"
+    },
+    {
+      "districtId": 263,
+      "districtName": "Garhwa",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 547,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Garhwa.jpg/1280px-Garhwa.jpg"
+    },
+    {
+      "districtId": 264,
+      "districtName": "Giridih",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2052,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Atop_view_from_shikharji_temple_in_parasnath_hill%2C_giridih_%2C_jharkhand_sample_2.jpg/1280px-Atop_view_from_shikharji_temple_in_parasnath_hill%2C_giridih_%2C_jharkhand_sample_2.jpg"
+    },
+    {
+      "districtId": 267,
+      "districtName": "Hazaribagh",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2054,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Hazaribagh_Road_railway_station_in_Jharkhand_10.jpg/1280px-Hazaribagh_Road_railway_station_in_Jharkhand_10.jpg"
+    },
+    {
+      "districtId": 269,
+      "districtName": "Khunti",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 560,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Narendra_Modi_at_the_inauguration_of_the_Rooftop_Solar_Power_Plant_%28180_KW%29_for_Khunti_District_Court%2C_in_Jharkhand._The_Governor_of_Jharkhand%2C_Smt._Draupadi_Murmu%2C_the_Chief_Minister_of_Jharkhand%2C_Shri_Raghubar_Das.jpg/1280px-Narendra_Modi_at_the_inauguration_of_the_Rooftop_Solar_Power_Plant_%28180_KW%29_for_Khunti_District_Court%2C_in_Jharkhand._The_Governor_of_Jharkhand%2C_Smt._Draupadi_Murmu%2C_the_Chief_Minister_of_Jharkhand%2C_Shri_Raghubar_Das.jpg"
+    },
+    {
+      "districtId": 270,
+      "districtName": "Koderma",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2056,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Koderma_Junction_railway_station.jpg/1280px-Koderma_Junction_railway_station.jpg"
+    },
+    {
+      "districtId": 271,
+      "districtName": "Latehar",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2057,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Palamau_Tiger_Reserve_Landscape_5464.jpg/1280px-Palamau_Tiger_Reserve_Landscape_5464.jpg"
+    },
+    {
+      "districtId": 272,
+      "districtName": "Lohardaga",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2473,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Lawapani_Waterfall%2C_Lohardaga.jpg/1280px-Lawapani_Waterfall%2C_Lohardaga.jpg"
+    },
+    {
+      "districtId": 274,
+      "districtName": "Palamu",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2060,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Landscape_in_Betla_National_Park_71125.jpg/1280px-Landscape_in_Betla_National_Park_71125.jpg"
+    },
+    {
+      "districtId": 275,
+      "districtName": "Ramgarh",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2061,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Patratu_Lake%2C_Jharkhand%2C_India_03.jpg/1280px-Patratu_Lake%2C_Jharkhand%2C_India_03.jpg"
+    },
+    {
+      "districtId": 277,
+      "districtName": "Sahibganj",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 2062,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/The_Ganges_River%2C_India_%28Copernicus_2025-11-16%29.png/1280px-The_Ganges_River%2C_India_%28Copernicus_2025-11-16%29.png"
+    },
+    {
+      "districtId": 280,
+      "districtName": "West Singhbhum",
+      "stateName": "Jharkhand",
+      "status": "REPLACED",
+      "newImageId": 579,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Deep_Excavation_Place_Benisagar%2C_West_Singhbhum%2C_Jharkhand%2C_India.jpg/1280px-Deep_Excavation_Place_Benisagar%2C_West_Singhbhum%2C_Jharkhand%2C_India.jpg"
+    },
+    {
+      "districtId": 281,
+      "districtName": "Bagalkote",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2065,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Shiva_Temple_Bagalkote_View_2.jpg/1280px-Shiva_Temple_Bagalkote_View_2.jpg"
+    },
+    {
+      "districtId": 282,
+      "districtName": "Ballari",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2066,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Chitte%2C_Ballari%2C_Karnataka.jpg/1280px-Chitte%2C_Ballari%2C_Karnataka.jpg"
+    },
+    {
+      "districtId": 285,
+      "districtName": "Bengaluru Urban",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2068,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Attur_Lake_Bengaluru_urban_lake_Karnataka_India_aerial_view.jpg/1280px-Attur_Lake_Bengaluru_urban_lake_Karnataka_India_aerial_view.jpg"
+    },
+    {
+      "districtId": 289,
+      "districtName": "Chikkamagaluru",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2069,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Nirvana_Swamy_inside_cave%2C_Turuvanahalli%2C_Kadur_Taluk%2C_Chikkamagaluru_Dist.jpg/1280px-Nirvana_Swamy_inside_cave%2C_Turuvanahalli%2C_Kadur_Taluk%2C_Chikkamagaluru_Dist.jpg"
+    },
+    {
+      "districtId": 290,
+      "districtName": "Chitradurga",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 602,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg/1280px-Ancient_pillar_in_Chitradurga_fort_Image_%286%29%2C_Karnataka%2C_India.jpg"
+    },
+    {
+      "districtId": 293,
+      "districtName": "Dharwad",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2072,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg/1280px-Karnatak_University%2C_Dharwad%2C_Karnataka%2C_India_%282007%29_1.jpg"
+    },
+    {
+      "districtId": 295,
+      "districtName": "Hassan",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2074,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/KA_020_Lakshmi_Devi_Temple_at_Doddagaddavalli_1_small.jpg/1280px-KA_020_Lakshmi_Devi_Temple_at_Doddagaddavalli_1_small.jpg"
+    },
+    {
+      "districtId": 294,
+      "districtName": "Gadag",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2073,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_05.jpg/1280px-Veeranarayana_temple%2C_Gadag%2C_Karnataka_India_-_05.jpg"
+    },
+    {
+      "districtId": 297,
+      "districtName": "Kalaburagi",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2076,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg/1280px-A_horse_carriage_in_Ganagapura%2C_Kalaburagi%2C_Karnataka_%282024%29.jpg"
+    },
+    {
+      "districtId": 298,
+      "districtName": "Kodagu",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2077,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Street_views_from_Coorg_%28Kodagu%29_district_-_vrvkbgmtmk1024_%2813%29.jpg/1280px-Street_views_from_Coorg_%28Kodagu%29_district_-_vrvkbgmtmk1024_%2813%29.jpg"
+    },
+    {
+      "districtId": 300,
+      "districtName": "Koppal",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 621,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/%E0%B4%85%E0%B4%A8%E0%B5%87%E0%B4%97%E0%B5%81%E0%B4%A3%E0%B5%8D%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B5%86_%E0%B4%B6%E0%B4%BF%E0%B4%B2%E0%B4%BE%E0%B4%AB%E0%B4%B2%E0%B4%95%E0%B4%82.jpg/1280px-%E0%B4%85%E0%B4%A8%E0%B5%87%E0%B4%97%E0%B5%81%E0%B4%A3%E0%B5%8D%E0%B4%9F%E0%B4%BF%E0%B4%AF%E0%B4%BF%E0%B4%B2%E0%B5%86_%E0%B4%B6%E0%B4%BF%E0%B4%B2%E0%B4%BE%E0%B4%AB%E0%B4%B2%E0%B4%95%E0%B4%82.jpg"
+    },
+    {
+      "districtId": 303,
+      "districtName": "Raichur",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2078,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Newly_planted_paddy_fields_in_Raichur%2C_Karnataka%2C_India_with_borehole_irrigation.jpg/1280px-Newly_planted_paddy_fields_in_Raichur%2C_Karnataka%2C_India_with_borehole_irrigation.jpg"
+    },
+    {
+      "districtId": 306,
+      "districtName": "Tumakuru",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2080,
+      "score": 81,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Kannada_Inscription_of_1329CE_of_Neelasandra_village_Kunigal_taluk_Tumakuru_district_Karnataka_Inadia_03.jpg/1280px-Kannada_Inscription_of_1329CE_of_Neelasandra_village_Kunigal_taluk_Tumakuru_district_Karnataka_Inadia_03.jpg"
+    },
+    {
+      "districtId": 307,
+      "districtName": "Udupi",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2474,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/KW23-0206-UdupiTemple-MainGopuramSide_3D.jpg/1280px-KW23-0206-UdupiTemple-MainGopuramSide_3D.jpg"
+    },
+    {
+      "districtId": 309,
+      "districtName": "Vijayanagara",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 2082,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Stone_Chariot_View%2C_Hampi.jpg/1280px-Stone_Chariot_View%2C_Hampi.jpg"
+    },
+    {
+      "districtId": 311,
+      "districtName": "Yadgir",
+      "stateName": "Karnataka",
+      "status": "REPLACED",
+      "newImageId": 643,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Yadgir_Fort.png/1280px-Yadgir_Fort.png"
+    },
+    {
+      "districtId": 316,
+      "districtName": "Kasaragod",
+      "stateName": "Kerala",
+      "status": "REPLACED",
+      "newImageId": 2086,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Ranipuram-hill-station-kasaragod-01.jpg/1280px-Ranipuram-hill-station-kasaragod-01.jpg"
+    },
+    {
+      "districtId": 317,
+      "districtName": "Kollam",
+      "stateName": "Kerala",
+      "status": "REPLACED",
+      "newImageId": 2087,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Malamel_eco_tourism%2C_Kollam%2C_Kerala_IMG_20250413_105534_725.jpg/1280px-Malamel_eco_tourism%2C_Kollam%2C_Kerala_IMG_20250413_105534_725.jpg"
+    },
+    {
+      "districtId": 322,
+      "districtName": "Pathanamthitta",
+      "stateName": "Kerala",
+      "status": "REPLACED",
+      "newImageId": 2090,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/The_Minister_of_State_for_Tourism_%28IC%29%2C_Shri_Alphons_Kannanthanam_reviewing_the_activities_of_ICAR_Krishi_Vigyan_Kendra%2C_in_Pathanamthitta%2C_Kerala_on_July_02%2C_2018.JPG/1280px-The_Minister_of_State_for_Tourism_%28IC%29%2C_Shri_Alphons_Kannanthanam_reviewing_the_activities_of_ICAR_Krishi_Vigyan_Kendra%2C_in_Pathanamthitta%2C_Kerala_on_July_02%2C_2018.JPG"
+    },
+    {
+      "districtId": 323,
+      "districtName": "Thiruvananthapuram",
+      "stateName": "Kerala",
+      "status": "REPLACED",
+      "newImageId": 2091,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/The_Minister_of_State_for_Tourism_%28IC%29%2C_Shri_Alphons_Kannanthanam_visiting_the_Mitraniketan_Krishi_Vigyan_Kendra%2C_at_Vellanad%2C_in_Thiruvananthapuram%2C_Kerala_on_July_01%2C_2018.JPG/1280px-The_Minister_of_State_for_Tourism_%28IC%29%2C_Shri_Alphons_Kannanthanam_visiting_the_Mitraniketan_Krishi_Vigyan_Kendra%2C_at_Vellanad%2C_in_Thiruvananthapuram%2C_Kerala_on_July_01%2C_2018.JPG"
+    },
+    {
+      "districtId": 324,
+      "districtName": "Thrissur",
+      "stateName": "Kerala",
+      "status": "REPLACED",
+      "newImageId": 2092,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Elephant_at_Punnathur_kotta.jpg/1280px-Elephant_at_Punnathur_kotta.jpg"
+    },
+    {
+      "districtId": 326,
+      "districtName": "Agar Malwa",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2094,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/Golden_poison_frog_.jpg/1280px-Golden_poison_frog_.jpg"
+    },
+    {
+      "districtId": 327,
+      "districtName": "Alirajpur",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2095,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/The_Prime_Minister%2C_Shri_Narendra_Modi_visiting_Shaheed_Chandrashekar_Azad_Smarak%2C_in_Bhabra_village%2C_Alirajpur_district%2C_Madhya_Pradesh_%281%29.jpg/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_visiting_Shaheed_Chandrashekar_Azad_Smarak%2C_in_Bhabra_village%2C_Alirajpur_district%2C_Madhya_Pradesh_%281%29.jpg"
+    },
+    {
+      "districtId": 328,
+      "districtName": "Anuppur",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2096,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Silhara_Cave_Inscription_in_Sitamadi_cave%2C_Anuppur%2C_Madhya_Pradesh_015.jpg/1280px-Silhara_Cave_Inscription_in_Sitamadi_cave%2C_Anuppur%2C_Madhya_Pradesh_015.jpg"
+    },
+    {
+      "districtId": 330,
+      "districtName": "Balaghat",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2097,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/HATTA_STEPWELL%2C_Balaghat%2C_Madhya_Pradesh_06.jpg/1280px-HATTA_STEPWELL%2C_Balaghat%2C_Madhya_Pradesh_06.jpg"
+    },
+    {
+      "districtId": 331,
+      "districtName": "Barwani",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2098,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Barela_Adivasi_youths_going_to_attend_a_local_festival_called_%27Bagoria%27_in_Barwani_district_of_Madhya_Pradesh.jpg/1280px-Barela_Adivasi_youths_going_to_attend_a_local_festival_called_%27Bagoria%27_in_Barwani_district_of_Madhya_Pradesh.jpg"
+    },
+    {
+      "districtId": 334,
+      "districtName": "Bhopal",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2117,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Ashapuri_stars_trail.jpg/1280px-Ashapuri_stars_trail.jpg"
+    },
+    {
+      "districtId": 340,
+      "districtName": "Dewas",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2104,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Dewas_District.jpg/1280px-Dewas_District.jpg"
+    },
+    {
+      "districtId": 338,
+      "districtName": "Damoh",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 698,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Kundalpur_%2C_Damoh_%28madhya_pradesh_%29.JPG/1280px-Kundalpur_%2C_Damoh_%28madhya_pradesh_%29.JPG"
+    },
+    {
+      "districtId": 342,
+      "districtName": "Dindori",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2105,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Dindori_tourism.jpg/1280px-Dindori_tourism.jpg"
+    },
+    {
+      "districtId": 343,
+      "districtName": "Guna",
+      "stateName": "Madhya Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2475,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/42/The_President%2C_Shri_Ram_Nath_Kovind_at_the_function_of_%E2%80%98Asangathit_Shramik_Sammelan%E2%80%99%2C_organised_by_the_Government_of_Madhya_Pradesh%2C_at_Guna%2C_in_Madhya_Pradesh.JPG/1280px-The_President%2C_Shri_Ram_Nath_Kovind_at_the_function_of_%E2%80%98Asangathit_Shramik_Sammelan%E2%80%99%2C_organised_by_the_Government_of_Madhya_Pradesh%2C_at_Guna%2C_in_Madhya_Pradesh.JPG"
+    },
+    {
+      "districtId": 345,
+      "districtName": "Harda",
+      "stateName": "Madhya Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/The_Outreach_%26_Multimedia_campaign_conducted_by_the_office_of_the_Chief_Electoral_Officer_Madhya_Pradesh_for_educating_the_common_voter_about_EVM_%26_VVPAT_-_Jagrukta_VANs_deployed_in_Indore%2C_Harda%2C_Katni_and_Tikamgarh%2C.JPG/1280px-The_Outreach_%26_Multimedia_campaign_conducted_by_the_office_of_the_Chief_Electoral_Officer_Madhya_Pradesh_for_educating_the_common_voter_about_EVM_%26_VVPAT_-_Jagrukta_VANs_deployed_in_Indore%2C_Harda%2C_Katni_and_Tikamgarh%2C.JPG"
+    },
+    {
+      "districtId": 346,
+      "districtName": "Indore",
+      "stateName": "Madhya Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_at_the_inauguration_of_the_IATO_Annual_Convention_2015.jpg/1280px-The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_at_the_inauguration_of_the_IATO_Annual_Convention_2015.jpg"
+    },
+    {
+      "districtId": 347,
+      "districtName": "Jabalpur",
+      "stateName": "Madhya Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Marble_Rocks_-_Jabalpur.jpg/960px-Marble_Rocks_-_Jabalpur.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 349,
+      "districtName": "Katni",
+      "stateName": "Madhya Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Traditional_wall_painting_by_villagers%2C_near_Katni%2C_M.P.%2C_India.jpg/960px-Traditional_wall_painting_by_villagers%2C_near_Katni%2C_M.P.%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 348,
+      "districtName": "Jhabua",
+      "stateName": "Madhya Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bhil_community_women_in_traditional_attire%2C_Jhabua%2C_Madhya_Pradesh%2C_India_%287%29.jpg/1280px-Bhil_community_women_in_traditional_attire%2C_Jhabua%2C_Madhya_Pradesh%2C_India_%287%29.jpg"
+    },
+    {
+      "districtId": 381,
+      "districtName": "Ahmednagar",
+      "stateName": "Maharashtra",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Baleshwar_temple_ruins%2C_Ahmednagar%2C_Maharashtra_%281885_CE%29.jpg/1280px-Baleshwar_temple_ruins%2C_Ahmednagar%2C_Maharashtra_%281885_CE%29.jpg"
+    },
+    {
+      "districtId": 382,
+      "districtName": "Akola",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2129,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Sun_rays_piercing_through_clouds_during_sunset_in_Akola%2C_India%2C_on_5th_June_2025..jpg/1280px-Sun_rays_piercing_through_clouds_during_sunset_in_Akola%2C_India%2C_on_5th_June_2025..jpg"
+    },
+    {
+      "districtId": 383,
+      "districtName": "Amravati",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 789,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Weir_on_River.jpg/1280px-Weir_on_River.jpg"
+    },
+    {
+      "districtId": 386,
+      "districtName": "Buldhana",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2476,
+      "score": 88,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Balaji_Temple_of_Buldhana_%28cropped%29.jpg/1280px-Balaji_Temple_of_Buldhana_%28cropped%29.jpg"
+    },
+    {
+      "districtId": 389,
+      "districtName": "Dharashiv",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2135,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Dharashiv_Cave_Shiva_Temple.jpg/1280px-Dharashiv_Cave_Shiva_Temple.jpg"
+    },
+    {
+      "districtId": 392,
+      "districtName": "Gondia",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2138,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Mohd._Hamid_Ansari_visits_the_Manoharbhai_Patel_Institute_of_Engineering_%26_Technology%2C_at_Gondia_in_Maharashtra._The_Governor_of_Maharashtra.jpg/1280px-Mohd._Hamid_Ansari_visits_the_Manoharbhai_Patel_Institute_of_Engineering_%26_Technology%2C_at_Gondia_in_Maharashtra._The_Governor_of_Maharashtra.jpg"
+    },
+    {
+      "districtId": 390,
+      "districtName": "Dhule",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2136,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Dhule_Banner.jpg/1280px-Dhule_Banner.jpg"
+    },
+    {
+      "districtId": 394,
+      "districtName": "Jalgaon",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2140,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Jalgaon_Railway_Station%2C_Maharashtra%2C_India.jpg/1280px-Jalgaon_Railway_Station%2C_Maharashtra%2C_India.jpg"
+    },
+    {
+      "districtId": 393,
+      "districtName": "Hingoli",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2139,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/%E0%A4%95%E0%A4%BE%E0%A4%A2%E0%A4%A3%E0%A5%80%E0%A4%A8%E0%A4%82%E0%A4%A4%E0%A4%B0_%E0%A4%B5%E0%A4%BE%E0%A4%B3%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A4%B2%E0%A4%BE_%E0%A4%A0%E0%A5%87%E0%A4%B5%E0%A4%B2%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%A4%E0%A5%80%E0%A4%B3_%E0%A4%AA%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%9A%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A1%E0%A5%8D%E0%A4%AF%E0%A4%BE_Harvested_Sesame_stalks_kept_for_drying.jpg/1280px-%E0%A4%95%E0%A4%BE%E0%A4%A2%E0%A4%A3%E0%A5%80%E0%A4%A8%E0%A4%82%E0%A4%A4%E0%A4%B0_%E0%A4%B5%E0%A4%BE%E0%A4%B3%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A4%B2%E0%A4%BE_%E0%A4%A0%E0%A5%87%E0%A4%B5%E0%A4%B2%E0%A5%87%E0%A4%B2%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%A4%E0%A5%80%E0%A4%B3_%E0%A4%AA%E0%A4%BF%E0%A4%95%E0%A4%BE%E0%A4%9A%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A1%E0%A5%8D%E0%A4%AF%E0%A4%BE_Harvested_Sesame_stalks_kept_for_drying.jpg"
+    },
+    {
+      "districtId": 395,
+      "districtName": "Jalna",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2141,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/MaharashtraJalna.png/1280px-MaharashtraJalna.png"
+    },
+    {
+      "districtId": 396,
+      "districtName": "Kolhapur",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2142,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Mahalaxmi_Temple_3%2C_Kolhapur%2C_Maharashtra_05.jpg/1280px-Mahalaxmi_Temple_3%2C_Kolhapur%2C_Maharashtra_05.jpg"
+    },
+    {
+      "districtId": 397,
+      "districtName": "Latur",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2143,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Surgery_Complex_And_Auditorium%2C_GMC%2C_Latur_2014-04-22_02-49.jpg/1280px-Surgery_Complex_And_Auditorium%2C_GMC%2C_Latur_2014-04-22_02-49.jpg"
+    },
+    {
+      "districtId": 398,
+      "districtName": "Mumbai City",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2477,
+      "score": 97,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Mumbai_City_Landscape_%28208839719%29.jpeg/1280px-Mumbai_City_Landscape_%28208839719%29.jpeg"
+    },
+    {
+      "districtId": 399,
+      "districtName": "Mumbai Suburban",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2144,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Gyrolite_-_Malad_quarry%2C_Mumbai%2C_Maharashtra%2C_India.jpg/1280px-Gyrolite_-_Malad_quarry%2C_Mumbai%2C_Maharashtra%2C_India.jpg"
+    },
+    {
+      "districtId": 400,
+      "districtName": "Nagpur",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2145,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6e/Deekshabhumi_Nagpur.jpg/1280px-Deekshabhumi_Nagpur.jpg"
+    },
+    {
+      "districtId": 401,
+      "districtName": "Nanded",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2146,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/The_Prime_Minister%2C_Dr._Manmohan_Singh_at_the_Huzursahib_Sachkhand_Gurudwara%2C_at_Nanded%2C_on_October_30%2C_2008.jpg/1280px-The_Prime_Minister%2C_Dr._Manmohan_Singh_at_the_Huzursahib_Sachkhand_Gurudwara%2C_at_Nanded%2C_on_October_30%2C_2008.jpg"
+    },
+    {
+      "districtId": 402,
+      "districtName": "Nandurbar",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2147,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Bhadwad_Block_Nawapur_District_Nandurbar_Maharashtra_VSTF_dustbin_distribution_17_oct_2018.jpg/1280px-Bhadwad_Block_Nawapur_District_Nandurbar_Maharashtra_VSTF_dustbin_distribution_17_oct_2018.jpg"
+    },
+    {
+      "districtId": 404,
+      "districtName": "Palghar",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2149,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Sunset_at_Shirgaon_beach%2C_Palghar%2C_Maharashtra.jpg/1280px-Sunset_at_Shirgaon_beach%2C_Palghar%2C_Maharashtra.jpg"
+    },
+    {
+      "districtId": 407,
+      "districtName": "Raigad",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2478,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Murud-Janjira_Fort%2C_Raigad%2C_India.jpg/1280px-Murud-Janjira_Fort%2C_Raigad%2C_India.jpg"
+    },
+    {
+      "districtId": 405,
+      "districtName": "Parbhani",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2150,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Rajgopalachari_Udyan_in_Parbhani%2C_India.JPG/1280px-Rajgopalachari_Udyan_in_Parbhani%2C_India.JPG"
+    },
+    {
+      "districtId": 406,
+      "districtName": "Pune",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2479,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Mountain_Near_Bhimashanker%2CPune%2CMaharashtra%2CIndia.JPG/1280px-Mountain_Near_Bhimashanker%2CPune%2CMaharashtra%2CIndia.JPG"
+    },
+    {
+      "districtId": 408,
+      "districtName": "Ratnagiri",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2151,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Shri_Vinayak_Raut%2C_MP%2C_Sindudurg%2C_Ratnagiri%2C_Maharashtra%2C_calling_on_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_in_New_Delhi_on_August_05%2C_2015.jpg/1280px-Shri_Vinayak_Raut%2C_MP%2C_Sindudurg%2C_Ratnagiri%2C_Maharashtra%2C_calling_on_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma%2C_in_New_Delhi_on_August_05%2C_2015.jpg"
+    },
+    {
+      "districtId": 409,
+      "districtName": "Sangli",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2152,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/View_of_Chandoli_dam%2C_Sangli%2C_Maharashtra.jpg/1280px-View_of_Chandoli_dam%2C_Sangli%2C_Maharashtra.jpg"
+    },
+    {
+      "districtId": 410,
+      "districtName": "Satara",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2153,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Koyna_Maharashtra.jpg/1280px-Koyna_Maharashtra.jpg"
+    },
+    {
+      "districtId": 412,
+      "districtName": "Solapur",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2480,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Saat_Rasta_Solapur_02.JPG/1280px-Saat_Rasta_Solapur_02.JPG"
+    },
+    {
+      "districtId": 415,
+      "districtName": "Washim",
+      "stateName": "Maharashtra",
+      "status": "REPLACED",
+      "newImageId": 2158,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Ratannath_Sansthan_Mahanirvani_Akhada_Bhar_Jagir%2C_Tahsil_Risod_District_Washim_Maharashtra.jpg/1280px-Ratannath_Sansthan_Mahanirvani_Akhada_Bhar_Jagir%2C_Tahsil_Risod_District_Washim_Maharashtra.jpg"
+    },
+    {
+      "districtId": 418,
+      "districtName": "Chandel",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2161,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/A_rally_taken_out_during_the_Bharat_Nirman_Public_Information_Campaign%2C_organised_by_PIB_Imphal%2C_at_Moreh%2C_Chandel_District%2C_Manipur_on_February_27%2C_2013.jpg/1280px-A_rally_taken_out_during_the_Bharat_Nirman_Public_Information_Campaign%2C_organised_by_PIB_Imphal%2C_at_Moreh%2C_Chandel_District%2C_Manipur_on_February_27%2C_2013.jpg"
+    },
+    {
+      "districtId": 419,
+      "districtName": "Churachandpur",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2162,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/View_of_Lamka%2C_Churachandpur%2C_Manipur.jpg/1280px-View_of_Lamka%2C_Churachandpur%2C_Manipur.jpg"
+    },
+    {
+      "districtId": 420,
+      "districtName": "Imphal East",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2481,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Forest_of_the_Nongmaiching_Reserved_Forest_of_the_Nongmaiching_Ching_%28meaning_%22Nongmaijing_Hill%22_in_Classical_Meitei_language%29_in_Imphal_East_District%2C_Kangleipak_%28Manipur%29_03.jpg/1280px-Forest_of_the_Nongmaiching_Reserved_Forest_of_the_Nongmaiching_Ching_%28meaning_%22Nongmaijing_Hill%22_in_Classical_Meitei_language%29_in_Imphal_East_District%2C_Kangleipak_%28Manipur%29_03.jpg"
+    },
+    {
+      "districtId": 421,
+      "districtName": "Imphal West",
+      "stateName": "Manipur",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Keithel_Lairemba_%28Market_God%29_%26_Keithel_Lairembi_%28Market_Goddess%29%2C_the_traditional_Meitei_deities_of_the_Leimarel_Sidabi_Ima_Keithel_%28AKA_Nupi_Keithel_Complex_1%29_in_Imphal%2C_Kangleipak_%28Manipur_state%29.jpg/960px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 422,
+      "districtName": "Jiribam",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2163,
+      "score": 80,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/The_Prime_Minister%2C_Dr._Manmohan_Singh_laying_the_foundation_stone_of_the_Jiribam_-_Imphal_Road_%28TUPUL%29_New_Railway_Line_at_Jiribam_on_November_20%2C_2004.jpg/1280px-The_Prime_Minister%2C_Dr._Manmohan_Singh_laying_the_foundation_stone_of_the_Jiribam_-_Imphal_Road_%28TUPUL%29_New_Railway_Line_at_Jiribam_on_November_20%2C_2004.jpg"
+    },
+    {
+      "districtId": 423,
+      "districtName": "Kakching",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2164,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/A_topiary_in_the_shape_of_a_Meitei_royal_elephant_in_the_Kakching_Garden_in_Kakching%2C_Kakching_district%2C_Kangleipak_%28Manipur%29.jpg/1280px-A_topiary_in_the_shape_of_a_Meitei_royal_elephant_in_the_Kakching_Garden_in_Kakching%2C_Kakching_district%2C_Kangleipak_%28Manipur%29.jpg"
+    },
+    {
+      "districtId": 425,
+      "districtName": "Kangpokpi",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2166,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/The_Member_Autonomous_District_Council%2C_Kangpokpi%2C_Autonomous_District_Council%2C_Manipur%2C_Shri_Thongjalun_Mate%2C_the_Regional_Director_%28Nagaland_%26_Manipur_Region%29%2C_Directorate_of_Field_Publicity_%28DFP%29.jpg/1280px-The_Member_Autonomous_District_Council%2C_Kangpokpi%2C_Autonomous_District_Council%2C_Manipur%2C_Shri_Thongjalun_Mate%2C_the_Regional_Director_%28Nagaland_%26_Manipur_Region%29%2C_Directorate_of_Field_Publicity_%28DFP%29.jpg"
+    },
+    {
+      "districtId": 426,
+      "districtName": "Noney",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 875,
+      "score": 85,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Noney_Market_-_panoramio.jpg/1280px-Noney_Market_-_panoramio.jpg"
+    },
+    {
+      "districtId": 427,
+      "districtName": "Pherzawl",
+      "stateName": "Manipur",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pherzawl_District.png/960px-Pherzawl_District.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 429,
+      "districtName": "Tamenglong",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2167,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Tharon_Caves_Tamenglong_Manipur_by_Dr_Raju_Kasambe_DSC_5649_%285%29.jpg/1280px-Tharon_Caves_Tamenglong_Manipur_by_Dr_Raju_Kasambe_DSC_5649_%285%29.jpg"
+    },
+    {
+      "districtId": 430,
+      "districtName": "Tengnoupal",
+      "stateName": "Manipur",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/National_Highway_No._39%2C_Khangabok.JPG/960px-National_Highway_No._39%2C_Khangabok.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 432,
+      "districtName": "Ukhrul",
+      "stateName": "Manipur",
+      "status": "REPLACED",
+      "newImageId": 2169,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/Partial_View_of_North-Eastern_Ukhrul_Town_01.JPG/1280px-Partial_View_of_North-Eastern_Ukhrul_Town_01.JPG"
+    },
+    {
+      "districtId": 439,
+      "districtName": "South Garo Hills",
+      "stateName": "Meghalaya",
+      "status": "REPLACED",
+      "newImageId": 2171,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Eman_Nakama_Cave%2C_Nengkong%2C_South_Carolina_Hills.jpg/1280px-Eman_Nakama_Cave%2C_Nengkong%2C_South_Carolina_Hills.jpg"
+    },
+    {
+      "districtId": 440,
+      "districtName": "South West Garo Hills",
+      "stateName": "Meghalaya",
+      "status": "REPLACED",
+      "newImageId": 2172,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Shop_Road_South_Entrance_Sasatgre_West_Garo_Oct24_A7CR_03323.jpg/1280px-Shop_Road_South_Entrance_Sasatgre_West_Garo_Oct24_A7CR_03323.jpg"
+    },
+    {
+      "districtId": 442,
+      "districtName": "West Garo Hills",
+      "stateName": "Meghalaya",
+      "status": "REPLACED",
+      "newImageId": 2173,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/West_Garo_Hills_View_Sasatgre_Oct24_A7CR_03240-Pano.jpg/1280px-West_Garo_Hills_View_Sasatgre_Oct24_A7CR_03240-Pano.jpg"
+    },
+    {
+      "districtId": 449,
+      "districtName": "Kolasib",
+      "stateName": "Mizoram",
+      "status": "REPLACED",
+      "newImageId": 2175,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Kolasib-535106_0.JPG/1280px-Kolasib-535106_0.JPG"
+    },
+    {
+      "districtId": 451,
+      "districtName": "Lunglei",
+      "stateName": "Mizoram",
+      "status": "REPLACED",
+      "newImageId": 2176,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/View_of_Lunglei_from_Zotlang_area_in_Mizoram_-_panoramio.jpg/1280px-View_of_Lunglei_from_Zotlang_area_in_Mizoram_-_panoramio.jpg"
+    },
+    {
+      "districtId": 452,
+      "districtName": "Mamit",
+      "stateName": "Mizoram",
+      "status": "REPLACED",
+      "newImageId": 2177,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Song_%26_Drama_Division_performing_%27Chheihlam%27%2C_at_the_Public_Information_Campaign%2C_at_Tuidam_Village%2C_in_Mamit_District%2C_Mizoram_on_October_30%2C_2014.jpg/1280px-Song_%26_Drama_Division_performing_%27Chheihlam%27%2C_at_the_Public_Information_Campaign%2C_at_Tuidam_Village%2C_in_Mamit_District%2C_Mizoram_on_October_30%2C_2014.jpg"
+    },
+    {
+      "districtId": 455,
+      "districtName": "Siaha",
+      "stateName": "Mizoram",
+      "status": "REPLACED",
+      "newImageId": 2179,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Narendra_Modi_presenting_the_award_for_Excellence_in_Implementation_of_Priority_Programme_%E2%80%98Pradhan_Mantri_Krishi_Sinchayee_Yojana%E2%80%99_under_North_East_and_Hill_states_category%2C_to_Siaha_district_of_Mizoram.jpg/1280px-Narendra_Modi_presenting_the_award_for_Excellence_in_Implementation_of_Priority_Programme_%E2%80%98Pradhan_Mantri_Krishi_Sinchayee_Yojana%E2%80%99_under_North_East_and_Hill_states_category%2C_to_Siaha_district_of_Mizoram.jpg"
+    },
+    {
+      "districtId": 454,
+      "districtName": "Serchhip",
+      "stateName": "Mizoram",
+      "status": "REPLACED",
+      "newImageId": 2178,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/The_Doctor_examines_a_patient_at_the_NRHM_Health_Camp%2C_during_the_Bharat_Nirman_Public_Information_Campaign%2C_at_Chhiahtlang_in_Serchhip_District%2C_Mizoram_on_September_23%2C_2011.jpg/1280px-The_Doctor_examines_a_patient_at_the_NRHM_Health_Camp%2C_during_the_Bharat_Nirman_Public_Information_Campaign%2C_at_Chhiahtlang_in_Serchhip_District%2C_Mizoram_on_September_23%2C_2011.jpg"
+    },
+    {
+      "districtId": 457,
+      "districtName": "Dimapur",
+      "stateName": "Nagaland",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Dimapur_Ruins_2.jpg/960px-Dimapur_Ruins_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 462,
+      "districtName": "Mokokchung",
+      "stateName": "Nagaland",
+      "status": "REPLACED",
+      "newImageId": 2180,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/The_Minister_of_State_for_Commerce%2C_Shri_Jairam_Ramesh_delivering_his_speech_on_the_occassion_of_the_Golden_Jubilee_Celebration_of_Mokokchung_District_of_Nagaland_on_December_01%2C_2007.jpg/1280px-The_Minister_of_State_for_Commerce%2C_Shri_Jairam_Ramesh_delivering_his_speech_on_the_occassion_of_the_Golden_Jubilee_Celebration_of_Mokokchung_District_of_Nagaland_on_December_01%2C_2007.jpg"
+    },
+    {
+      "districtId": 463,
+      "districtName": "Mon",
+      "stateName": "Nagaland",
+      "status": "REPLACED",
+      "newImageId": 2482,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ce/Mons%2C_H%C3%A9rault_01.jpg/1280px-Mons%2C_H%C3%A9rault_01.jpg"
+    },
+    {
+      "districtId": 465,
+      "districtName": "Noklak",
+      "stateName": "Nagaland",
+      "status": "REPLACED",
+      "newImageId": 2181,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Hunting_Sumatran_Rhinoceros_Skull_IMG_5615_05.jpg/1280px-Hunting_Sumatran_Rhinoceros_Skull_IMG_5615_05.jpg"
+    },
+    {
+      "districtId": 472,
+      "districtName": "Zünheboto",
+      "stateName": "Nagaland",
+      "status": "RETAINED_WORKING",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Sumitraditional.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    },
+    {
+      "districtId": 473,
+      "districtName": "Angul",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2182,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/Talcher_Palace%2C_Angul%2C_Odisha_2.jpg/1280px-Talcher_Palace%2C_Angul%2C_Odisha_2.jpg"
+    },
+    {
+      "districtId": 474,
+      "districtName": "Balangir",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2483,
+      "score": 85,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Balangir_palace.jpg/1280px-Balangir_palace.jpg"
+    },
+    {
+      "districtId": 476,
+      "districtName": "Bargarh",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2184,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Bargarh_Manuscript_Digitisation_10.jpg/1280px-Bargarh_Manuscript_Digitisation_10.jpg"
+    },
+    {
+      "districtId": 477,
+      "districtName": "Bhadrak",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2185,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Bhadrak_railway_station_at_Bhadrak%2C_Odisha_04.jpg/1280px-Bhadrak_railway_station_at_Bhadrak%2C_Odisha_04.jpg"
+    },
+    {
+      "districtId": 478,
+      "districtName": "Boudh",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 981,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Boudh_-_Ramnath_Temple.jpg/1280px-Boudh_-_Ramnath_Temple.jpg"
+    },
+    {
+      "districtId": 480,
+      "districtName": "Deogarh",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2187,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Evening_view_at_Deogarh%2C_odisha%2C_India.jpg/1280px-Evening_view_at_Deogarh%2C_odisha%2C_India.jpg"
+    },
+    {
+      "districtId": 481,
+      "districtName": "Dhenkanal",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2484,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Dhenkanal_Town_from_Hanuman_Hill.jpg/1280px-Dhenkanal_Town_from_Hanuman_Hill.jpg"
+    },
+    {
+      "districtId": 483,
+      "districtName": "Ganjam",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2190,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Clouds_view_from_the_flight_%28any_place_of_Ganjam_district_of_Odisha%29.jpg/1280px-Clouds_view_from_the_flight_%28any_place_of_Ganjam_district_of_Odisha%29.jpg"
+    },
+    {
+      "districtId": 484,
+      "districtName": "Jagatsinghpur",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2191,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Radhakrushna_Temple_TripathySahi_Jagatsinghpur_Odisha_India.jpg/1280px-Radhakrushna_Temple_TripathySahi_Jagatsinghpur_Odisha_India.jpg"
+    },
+    {
+      "districtId": 485,
+      "districtName": "Jajpur",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2192,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Jajpur%2C_Odisha%2C_India_-_panoramio_%2821%29.jpg/1280px-Jajpur%2C_Odisha%2C_India_-_panoramio_%2821%29.jpg"
+    },
+    {
+      "districtId": 486,
+      "districtName": "Jharsuguda",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2485,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/L._N_College%2C_Jharsuguda.jpg/1280px-L._N_College%2C_Jharsuguda.jpg"
+    },
+    {
+      "districtId": 487,
+      "districtName": "Kalahandi",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2193,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Devotees_at_Koksara_Ratha_Jatra_in_Kalahandi%2C_Odisha.jpg/1280px-Devotees_at_Koksara_Ratha_Jatra_in_Kalahandi%2C_Odisha.jpg"
+    },
+    {
+      "districtId": 488,
+      "districtName": "Kandhamal",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2194,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Turmeric_Plantation.jpg/1280px-Turmeric_Plantation.jpg"
+    },
+    {
+      "districtId": 489,
+      "districtName": "Kendrapara",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2195,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Maneidiha%2C_Odisha_754220%2C_India_-_panoramio.jpg/1280px-Maneidiha%2C_Odisha_754220%2C_India_-_panoramio.jpg"
+    },
+    {
+      "districtId": 490,
+      "districtName": "Kendujhar",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2196,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Tangiriapal%2C_Odisha%2C_India_-_panoramio_%283%29.jpg/1280px-Tangiriapal%2C_Odisha%2C_India_-_panoramio_%283%29.jpg"
+    },
+    {
+      "districtId": 491,
+      "districtName": "Khordha",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2197,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Lord_Hatakeshwar_Temple_Baghamari_Khordha_Odisha_1_3.jpg/1280px-Lord_Hatakeshwar_Temple_Baghamari_Khordha_Odisha_1_3.jpg"
+    },
+    {
+      "districtId": 492,
+      "districtName": "Koraput",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2198,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/2nd_Koraput_Literay_Festival.jpg/1280px-2nd_Koraput_Literay_Festival.jpg"
+    },
+    {
+      "districtId": 493,
+      "districtName": "Malkangiri",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2199,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/The_ADG_%28M%26C%29%2C_PIB%2C_Eastern_Region%2C_Shri_Debanjan_Chakrabarty_inaugurating_the_Jana_Soochana_Rally%2C_at_the_Public_Information_Campaign%2C_in_Malkangiri%2C_Odisha._The_Director_%28M%26C%29.jpg/1280px-The_ADG_%28M%26C%29%2C_PIB%2C_Eastern_Region%2C_Shri_Debanjan_Chakrabarty_inaugurating_the_Jana_Soochana_Rally%2C_at_the_Public_Information_Campaign%2C_in_Malkangiri%2C_Odisha._The_Director_%28M%26C%29.jpg"
+    },
+    {
+      "districtId": 495,
+      "districtName": "Nabarangpur",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 1015,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Crop_in_Nabarangpur.jpg/1280px-Crop_in_Nabarangpur.jpg"
+    },
+    {
+      "districtId": 498,
+      "districtName": "Puri",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2201,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg/1280px-Konark_Sun_Temple_Puri_district%2C_Odisha%2C_India.jpg"
+    },
+    {
+      "districtId": 499,
+      "districtName": "Rayagada",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2486,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Hanging_Bridge_at_Chekaguda%2C_Rayagada_-_long_view.jpg/1280px-Hanging_Bridge_at_Chekaguda%2C_Rayagada_-_long_view.jpg"
+    },
+    {
+      "districtId": 500,
+      "districtName": "Sambalpur",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2203,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Huma%2C_Sambalpur.jpg/1280px-Huma%2C_Sambalpur.jpg"
+    },
+    {
+      "districtId": 501,
+      "districtName": "Subarnapur",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2204,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Subarnameru_temple_Sonepur.jpg/1280px-Subarnameru_temple_Sonepur.jpg"
+    },
+    {
+      "districtId": 502,
+      "districtName": "Sundargarh",
+      "stateName": "Odisha",
+      "status": "REPLACED",
+      "newImageId": 2205,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Sundargarh%2C_Odisha%2C_India_-_panoramio.jpg/1280px-Sundargarh%2C_Odisha%2C_India_-_panoramio.jpg"
+    },
+    {
+      "districtId": 506,
+      "districtName": "Faridkot",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2207,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Is_Fire_Activity_Declining_in_Northwestern_India%3F_%28153826_-_oli2_20241125_lrg%29.jpg/1280px-Is_Fire_Activity_Declining_in_Northwestern_India%3F_%28153826_-_oli2_20241125_lrg%29.jpg"
+    },
+    {
+      "districtId": 507,
+      "districtName": "Fatehgarh Sahib",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2208,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Main_Entrance_of_Gurudwara_Fatehgarh_Sahib.jpg/1280px-Main_Entrance_of_Gurudwara_Fatehgarh_Sahib.jpg"
+    },
+    {
+      "districtId": 508,
+      "districtName": "Fazilka",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2209,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Fazilka_1.jpg/1280px-Fazilka_1.jpg"
+    },
+    {
+      "districtId": 510,
+      "districtName": "Gurdaspur",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2211,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Paddy_fields_in_Batala%2C_Gurdaspur%2C_Punjab.jpg/1280px-Paddy_fields_in_Batala%2C_Gurdaspur%2C_Punjab.jpg"
+    },
+    {
+      "districtId": 511,
+      "districtName": "Hoshiarpur",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2212,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Holtwhites_Trinibis_Cricket_Club_Solis_H26_compact_tractor_with_topper_mower-roller_attachment_02.jpg/1280px-Holtwhites_Trinibis_Cricket_Club_Solis_H26_compact_tractor_with_topper_mower-roller_attachment_02.jpg"
+    },
+    {
+      "districtId": 512,
+      "districtName": "Jalandhar",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2213,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Sohan_Singh_Thandal_lighting_the_lamp_to_inaugurate_the_Public_Information_Campaign%2C_organised_by_the_PIB%2C_Jalandhar%2C_at_Shaheed_Bhagat_Singh_Nagar_%28Nawanshahr%29%2C_Punjab._The_SDM%2C_Mrs._Jeevan_Jagjot_and_the_Director%2C_PIB.jpg/1280px-Sohan_Singh_Thandal_lighting_the_lamp_to_inaugurate_the_Public_Information_Campaign%2C_organised_by_the_PIB%2C_Jalandhar%2C_at_Shaheed_Bhagat_Singh_Nagar_%28Nawanshahr%29%2C_Punjab._The_SDM%2C_Mrs._Jeevan_Jagjot_and_the_Director%2C_PIB.jpg"
+    },
+    {
+      "districtId": 513,
+      "districtName": "Kapurthala",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2214,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Kapurthala_Sainik_School%2C_Punjab%2C_India_03.jpg/1280px-Kapurthala_Sainik_School%2C_Punjab%2C_India_03.jpg"
+    },
+    {
+      "districtId": 514,
+      "districtName": "Ludhiana",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2215,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Photograph_of_a_traditional_sugarcane_crusher_nearby_a_parking-lot_situated_close_to_Gurdwara_Mehdiana_Sahib%2C_Mehdiana%2C_Ludhiana_district%2C_Punjab%2C_India%2C_9_April_2023_01.jpg/1280px-Photograph_of_a_traditional_sugarcane_crusher_nearby_a_parking-lot_situated_close_to_Gurdwara_Mehdiana_Sahib%2C_Mehdiana%2C_Ludhiana_district%2C_Punjab%2C_India%2C_9_April_2023_01.jpg"
+    },
+    {
+      "districtId": 515,
+      "districtName": "Malerkotla",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2216,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Railways_Station%2C_Malerkotla_2.jpg/1280px-Railways_Station%2C_Malerkotla_2.jpg"
+    },
+    {
+      "districtId": 516,
+      "districtName": "Mansa",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2217,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Mansa%2C_Punjab_Railway_Station_building_view_from_platform.jpg/1280px-Mansa%2C_Punjab_Railway_Station_building_view_from_platform.jpg"
+    },
+    {
+      "districtId": 517,
+      "districtName": "Moga",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 1060,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Old-looking_structure_in_Moga_city%2C_Moga_tehsil%2C_Moga_district%2C_Punjab%2C_India%2C_12_April_2023_10.jpg/1280px-Old-looking_structure_in_Moga_city%2C_Moga_tehsil%2C_Moga_district%2C_Punjab%2C_India%2C_12_April_2023_10.jpg"
+    },
+    {
+      "districtId": 518,
+      "districtName": "Pathankot",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2218,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/View_of_landscape_near_Dunera_%2CPathankot_02.jpg/1280px-View_of_landscape_near_Dunera_%2CPathankot_02.jpg"
+    },
+    {
+      "districtId": 519,
+      "districtName": "Patiala",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2219,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Maneka_Sanjay_Gandhi_and_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_highlighting_the_two-year_achievements_of_the_Union_Government_in_Punjab.jpg/1280px-Maneka_Sanjay_Gandhi_and_the_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_highlighting_the_two-year_achievements_of_the_Union_Government_in_Punjab.jpg"
+    },
+    {
+      "districtId": 520,
+      "districtName": "Rupnagar",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 1066,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/2_River_Satluj_Sutlej_Ropar_Dam_and_Bridge_in_Rupnagar_Punjab_India.jpg/1280px-2_River_Satluj_Sutlej_Ropar_Dam_and_Bridge_in_Rupnagar_Punjab_India.jpg"
+    },
+    {
+      "districtId": 522,
+      "districtName": "Sangrur",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2221,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/A_great_banyan_tree_in_Akbarpur%2C_Sangrur_district%2C_Punjab%2C_India_02.jpg/1280px-A_great_banyan_tree_in_Akbarpur%2C_Sangrur_district%2C_Punjab%2C_India_02.jpg"
+    },
+    {
+      "districtId": 521,
+      "districtName": "Sahibzada Ajit Singh Nagar",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2220,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Punjab_School_Education_Board_Sahibzada_Ajit_Singh_Nagar_%2CPunjab_02.jpg/1280px-Punjab_School_Education_Board_Sahibzada_Ajit_Singh_Nagar_%2CPunjab_02.jpg"
+    },
+    {
+      "districtId": 524,
+      "districtName": "Sri Muktsar Sahib",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2223,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/A_girl_of_village_Gulabewala%2C_Sri_Muktsar_Sahib.jpg/1280px-A_girl_of_village_Gulabewala%2C_Sri_Muktsar_Sahib.jpg"
+    },
+    {
+      "districtId": 525,
+      "districtName": "Tarn Taran",
+      "stateName": "Punjab",
+      "status": "REPLACED",
+      "newImageId": 2487,
+      "score": 95,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/Tarn_Taran_1.jpg/1280px-Tarn_Taran_1.jpg"
+    },
+    {
+      "districtId": 528,
+      "districtName": "Balotra",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2225,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Balotra_City_View_form_Railway_Over_bridge_at_By_Pass.jpg/1280px-Balotra_City_View_form_Railway_Over_bridge_at_By_Pass.jpg"
+    },
+    {
+      "districtId": 529,
+      "districtName": "Banswara",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2226,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Mangargh-banswara-Rajasthan-3.jpg/1280px-Mangargh-banswara-Rajasthan-3.jpg"
+    },
+    {
+      "districtId": 530,
+      "districtName": "Baran",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2227,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Parvati_baran.JPG/1280px-Parvati_baran.JPG"
+    },
+    {
+      "districtId": 531,
+      "districtName": "Barmer",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2228,
+      "score": 93,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Sunrise_over_thar_desert_city_Barmer.jpg/1280px-Sunrise_over_thar_desert_city_Barmer.jpg"
+    },
+    {
+      "districtId": 532,
+      "districtName": "Beawar",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 1093,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Celebration_of_Beawar_dharna_anniversary.jpg/1280px-Celebration_of_Beawar_dharna_anniversary.jpg"
+    },
+    {
+      "districtId": 534,
+      "districtName": "Bhilwara",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2488,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Amargarh_Fort%2C_Rajasthan%2C_India.jpg/1280px-Amargarh_Fort%2C_Rajasthan%2C_India.jpg"
+    },
+    {
+      "districtId": 535,
+      "districtName": "Bikaner",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 1143,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/Demoiselle_cranes_in_Khichan_near_Bikaner_%28Rajasthan%29.jpg/1280px-Demoiselle_cranes_in_Khichan_near_Bikaner_%28Rajasthan%29.jpg"
+    },
+    {
+      "districtId": 536,
+      "districtName": "Bundi",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2230,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Garh_Palace%2C_Bundi_-_Rajasthan_7.jpg/1280px-Garh_Palace%2C_Bundi_-_Rajasthan_7.jpg"
+    },
+    {
+      "districtId": 537,
+      "districtName": "Chittorgarh",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2231,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Hill_Forts_of_Rajasthan.jpg/1280px-Hill_Forts_of_Rajasthan.jpg"
+    },
+    {
+      "districtId": 538,
+      "districtName": "Churu",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2489,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Sunset_in_Churu%2C_Rajasthan.jpg/1280px-Sunset_in_Churu%2C_Rajasthan.jpg"
+    },
+    {
+      "districtId": 539,
+      "districtName": "Dausa",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2490,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Establishment_of_Manufacturing_Unit_-_III%28Dausa%2C_Rajasthan%29.jpg/1280px-Establishment_of_Manufacturing_Unit_-_III%28Dausa%2C_Rajasthan%29.jpg"
+    },
+    {
+      "districtId": 541,
+      "districtName": "Dholpur",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2232,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/Talab_e_shahi_bari%2C_dholpur_%2Crajasthan._india.jpg/1280px-Talab_e_shahi_bari%2C_dholpur_%2Crajasthan._india.jpg"
+    },
+    {
+      "districtId": 543,
+      "districtName": "Dungarpur",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2233,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Dungarpur_Mews_Vintage_Car_Museum_34.jpg/1280px-Dungarpur_Mews_Vintage_Car_Museum_34.jpg"
+    },
+    {
+      "districtId": 544,
+      "districtName": "Ganganagar",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 1116,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Sri_Ganganagar_%2829%29.jpg/1280px-Sri_Ganganagar_%2829%29.jpg"
+    },
+    {
+      "districtId": 546,
+      "districtName": "Jaipur",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2234,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg/1280px-Sudarshana_garh_jaipur_rajasthan_DSC_3327.jpg"
+    },
+    {
+      "districtId": 549,
+      "districtName": "Jhalawar",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2237,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Gagron_Fort_Jhalawar_Rajasthan_DSC_2153.jpg/1280px-Gagron_Fort_Jhalawar_Rajasthan_DSC_2153.jpg"
+    },
+    {
+      "districtId": 551,
+      "districtName": "Jodhpur",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2238,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Mehrangarh_RaoJodhaDNP_DSC0158.jpg/1280px-Mehrangarh_RaoJodhaDNP_DSC0158.jpg"
+    },
+    {
+      "districtId": 552,
+      "districtName": "Karauli",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 1131,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Kaila_Devi_Karauli_Rajasthan_-_panoramio.jpg/1280px-Kaila_Devi_Karauli_Rajasthan_-_panoramio.jpg"
+    },
+    {
+      "districtId": 554,
+      "districtName": "Kota",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2239,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Educational_%26_heritage_city_kota_rajasthan_2014-05-11_02-28.jpg/1280px-Educational_%26_heritage_city_kota_rajasthan_2014-05-11_02-28.jpg"
+    },
+    {
+      "districtId": 555,
+      "districtName": "Kotputli-Behror",
+      "stateName": "Rajasthan",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Neemrana_Fort_Palace.jpg/960px-Neemrana_Fort_Palace.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 558,
+      "districtName": "Phalodi",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2241,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Phalodi%2C_Rajasthan_panoramic_view.jpg/1280px-Phalodi%2C_Rajasthan_panoramic_view.jpg"
+    },
+    {
+      "districtId": 563,
+      "districtName": "Sikar",
+      "stateName": "Rajasthan",
+      "status": "REPLACED",
+      "newImageId": 2244,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/A_Hindu_temple_in_Jachas%2C_Sikar%2C_Rajasthan%2C_India_%282018%29.jpg/1280px-A_Hindu_temple_in_Jachas%2C_Sikar%2C_Rajasthan%2C_India_%282018%29.jpg"
+    },
+    {
+      "districtId": 568,
+      "districtName": "Gyalshing",
+      "stateName": "Sikkim",
+      "status": "REPLACED",
+      "newImageId": 2248,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/Geyzing_Gumpa_alias_Gyalshing_Manilakhang%2C_Geyzing_Bazzar%2C_West_Sikkim_04.jpg/1280px-Geyzing_Gumpa_alias_Gyalshing_Manilakhang%2C_Geyzing_Bazzar%2C_West_Sikkim_04.jpg"
+    },
+    {
+      "districtId": 578,
+      "districtName": "Dharmapuri",
+      "stateName": "Tamil Nadu",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/River_in_Hogenakkal%2C_Dharmapuri%2C_Tamil_Nadu.jpg/960px-River_in_Hogenakkal%2C_Dharmapuri%2C_Tamil_Nadu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 579,
+      "districtName": "Dindigul",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2251,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Landscape_in_Dindigul_district%2C_Tamil_Nadu_%282009%29.jpg/1280px-Landscape_in_Dindigul_district%2C_Tamil_Nadu_%282009%29.jpg"
+    },
+    {
+      "districtId": 581,
+      "districtName": "Kallakurichi",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2491,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Lorry%2Cborewell%2Cnear_kallakurichi%2CTamil_Nadu422.JPG/1280px-Lorry%2Cborewell%2Cnear_kallakurichi%2CTamil_Nadu422.JPG"
+    },
+    {
+      "districtId": 584,
+      "districtName": "Karur",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2254,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Little_egret_%28Egretta_garzetta%29_from_Karur_District_JEG8528.jpg/1280px-Little_egret_%28Egretta_garzetta%29_from_Karur_District_JEG8528.jpg"
+    },
+    {
+      "districtId": 585,
+      "districtName": "Krishnagiri",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2492,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Indien_Tamil_Nadu_Krishnagiri_Blick_vom_Fort.JPG/1280px-Indien_Tamil_Nadu_Krishnagiri_Blick_vom_Fort.JPG"
+    },
+    {
+      "districtId": 586,
+      "districtName": "Madurai",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2256,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg/1280px-Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg"
+    },
+    {
+      "districtId": 592,
+      "districtName": "Pudukkottai",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2493,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg/1280px-Thirumayam_Fort_in_Pudukkottai_District%2C_Tamil_Nadu%2C_India.jpg"
+    },
+    {
+      "districtId": 593,
+      "districtName": "Ramanathapuram",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2256,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg/1280px-Lighthouse..._%40_Rameshwaram_%286357870013%29.jpg"
+    },
+    {
+      "districtId": 594,
+      "districtName": "Ranipet",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2262,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/WIKISMH-1.png/1280px-WIKISMH-1.png"
+    },
+    {
+      "districtId": 595,
+      "districtName": "Salem",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2263,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Avenue_of_Banyan_Trees%2C_Srirangam_%28Tamil_Nadu%29.jpg/1280px-Avenue_of_Banyan_Trees%2C_Srirangam_%28Tamil_Nadu%29.jpg"
+    },
+    {
+      "districtId": 597,
+      "districtName": "Tenkasi",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2265,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Buffalo_grass_Melagram_Tenkasi_Tamilnadu_Tamil_nation.jpg/1280px-Buffalo_grass_Melagram_Tenkasi_Tamilnadu_Tamil_nation.jpg"
+    },
+    {
+      "districtId": 600,
+      "districtName": "Thoothukudi",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2268,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Aerial_Thoothukudi_Salt_Tuticorin_Aug25_A7CR_07469.jpg/1280px-Aerial_Thoothukudi_Salt_Tuticorin_Aug25_A7CR_07469.jpg"
+    },
+    {
+      "districtId": 601,
+      "districtName": "Tiruchirappalli",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2269,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Burstcover_Top_%28243899197%29.jpeg/1280px-Burstcover_Top_%28243899197%29.jpeg"
+    },
+    {
+      "districtId": 603,
+      "districtName": "Tirupathur",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2271,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Road_in_Tirupathur_district%2C_Tamil_Nadu%2C_India.jpg/1280px-Road_in_Tirupathur_district%2C_Tamil_Nadu%2C_India.jpg"
+    },
+    {
+      "districtId": 605,
+      "districtName": "Tiruvallur",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2273,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/A_medical_camp_in_progress_at_the_Public_Information_Campaign%2C_at_Tiruvallur%2C_Tamil_Nadu_on_September_29%2C_2014.jpg/1280px-A_medical_camp_in_progress_at_the_Public_Information_Campaign%2C_at_Tiruvallur%2C_Tamil_Nadu_on_September_29%2C_2014.jpg"
+    },
+    {
+      "districtId": 609,
+      "districtName": "Viluppuram",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2276,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Krishnagiri_Fort%2C_Gingee%2C_Viluppuram%2C_Tamil_Nadu%2C_India_%282018%29.jpg/1280px-Krishnagiri_Fort%2C_Gingee%2C_Viluppuram%2C_Tamil_Nadu%2C_India_%282018%29.jpg"
+    },
+    {
+      "districtId": 610,
+      "districtName": "Virudhunagar",
+      "stateName": "Tamil Nadu",
+      "status": "REPLACED",
+      "newImageId": 2277,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1c/East_View_Rajapalayam_South_Tamil_Nadu_Aug24_A7CR_02038.jpg/1280px-East_View_Rajapalayam_South_Tamil_Nadu_Aug24_A7CR_02038.jpg"
+    },
+    {
+      "districtId": 614,
+      "districtName": "Hyderabad",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2281,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2874008%29.jpg/1280px-Telangana_State_Tourism_Corporation_Ltd_Hyderabad_%2874008%29.jpg"
+    },
+    {
+      "districtId": 615,
+      "districtName": "Jagtial",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2282,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/21/Jagtial_Railway_station_name_board.jpg/1280px-Jagtial_Railway_station_name_board.jpg"
+    },
+    {
+      "districtId": 617,
+      "districtName": "Jayashankar Bhupalpally",
+      "stateName": "Telangana",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Bogatha_Water_Falls.png/960px-Bogatha_Water_Falls.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 618,
+      "districtName": "Jogulamba Gadwal",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2283,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Jogulamba_Gadwal_district%2C_2019_roads_and_highways_in_Telangana.jpg/1280px-Jogulamba_Gadwal_district%2C_2019_roads_and_highways_in_Telangana.jpg"
+    },
+    {
+      "districtId": 619,
+      "districtName": "Kamareddy",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2284,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Temple_and_Idgah-_Kamareddy.jpg/1280px-Temple_and_Idgah-_Kamareddy.jpg"
+    },
+    {
+      "districtId": 621,
+      "districtName": "Khammam",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2285,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Deer_Park_at_Kinnerasani_Dam%2C_Khammam%2C_Telangana_State_01.JPG/1280px-Deer_Park_at_Kinnerasani_Dam%2C_Khammam%2C_Telangana_State_01.JPG"
+    },
+    {
+      "districtId": 622,
+      "districtName": "Kumuram Bheem Asifabad",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2286,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fe/District_Central_Library_in_Kumuram_Bheem_Asifabad%2C_Telangana.jpg/1280px-District_Central_Library_in_Kumuram_Bheem_Asifabad%2C_Telangana.jpg"
+    },
+    {
+      "districtId": 623,
+      "districtName": "Mahabubabad",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2287,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/District_Library_Mahabubabad.jpg/1280px-District_Library_Mahabubabad.jpg"
+    },
+    {
+      "districtId": 624,
+      "districtName": "Mahabubnagar",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2288,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/IT_Tower_Mahabubnagar_at_Divitipally_Telangana_India.jpg/1280px-IT_Tower_Mahabubnagar_at_Divitipally_Telangana_India.jpg"
+    },
+    {
+      "districtId": 625,
+      "districtName": "Mancherial",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2289,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Mancherial_Railwaystation.jpg/1280px-Mancherial_Railwaystation.jpg"
+    },
+    {
+      "districtId": 627,
+      "districtName": "Medchal-Malkajgiri",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2290,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/View_of_Bolders_at_Keesaragutta_01.jpg/1280px-View_of_Bolders_at_Keesaragutta_01.jpg"
+    },
+    {
+      "districtId": 630,
+      "districtName": "Nalgonda",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2494,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/View_of_Mastyagiri_village_in_Nalgonda_district.JPG/1280px-View_of_Mastyagiri_village_in_Nalgonda_district.JPG"
+    },
+    {
+      "districtId": 631,
+      "districtName": "Narayanpet",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 1291,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Mudumal_Megalithic_Menhris_Narayanpet_Telangana_India.jpg/1280px-Mudumal_Megalithic_Menhris_Narayanpet_Telangana_India.jpg"
+    },
+    {
+      "districtId": 632,
+      "districtName": "Nirmal",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2293,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Gajulapet_in_nirmal_district.jpg/1280px-Gajulapet_in_nirmal_district.jpg"
+    },
+    {
+      "districtId": 633,
+      "districtName": "Nizamabad",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2294,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Nizamabad_City_Panorama.jpg/1280px-Nizamabad_City_Panorama.jpg"
+    },
+    {
+      "districtId": 634,
+      "districtName": "Peddapalli",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2295,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Peddapalli_Railway_Station.jpg/1280px-Peddapalli_Railway_Station.jpg"
+    },
+    {
+      "districtId": 635,
+      "districtName": "Rajanna Sircilla",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2296,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Sri_Veeranjaneya_Swamy_Temple_Bheemunimallareddy.jpg/1280px-Sri_Veeranjaneya_Swamy_Temple_Bheemunimallareddy.jpg"
+    },
+    {
+      "districtId": 636,
+      "districtName": "Rangareddy",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2290,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8f/View_of_Bolders_at_Keesaragutta_01.jpg/1280px-View_of_Bolders_at_Keesaragutta_01.jpg"
+    },
+    {
+      "districtId": 638,
+      "districtName": "Siddipet",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2298,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/Jama_Masjid_in_Koheda%2C_Siddipet_District%2C_Telangana_State.jpg/1280px-Jama_Masjid_in_Koheda%2C_Siddipet_District%2C_Telangana_State.jpg"
+    },
+    {
+      "districtId": 640,
+      "districtName": "Vikarabad",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2300,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Way_To_Ananathagiri_Hills_On_TGSRTC_Bus_at_Vikarabad_Telangana_India.jpg/1280px-Way_To_Ananathagiri_Hills_On_TGSRTC_Bus_at_Vikarabad_Telangana_India.jpg"
+    },
+    {
+      "districtId": 643,
+      "districtName": "Yadadri Bhuvanagiri",
+      "stateName": "Telangana",
+      "status": "REPLACED",
+      "newImageId": 2302,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Satellite_View_of_Sri_Punyalingeswara_Swamy_Temple%2C_Choutuppal%2C_Telangana.png/1280px-Satellite_View_of_Sri_Punyalingeswara_Swamy_Temple%2C_Choutuppal%2C_Telangana.png"
+    },
+    {
+      "districtId": 644,
+      "districtName": "Dhalai",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2303,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Health_check-up_camp_at_Srinibash_para%2C_Dhalai%2C_Tripura.jpg/1280px-Health_check-up_camp_at_Srinibash_para%2C_Dhalai%2C_Tripura.jpg"
+    },
+    {
+      "districtId": 645,
+      "districtName": "Gomati",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2304,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/1%29Chabimura%2C_the_archaeological_site_at_Devtamura.jpg/1280px-1%29Chabimura%2C_the_archaeological_site_at_Devtamura.jpg"
+    },
+    {
+      "districtId": 646,
+      "districtName": "Khowai",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2305,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Bilaihampra_Village_in_Tripura_02.jpg/1280px-Bilaihampra_Village_in_Tripura_02.jpg"
+    },
+    {
+      "districtId": 647,
+      "districtName": "North Tripura",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2306,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Tripura_State_Museum_Agartala_India_2.jpg/1280px-Tripura_State_Museum_Agartala_India_2.jpg"
+    },
+    {
+      "districtId": 648,
+      "districtName": "Sepahijala",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2307,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c4/The_Minister_for_Higher_Education%2C_Tripura%2C_Shri_Bhanu_Lal_Saha_lighting_the_lamp_to_inaugurate_the_Bharat_Nirman_Public_Information_Campaign%2C_organized_by_PIB%2C_at_Jampuiljala%2C_Sepahijala%2C_Tripura._The_MLA.jpg/1280px-The_Minister_for_Higher_Education%2C_Tripura%2C_Shri_Bhanu_Lal_Saha_lighting_the_lamp_to_inaugurate_the_Bharat_Nirman_Public_Information_Campaign%2C_organized_by_PIB%2C_at_Jampuiljala%2C_Sepahijala%2C_Tripura._The_MLA.jpg"
+    },
+    {
+      "districtId": 649,
+      "districtName": "South Tripura",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2308,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9f/Pranab_Mukherjee_dedicates_the_726_MW_Palatana_Power_Plant_of_ONGC_Tripura_Power_Corporation_to_the_Nation%2C_at_Palatana%2C_South_Tripura._The_Governor%2C_Tripura%2C_Shri_Devanand_Konwar.jpg/1280px-Pranab_Mukherjee_dedicates_the_726_MW_Palatana_Power_Plant_of_ONGC_Tripura_Power_Corporation_to_the_Nation%2C_at_Palatana%2C_South_Tripura._The_Governor%2C_Tripura%2C_Shri_Devanand_Konwar.jpg"
+    },
+    {
+      "districtId": 650,
+      "districtName": "Unakoti",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2309,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Hindu_gods_on_hills.jpg/1280px-Hindu_gods_on_hills.jpg"
+    },
+    {
+      "districtId": 651,
+      "districtName": "West Tripura",
+      "stateName": "Tripura",
+      "status": "REPLACED",
+      "newImageId": 2310,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Shri_Ratan_Bhowmik%2C_State_Minister_for_Drinking_Water_and_Tourism%2C_Tripura_lighting_lamp_to_inaugurate_the_Bharat_Nirman_Public_Inauguration_Campaign%2C_organized_by_Press_Information_Bureau%2C_at_Mandwi.jpg/1280px-Shri_Ratan_Bhowmik%2C_State_Minister_for_Drinking_Water_and_Tourism%2C_Tripura_lighting_lamp_to_inaugurate_the_Bharat_Nirman_Public_Inauguration_Campaign%2C_organized_by_Press_Information_Bureau%2C_at_Mandwi.jpg"
+    },
+    {
+      "districtId": 652,
+      "districtName": "Agra",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1825,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Taj_Mahal_-Agra_-Uttar_Pradesh_-DSC_0002.jpg/1280px-Taj_Mahal_-Agra_-Uttar_Pradesh_-DSC_0002.jpg"
+    },
+    {
+      "districtId": 653,
+      "districtName": "Aligarh",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2311,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Sunrise_in_Aligarh%2C_Uttar_Pradesh%2C_India_%282017%29.jpg/1280px-Sunrise_in_Aligarh%2C_Uttar_Pradesh%2C_India_%282017%29.jpg"
+    },
+    {
+      "districtId": 654,
+      "districtName": "Ambedkar Nagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2312,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Govind_baba_mandir_Ambedkar_Nagar_Uttar_Pradesh.jpg/1280px-Govind_baba_mandir_Ambedkar_Nagar_Uttar_Pradesh.jpg"
+    },
+    {
+      "districtId": 655,
+      "districtName": "Amethi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1341,
+      "score": 80,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Maa_durga_mandir_arjunpur%2Cgauriganj-amethi_%28U.P.%29.jpg/1280px-Maa_durga_mandir_arjunpur%2Cgauriganj-amethi_%28U.P.%29.jpg"
+    },
+    {
+      "districtId": 656,
+      "districtName": "Amroha",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2313,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Amroha_railway_station.jpg/1280px-Amroha_railway_station.jpg"
+    },
+    {
+      "districtId": 657,
+      "districtName": "Auraiya",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2314,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Lord_Hanuman_Temple_Dibiyapur%2C_District_Auraiya.jpg/1280px-Lord_Hanuman_Temple_Dibiyapur%2C_District_Auraiya.jpg"
+    },
+    {
+      "districtId": 658,
+      "districtName": "Ayodhya",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2315,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Glimpses_of_Pran_Pratishtha_ceremony_of_Shree_Ram_Janmaboomi_Temple_in_Ayodhya%2C_Uttar_Pradesh_on_January_22%2C_2024.jpg/1280px-Glimpses_of_Pran_Pratishtha_ceremony_of_Shree_Ram_Janmaboomi_Temple_in_Ayodhya%2C_Uttar_Pradesh_on_January_22%2C_2024.jpg"
+    },
+    {
+      "districtId": 659,
+      "districtName": "Azamgarh",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2316,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/The_Prime_Minister%2C_Shri_Narendra_Modi_at_the_foundation_stone_laying_ceremony_of_Poorvanchal_Expressway%2C_in_Azamgarh%2C_Uttar_Pradesh_%282%29.JPG/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_at_the_foundation_stone_laying_ceremony_of_Poorvanchal_Expressway%2C_in_Azamgarh%2C_Uttar_Pradesh_%282%29.JPG"
+    },
+    {
+      "districtId": 660,
+      "districtName": "Baghpat",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2317,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/The_Prime_Minister%2C_Shri_Narendra_Modi_dedicating_the_Eastern_Peripheral_Expressway_to_the_Nation%2C_at_Baghpat%2C_in_Uttar_Pradesh.JPG/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_dedicating_the_Eastern_Peripheral_Expressway_to_the_Nation%2C_at_Baghpat%2C_in_Uttar_Pradesh.JPG"
+    },
+    {
+      "districtId": 661,
+      "districtName": "Bahraich",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2318,
+      "score": 93,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Nature_View_Bahraich_Moon_02.jpg/1280px-Nature_View_Bahraich_Moon_02.jpg"
+    },
+    {
+      "districtId": 662,
+      "districtName": "Ballia",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2319,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/The_Prime_Minister%2C_Shri_Narendra_Modi_at_the_launching_ceremony_of_the_%27Pradhan_Mantri_Ujjwala_Yojana%27%2C_at_Ballia%2C_Uttar_Pradesh_on_May_01%2C_2016.jpg/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_at_the_launching_ceremony_of_the_%27Pradhan_Mantri_Ujjwala_Yojana%27%2C_at_Ballia%2C_Uttar_Pradesh_on_May_01%2C_2016.jpg"
+    },
+    {
+      "districtId": 663,
+      "districtName": "Balrampur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2320,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Anti_CAA_protest_-_Chowk_Bazaar_-_Balrampur%2C_Uttar_Pradesh_-_20_December_2019_-_01.jpg/1280px-Anti_CAA_protest_-_Chowk_Bazaar_-_Balrampur%2C_Uttar_Pradesh_-_20_December_2019_-_01.jpg"
+    },
+    {
+      "districtId": 666,
+      "districtName": "Bareilly",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2321,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Bareilly_International_University_Gate_01.jpg/1280px-Bareilly_International_University_Gate_01.jpg"
+    },
+    {
+      "districtId": 667,
+      "districtName": "Basti",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1364,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Kotahi_Mandir%2C_Amorha%2C_Basti%2C_Uttar_Pradesh.jpg/1280px-Kotahi_Mandir%2C_Amorha%2C_Basti%2C_Uttar_Pradesh.jpg"
+    },
+    {
+      "districtId": 668,
+      "districtName": "Bhadohi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2322,
+      "score": 84,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/SEMRADH_NATH_TEMPLE.jpg/1280px-SEMRADH_NATH_TEMPLE.jpg"
+    },
+    {
+      "districtId": 669,
+      "districtName": "Bijnor",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2323,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Gram_Devta_%28Village_Temple%29_Bahupura_%28Bijnor%29_U.P..jpg/1280px-Gram_Devta_%28Village_Temple%29_Bahupura_%28Bijnor%29_U.P..jpg"
+    },
+    {
+      "districtId": 670,
+      "districtName": "Budaun",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2324,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Bhamashah_Chowk_Budaun_02.jpg/1280px-Bhamashah_Chowk_Budaun_02.jpg"
+    },
+    {
+      "districtId": 671,
+      "districtName": "Bulandshahr",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1371,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/G_%26_R_Institute_of_Management_%26_Technology%2C_Bulandshahr%2C_Uttar_Pradesh%2C_India_%282016%29.jpg/1280px-G_%26_R_Institute_of_Management_%26_Technology%2C_Bulandshahr%2C_Uttar_Pradesh%2C_India_%282016%29.jpg"
+    },
+    {
+      "districtId": 672,
+      "districtName": "Chandauli",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2325,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Devadari_waterfall_%2CChandauli.jpg/1280px-Devadari_waterfall_%2CChandauli.jpg"
+    },
+    {
+      "districtId": 673,
+      "districtName": "Chitrakoot",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2326,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Landscape_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5694.JPG/1280px-Landscape_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5694.JPG"
+    },
+    {
+      "districtId": 674,
+      "districtName": "Deoria",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2327,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Beautiful_sunset_deoria_uttar_pradesh.jpg/1280px-Beautiful_sunset_deoria_uttar_pradesh.jpg"
+    },
+    {
+      "districtId": 675,
+      "districtName": "Etah",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1380,
+      "score": 85,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Shiv_mandir_ka_wall.sunnasihori_etah.jpg_04.jpg/1280px-Shiv_mandir_ka_wall.sunnasihori_etah.jpg_04.jpg"
+    },
+    {
+      "districtId": 677,
+      "districtName": "Farrukhabad",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2328,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Beekeeping_in_Farrukhabad.jpg/1280px-Beekeeping_in_Farrukhabad.jpg"
+    },
+    {
+      "districtId": 678,
+      "districtName": "Fatehpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1385,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Kalikan_Mandir_Fatehpur%2CUttar_Pradesh%2C212601.JPG/1280px-Kalikan_Mandir_Fatehpur%2CUttar_Pradesh%2C212601.JPG"
+    },
+    {
+      "districtId": 679,
+      "districtName": "Firozabad",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1388,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Landscape_at_Firozabad%2C_northern_India._Coloured_etching_by_Wellcome_V0050445.jpg/1280px-Landscape_at_Firozabad%2C_northern_India._Coloured_etching_by_Wellcome_V0050445.jpg"
+    },
+    {
+      "districtId": 680,
+      "districtName": "Gautam Buddha Nagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2329,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Gautam_Buddha_Nagar_-_View_to_the_University_area_-_panoramio.jpg/1280px-Gautam_Buddha_Nagar_-_View_to_the_University_area_-_panoramio.jpg"
+    },
+    {
+      "districtId": 681,
+      "districtName": "Ghaziabad",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2330,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Shipra_Mall%2C_Ghaziabad.jpg/1280px-Shipra_Mall%2C_Ghaziabad.jpg"
+    },
+    {
+      "districtId": 683,
+      "districtName": "Gonda",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2332,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/The_Union_Steel_Minister%2C_Shri_Beni_Prasad_Verma_lighting_the_lamp_at_the_Jan_Soochna_Abhiyan%2C_at_Gonda%2C_Uttar_Pradesh_on_October_05%2C_2013.jpg/1280px-The_Union_Steel_Minister%2C_Shri_Beni_Prasad_Verma_lighting_the_lamp_at_the_Jan_Soochna_Abhiyan%2C_at_Gonda%2C_Uttar_Pradesh_on_October_05%2C_2013.jpg"
+    },
+    {
+      "districtId": 684,
+      "districtName": "Gorakhpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2333,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/PM_receives_warm_welcome_by_people_at_Gorakhpur%2C_in_Uttar_Pradesh_on_July_07%2C_2023.jpg/1280px-PM_receives_warm_welcome_by_people_at_Gorakhpur%2C_in_Uttar_Pradesh_on_July_07%2C_2023.jpg"
+    },
+    {
+      "districtId": 685,
+      "districtName": "Hamirpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2334,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bf/Agriculture_in_Hamirpur_at_Village_Tikkar_Buhla.jpg/1280px-Agriculture_in_Hamirpur_at_Village_Tikkar_Buhla.jpg"
+    },
+    {
+      "districtId": 686,
+      "districtName": "Hapur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2335,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Hapur_Junction_Station%2C_Hapur%2C_Uttar_Pradesh%2C_India.jpg/1280px-Hapur_Junction_Station%2C_Hapur%2C_Uttar_Pradesh%2C_India.jpg"
+    },
+    {
+      "districtId": 687,
+      "districtName": "Hardoi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2336,
+      "score": 90,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/Panoramic_view_of_Ashura_procession_in_Hardoi%2C_UP%2C_India.jpg/1280px-Panoramic_view_of_Ashura_procession_in_Hardoi%2C_UP%2C_India.jpg"
+    },
+    {
+      "districtId": 688,
+      "districtName": "Hathras",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2337,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/The_Vice_President%2C_Shri_Mohd._Hamid_Ansari_at_the_%E2%80%9CBiennial_Session_of_National_Union_of_Journalists_%28India%29%E2%80%9D%2C_at_Hathras%2C_Uttar_Pradesh_on_June_15%2C_2013.jpg/1280px-The_Vice_President%2C_Shri_Mohd._Hamid_Ansari_at_the_%E2%80%9CBiennial_Session_of_National_Union_of_Journalists_%28India%29%E2%80%9D%2C_at_Hathras%2C_Uttar_Pradesh_on_June_15%2C_2013.jpg"
+    },
+    {
+      "districtId": 689,
+      "districtName": "Jalaun",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2338,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Jagammanpur_fort_jalaun.jpg/1280px-Jagammanpur_fort_jalaun.jpg"
+    },
+    {
+      "districtId": 690,
+      "districtName": "Jaunpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2339,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/Bridge_over_the_river_Gomati_at_Jaunpur%2C_Uttar_Pradesh._Colo_Wellcome_V0050419.jpg/1280px-Bridge_over_the_river_Gomati_at_Jaunpur%2C_Uttar_Pradesh._Colo_Wellcome_V0050419.jpg"
+    },
+    {
+      "districtId": 691,
+      "districtName": "Jhansi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1411,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Inside_the_Rani_Laxmibai%27s_Jhansi_Fort_in_Jhansi%2C_Uttar_Pradesh_09.jpg/1280px-Inside_the_Rani_Laxmibai%27s_Jhansi_Fort_in_Jhansi%2C_Uttar_Pradesh_09.jpg"
+    },
+    {
+      "districtId": 692,
+      "districtName": "Kannauj",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2340,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Kannauj_palace%2C_Uttar_Pradesh%2C_India%2C_2018.jpg/1280px-Kannauj_palace%2C_Uttar_Pradesh%2C_India%2C_2018.jpg"
+    },
+    {
+      "districtId": 693,
+      "districtName": "Kanpur Dehat",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2341,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Akbarpur_kanpur_dehat_temple_and_places.jpg/1280px-Akbarpur_kanpur_dehat_temple_and_places.jpg"
+    },
+    {
+      "districtId": 694,
+      "districtName": "Kanpur Nagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2342,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Nuppl_GTPS_site_in_District_Kanpur_Nagar_Uttar_Pradesh_INDIA.jpg/1280px-Nuppl_GTPS_site_in_District_Kanpur_Nagar_Uttar_Pradesh_INDIA.jpg"
+    },
+    {
+      "districtId": 695,
+      "districtName": "Kasganj",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2343,
+      "score": 82,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Ram_Bagh_Colony_Kasganj.jpg/1280px-Ram_Bagh_Colony_Kasganj.jpg"
+    },
+    {
+      "districtId": 696,
+      "districtName": "Kaushambi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2344,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/The_Kaushambi_Bus_Depot_of_UPSRTC_at_Night.jpg/1280px-The_Kaushambi_Bus_Depot_of_UPSRTC_at_Night.jpg"
+    },
+    {
+      "districtId": 698,
+      "districtName": "Kushinagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2345,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Kushinagar%2C_Uttar_Pradesh%2C_India_-_panoramio_%281%29.jpg/1280px-Kushinagar%2C_Uttar_Pradesh%2C_India_-_panoramio_%281%29.jpg"
+    },
+    {
+      "districtId": 699,
+      "districtName": "Lalitpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2346,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Kshetrapal_Jain_Temple_%2812%29_%28cropped%29.jpg/1280px-Kshetrapal_Jain_Temple_%2812%29_%28cropped%29.jpg"
+    },
+    {
+      "districtId": 701,
+      "districtName": "Maharajganj",
+      "stateName": "Uttar Pradesh",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Gandak_River_in_Sohagi_barwa_WLS_AJTJ_IMG_5447.jpg/960px-Gandak_River_in_Sohagi_barwa_WLS_AJTJ_IMG_5447.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 703,
+      "districtName": "Mainpuri",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2347,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Sarus_Crane_in_Kishni_%28_Mainpuri_District_%29_Uttar_Pradesh.jpg/1280px-Sarus_Crane_in_Kishni_%28_Mainpuri_District_%29_Uttar_Pradesh.jpg"
+    },
+    {
+      "districtId": 704,
+      "districtName": "Mathura",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2348,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/U_P_Tourism_Plaque_-_Krishna_Balaram_Mandir_-_ISKCON_-_Bhaktivedanta_Swami_Marg_-_Vrindaban_2013-02-24_6737.JPG/1280px-U_P_Tourism_Plaque_-_Krishna_Balaram_Mandir_-_ISKCON_-_Bhaktivedanta_Swami_Marg_-_Vrindaban_2013-02-24_6737.JPG"
+    },
+    {
+      "districtId": 705,
+      "districtName": "Mau",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1439,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Village_Scene_-_Mau_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5688.JPG/1280px-Village_Scene_-_Mau_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5688.JPG"
+    },
+    {
+      "districtId": 707,
+      "districtName": "Mirzapur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2350,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Dharmendra_Pradhan_distributed_the_LPG_connections_to_the_women_from_BPL_families%2C_Under_Pradhan_Mantri_Ujjawala_Yojana_%28PMUY%29%2C_at_a_function%2C_at_Mirzapur_village%2C_in_Gautam_Budh_Nagar%2C_Uttar_Pradesh_%281%29.jpg/1280px-Dharmendra_Pradhan_distributed_the_LPG_connections_to_the_women_from_BPL_families%2C_Under_Pradhan_Mantri_Ujjawala_Yojana_%28PMUY%29%2C_at_a_function%2C_at_Mirzapur_village%2C_in_Gautam_Budh_Nagar%2C_Uttar_Pradesh_%281%29.jpg"
+    },
+    {
+      "districtId": 708,
+      "districtName": "Moradabad",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2351,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/SW_Front_College_Engg_TMU_Moradabad_Apr25_A7CR_05559.jpg/1280px-SW_Front_College_Engg_TMU_Moradabad_Apr25_A7CR_05559.jpg"
+    },
+    {
+      "districtId": 706,
+      "districtName": "Meerut",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2349,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Chaudhary_Charan_Singh_University%2C_Meerut%2C_Uttar_Pradesh%2C_India.jpg/1280px-Chaudhary_Charan_Singh_University%2C_Meerut%2C_Uttar_Pradesh%2C_India.jpg"
+    },
+    {
+      "districtId": 709,
+      "districtName": "Muzaffarnagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2352,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Muzaffarnagar_Railway_Station.jpg/1280px-Muzaffarnagar_Railway_Station.jpg"
+    },
+    {
+      "districtId": 711,
+      "districtName": "Pratapgarh",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2354,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Shani_Dev_Temple%2C_Pratapgarh.JPG/1280px-Shani_Dev_Temple%2C_Pratapgarh.JPG"
+    },
+    {
+      "districtId": 710,
+      "districtName": "Pilibhit",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2353,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Pilibhit_Tiger_Reserve.jpg/1280px-Pilibhit_Tiger_Reserve.jpg"
+    },
+    {
+      "districtId": 715,
+      "districtName": "Saharanpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2358,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Black-winged_kite_near_Saharanpur_01_01.jpg/1280px-Black-winged_kite_near_Saharanpur_01_01.jpg"
+    },
+    {
+      "districtId": 716,
+      "districtName": "Sambhal",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 1461,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/ShahiJamaMasjidSambhal.jpg/1280px-ShahiJamaMasjidSambhal.jpg"
+    },
+    {
+      "districtId": 717,
+      "districtName": "Sant Kabir Nagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2360,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/The_Prime_Minister%2C_Shri_Narendra_Modi_offers_floral_tributes_at_Samadhi_of_the_great_saint_and_poet%2C_Kabir%2C_at_Maghar%2C_in_Sant_Kabir_Nagar_district_of_Uttar_Pradesh_on_June_28%2C_2018.JPG/1280px-The_Prime_Minister%2C_Shri_Narendra_Modi_offers_floral_tributes_at_Samadhi_of_the_great_saint_and_poet%2C_Kabir%2C_at_Maghar%2C_in_Sant_Kabir_Nagar_district_of_Uttar_Pradesh_on_June_28%2C_2018.JPG"
+    },
+    {
+      "districtId": 719,
+      "districtName": "Shamli",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2361,
+      "score": 97,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Hanuman_Tilla%2C_Shamli%2C_Uttar_Pradesh.jpg/1280px-Hanuman_Tilla%2C_Shamli%2C_Uttar_Pradesh.jpg"
+    },
+    {
+      "districtId": 720,
+      "districtName": "Shravasti",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2495,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/1st_century_Sravasti_Bodhisattva%2C_Epigraphical_Hybrid_Sanskrit%2C_Saheth-Maheth%2C_Uttar_Pradesh_India.jpg/1280px-1st_century_Sravasti_Bodhisattva%2C_Epigraphical_Hybrid_Sanskrit%2C_Saheth-Maheth%2C_Uttar_Pradesh_India.jpg"
+    },
+    {
+      "districtId": 721,
+      "districtName": "Siddharthnagar",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2363,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Siddharthnagar-railway-station.jpg/1280px-Siddharthnagar-railway-station.jpg"
+    },
+    {
+      "districtId": 722,
+      "districtName": "Sitapur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2364,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Karvi_Road_-_Sitapur_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5721.JPG/1280px-Karvi_Road_-_Sitapur_-_Chitrakoot_-_Uttar_Pradesh_-_2014-07-04_5721.JPG"
+    },
+    {
+      "districtId": 723,
+      "districtName": "Sonbhadra",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2365,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Maa_Kundvasini_Dham%2C_Kudari_Village%2C_Ghorawal_Tehsil%2C_Sonbhadra%2C_Uttar_Pradesh.jpg/1280px-Maa_Kundvasini_Dham%2C_Kudari_Village%2C_Ghorawal_Tehsil%2C_Sonbhadra%2C_Uttar_Pradesh.jpg"
+    },
+    {
+      "districtId": 724,
+      "districtName": "Sultanpur",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2366,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Sultanpur_U.P_Railway_Station.JPG/1280px-Sultanpur_U.P_Railway_Station.JPG"
+    },
+    {
+      "districtId": 725,
+      "districtName": "Unnao",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2367,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_addressing_the_media_at_the_PWD_guest_house%2C_in_Unnao%2C_Uttar_Pradesh_on_April_12%2C_2015.jpg/1280px-The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_addressing_the_media_at_the_PWD_guest_house%2C_in_Unnao%2C_Uttar_Pradesh_on_April_12%2C_2015.jpg"
+    },
+    {
+      "districtId": 726,
+      "districtName": "Varanasi",
+      "stateName": "Uttar Pradesh",
+      "status": "REPLACED",
+      "newImageId": 2368,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_at_the_morning_prayer%2C_in_Assi_Ghat%2C_Varanasi%2C_Uttar_Pradesh_on_March_15%2C_2015_%281%29.jpg/1280px-The_Minister_of_State_for_Culture_%28Independent_Charge%29%2C_Tourism_%28Independent_Charge%29_and_Civil_Aviation%2C_Dr._Mahesh_Sharma_at_the_morning_prayer%2C_in_Assi_Ghat%2C_Varanasi%2C_Uttar_Pradesh_on_March_15%2C_2015_%281%29.jpg"
+    },
+    {
+      "districtId": 727,
+      "districtName": "Almora",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2369,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Tourism_Board_by_Uttarakhand_Government%2C_Painted_Rock_Shelter%2C_Prehistoric_art%2C_Lakhudiyar_caves%2C_Hindu%2C_Almora%2C_Uttarakhand%2C_India%2C_One_Lakh_caves%2C_India.jpg/1280px-Tourism_Board_by_Uttarakhand_Government%2C_Painted_Rock_Shelter%2C_Prehistoric_art%2C_Lakhudiyar_caves%2C_Hindu%2C_Almora%2C_Uttarakhand%2C_India%2C_One_Lakh_caves%2C_India.jpg"
+    },
+    {
+      "districtId": 728,
+      "districtName": "Bageshwar",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2370,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Karmi_Valley_in_Bageshwar_District.jpg/1280px-Karmi_Valley_in_Bageshwar_District.jpg"
+    },
+    {
+      "districtId": 730,
+      "districtName": "Champawat",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2372,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Snowy_Steps.jpg/1280px-Snowy_Steps.jpg"
+    },
+    {
+      "districtId": 731,
+      "districtName": "Dehradun",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2373,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Sushil_Kumar_Shinde_alongwith_the_Minister_of_State_%28Independent_Charge%29_for_Tourism%2C_Shri_K._Chiranjeevi_and_the_Chief_Minister%2C_Uttarakhand.jpg/1280px-Sushil_Kumar_Shinde_alongwith_the_Minister_of_State_%28Independent_Charge%29_for_Tourism%2C_Shri_K._Chiranjeevi_and_the_Chief_Minister%2C_Uttarakhand.jpg"
+    },
+    {
+      "districtId": 732,
+      "districtName": "Haridwar",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2374,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/NH-334_bridge_over_the_Ganges_at_twilight_-_Haridwar_-_2026.jpg/1280px-NH-334_bridge_over_the_Ganges_at_twilight_-_Haridwar_-_2026.jpg"
+    },
+    {
+      "districtId": 733,
+      "districtName": "Nainital",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2375,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Nainital%2C_Uttarakhand.jpg/1280px-Nainital%2C_Uttarakhand.jpg"
+    },
+    {
+      "districtId": 734,
+      "districtName": "Pauri Garhwal",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2376,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Panoramic_View_of_Garhwal_Hills_from_Lansdowne_in_Pauri_Garhwal_district_in_the_Indian_state_of_Uttarakhand.jpg/1280px-Panoramic_View_of_Garhwal_Hills_from_Lansdowne_in_Pauri_Garhwal_district_in_the_Indian_state_of_Uttarakhand.jpg"
+    },
+    {
+      "districtId": 735,
+      "districtName": "Pithoragarh",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2377,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Munsiyari.jpg/1280px-Munsiyari.jpg"
+    },
+    {
+      "districtId": 737,
+      "districtName": "Tehri Garhwal",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2378,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Chibitiya_Dawn_Snow_Peaks_and_Pine_Whispers.jpg/1280px-Chibitiya_Dawn_Snow_Peaks_and_Pine_Whispers.jpg"
+    },
+    {
+      "districtId": 738,
+      "districtName": "Udham Singh Nagar",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2379,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Nazimabad_Railway_station%2C_Uttarakhand%2C_India_WTK20150912-IMG_0415.jpg/1280px-Nazimabad_Railway_station%2C_Uttarakhand%2C_India_WTK20150912-IMG_0415.jpg"
+    },
+    {
+      "districtId": 739,
+      "districtName": "Uttarkashi",
+      "stateName": "Uttarakhand",
+      "status": "REPLACED",
+      "newImageId": 2380,
+      "score": 94,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/YM22_01_Temple_view_from_Highway_to_Yamunotri.jpg/1280px-YM22_01_Temple_view_from_Highway_to_Yamunotri.jpg"
+    },
+    {
+      "districtId": 1,
+      "districtName": "Alipurduar",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2381,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/A_Calm_Riverside.jpg/1280px-A_Calm_Riverside.jpg"
+    },
+    {
+      "districtId": 2,
+      "districtName": "Bankura",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2382,
+      "score": 99,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Evening_View_from_Mukutmanipur_Dam.jpg/1280px-Evening_View_from_Mukutmanipur_Dam.jpg"
+    },
+    {
+      "districtId": 3,
+      "districtName": "Birbhum",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2383,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Gateway_-_Santiniketan_Tourist_Lodge_-_WBTDCL_-_Bolpur_2014-06-28_5273.JPG/1280px-Gateway_-_Santiniketan_Tourist_Lodge_-_WBTDCL_-_Bolpur_2014-06-28_5273.JPG"
+    },
+    {
+      "districtId": 4,
+      "districtName": "Cooch Behar",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2384,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/Interior_of_Cooch_Behar_Palace%2C_Cooch_Behar%2C_WB%2C_India_06.jpg/1280px-Interior_of_Cooch_Behar_Palace%2C_Cooch_Behar%2C_WB%2C_India_06.jpg"
+    },
+    {
+      "districtId": 6,
+      "districtName": "Darjeeling",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2385,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Das_Studio%2C_Darjeeling_Mall%2C_West_Bengal_02.jpg/1280px-Das_Studio%2C_Darjeeling_Mall%2C_West_Bengal_02.jpg"
+    },
+    {
+      "districtId": 7,
+      "districtName": "Hooghly",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2386,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Footbridge_-_Baidyabati_DVC_Canal_-_Hooghly_2024-12-31_0235.jpg/1280px-Footbridge_-_Baidyabati_DVC_Canal_-_Hooghly_2024-12-31_0235.jpg"
+    },
+    {
+      "districtId": 8,
+      "districtName": "Howrah",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2387,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/The_Minister_of_State_for_Tourism%2C_Shri_Sultan_Ahmed_lighting_the_lamp_to_inaugurate_Bharat_Nirman_Public_Information_Campaign%2C_at_Shyampur%2C_Howrah%2C_in_West_Bengal_on_November_13%2C_2010.jpg/1280px-The_Minister_of_State_for_Tourism%2C_Shri_Sultan_Ahmed_lighting_the_lamp_to_inaugurate_Bharat_Nirman_Public_Information_Campaign%2C_at_Shyampur%2C_Howrah%2C_in_West_Bengal_on_November_13%2C_2010.jpg"
+    },
+    {
+      "districtId": 10,
+      "districtName": "Jhargram",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2496,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Jhargram_railway_station.jpg/1280px-Jhargram_railway_station.jpg"
+    },
+    {
+      "districtId": 11,
+      "districtName": "Kalimpong",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2389,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Abandoned_structure_at_Changey_Waterfall%2C_Lava_West_Bengal_India.jpg/1280px-Abandoned_structure_at_Changey_Waterfall%2C_Lava_West_Bengal_India.jpg"
+    },
+    {
+      "districtId": 15,
+      "districtName": "Nadia",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2392,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Solitary_%2812272502554%29.jpg/1280px-Solitary_%2812272502554%29.jpg"
+    },
+    {
+      "districtId": 16,
+      "districtName": "North 24 Parganas",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2393,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Nandakishore_temple_in_Halisahar_in_North_24_Parganas%2C_West_Bengal_00.jpg/1280px-Nandakishore_temple_in_Halisahar_in_North_24_Parganas%2C_West_Bengal_00.jpg"
+    },
+    {
+      "districtId": 17,
+      "districtName": "Paschim Bardhaman",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2394,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Jaggannath_temple_premises_at_Burnpur_area_in_Paschim_Bardhaman_district%2C_West_Bengal_01.jpg/1280px-Jaggannath_temple_premises_at_Burnpur_area_in_Paschim_Bardhaman_district%2C_West_Bengal_01.jpg"
+    },
+    {
+      "districtId": 18,
+      "districtName": "Paschim Medinipur",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 1707,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9b/Front_view_of_Jorbangla_temple_at_Chandrakona_located_at_Ghatal_subdivision_of_Paschim_Medinipur_district_of_West_Bengal.jpg/1280px-Front_view_of_Jorbangla_temple_at_Chandrakona_located_at_Ghatal_subdivision_of_Paschim_Medinipur_district_of_West_Bengal.jpg"
+    },
+    {
+      "districtId": 19,
+      "districtName": "Purba Bardhaman",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2395,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Christ_Church_at_Bardhaman_town_in_Purba_Bardhaman_district_in_West_Bengal_02.jpg/1280px-Christ_Church_at_Bardhaman_town_in_Purba_Bardhaman_district_in_West_Bengal_02.jpg"
+    },
+    {
+      "districtId": 20,
+      "districtName": "Purba Medinipur",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2396,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Deulia_village%2C_Purba_Medinipur%2C_in_West_Bengal_03.jpg/1280px-Deulia_village%2C_Purba_Medinipur%2C_in_West_Bengal_03.jpg"
+    },
+    {
+      "districtId": 21,
+      "districtName": "Purulia",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2397,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Baronti_Lake.JPG/1280px-Baronti_Lake.JPG"
+    },
+    {
+      "districtId": 23,
+      "districtName": "Uttar Dinajpur",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2399,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/43/Durgapur_Zamindar_house_at_Uttar_Dinajpur_district_11.jpg/1280px-Durgapur_Zamindar_house_at_Uttar_Dinajpur_district_11.jpg"
+    },
+    {
+      "districtId": 22,
+      "districtName": "South 24 Parganas",
+      "stateName": "West Bengal",
+      "status": "REPLACED",
+      "newImageId": 2398,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/West_Bengal_Tourism_Office_-_Godkhali_-_South_24_Parganas_2016-07-10_4_4750.JPG/1280px-West_Bengal_Tourism_Office_-_Godkhali_-_South_24_Parganas_2016-07-10_4_4750.JPG"
+    },
+    {
+      "districtId": 740,
+      "districtName": "Nicobar",
+      "stateName": "Andaman and Nicobar Islands",
+      "status": "REPLACED",
+      "newImageId": 2400,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/The_Lieutenant_Governor_of_Andaman_and_Nicobar_Islands%2C_Admiral_%28Retd.%29_D.K._Joshi_meeting_the_Minister_of_State_for_Tourism_%28IC%29_and_Electronics_%26_Information_Technology%2C_Shri_Alphons_Kannanthanam%2C_in_New_Delhi.jpg/1280px-The_Lieutenant_Governor_of_Andaman_and_Nicobar_Islands%2C_Admiral_%28Retd.%29_D.K._Joshi_meeting_the_Minister_of_State_for_Tourism_%28IC%29_and_Electronics_%26_Information_Technology%2C_Shri_Alphons_Kannanthanam%2C_in_New_Delhi.jpg"
+    },
+    {
+      "districtId": 743,
+      "districtName": "Chandigarh",
+      "stateName": "Chandigarh",
+      "status": "REPLACED",
+      "newImageId": 2401,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/A_gaily_decorated_tour_bus_in_Chandigarh_%2843554618934%29.jpg/1280px-A_gaily_decorated_tour_bus_in_Chandigarh_%2843554618934%29.jpg"
+    },
+    {
+      "districtId": 744,
+      "districtName": "Dadra and Nagar Haveli",
+      "stateName": "Dadra and Nagar Haveli and Daman and Diu",
+      "status": "REPLACED",
+      "newImageId": 2402,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg/1280px-Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg"
+    },
+    {
+      "districtId": 745,
+      "districtName": "Daman",
+      "stateName": "Dadra and Nagar Haveli and Daman and Diu",
+      "status": "REPLACED",
+      "newImageId": 2402,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg/1280px-Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg"
+    },
+    {
+      "districtId": 746,
+      "districtName": "Diu",
+      "stateName": "Dadra and Nagar Haveli and Daman and Diu",
+      "status": "REPLACED",
+      "newImageId": 2402,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg/1280px-Churches_in_Dadra_and_Nagar_Haveli_and_Daman_and_Diu%2C_India_%282022%29.jpg"
+    },
+    {
+      "districtId": 747,
+      "districtName": "Central Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2404,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/View_of_Central_Delhi_from_Taj_Mahal_Hotel.jpg/1280px-View_of_Central_Delhi_from_Taj_Mahal_Hotel.jpg"
+    },
+    {
+      "districtId": 748,
+      "districtName": "East Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2405,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Humayun%27s_Tomb%2C_Delhi_1.jpg/1280px-Humayun%27s_Tomb%2C_Delhi_1.jpg"
+    },
+    {
+      "districtId": 749,
+      "districtName": "New Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2406,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/HoHo_-_Delhi_Tourism_Bus%2C_Sri_Laxminarayan_temple%2C_New_Delhi%2C_India_%282011%29.jpg/1280px-HoHo_-_Delhi_Tourism_Bus%2C_Sri_Laxminarayan_temple%2C_New_Delhi%2C_India_%282011%29.jpg"
+    },
+    {
+      "districtId": 750,
+      "districtName": "North Delhi",
+      "stateName": "Delhi",
+      "status": "RETAINED_WORKING",
+      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Mutiny_Memorial_017.jpg/960px-Mutiny_Memorial_017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    },
+    {
+      "districtId": 751,
+      "districtName": "North East Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2407,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/North_East_Delhi_Riots_2020_%281%29.jpg/1280px-North_East_Delhi_Riots_2020_%281%29.jpg"
+    },
+    {
+      "districtId": 752,
+      "districtName": "North West Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2408,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/The_all_Political_Parties_Agents_are_arriving_for_their_duties%2C_at_the_North-West_Delhi_Parliamentary_Constituency_Votes_Counting_Centre_of_General_Election-2009%2C_in_Pitam_Pura%2C_Delhi_on_May_16%2C_2009.jpg/1280px-The_all_Political_Parties_Agents_are_arriving_for_their_duties%2C_at_the_North-West_Delhi_Parliamentary_Constituency_Votes_Counting_Centre_of_General_Election-2009%2C_in_Pitam_Pura%2C_Delhi_on_May_16%2C_2009.jpg"
+    },
+    {
+      "districtId": 753,
+      "districtName": "Shahdara",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2409,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/The_Grand_Trunk_Road_in_Shahdara%2C_Delhi%2C_viewed_from_the_Welcome_Metro_Station_of_Delhi_Metro%27s_Red_and_Pink_Lines.jpg/1280px-The_Grand_Trunk_Road_in_Shahdara%2C_Delhi%2C_viewed_from_the_Welcome_Metro_Station_of_Delhi_Metro%27s_Red_and_Pink_Lines.jpg"
+    },
+    {
+      "districtId": 754,
+      "districtName": "South Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2410,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Qutb_complex_-Delhi_-Delhi_-SSI_0006.jpg/1280px-Qutb_complex_-Delhi_-Delhi_-SSI_0006.jpg"
+    },
+    {
+      "districtId": 755,
+      "districtName": "South East Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2411,
+      "score": 86,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/20191203_Wschodnia_brama_Wielkiego_Meczetu_w_Delhi_0720_6486_DxO.jpg/1280px-20191203_Wschodnia_brama_Wielkiego_Meczetu_w_Delhi_0720_6486_DxO.jpg"
+    },
+    {
+      "districtId": 756,
+      "districtName": "South West Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2412,
+      "score": 87,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/Aerosols_over_India_and_Bangladesh_%28MODIS%29.jpg/1280px-Aerosols_over_India_and_Bangladesh_%28MODIS%29.jpg"
+    },
+    {
+      "districtId": 757,
+      "districtName": "West Delhi",
+      "stateName": "Delhi",
+      "status": "REPLACED",
+      "newImageId": 2413,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Tomb_of_Safdar_jung_-Delhi_-Delhi_-DSC_0007.jpg/1280px-Tomb_of_Safdar_jung_-Delhi_-Delhi_-DSC_0007.jpg"
+    },
+    {
+      "districtId": 766,
+      "districtName": "Kishtwar",
+      "stateName": "Jammu and Kashmir",
+      "status": "REPLACED",
+      "newImageId": 2420,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Manmohan_Singh_laying_the_foundation_stone_of_850_MW_Ratle_Hydro-electric_Project%2C_at_Kishtwar%2C_in_Jammu_and_Kashmir._The_Chairperson%2C_National_Advisory_Council%2C_Smt._Sonia_Gandhi%2C_the_Governor_of_Jammu_and_Kashmir_%281%29.jpg/1280px-Manmohan_Singh_laying_the_foundation_stone_of_850_MW_Ratle_Hydro-electric_Project%2C_at_Kishtwar%2C_in_Jammu_and_Kashmir._The_Chairperson%2C_National_Advisory_Council%2C_Smt._Sonia_Gandhi%2C_the_Governor_of_Jammu_and_Kashmir_%281%29.jpg"
+    },
+    {
+      "districtId": 764,
+      "districtName": "Jammu",
+      "stateName": "Jammu and Kashmir",
+      "status": "REPLACED",
+      "newImageId": 2418,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/View_Of_Mahu_Valley%2CJammu_%26_Kashmir.jpg/1280px-View_Of_Mahu_Valley%2CJammu_%26_Kashmir.jpg"
+    },
+    {
+      "districtId": 768,
+      "districtName": "Kupwara",
+      "stateName": "Jammu and Kashmir",
+      "status": "REPLACED",
+      "newImageId": 1576,
+      "score": 92,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Lolab_Valley-Kupwara.JPG/1280px-Lolab_Valley-Kupwara.JPG"
+    },
+    {
+      "districtId": 767,
+      "districtName": "Kulgam",
+      "stateName": "Jammu and Kashmir",
+      "status": "REPLACED",
+      "newImageId": 2421,
+      "score": 91,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Kausar_Nag_Lake.jpg/1280px-Kausar_Nag_Lake.jpg"
+    },
+    {
+      "districtId": 778,
+      "districtName": "Kargil",
+      "stateName": "Ladakh",
+      "status": "REPLACED",
+      "newImageId": 2430,
+      "score": 96,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Ladakh_landscape_near_Leh.jpg/1280px-Ladakh_landscape_near_Leh.jpg"
+    },
+    {
+      "districtId": 783,
+      "districtName": "Puducherry",
+      "stateName": "Puducherry",
+      "status": "REPLACED",
+      "newImageId": 2433,
+      "score": 89,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/The_Minister_of_Welfare_and_Tourism%2C_Puducherry%2C_Shri_P._Rajavelu_calling_on_the_Minister_of_State_for_Social_Justice_and_Empowerment%2C_Shri_Sudarshan_Bhagat%2C_in_New_Delhi_on_July_07%2C_2014.jpg/1280px-The_Minister_of_Welfare_and_Tourism%2C_Puducherry%2C_Shri_P._Rajavelu_calling_on_the_Minister_of_State_for_Social_Justice_and_Empowerment%2C_Shri_Sudarshan_Bhagat%2C_in_New_Delhi_on_July_07%2C_2014.jpg"
+    },
+    {
+      "districtId": 781,
+      "districtName": "Karaikal",
+      "stateName": "Puducherry",
+      "status": "REPLACED",
+      "newImageId": 2497,
+      "score": 95,
+      "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/KaraikalSunset.jpg/1280px-KaraikalSunset.jpg"
+    }
+  ]
+}
