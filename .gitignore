@@ -5,8 +5,9 @@ node_modules/
 dist/
 build/
 coverage/
+.vite/
 
-# Environment configurations & secrets
+# Environment configurations and secrets
 .env
 .env.*
 !.env.example
@@ -16,15 +17,11 @@ coverage/
 *.local
 .DS_Store
 Thumbs.db
-n# Private database backupsnbackend /database /backups /
-n# Private backups and JSON logs
-backend/database/backups/
-*_log.json
-*.log.json
-log.json
 
-# Private backups and JSON logs
+# Private database backups
 backend/database/backups/
+
+# JSON logs
 *_log.json
 *.log.json
 log.json
