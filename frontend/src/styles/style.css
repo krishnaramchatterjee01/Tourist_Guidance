@@ -776,12 +776,13 @@ input {
 }
 
 /* Autocomplete Suggestion Dropdown */
-.search-suggestions {
+.search-suggestions,
+.autocomplete-dropdown {
   position: absolute;
   top: calc(100% + 10px);
   left: 0;
   right: 0;
-  background: var(--bg-glass);
+  background: var(--bg-glass-heavy);
   backdrop-filter: blur(var(--glass-blur-heavy));
   -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
   border: 1px solid var(--border-glass);
@@ -789,12 +790,18 @@ input {
   box-shadow: var(--shadow-lg);
   max-height: 380px;
   overflow-y: auto;
+  z-index: 100;
+  text-align: left;
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+}
+
+.search-suggestions {
   opacity: 0;
   visibility: hidden;
   transform: translateY(8px);
   transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 100;
-  text-align: left;
 }
 
 .search-suggestions.visible {
@@ -803,24 +810,29 @@ input {
   transform: translateY(0);
 }
 
-.suggestion-item {
+.suggestion-item,
+.autocomplete-item {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
-  padding: 12px 18px;
+  padding: 10px 16px;
   cursor: pointer;
   border-bottom: 1px solid var(--border-light);
   transition: background var(--transition-fast);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   color: var(--text-primary);
 }
 
-.suggestion-item:last-child {
+.suggestion-item:last-child,
+.autocomplete-item:last-child {
   border-bottom: none;
 }
 
 .suggestion-item:hover,
-.suggestion-item.active {
+.suggestion-item.active,
+.autocomplete-item:hover,
+.autocomplete-item.active {
   background: var(--accent-light);
 }
 
