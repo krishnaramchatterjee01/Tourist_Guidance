@@ -6,7 +6,6 @@ import SliderSection from '../components/SliderSection';
 import { getFeaturedDestinations } from '../services/api';
 
 export default function Home() {
-  const utSliderRef = useRef(null);
   const exploreSliderRef = useRef(null);
   const placesSliderRef = useRef(null);
   const videoRef = useRef(null);
@@ -15,7 +14,6 @@ export default function Home() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const [featured, setFeatured] = useState({
-    unionTerritories: [],
     explore: [],
     topPlaces: []
   });
@@ -29,7 +27,6 @@ export default function Home() {
     getFeaturedDestinations({ signal })
       .then((data) => {
         setFeatured({
-          unionTerritories: data.unionTerritories || [],
           explore: data.explore || [],
           topPlaces: data.topPlaces || []
         });
@@ -68,7 +65,7 @@ export default function Home() {
       const heroBadge = document.querySelector('.hero-badge-wrapper') || document.querySelector('.hero-badge');
       const heroTitle = document.querySelector('.hero-title');
       const searchContainer = document.querySelector('.search-container');
-      const firstSection = document.querySelector('#carousel-section');
+      const firstSection = document.querySelector('#explore');
 
       if (navbarInner) {
         heroTl.fromTo(
@@ -180,7 +177,6 @@ export default function Home() {
   };
 
   const handleCardMatch = (name) => {
-    if (utSliderRef.current && utSliderRef.current.revealCard(name)) return true;
     if (exploreSliderRef.current && exploreSliderRef.current.revealCard(name)) return true;
     if (placesSliderRef.current && placesSliderRef.current.revealCard(name)) return true;
     return false;
@@ -278,22 +274,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* ===== 4. UNION TERRITORIES ADVERTISEMENT SLIDER ===== */}
-      {!loading && !error && featured.unionTerritories.length > 0 && (
-        <SliderSection
-          ref={utSliderRef}
-          id="carousel-section"
-          className="section carousel-section home-slider-section"
-          ariaLabel="Union Territories Advertisement Slider"
-          tag="Union Territories"
-          title="Wonders Across India"
-          subtitle="Discover the diverse landscapes and timeless heritage of India's 8 Union Territories."
-          sliderType="union-territories"
-          slides={formatSlides(featured.unionTerritories)}
-        />
-      )}
-
-      {/* ===== 5. DISCOVER YOUR NEXT ADVENTURE SLIDER ===== */}
+      {/* ===== 4. DISCOVER YOUR NEXT ADVENTURE SLIDER ===== */}
       {!loading && !error && featured.explore.length > 0 && (
         <SliderSection
           ref={exploreSliderRef}
@@ -309,7 +290,7 @@ export default function Home() {
         />
       )}
 
-      {/* ===== 6. INDIA'S MOST LOVED DESTINATIONS SLIDER ===== */}
+      {/* ===== 5. INDIA'S MOST LOVED DESTINATIONS SLIDER ===== */}
       {!loading && !error && featured.topPlaces.length > 0 && (
         <SliderSection
           ref={placesSliderRef}
