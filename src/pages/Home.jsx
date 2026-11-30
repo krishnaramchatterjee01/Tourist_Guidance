@@ -65,7 +65,7 @@ export default function Home() {
       const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       const navbarInner = document.querySelector('.navbar-inner');
-      const heroBadge = document.querySelector('.hero-badge');
+      const heroBadge = document.querySelector('.hero-badge-wrapper') || document.querySelector('.hero-badge');
       const heroTitle = document.querySelector('.hero-title');
       const heroSubtitle = document.querySelector('.hero-subtitle');
       const searchContainer = document.querySelector('.search-container');
@@ -199,7 +199,11 @@ export default function Home() {
         </div>
 
         <div className="hero-content">
-          <span className="hero-badge">Discover Incredible India</span>
+          <div className="hero-badge-wrapper">
+            <span className="hero-badge-line" aria-hidden="true"></span>
+            <span className="hero-badge">Discover Incredible India</span>
+            <span className="hero-badge-line" aria-hidden="true"></span>
+          </div>
           <h1 className="hero-title">Experience the Timeless<br className="desktop-break" /> Soul of India</h1>
           <p className="hero-subtitle">
             Immerse yourself in centuries of living heritage, royal palaces, sacred ghats, tranquil backwaters, and pristine peaks.
