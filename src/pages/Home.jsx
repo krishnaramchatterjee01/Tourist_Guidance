@@ -67,7 +67,6 @@ export default function Home() {
       const navbarInner = document.querySelector('.navbar-inner');
       const heroBadge = document.querySelector('.hero-badge-wrapper') || document.querySelector('.hero-badge');
       const heroTitle = document.querySelector('.hero-title');
-      const heroSubtitle = document.querySelector('.hero-subtitle');
       const searchContainer = document.querySelector('.search-container');
       const firstSection = document.querySelector('#carousel-section');
 
@@ -98,21 +97,12 @@ export default function Home() {
         );
       }
 
-      if (heroSubtitle) {
-        heroTl.fromTo(
-          heroSubtitle,
-          { y: 25, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, clearProps: 'transform,opacity' },
-          0.5
-        );
-      }
-
       if (searchContainer) {
         heroTl.fromTo(
           searchContainer,
           { y: 25, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.8, clearProps: 'transform,opacity' },
-          0.65
+          0.5
         );
       }
 
@@ -121,7 +111,7 @@ export default function Home() {
           firstSection,
           { opacity: 0 },
           { opacity: 1, duration: 1, clearProps: 'opacity' },
-          0.8
+          0.65
         );
       }
     });
@@ -149,14 +139,43 @@ export default function Home() {
     }
   }, []);
 
-  const toggleVideoPlay = () => {
-    if (!videoRef.current) return;
-    if (isVideoPlaying) {
-      videoRef.current.pause();
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const onPlay = () => setIsVideoPlaying(true);
+    const onPause = () => setIsVideoPlaying(false);
+    const onError = () => setIsVideoPlaying(false);
+
+    video.addEventListener('play', onPlay);
+    video.addEventListener('pause', onPause);
+    video.addEventListener('error', onError);
+
+    // Initial check: sync state with video
+    if (video.paused) {
       setIsVideoPlaying(false);
+    }
+
+    return () => {
+      video.removeEventListener('play', onPlay);
+      video.removeEventListener('pause', onPause);
+      video.removeEventListener('error', onError);
+    };
+  }, []);
+
+  const toggleVideoPlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(() => {
+        setIsVideoPlaying(true);
+      }).catch((err) => {
+        console.warn('Hero video playback failed:', err);
+        setIsVideoPlaying(false);
+      });
     } else {
-      videoRef.current.play().catch(() => {});
-      setIsVideoPlaying(true);
+      video.pause();
+      setIsVideoPlaying(false);
     }
   };
 
@@ -190,9 +209,7 @@ export default function Home() {
             poster="/kashmir-poster.jpg"
             aria-hidden="true"
           >
-            <source src="https://videos.pexels.com/video-files/33333520/14193626_1280_720_30fps.mp4" type="video/mp4" />
-            <source src="https://videos.pexels.com/video-files/33333520/14193627_1920_1080_30fps.mp4" type="video/mp4" />
-            <source src="https://upload.wikimedia.org/wikipedia/commons/b/be/Jammu_and_Kashmir_-_India.webm" type="video/webm" />
+            <source src="/explore-india-hero-v5-zoom-clouds.mp4" type="video/mp4" />
           </video>
           {/* Readability & Color Grading Overlay */}
           <div className="hero-overlay"></div>
@@ -205,9 +222,6 @@ export default function Home() {
             <span className="hero-badge-line" aria-hidden="true"></span>
           </div>
           <h1 className="hero-title">Experience the Timeless<br className="desktop-break" /> Soul of India</h1>
-          <p className="hero-subtitle">
-            Immerse yourself in centuries of living heritage, royal palaces, sacred ghats, tranquil backwaters, and pristine peaks.
-          </p>
 
           <SearchAutocomplete onCardMatch={handleCardMatch} />
         </div>
