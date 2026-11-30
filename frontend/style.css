@@ -878,6 +878,369 @@ input {
 }
 
 /* ------------------------------------------------------------
+   6A. ATTRACTIONS SECTION (Redesigned 4-card portrait carousel)
+   Scoped to #attractions to ensure clean cascade precedence
+   ------------------------------------------------------------ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#attractions.attractions-section,
+.home-attractions-section {
+  position: relative;
+  background: #FFFFFF !important;
+  color: #111111 !important;
+  padding: 70px 0 85px !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow: hidden;
+}
+
+[data-theme="dark"] #attractions.attractions-section,
+[data-theme="dark"] .home-attractions-section {
+  background: #FFFFFF !important;
+  color: #111111 !important;
+}
+
+#attractions .attractions-header {
+  text-align: center !important;
+  margin: 0 auto 24px !important;
+  padding: 0 20px !important;
+}
+
+#attractions .attractions-title {
+  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif) !important;
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem) !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 10px !important;
+  text-transform: uppercase !important;
+  text-align: center !important;
+}
+
+[data-theme="dark"] #attractions .attractions-title {
+  color: #111111 !important;
+}
+
+#attractions .attractions-tagline-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+}
+
+#attractions .attractions-tagline-line {
+  width: 36px;
+  height: 1.5px;
+  background: #75BAE5 !important;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+#attractions .attractions-tagline {
+  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif);
+  color: #75BAE5 !important;
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  margin: 0;
+  text-align: center;
+}
+
+#attractions .attractions-container {
+  max-width: 1197px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 16px !important;
+  position: relative;
+}
+
+#attractions .attractions-track {
+  display: flex !important;
+  gap: 10px !important;
+  padding-top: 38px !important;
+  padding-bottom: 14px !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  width: 100% !important;
+}
+
+#attractions .attractions-track::-webkit-scrollbar {
+  display: none;
+}
+
+#attractions .attraction-card-wrapper {
+  position: relative;
+  flex: 0 0 272px !important;
+  width: 272px !important;
+  height: 410px !important;
+  border-radius: 9px !important;
+  user-select: none;
+}
+
+#attractions .attraction-card {
+  position: relative;
+  width: 100% !important;
+  height: 100% !important;
+  border-radius: 9px !important;
+  overflow: hidden !important;
+  background: #181818 !important;
+  border: none !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  transform: translateY(0);
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out !important;
+  will-change: transform;
+  z-index: 2;
+}
+
+#attractions .attraction-card-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 3;
+  border-radius: 9px;
+  padding: 0;
+}
+
+#attractions .attraction-card-trigger:focus-visible {
+  outline: 3px solid #75BAE5;
+  outline-offset: 3px;
+}
+
+#attractions .attraction-card-wrapper:hover .attraction-card,
+#attractions .attraction-card-wrapper.is-active .attraction-card {
+  transform: translateY(-28px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24) !important;
+}
+
+#attractions .attraction-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block;
+}
+
+#attractions .attraction-card-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.6) 38%, rgba(0, 0, 0, 0) 75%) !important;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#attractions .attraction-card-content {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: center;
+  z-index: 5;
+  pointer-events: none;
+  min-height: 140px;
+}
+
+#attractions .attraction-card-name {
+  color: #FFFFFF !important;
+  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+  word-wrap: break-word;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+#attractions .attraction-explore-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF000F !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 8px 28px;
+  border-radius: var(--radius-full, 9999px) !important;
+  text-decoration: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: relative;
+  z-index: 10;
+  transition: opacity 180ms ease-out, visibility 180ms ease-out, background var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 4px 14px rgba(255, 0, 15, 0.35);
+}
+
+#attractions .attraction-card-wrapper:hover .attraction-explore-btn,
+#attractions .attraction-card-wrapper.is-active .attraction-explore-btn {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+#attractions .attraction-explore-btn:hover {
+  background: #e0000d !important;
+  transform: scale(1.04);
+}
+
+#attractions .attraction-explore-btn:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  outline: 2px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+#attractions .attractions-nav-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  margin-top: 18px !important;
+  margin-bottom: 22px !important;
+}
+
+#attractions .attractions-nav-arrow {
+  background: transparent !important;
+  border: none !important;
+  color: #111111 !important;
+  cursor: pointer;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+[data-theme="dark"] #attractions .attractions-nav-arrow {
+  color: #111111 !important;
+}
+
+#attractions .attractions-nav-arrow:disabled {
+  opacity: 0.22;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+#attractions .attractions-nav-arrow:not(:disabled):hover {
+  opacity: 0.7;
+  transform: scale(1.12);
+}
+
+#attractions .attractions-nav-arrow:focus-visible {
+  outline: 2px solid #75BAE5;
+  outline-offset: 2px;
+}
+
+#attractions .attractions-cta-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#attractions .attractions-discover-more-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #FF000F !important;
+  color: #FFFFFF !important;
+  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 34px;
+  border-radius: var(--radius-full, 9999px) !important;
+  text-decoration: none;
+  transition: background var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 6px 18px rgba(255, 0, 15, 0.3);
+}
+
+#attractions .attractions-discover-more-btn:hover {
+  background: #e0000d !important;
+  box-shadow: 0 8px 24px rgba(255, 0, 15, 0.45);
+  transform: translateY(-2px);
+}
+
+#attractions .attractions-discover-more-btn:focus-visible {
+  outline: 2px solid #75BAE5;
+  outline-offset: 3px;
+}
+
+/* Accessibility: prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  #attractions .attraction-card {
+    transform: none !important;
+    transition: none !important;
+  }
+  #attractions .attraction-card-wrapper:hover .attraction-card,
+  #attractions .attraction-card-wrapper.is-active .attraction-card {
+    transform: none !important;
+  }
+  #attractions .attraction-explore-btn {
+    transition: opacity 180ms ease-out, visibility 180ms ease-out !important;
+  }
+}
+
+/* Responsive Scaling */
+@media (max-width: 900px) {
+  #attractions .attraction-card-wrapper {
+    flex: 0 0 240px !important;
+    width: 240px !important;
+    height: 362px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  #attractions.attractions-section,
+  .home-attractions-section {
+    padding: 50px 0 60px !important;
+  }
+  #attractions .attractions-container {
+    padding: 0 16px !important;
+  }
+  #attractions .attraction-card-wrapper {
+    flex: 0 0 220px !important;
+    width: 220px !important;
+    height: 332px !important;
+  }
+  #attractions .attractions-title {
+    font-size: 2rem !important;
+  }
+  #attractions .attractions-tagline {
+    font-size: 0.92rem !important;
+  }
+  #attractions .attractions-tagline-line {
+    width: 26px !important;
+  }
+}
+
+/* ------------------------------------------------------------
    6. HOMEPAGE ADVERTISEMENT SLIDERS (Scoped to .home-slider-section)
    Three independent, single-card Apple-style advertisement sliders
    ------------------------------------------------------------ */

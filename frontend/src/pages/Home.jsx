@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SearchAutocomplete from '../components/SearchAutocomplete';
 import SliderSection from '../components/SliderSection';
+import AttractionsSection from '../components/AttractionsSection';
 import { getFeaturedDestinations } from '../services/api';
 
 export default function Home() {
@@ -65,7 +66,7 @@ export default function Home() {
       const heroBadge = document.querySelector('.hero-badge-wrapper') || document.querySelector('.hero-badge');
       const heroTitle = document.querySelector('.hero-title');
       const searchContainer = document.querySelector('.search-container');
-      const firstSection = document.querySelector('#explore');
+      const firstSection = document.querySelector('#attractions') || document.querySelector('#explore');
 
       if (navbarInner) {
         heroTl.fromTo(
@@ -274,19 +275,13 @@ export default function Home() {
         </div>
       )}
 
-      {/* ===== 4. DISCOVER YOUR NEXT ADVENTURE SLIDER ===== */}
+      {/* ===== 4. ATTRACTIONS CAROUSEL SECTION ===== */}
       {!loading && !error && featured.explore.length > 0 && (
-        <SliderSection
+        <AttractionsSection
           ref={exploreSliderRef}
-          id="explore"
-          className="section home-slider-section"
-          ariaLabel="Featured Journeys Slider"
-          tag="Featured Journeys"
-          title="Discover Your Next Adventure"
-          subtitle="Explore the most breathtaking destinations across India."
-          sliderType="explore"
-          slides={formatSlides(featured.explore)}
-          bottomLink={{ url: '/explore.html', text: 'Explore All Destinations' }}
+          destinations={formatSlides(featured.explore)}
+          id="attractions"
+          discoverMoreUrl="/explore"
         />
       )}
 
