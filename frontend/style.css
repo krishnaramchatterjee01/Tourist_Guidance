@@ -249,6 +249,14 @@ input {
   transition: color var(--transition-fast), opacity var(--transition-fast);
 }
 
+.logo-img {
+  height: 28px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
+
 .logo:hover {
   opacity: 0.85;
 }
@@ -1706,6 +1714,11 @@ input {
   .logo {
     font-size: 20px;
     letter-spacing: -0.3px;
+    gap: 7px;
+  }
+
+  .logo-img {
+    height: 26px;
   }
 
   .search-toggle,
@@ -1818,6 +1831,11 @@ input {
   .logo {
     font-size: 19px;
     letter-spacing: -0.3px;
+    gap: 6px;
+  }
+
+  .logo-img {
+    height: 24px;
   }
 
   .search-toggle,

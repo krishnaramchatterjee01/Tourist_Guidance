@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import logoImg from '../assets/images/logo.png';
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -74,6 +75,7 @@ export default function Navbar() {
       <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`} id="navbar">
         <div className="navbar-inner">
           <Link to="/" className="logo">
+            <img src={logoImg} alt="" className="logo-img" />
             <span>Explore India</span>
           </Link>
 
