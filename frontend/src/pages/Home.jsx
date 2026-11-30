@@ -9,6 +9,10 @@ export default function Home() {
   const utSliderRef = useRef(null);
   const exploreSliderRef = useRef(null);
   const placesSliderRef = useRef(null);
+  const videoRef = useRef(null);
+
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   const [featured, setFeatured] = useState({
     unionTerritories: [],
@@ -125,6 +129,37 @@ export default function Home() {
     return () => ctx.revert();
   }, []);
 
+  useEffect(() => {
+    const mediaQuery = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mediaQuery) {
+      setPrefersReducedMotion(mediaQuery.matches);
+      if (mediaQuery.matches) {
+        setIsVideoPlaying(false);
+        if (videoRef.current) videoRef.current.pause();
+      }
+      const handler = (e) => {
+        setPrefersReducedMotion(e.matches);
+        if (e.matches) {
+          setIsVideoPlaying(false);
+          if (videoRef.current) videoRef.current.pause();
+        }
+      };
+      mediaQuery.addEventListener('change', handler);
+      return () => mediaQuery.removeEventListener('change', handler);
+    }
+  }, []);
+
+  const toggleVideoPlay = () => {
+    if (!videoRef.current) return;
+    if (isVideoPlaying) {
+      videoRef.current.pause();
+      setIsVideoPlaying(false);
+    } else {
+      videoRef.current.play().catch(() => {});
+      setIsVideoPlaying(true);
+    }
+  };
+
   const handleCardMatch = (name) => {
     if (utSliderRef.current && utSliderRef.current.revealCard(name)) return true;
     if (exploreSliderRef.current && exploreSliderRef.current.revealCard(name)) return true;
@@ -141,23 +176,58 @@ export default function Home() {
 
   return (
     <main>
-      {/* ===== 3. HERO SECTION WITH SEARCH ===== */}
+      {/* ===== 3. HERO SECTION WITH SEARCH & CINEMATIC KASHMIR VIDEO ===== */}
       <header className="hero" id="hero">
-        <div className="ambient-glow">
-          <div className="glow-1"></div>
-          <div className="glow-2"></div>
-          <div className="glow-3"></div>
+        {/* Background Video Layer with Poster Fallback */}
+        <div className="hero-video-wrapper">
+          <video
+            ref={videoRef}
+            className="hero-video"
+            autoPlay={!prefersReducedMotion}
+            muted
+            loop
+            playsInline
+            poster="/kashmir-poster.jpg"
+            aria-hidden="true"
+          >
+            <source src="https://videos.pexels.com/video-files/33333520/14193626_1280_720_30fps.mp4" type="video/mp4" />
+            <source src="https://videos.pexels.com/video-files/33333520/14193627_1920_1080_30fps.mp4" type="video/mp4" />
+            <source src="https://upload.wikimedia.org/wikipedia/commons/b/be/Jammu_and_Kashmir_-_India.webm" type="video/webm" />
+          </video>
+          {/* Readability & Color Grading Overlay */}
+          <div className="hero-overlay"></div>
         </div>
 
         <div className="hero-content">
           <span className="hero-badge">Discover Incredible India</span>
-          <h1 className="hero-title">Experience the Timeless Soul of India</h1>
+          <h1 className="hero-title">Experience the Timeless<br className="desktop-break" /> Soul of India</h1>
           <p className="hero-subtitle">
             Immerse yourself in centuries of living heritage, royal palaces, sacred ghats, tranquil backwaters, and pristine peaks.
           </p>
 
           <SearchAutocomplete onCardMatch={handleCardMatch} />
         </div>
+
+        {/* Accessible Video Control Button */}
+        <button
+          type="button"
+          className="hero-video-toggle"
+          onClick={toggleVideoPlay}
+          aria-label={isVideoPlaying ? 'Pause cinematic background video' : 'Play cinematic background video'}
+          title={isVideoPlaying ? 'Pause background video' : 'Play background video'}
+        >
+          {isVideoPlaying ? (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16" rx="1.5" />
+              <rect x="14" y="4" width="4" height="16" rx="1.5" />
+            </svg>
+          ) : (
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="6,4 20,12 6,20" />
+            </svg>
+          )}
+          <span>{isVideoPlaying ? 'Pause' : 'Play'}</span>
+        </button>
       </header>
 
       {/* Loading state for carousels */}
