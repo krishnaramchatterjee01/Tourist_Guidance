@@ -84,11 +84,6 @@ export default function Navbar() {
               </NavLink>
             </li>
             <li>
-              <NavLink to="/explore" className={({ isActive }) => (isActive ? 'active' : '')}>
-                Explore
-              </NavLink>
-            </li>
-            <li>
               <NavLink to="/states" className={({ isActive }) => (isActive || isStatesActive ? 'active' : '')}>
                 States
               </NavLink>
@@ -96,6 +91,11 @@ export default function Navbar() {
             <li>
               <NavLink to="/top-places" className={({ isActive }) => (isActive ? 'active' : '')}>
                 Top Places
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/explore" className={({ isActive }) => (isActive ? 'active' : '')}>
+                Explore
               </NavLink>
             </li>
           </ul>
@@ -169,14 +169,14 @@ export default function Navbar() {
         <NavLink to="/" end onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
           Home
         </NavLink>
-        <NavLink to="/explore" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
-          Explore
-        </NavLink>
         <NavLink to="/states" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive || isStatesActive ? 'active' : ''}`}>
           States
         </NavLink>
         <NavLink to="/top-places" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
           Top Places
+        </NavLink>
+        <NavLink to="/explore" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+          Explore
         </NavLink>
       </div>
     </>
