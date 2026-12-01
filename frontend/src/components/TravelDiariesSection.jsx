@@ -17,6 +17,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   },
   ref
 ) {
+  const sectionRef = useRef(null);
   const containerRef = useRef(null);
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
@@ -34,6 +35,10 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   const [isManualPaused, setIsManualPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [allFitStationary, setAllFitStationary] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(true);
+  const [isDocHidden, setIsDocHidden] = useState(
+    typeof document !== 'undefined' ? document.hidden : false
+  );
 
   // Animation & position tracking refs
   const currentXRef = useRef(0);
@@ -181,6 +186,33 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     return () => window.removeEventListener('resize', handleResize);
   }, [n, getStep, getBaseOffset, updateStationaryState, wrapPosition]);
 
+  // Pause autoplay timers & RAF cleanly when section is offscreen or document tab is hidden
+  useEffect(() => {
+    const handleVisibility = () => {
+      setIsDocHidden(document.hidden);
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let io;
+    if (typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) {
+            setIsSectionVisible(entry.isIntersecting);
+          }
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(sectionRef.current);
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (io) io.disconnect();
+    };
+  }, []);
+
   // Whether carousel is currently paused
   const isPaused =
     hoveredFlatIdx !== null ||
@@ -190,7 +222,9 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     isTouchingCard ||
     isManualPaused ||
     prefersReducedMotion ||
-    allFitStationary;
+    allFitStationary ||
+    !isSectionVisible ||
+    isDocHidden;
 
   const isPausedRef = useRef(isPaused);
   useEffect(() => {
@@ -496,6 +530,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     <section
       className="section travel-diaries-section home-travel-diaries-section"
       id={id}
+      ref={sectionRef}
       aria-label="India's Most Loved Destinations"
     >
       <div className="travel-diaries-header">
@@ -569,7 +604,8 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
                         src={item.image}
                         alt={item.alt || title}
                         className="travel-diaries-card-img"
-                        loading={flatIdx < 12 ? 'eager' : 'lazy'}
+                        loading={item._setIndex >= 1 && item._setIndex <= 3 ? 'eager' : 'lazy'}
+                        decoding="async"
                       />
                     </div>
 

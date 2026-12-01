@@ -6,10 +6,21 @@ import AttractionsSection from '../components/AttractionsSection';
 import TravelDiariesSection from '../components/TravelDiariesSection';
 import { getFeaturedDestinations } from '../services/api';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export default function Home() {
+  const mainRef = useRef(null);
+  const heroRef = useRef(null);
   const exploreSliderRef = useRef(null);
   const placesSliderRef = useRef(null);
   const videoRef = useRef(null);
+
+  // Unified playback condition refs
+  const userPausedRef = useRef(false);
+  const isHeroVisibleRef = useRef(true);
+  const isDocHiddenRef = useRef(typeof document !== 'undefined' ? document.hidden : false);
+  const prefersReducedMotionRef = useRef(false);
+  const pendingPlayIdRef = useRef(0);
 
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
@@ -47,128 +58,171 @@ export default function Home() {
     return () => controller.abort();
   }, [fetchFeatured]);
 
+  // Coordinated video playback state machine
+  const syncVideoPlayback = useCallback(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const shouldPlay =
+      isHeroVisibleRef.current &&
+      !isDocHiddenRef.current &&
+      !userPausedRef.current &&
+      !prefersReducedMotionRef.current;
+
+    if (shouldPlay) {
+      if (video.paused) {
+        const attemptId = ++pendingPlayIdRef.current;
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              if (
+                pendingPlayIdRef.current !== attemptId ||
+                !isHeroVisibleRef.current ||
+                isDocHiddenRef.current ||
+                userPausedRef.current ||
+                prefersReducedMotionRef.current
+              ) {
+                if (!video.paused) video.pause();
+              } else {
+                setIsVideoPlaying(true);
+              }
+            })
+            .catch((err) => {
+              if (err && err.name !== 'AbortError') {
+                console.warn('Hero video playback prevented:', err);
+              }
+              setIsVideoPlaying(false);
+            });
+        }
+      } else {
+        setIsVideoPlaying(true);
+      }
+    } else {
+      pendingPlayIdRef.current++;
+      if (!video.paused) {
+        video.pause();
+      }
+      setIsVideoPlaying(false);
+    }
+  }, []);
+
+  // Above-the-fold Hero entrance animation (scoped, compositor-only, reduced-motion safe)
   useEffect(() => {
     document.title = 'Explore India — Discover Breathtaking Destinations';
 
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mm = gsap.matchMedia(mainRef);
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const heroTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
-    if (prefersReducedMotion) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      const navbarInner = document.querySelector('.navbar-inner');
-      const heroBadge = document.querySelector('.hero-badge-wrapper') || document.querySelector('.hero-badge');
-      const heroTitle = document.querySelector('.hero-title');
-      const searchContainer = document.querySelector('.search-container');
-      const firstSection = document.querySelector('#attractions') || document.querySelector('#explore');
-
-      if (navbarInner) {
-        heroTl.fromTo(
-          navbarInner,
-          { y: -35, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, clearProps: 'transform,opacity' },
-          0.1
-        );
-      }
+      const heroBadge = mainRef.current?.querySelector('.hero-badge-wrapper');
+      const heroTitle = mainRef.current?.querySelector('.hero-title');
+      const searchContainer = mainRef.current?.querySelector('.search-container');
 
       if (heroBadge) {
         heroTl.fromTo(
           heroBadge,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.7, clearProps: 'transform,opacity' },
-          0.2
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45, clearProps: 'transform,opacity' },
+          0.05
         );
       }
 
       if (heroTitle) {
         heroTl.fromTo(
           heroTitle,
-          { y: 35, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, clearProps: 'transform,opacity' },
-          0.35
+          { y: 24, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' },
+          0.14
         );
       }
 
       if (searchContainer) {
         heroTl.fromTo(
           searchContainer,
-          { y: 25, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.8, clearProps: 'transform,opacity' },
-          0.5
-        );
-      }
-
-      if (firstSection) {
-        heroTl.fromTo(
-          firstSection,
-          { opacity: 0 },
-          { opacity: 1, duration: 1, clearProps: 'opacity' },
-          0.65
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform,opacity' },
+          0.25
         );
       }
     });
 
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 
+  // Lightweight ScrollTrigger reveals for below-the-fold sections (never pins, scrubs, or hides on fast scroll)
   useEffect(() => {
-    const mediaQuery = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mediaQuery) {
-      setPrefersReducedMotion(mediaQuery.matches);
-      if (mediaQuery.matches) {
-        setIsVideoPlaying(false);
-        if (videoRef.current) videoRef.current.pause();
-      }
-      const handler = (e) => {
-        setPrefersReducedMotion(e.matches);
-        if (e.matches) {
-          setIsVideoPlaying(false);
-          if (videoRef.current) videoRef.current.pause();
-        }
-      };
-      mediaQuery.addEventListener('change', handler);
-      return () => mediaQuery.removeEventListener('change', handler);
-    }
-  }, []);
+    if (loading || error) return;
+    if (!featured.explore.length && !featured.topPlaces.length) return;
 
-  // Enable gentle homepage CSS scroll snap only when content overflows viewport and reduced motion is off
+    const mm = gsap.matchMedia(mainRef);
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const rootEl = mainRef.current;
+      if (!rootEl) return;
+
+      const revealSelectors = [
+        '#attractions .attractions-header',
+        '#attractions .attractions-container',
+        '#top-places .travel-diaries-header',
+        '#top-places .travel-diaries-container'
+      ];
+
+      revealSelectors.forEach((sel) => {
+        const el = rootEl.querySelector(sel);
+        if (!el) return;
+
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 92%',
+          once: true,
+          onEnter: () => {
+            gsap.fromTo(
+              el,
+              { y: 24, opacity: 0 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.48,
+                ease: 'power2.out',
+                clearProps: 'transform,opacity',
+                overwrite: 'auto'
+              }
+            );
+          }
+        });
+      });
+
+      ScrollTrigger.refresh();
+    });
+
+    return () => mm.revert();
+  }, [loading, error, featured.explore.length, featured.topPlaces.length]);
+
+  // Reduced-motion detection synced with video playback coordinator
   useEffect(() => {
-    const root = document.documentElement;
-    const syncScrollSnap = () => {
-      const hasOverflow = root.scrollHeight > window.innerHeight + 24;
-      const hasSnapSections = !loading && !error && (featured.explore.length > 0 || featured.topPlaces.length > 0);
-      if (!prefersReducedMotion && hasOverflow && hasSnapSections) {
-        root.classList.add('home-scroll-snap');
-      } else {
-        root.classList.remove('home-scroll-snap');
-      }
+    const mediaQuery =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!mediaQuery) return;
+
+    const applyMotionPreference = (matches) => {
+      prefersReducedMotionRef.current = matches;
+      setPrefersReducedMotion(matches);
+      syncVideoPlayback();
     };
 
-    syncScrollSnap();
-    window.addEventListener('resize', syncScrollSnap, { passive: true });
+    applyMotionPreference(mediaQuery.matches);
+    const handler = (e) => applyMotionPreference(e.matches);
+    mediaQuery.addEventListener('change', handler);
+    return () => mediaQuery.removeEventListener('change', handler);
+  }, [syncVideoPlayback]);
 
-    let observer;
-    if (typeof ResizeObserver !== 'undefined' && document.body) {
-      observer = new ResizeObserver(syncScrollSnap);
-      observer.observe(document.body);
-    }
-
-    return () => {
-      window.removeEventListener('resize', syncScrollSnap);
-      if (observer) observer.disconnect();
-      root.classList.remove('home-scroll-snap');
-    };
-  }, [prefersReducedMotion, loading, error, featured.explore.length, featured.topPlaces.length]);
-
+  // Viewport-aware video playback + document visibility + native media event sync
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    const hero = heroRef.current;
+    if (!video || !hero) return;
 
     const onPlay = () => setIsVideoPlaying(true);
     const onPause = () => setIsVideoPlaying(false);
@@ -178,31 +232,62 @@ export default function Home() {
     video.addEventListener('pause', onPause);
     video.addEventListener('error', onError);
 
-    // Initial check: sync state with video
-    if (video.paused) {
-      setIsVideoPlaying(false);
+    const handleVisibility = () => {
+      isDocHiddenRef.current = document.hidden;
+      syncVideoPlayback();
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let io;
+    if (typeof IntersectionObserver !== 'undefined') {
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (!entry) return;
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.08) {
+            if (isHeroVisibleRef.current) {
+              isHeroVisibleRef.current = false;
+              syncVideoPlayback();
+            }
+          } else if (entry.isIntersecting && entry.intersectionRatio >= 0.12) {
+            if (!isHeroVisibleRef.current) {
+              isHeroVisibleRef.current = true;
+              syncVideoPlayback();
+            }
+          }
+        },
+        { threshold: [0, 0.08, 0.12, 0.25] }
+      );
+      io.observe(hero);
     }
+
+    syncVideoPlayback();
 
     return () => {
       video.removeEventListener('play', onPlay);
       video.removeEventListener('pause', onPause);
       video.removeEventListener('error', onError);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (io) io.disconnect();
+      pendingPlayIdRef.current++;
+      if (!video.paused) {
+        video.pause();
+      }
     };
-  }, []);
+  }, [syncVideoPlayback]);
 
   const toggleVideoPlay = () => {
     const video = videoRef.current;
     if (!video) return;
+
     if (video.paused) {
-      video.play().then(() => {
-        setIsVideoPlaying(true);
-      }).catch((err) => {
-        console.warn('Hero video playback failed:', err);
-        setIsVideoPlaying(false);
-      });
+      userPausedRef.current = false;
+      isHeroVisibleRef.current = true;
+      prefersReducedMotionRef.current = false;
+      syncVideoPlayback();
     } else {
-      video.pause();
-      setIsVideoPlaying(false);
+      userPausedRef.current = true;
+      syncVideoPlayback();
     }
   };
 
@@ -220,9 +305,9 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main ref={mainRef}>
       {/* ===== 3. HERO SECTION WITH SEARCH & CINEMATIC KASHMIR VIDEO ===== */}
-      <header className="hero" id="hero">
+      <header className="hero" id="hero" ref={heroRef}>
         {/* Background Video Layer with Poster Fallback */}
         <div className="hero-video-wrapper">
           <video
@@ -232,6 +317,7 @@ export default function Home() {
             muted
             loop
             playsInline
+            preload="auto"
             poster="/kashmir-poster.jpg"
             aria-hidden="true"
           >

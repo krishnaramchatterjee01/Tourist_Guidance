@@ -132,6 +132,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                     alt={dest.alt || title}
                     className="attraction-card-img"
                     loading={idx < 4 ? 'eager' : 'lazy'}
+                    decoding="async"
                   />
                   <div className="attraction-card-gradient" aria-hidden="true"></div>
 
