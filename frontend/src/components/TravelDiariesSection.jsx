@@ -49,6 +49,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   // Touch swipe refs
   const touchStartPosRef = useRef({ x: 0, y: 0 });
   const isDraggingRef = useRef(false);
+  const gestureLockRef = useRef(null);
   const dragStartXRef = useRef(0);
   const suppressClickUntilRef = useRef(0);
 
@@ -365,26 +366,28 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     touchStartPosRef.current = { x: touch.clientX, y: touch.clientY };
     dragStartXRef.current = currentXRef.current;
     isDraggingRef.current = false;
+    gestureLockRef.current = null;
   };
 
   const handleTouchMove = (e) => {
-    if (allFitStationary) return;
+    if (allFitStationary || gestureLockRef.current === 'vertical') return;
     const touch = e.touches[0];
     const dx = touch.clientX - touchStartPosRef.current.x;
     const dy = touch.clientY - touchStartPosRef.current.y;
 
     if (!isDraggingRef.current) {
-      if (Math.abs(dy) > Math.abs(dx)) {
-        return; // Preserve normal vertical page scroll
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+        gestureLockRef.current = 'vertical';
+        return; // Preserve normal vertical page scroll momentum
       }
-      if (Math.abs(dx) > 8) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        gestureLockRef.current = 'horizontal';
         isDraggingRef.current = true;
         interruptedSlideRef.current = false;
       }
     }
 
     if (isDraggingRef.current) {
-      if (e.cancelable) e.preventDefault();
       let newX = dragStartXRef.current + dx;
       const L = getSetLength();
       if (L) {
@@ -404,6 +407,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
 
   const handleTouchEnd = () => {
     setIsTouchingCard(false);
+    gestureLockRef.current = null;
     if (allFitStationary) return;
     if (isDraggingRef.current) {
       isDraggingRef.current = false;

@@ -118,7 +118,20 @@ body.transitioning * {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+}
+
+html.home-scroll-snap {
+  scroll-snap-type: y proximity;
+}
+
+html.home-scroll-snap #hero,
+html.home-scroll-snap #attractions,
+html.home-scroll-snap #top-places {
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 body {
@@ -126,7 +139,7 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -898,10 +911,10 @@ input {
   position: relative;
   background: #FFFFFF !important;
   color: #111111 !important;
-  padding: 70px 0 85px !important;
+  padding: 86px 0 85px !important;
   max-width: 100% !important;
   margin: 0 !important;
-  overflow: hidden;
+  overflow-x: clip;
 }
 
 [data-theme="dark"] #attractions.attractions-section,
@@ -973,6 +986,8 @@ input {
   padding-right: 0 !important;
   overflow-x: auto !important;
   overflow-y: visible !important;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
@@ -1219,7 +1234,7 @@ input {
 @media (max-width: 480px) {
   #attractions.attractions-section,
   .home-attractions-section {
-    padding: 50px 0 60px !important;
+    padding: 72px 0 58px !important;
   }
   #attractions .attractions-container {
     padding: 0 16px !important;
@@ -1259,8 +1274,8 @@ input {
     linear-gradient(180deg, #FCBE59 0%, #FDBE55 100%) !important;
   background-repeat: repeat, no-repeat !important;
   background-size: 28px 14px, 100% 100% !important;
-  padding: 68px 0 82px !important;
-  overflow: hidden !important;
+  padding: 86px 0 82px !important;
+  overflow-x: clip !important;
   border: none !important;
 }
 
@@ -1317,6 +1332,7 @@ input {
   padding-bottom: 14px !important;
   box-sizing: border-box !important;
   touch-action: pan-y !important;
+  overscroll-behavior-x: contain !important;
 }
 
 #top-places .travel-diaries-viewport:focus-visible {
@@ -1604,7 +1620,7 @@ input {
   [data-theme="dark"] #top-places.travel-diaries-section {
     --td-cards: 1;
     --td-card-w: min(280px, calc(100vw - 48px));
-    padding: 50px 0 64px !important;
+    padding: 72px 0 64px !important;
   }
   #top-places .travel-diaries-container {
     padding: 0 16px !important;
@@ -2439,6 +2455,10 @@ input {
 }
 
 @media (max-width: 768px) {
+  html {
+    scroll-padding-top: 74px;
+  }
+
   .navbar {
     top: 12px;
     padding: 0 16px;
@@ -2534,7 +2554,33 @@ input {
   }
 
   .section {
-    padding: 70px 18px;
+    padding: 56px 16px;
+  }
+
+  .directory-hero {
+    padding: 108px 16px 28px;
+  }
+
+  .directory-subtitle {
+    margin-bottom: 24px;
+  }
+
+  .filter-tabs-container {
+    margin: 18px 0 28px;
+  }
+
+  .directory-stats-bar {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+  }
+
+  /* Reduce expensive per-card backdrop blur layers on mobile scroll */
+  .explore-card,
+  .place-card {
+    background: var(--bg-glass-heavy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    contain: layout style paint;
   }
 
   .section-title {
@@ -2694,6 +2740,9 @@ input {
   box-shadow: var(--shadow-sm);
   max-width: 100%;
   overflow-x: auto;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
 }
 
@@ -2863,6 +2912,8 @@ input {
   width: 100%;
   max-height: 88vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   position: relative;
   transform: scale(0.94) translateY(20px);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -2965,6 +3016,12 @@ input {
    14. ACCESSIBILITY — PREFERS-REDUCED-MOTION
    ------------------------------------------------------------ */
 @media (prefers-reduced-motion: reduce) {
+  html,
+  html.home-scroll-snap {
+    scroll-behavior: auto !important;
+    scroll-snap-type: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -2978,6 +3035,20 @@ input {
   .glow-2,
   .glow-3 {
     animation: none !important;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .explore-card:hover,
+  .place-card:hover,
+  .state-card:hover {
+    transform: none;
+  }
+
+  .explore-card:hover .card-image img,
+  .place-card:hover .card-image img,
+  .state-card:hover img {
+    transform: none;
   }
 }
 

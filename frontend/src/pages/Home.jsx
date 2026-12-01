@@ -137,6 +137,35 @@ export default function Home() {
     }
   }, []);
 
+  // Enable gentle homepage CSS scroll snap only when content overflows viewport and reduced motion is off
+  useEffect(() => {
+    const root = document.documentElement;
+    const syncScrollSnap = () => {
+      const hasOverflow = root.scrollHeight > window.innerHeight + 24;
+      const hasSnapSections = !loading && !error && (featured.explore.length > 0 || featured.topPlaces.length > 0);
+      if (!prefersReducedMotion && hasOverflow && hasSnapSections) {
+        root.classList.add('home-scroll-snap');
+      } else {
+        root.classList.remove('home-scroll-snap');
+      }
+    };
+
+    syncScrollSnap();
+    window.addEventListener('resize', syncScrollSnap, { passive: true });
+
+    let observer;
+    if (typeof ResizeObserver !== 'undefined' && document.body) {
+      observer = new ResizeObserver(syncScrollSnap);
+      observer.observe(document.body);
+    }
+
+    return () => {
+      window.removeEventListener('resize', syncScrollSnap);
+      if (observer) observer.disconnect();
+      root.classList.remove('home-scroll-snap');
+    };
+  }, [prefersReducedMotion, loading, error, featured.explore.length, featured.topPlaces.length]);
+
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
