@@ -1240,6 +1240,392 @@ input {
   }
 }
 
+/* ============================================================
+   5B. TRAVEL DIARIES SECTION (INDIA'S MOST LOVED DESTINATIONS)
+   Scoped to #top-places.travel-diaries-section
+   Golden-orange background with faint repeating zigzag texture,
+   solid black card panels, red metadata accents, 28px lift,
+   thin navigation arrows, and red Discover more pill button.
+   ============================================================ */
+
+#top-places.travel-diaries-section,
+[data-theme="dark"] #top-places.travel-diaries-section {
+  --td-cards: 4;
+  --td-card-w: 272px;
+  position: relative !important;
+  background-color: #FCBE59 !important;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 10 L7 3 L14 10 L21 3 L28 10' fill='none' stroke='rgba(0,0,0,0.045)' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"),
+    linear-gradient(180deg, #FCBE59 0%, #FDBE55 100%) !important;
+  background-repeat: repeat, no-repeat !important;
+  background-size: 28px 14px, 100% 100% !important;
+  padding: 68px 0 82px !important;
+  overflow: hidden !important;
+  border: none !important;
+}
+
+#top-places .travel-diaries-header {
+  text-align: center !important;
+  margin-bottom: 18px !important;
+  padding: 0 20px !important;
+}
+
+#top-places .travel-diaries-title {
+  font-family: var(--font-heading, inherit) !important;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem) !important;
+  font-weight: 800 !important;
+  color: #111111 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.02em !important;
+  margin: 0 0 8px 0 !important;
+  text-align: center !important;
+}
+
+[data-theme="dark"] #top-places .travel-diaries-title {
+  color: #111111 !important;
+}
+
+#top-places .travel-diaries-subtitle {
+  font-family: var(--font-heading, inherit) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #1F1A11 !important;
+  letter-spacing: 0.03em !important;
+  margin: 0 !important;
+  text-align: center !important;
+}
+
+[data-theme="dark"] #top-places .travel-diaries-subtitle {
+  color: #1F1A11 !important;
+}
+
+#top-places .travel-diaries-container {
+  position: relative !important;
+  max-width: 1166px !important;
+  margin: 0 auto !important;
+  padding: 0 24px !important;
+  box-sizing: border-box !important;
+}
+
+#top-places .travel-diaries-viewport {
+  position: relative !important;
+  width: calc(var(--td-cards) * var(--td-card-w) + (var(--td-cards) - 1) * 10px) !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  padding-top: 38px !important; /* Top clearance reserved for 28px translateY lift */
+  padding-bottom: 14px !important;
+  box-sizing: border-box !important;
+  touch-action: pan-y !important;
+}
+
+#top-places .travel-diaries-viewport:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.55) !important;
+  outline-offset: 4px !important;
+  border-radius: 8px !important;
+}
+
+#top-places .travel-diaries-track {
+  display: flex !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+  width: max-content !important;
+  will-change: transform !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+#top-places .travel-diaries-card-wrapper {
+  position: relative !important;
+  flex: 0 0 var(--td-card-w) !important;
+  width: var(--td-card-w) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+}
+
+#top-places .travel-diaries-card {
+  position: relative !important;
+  width: 100% !important;
+  min-height: 317px !important;
+  background: #000000 !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  transform: translateY(0) !important;
+  transition: transform 180ms ease-out, box-shadow 180ms ease-out !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+}
+
+#top-places .travel-diaries-card-wrapper.is-active .travel-diaries-card,
+#top-places .travel-diaries-card-wrapper:hover .travel-diaries-card {
+  transform: translateY(-28px) !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+}
+
+#top-places .travel-diaries-card-img-wrapper {
+  width: 100% !important;
+  height: 160px !important;
+  overflow: hidden !important;
+  flex-shrink: 0 !important;
+  background: #111111 !important;
+}
+
+#top-places .travel-diaries-card-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+#top-places .travel-diaries-card-trigger {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  z-index: 3 !important;
+  border-radius: 8px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+#top-places .travel-diaries-card-trigger:focus-visible {
+  outline: 3px solid #111111 !important;
+  outline-offset: 2px !important;
+  border-radius: 8px !important;
+}
+
+#top-places .travel-diaries-card-panel {
+  flex: 1 !important;
+  padding: 14px 16px 16px !important;
+  background: #000000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+
+#top-places .travel-diaries-card-meta {
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #FF000F !important;
+  letter-spacing: 0.02em !important;
+  margin-bottom: 6px !important;
+  line-height: 1.3 !important;
+  text-align: left !important;
+  pointer-events: none !important;
+}
+
+#top-places .travel-diaries-card-title {
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  color: #FFFFFF !important;
+  margin: 0 0 10px 0 !important;
+  text-align: left !important;
+  word-wrap: break-word !important;
+  pointer-events: none !important;
+}
+
+#top-places .travel-diaries-explore-btn {
+  position: relative !important;
+  margin-top: auto !important;
+  align-self: flex-start !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: #FF000F !important;
+  color: #FFFFFF !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  padding: 6px 18px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transform: translateY(6px) !important;
+  transition: opacity 180ms ease-out, visibility 180ms ease-out, transform 180ms ease-out, background-color 150ms ease !important;
+  z-index: 10 !important;
+}
+
+#top-places .travel-diaries-card-wrapper.is-active .travel-diaries-explore-btn,
+#top-places .travel-diaries-card-wrapper:hover .travel-diaries-explore-btn {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
+}
+
+#top-places .travel-diaries-explore-btn:hover {
+  background: #D9000D !important;
+}
+
+#top-places .travel-diaries-explore-btn:focus-visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  outline: 2px solid #FFFFFF !important;
+  outline-offset: 2px !important;
+}
+
+#top-places .travel-diaries-nav-controls {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 18px !important;
+  margin-top: 20px !important;
+}
+
+#top-places .travel-diaries-nav-arrow {
+  background: transparent !important;
+  border: none !important;
+  color: #111111 !important;
+  cursor: pointer !important;
+  padding: 8px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 150ms ease, opacity 150ms ease !important;
+}
+
+[data-theme="dark"] #top-places .travel-diaries-nav-arrow {
+  color: #111111 !important;
+}
+
+#top-places .travel-diaries-nav-arrow:disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed !important;
+}
+
+#top-places .travel-diaries-nav-arrow:not(:disabled):hover {
+  transform: scale(1.15) !important;
+}
+
+#top-places .travel-diaries-nav-arrow:focus-visible {
+  outline: 2px solid #111111 !important;
+  outline-offset: 3px !important;
+  border-radius: 4px !important;
+}
+
+#top-places .travel-diaries-play-pause-btn {
+  background: rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid rgba(0, 0, 0, 0.22) !important;
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  color: #111111 !important;
+  cursor: pointer !important;
+  transition: background-color 150ms ease, transform 150ms ease !important;
+}
+
+#top-places .travel-diaries-play-pause-btn:hover {
+  background: rgba(0, 0, 0, 0.16) !important;
+  transform: scale(1.05) !important;
+}
+
+#top-places .travel-diaries-play-pause-btn:focus-visible {
+  outline: 2px solid #111111 !important;
+  outline-offset: 2px !important;
+}
+
+#top-places .travel-diaries-cta-wrapper {
+  text-align: center !important;
+  margin-top: 14px !important;
+}
+
+#top-places .travel-diaries-discover-more-btn {
+  display: inline-block !important;
+  background-color: #FF000F !important;
+  color: #FFFFFF !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  padding: 10px 30px !important;
+  border-radius: 9999px !important;
+  text-decoration: none !important;
+  box-shadow: 0 4px 14px rgba(255, 0, 15, 0.35) !important;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease !important;
+}
+
+#top-places .travel-diaries-discover-more-btn:hover {
+  background-color: #D9000D !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 6px 18px rgba(255, 0, 15, 0.45) !important;
+}
+
+#top-places .travel-diaries-discover-more-btn:focus-visible {
+  outline: 2px solid #111111 !important;
+  outline-offset: 3px !important;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  #top-places .travel-diaries-card,
+  #top-places .travel-diaries-explore-btn,
+  #top-places .travel-diaries-discover-more-btn {
+    transition: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1165px) {
+  #top-places.travel-diaries-section,
+  [data-theme="dark"] #top-places.travel-diaries-section {
+    --td-cards: 3;
+    --td-card-w: 260px;
+  }
+}
+
+@media (max-width: 859px) {
+  #top-places.travel-diaries-section,
+  [data-theme="dark"] #top-places.travel-diaries-section {
+    --td-cards: 2;
+    --td-card-w: 245px;
+  }
+  #top-places .travel-diaries-card {
+    min-height: 300px !important;
+  }
+  #top-places .travel-diaries-card-img-wrapper {
+    height: 145px !important;
+  }
+}
+
+@media (max-width: 559px) {
+  #top-places.travel-diaries-section,
+  [data-theme="dark"] #top-places.travel-diaries-section {
+    --td-cards: 1;
+    --td-card-w: min(280px, calc(100vw - 48px));
+    padding: 50px 0 64px !important;
+  }
+  #top-places .travel-diaries-container {
+    padding: 0 16px !important;
+  }
+  #top-places .travel-diaries-title {
+    font-size: 1.75rem !important;
+  }
+  #top-places .travel-diaries-subtitle {
+    font-size: 1rem !important;
+  }
+  #top-places .travel-diaries-card {
+    min-height: 290px !important;
+  }
+  #top-places .travel-diaries-card-img-wrapper {
+    height: 136px !important;
+  }
+  #top-places .travel-diaries-card-title {
+    font-size: 0.98rem !important;
+  }
+}
+
 /* ------------------------------------------------------------
    6. HOMEPAGE ADVERTISEMENT SLIDERS (Scoped to .home-slider-section)
    Three independent, single-card Apple-style advertisement sliders

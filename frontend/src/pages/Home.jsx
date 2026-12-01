@@ -2,8 +2,8 @@ import React, { useRef, useEffect, useState, useCallback } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SearchAutocomplete from '../components/SearchAutocomplete';
-import SliderSection from '../components/SliderSection';
 import AttractionsSection from '../components/AttractionsSection';
+import TravelDiariesSection from '../components/TravelDiariesSection';
 import { getFeaturedDestinations } from '../services/api';
 
 export default function Home() {
@@ -285,19 +285,13 @@ export default function Home() {
         />
       )}
 
-      {/* ===== 5. INDIA'S MOST LOVED DESTINATIONS SLIDER ===== */}
+      {/* ===== 5. INDIA'S MOST LOVED DESTINATIONS (TRAVEL DIARIES) ===== */}
       {!loading && !error && featured.topPlaces.length > 0 && (
-        <SliderSection
+        <TravelDiariesSection
           ref={placesSliderRef}
+          destinations={formatSlides(featured.topPlaces)}
           id="top-places"
-          className="section home-slider-section"
-          ariaLabel="Iconic Wonders Slider"
-          tag="Iconic Wonders"
-          title="India's Most Loved Destinations"
-          subtitle="Discover timeless heritage, monumental architecture, and wonders celebrated around the world."
-          sliderType="top-places"
-          slides={formatSlides(featured.topPlaces)}
-          bottomLink={{ url: '/top-places.html', text: 'View All Iconic Attractions' }}
+          discoverMoreUrl="/top-places.html"
         />
       )}
     </main>
