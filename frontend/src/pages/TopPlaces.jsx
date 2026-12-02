@@ -192,7 +192,19 @@ export default function TopPlaces() {
                   data-map={item.mapQuery}
                 >
                   <div className="card-image">
-                    <SmartImage src={item.img} alt={item.name} loading="lazy" />
+                    <SmartImage
+                      src={item.img || item.image}
+                      alt={item.name}
+                      loading="lazy"
+                      onlineImageId={item.onlineImageId}
+                      provider={item.provider}
+                      photographer={item.photographer}
+                      license={item.license}
+                      attribution={item.attribution}
+                      sourcePageUrl={item.sourcePageUrl}
+                      backupImage={item.backupImage}
+                      backupImageMeta={item.backupImageMeta}
+                    />
                   </div>
                   <div className="card-body">
                     <span className="type-badge">{item.badge}</span>

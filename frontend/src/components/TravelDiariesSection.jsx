@@ -8,6 +8,7 @@ import React, {
 } from 'react';
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
+import { getEntityImageProps } from '../utils/imageFallback';
 
 const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   {
@@ -606,6 +607,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
                         className="travel-diaries-card-img"
                         loading={item._setIndex >= 1 && item._setIndex <= 3 ? 'eager' : 'lazy'}
                         decoding="async"
+                        {...getEntityImageProps(item)}
                       />
                     </div>
 

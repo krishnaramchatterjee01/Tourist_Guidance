@@ -6,6 +6,8 @@ import placeController from '../controllers/placeController.js';
 import collectionController from '../controllers/collectionController.js';
 import searchController from '../controllers/searchController.js';
 import imageController from '../controllers/imageController.js';
+import { requireAdminMutationAuth } from '../middleware/adminAuth.js';
+import { reportFailureLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 
@@ -73,10 +75,11 @@ router.get('/search', searchController.search);
 // ==========================================
 // 7. Centralized Image Management System (CIMS)
 // ==========================================
-router.post('/images/report-failure', imageController.reportFailure);
+router.post('/images/report-failure', reportFailureLimiter, imageController.reportFailure);
 router.get('/admin/images/overview', imageController.getDashboardOverview);
+router.get('/admin/images/filters', imageController.getAdminFilterOptions);
 router.get('/admin/images', imageController.getAdminImagesList);
-router.post('/admin/images/:id/verify', imageController.triggerManualVerify);
-router.post('/admin/images/collect-wb', imageController.triggerCollectPilot);
+router.post('/admin/images/:id/verify', requireAdminMutationAuth, imageController.triggerManualVerify);
+router.post('/admin/images/collect-wb', requireAdminMutationAuth, imageController.triggerCollectPilot);
 
 export default router;

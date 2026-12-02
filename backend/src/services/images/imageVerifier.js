@@ -3,27 +3,26 @@ import providerManager from './imageProviderManager.js';
 
 export class ImageVerifier {
   /**
-   * Verify a single image by ID
+   * Verify a single image by ID (supports optional injected dependencies for testing)
    */
-  async verifyImage(imageId, verificationType = 'scheduled') {
-    const pool = getPool();
+  async verifyImage(imageId, verificationType = 'scheduled', deps = {}) {
+    const pool = deps.pool || getPool();
     if (!pool) return { success: false, message: 'Database unavailable' };
+
+    const activeProviderManager = deps.providerManager || providerManager;
 
     const [rows] = await pool.query('SELECT * FROM images WHERE id = ?', [imageId]);
     if (!rows || rows.length === 0) {
-      return { success: false, message: 'Image record not found' };
+      return { success: false, notFound: true, message: 'Image record not found' };
     }
 
     const image = rows[0];
-    const provider = providerManager.getProvider(image.provider_name);
+    const provider = activeProviderManager.getProvider(image.provider_name);
 
-    // Track verification request
-    await providerManager.trackUsage(image.provider_name, 'verification');
+    await activeProviderManager.trackUsage(image.provider_name, 'verification');
 
-    // Run verification check against display URL
     const check = await provider.verifyUrl(image.display_url);
 
-    // Record verification log
     await pool.query(
       `INSERT INTO image_verification_logs (
         image_id, verification_type, http_status, is_accessible, response_time_ms, error_message
@@ -38,8 +37,10 @@ export class ImageVerifier {
       ]
     );
 
-    // Update master image record status
+    let resultingStatus = image.status;
+
     if (check.isAccessible) {
+      resultingStatus = 'verified';
       await pool.query(
         `UPDATE images SET
           status = 'verified',
@@ -50,19 +51,20 @@ export class ImageVerifier {
         WHERE id = ?`,
         [imageId]
       );
-    } else if (check.isRateLimited) {
-      // Do not demote status on transient provider rate limits; back off gently
-      console.warn(`[CIMS Verifier] Rate limit encountered for image #${imageId}. Backing off...`);
+    } else if (check.isRateLimited || check.isTransient) {
+      // Transient HTTP 429 / 5xx / timeout: back off verification without marking permanently broken
+      const backoffMinutes = check.isRateLimited ? 30 : 15;
       await pool.query(
         `UPDATE images SET
-          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 30 MINUTE)
+          last_verified_at = CURRENT_TIMESTAMP,
+          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL ? MINUTE)
         WHERE id = ?`,
-        [imageId]
+        [backoffMinutes, imageId]
       );
     } else {
       const failures = (image.consecutive_failures || 0) + 1;
-      // Mark permanently broken after 3 consecutive failures, else temporarily_unavailable
-      const newStatus = failures >= 3 ? 'broken' : 'temporarily_unavailable';
+      const isSsrfBlock = check.status === 403 && String(check.error || '').includes('SSRF');
+      resultingStatus = isSsrfBlock || failures >= 3 ? 'broken' : 'temporarily_unavailable';
 
       await pool.query(
         `UPDATE images SET
@@ -71,16 +73,21 @@ export class ImageVerifier {
           consecutive_failures = ?,
           next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 HOUR)
         WHERE id = ?`,
-        [newStatus, failures, imageId]
+        [resultingStatus, failures, imageId]
       );
     }
 
     return {
       success: true,
       imageId,
-      isAccessible: check.isAccessible,
+      isAccessible: Boolean(check.isAccessible),
+      isRateLimited: Boolean(check.isRateLimited),
+      isTransient: Boolean(check.isTransient),
+      imageStatus: resultingStatus,
       status: check.status,
-      responseTimeMs: check.responseTimeMs
+      responseTimeMs: check.responseTimeMs,
+      latencyMs: check.responseTimeMs || 0,
+      error: check.error || null
     };
   }
 
@@ -91,6 +98,7 @@ export class ImageVerifier {
     const pool = getPool();
     if (!pool) return [];
 
+    const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
     const [images] = await pool.query(
       `SELECT id FROM images
        WHERE next_verification_at IS NULL
@@ -98,17 +106,13 @@ export class ImageVerifier {
           OR status = 'pending'
        ORDER BY (status = 'broken' OR status = 'temporarily_unavailable') DESC, next_verification_at ASC
        LIMIT ?`,
-      [limit]
+      [safeLimit]
     );
 
     const results = [];
     for (const img of images) {
-      const res = await this.verifyImage(img.id, 'scheduled');
-      results.push(res);
-      // Polite rate-limit delay between checks
-      await new Promise(r => setTimeout(r, 400));
+      results.push(await this.verifyImage(img.id, 'scheduled'));
     }
-
     return results;
   }
 }

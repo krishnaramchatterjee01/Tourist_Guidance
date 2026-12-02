@@ -53,7 +53,19 @@ export default function AttractionModal({ spot, onClose }) {
         </button>
 
         <div className="modal-media">
-          <SmartImage id="modal-img" src={spot.image} alt={spot.name} />
+          <SmartImage
+            id="modal-img"
+            src={spot.image}
+            alt={spot.name}
+            onlineImageId={spot.onlineImageId}
+            provider={spot.provider}
+            photographer={spot.photographer}
+            license={spot.license}
+            attribution={spot.attribution}
+            sourcePageUrl={spot.sourcePageUrl}
+            backupImage={spot.backupImage}
+            backupImageMeta={spot.backupImageMeta}
+          />
         </div>
 
         <div className="modal-body">

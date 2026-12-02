@@ -4,17 +4,25 @@ import imageVerifier from '../services/images/imageVerifier.js';
 
 export async function reportFailure(req, res, next) {
   try {
-    const { imageId, reason } = req.body;
+    const { imageId, reason } = req.body || {};
     const parsedId = parseInt(imageId, 10);
 
-    if (isNaN(parsedId) || parsedId <= 0) {
+    if (!Number.isInteger(parsedId) || parsedId <= 0 || String(imageId).trim() !== String(parsedId)) {
       return res.status(400).json({
         success: false,
         message: 'Invalid imageId parameter. Must be a positive integer.'
       });
     }
 
-    const result = await imageService.reportFailure(parsedId, String(reason || 'Client load error').slice(0, 255));
+    const result = await imageService.reportFailure(
+      parsedId,
+      String(reason || 'Client load error').slice(0, 255)
+    );
+
+    if (result?.notFound) {
+      return res.status(404).json(result);
+    }
+
     res.json(result);
   } catch (error) {
     next(error);
@@ -33,17 +41,62 @@ export async function getDashboardOverview(req, res, next) {
   }
 }
 
-export async function getAdminImagesList(req, res, next) {
+export async function getAdminFilterOptions(req, res, next) {
   try {
-    const { status, districtId } = req.query;
-    const images = await imageService.getAdminImagesList({
-      status: status || null,
+    const { stateId, stateSlug, districtId } = req.query;
+    const options = await imageService.getAdminFilterOptions({
+      stateId: stateId ? parseInt(stateId, 10) : null,
+      stateSlug: stateSlug || null,
       districtId: districtId ? parseInt(districtId, 10) : null
     });
     res.json({
       success: true,
-      count: images.length,
-      data: images
+      data: options
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getAdminImagesList(req, res, next) {
+  try {
+    const {
+      status,
+      stateId,
+      stateSlug,
+      districtId,
+      placeId,
+      entityType,
+      imageRole,
+      search,
+      includeInactive,
+      page,
+      limit
+    } = req.query;
+
+    const result = await imageService.getAdminImagesList({
+      status: status || null,
+      stateId: stateId ? parseInt(stateId, 10) : null,
+      stateSlug: stateSlug || null,
+      districtId: districtId ? parseInt(districtId, 10) : null,
+      placeId: placeId ? parseInt(placeId, 10) : null,
+      entityType: entityType || null,
+      imageRole: imageRole || null,
+      search: search || null,
+      includeInactive: includeInactive === 'true' || includeInactive === '1',
+      page: page ? parseInt(page, 10) : 1,
+      limit: limit ? parseInt(limit, 10) : 25
+    });
+
+    res.json({
+      success: true,
+      count: result.items.length,
+      total: result.pagination.total,
+      page: result.pagination.page,
+      limit: result.pagination.limit,
+      totalPages: result.pagination.totalPages,
+      pagination: result.pagination,
+      data: result.items
     });
   } catch (error) {
     next(error);
@@ -54,11 +107,14 @@ export async function triggerManualVerify(req, res, next) {
   try {
     const { id } = req.params;
     const imageId = parseInt(id, 10);
-    if (isNaN(imageId) || imageId <= 0) {
+    if (!Number.isInteger(imageId) || imageId <= 0) {
       return res.status(400).json({ success: false, message: 'Invalid image ID' });
     }
 
     const result = await imageVerifier.verifyImage(imageId, 'manual');
+    if (result?.notFound) {
+      return res.status(404).json(result);
+    }
     res.json(result);
   } catch (error) {
     next(error);
@@ -77,6 +133,7 @@ export async function triggerCollectPilot(req, res, next) {
 export default {
   reportFailure,
   getDashboardOverview,
+  getAdminFilterOptions,
   getAdminImagesList,
   triggerManualVerify,
   triggerCollectPilot

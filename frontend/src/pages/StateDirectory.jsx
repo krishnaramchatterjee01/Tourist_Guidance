@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { getStateBySlug } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
+import useBackgroundImage from '../hooks/useBackgroundImage';
 
 export default function StateDirectory() {
   const { stateSlug: paramSlug } = useParams();
@@ -14,6 +15,9 @@ export default function StateDirectory() {
     .replace(/_/g, '-');
 
   const [stateData, setStateData] = useState(null);
+  const heroBgUrl = useBackgroundImage(stateData?.heroImage || stateData?.image || null, {
+    backupImage: stateData?.backupImage
+  });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -148,7 +152,7 @@ export default function StateDirectory() {
       <header
         className="wb-hero has-state-bg"
         style={{
-          backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.82) 100%), url('${stateData?.heroImage || stateData?.image || '/assets/images/destination-placeholder.svg'}')`
+          backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.82) 100%), url('${heroBgUrl}')`
         }}
       >
         <div className="ambient-glow">
@@ -341,8 +345,13 @@ export default function StateDirectory() {
                       alt={`${d.name} scenery`}
                       loading="lazy"
                       onlineImageId={d.onlineImageId}
+                      provider={d.provider}
                       photographer={d.photographer}
                       license={d.license}
+                      attribution={d.attribution}
+                      sourcePageUrl={d.sourcePageUrl}
+                      backupImage={d.backupThumbnailUrl || d.backupImage}
+                      backupImageMeta={d.backupImageMeta}
                     />
                     <span className="district-badge">{d.division || 'Official District'}</span>
                   </div>

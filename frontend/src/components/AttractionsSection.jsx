@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback, useImperativeHandle, forwardRef } from 'react';
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
+import { getEntityImageProps } from '../utils/imageFallback';
 
 const AttractionsSection = forwardRef(function AttractionsSection(
   {
@@ -133,6 +134,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                     className="attraction-card-img"
                     loading={idx < 4 ? 'eager' : 'lazy'}
                     decoding="async"
+                    {...getEntityImageProps(dest)}
                   />
                   <div className="attraction-card-gradient" aria-hidden="true"></div>
 

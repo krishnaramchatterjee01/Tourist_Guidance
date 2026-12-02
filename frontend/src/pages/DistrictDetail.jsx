@@ -69,8 +69,8 @@ export default function DistrictDetail() {
       .slice(0, 4);
   }, [district, stateData]);
 
-  const rawBg = district?.heroImage || district?.image || '/assets/images/destination-placeholder.svg';
-  const heroBg = useBackgroundImage(rawBg);
+  const rawBg = district?.heroImage || district?.image || null;
+  const heroBg = useBackgroundImage(rawBg, { backupImage: district?.backupImage });
 
   if (loading) {
     return (
@@ -255,7 +255,19 @@ export default function DistrictDetail() {
               return (
                 <div key={`${spot.name}-${idx}`} className="attraction-card">
                   <div className="attraction-media">
-                    <SmartImage src={spot.image} alt={spot.name} loading="lazy" />
+                    <SmartImage
+                      src={spot.image}
+                      alt={spot.name}
+                      loading="lazy"
+                      onlineImageId={spot.onlineImageId}
+                      provider={spot.provider}
+                      photographer={spot.photographer}
+                      license={spot.license}
+                      attribution={spot.attribution}
+                      sourcePageUrl={spot.sourcePageUrl}
+                      backupImage={spot.backupImage}
+                      backupImageMeta={spot.backupImageMeta}
+                    />
                     <span className="attraction-category">{spot.category}</span>
                   </div>
                   <div className="attraction-body">
@@ -318,8 +330,13 @@ export default function DistrictDetail() {
                     alt={od.name}
                     loading="lazy"
                     onlineImageId={od.onlineImageId}
+                    provider={od.provider}
                     photographer={od.photographer}
                     license={od.license}
+                    attribution={od.attribution}
+                    sourcePageUrl={od.sourcePageUrl}
+                    backupImage={od.backupThumbnailUrl || od.backupImage}
+                    backupImageMeta={od.backupImageMeta}
                   />
                   <div className="other-district-overlay">
                     <h4>{od.name}</h4>

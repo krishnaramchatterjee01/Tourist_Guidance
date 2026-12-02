@@ -38,7 +38,7 @@ app.use(cors({
     return callback(new Error('Cross-Origin Request Blocked by CORS policy'));
   },
   credentials: true,
-  methods: ['GET', 'HEAD', 'OPTIONS']
+  methods: ['GET', 'POST', 'HEAD', 'OPTIONS']
 }));
 
 // Request Body Parsing

@@ -10,6 +10,10 @@ export class ImageScheduler {
    * Start background verification scheduler
    */
   start(intervalMs = 3600000) { // default 1 hour
+    if (process.env.DISABLE_CIMS_SCHEDULER === 'true' || process.env.NODE_ENV === 'test') {
+      console.log('[CIMS Scheduler] Disabled by environment configuration.');
+      return;
+    }
     if (this.isRunning) return;
     this.isRunning = true;
 

@@ -1,27 +1,44 @@
 import { getPool } from '../config/db.js';
 
+const DISTRICT_IMAGE_SELECT = `
+  SELECT d.*, s.name AS state_name, s.slug AS state_slug,
+         d.image_url AS local_image_url,
+         i.id AS online_image_id,
+         i.provider_image_id AS provider_image_id,
+         i.display_url AS online_image_url,
+         COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+         i.provider_name AS image_provider,
+         i.photographer_name AS image_photographer,
+         i.license_name AS image_license,
+         i.license_url AS image_license_url,
+         i.attribution_text AS image_attribution,
+         i.source_page_url AS image_source_url,
+         i.status AS image_status,
+         ib.id AS backup_online_image_id,
+         ib.provider_image_id AS backup_provider_image_id,
+         ib.display_url AS backup_image_url,
+         COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+         ib.provider_name AS backup_image_provider,
+         ib.photographer_name AS backup_image_photographer,
+         ib.license_name AS backup_image_license,
+         ib.license_url AS backup_image_license_url,
+         ib.attribution_text AS backup_image_attribution,
+         ib.source_page_url AS backup_image_source_url,
+         ib.status AS backup_image_status
+  FROM districts d
+  INNER JOIN states s ON d.state_id = s.id
+  LEFT JOIN entity_images ei ON (ei.entity_type = 'district' AND ei.district_id = d.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
+  LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
+  LEFT JOIN entity_images eib ON (eib.entity_type = 'district' AND eib.district_id = d.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
+  LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
+`;
+
 export class DistrictModel {
   static async getByStateSlug(stateSlug) {
     if (!stateSlug) return [];
     const pool = getPool();
     const sql = `
-      SELECT d.*, s.name AS state_name, s.slug AS state_slug,
-             COALESCE(i.id, ib.id) AS online_image_id,
-             COALESCE(i.display_url, ib.display_url) AS online_image_url,
-             COALESCE(i.thumbnail_url, ib.thumbnail_url, i.display_url, ib.display_url) AS online_thumbnail_url,
-             COALESCE(i.photographer_name, ib.photographer_name) AS image_photographer,
-             COALESCE(i.license_name, ib.license_name) AS image_license,
-             COALESCE(i.license_url, ib.license_url) AS image_license_url,
-             COALESCE(i.attribution_text, ib.attribution_text) AS image_attribution,
-             COALESCE(i.source_page_url, ib.source_page_url) AS image_source_url,
-             COALESCE(i.status, ib.status, 'verified') AS image_status,
-             ib.display_url AS backup_image_url
-      FROM districts d
-      INNER JOIN states s ON d.state_id = s.id
-      LEFT JOIN entity_images ei ON (ei.entity_type = 'district' AND ei.district_id = d.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
-      LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
-      LEFT JOIN entity_images eib ON (eib.entity_type = 'district' AND eib.district_id = d.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
-      LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
+      ${DISTRICT_IMAGE_SELECT}
       WHERE s.slug = ?
       ORDER BY d.display_order ASC, d.name ASC
     `;
@@ -33,23 +50,7 @@ export class DistrictModel {
     if (!stateSlug || !districtSlug) return null;
     const pool = getPool();
     const sql = `
-      SELECT d.*, s.name AS state_name, s.slug AS state_slug,
-             COALESCE(i.id, ib.id) AS online_image_id,
-             COALESCE(i.display_url, ib.display_url) AS online_image_url,
-             COALESCE(i.thumbnail_url, ib.thumbnail_url, i.display_url, ib.display_url) AS online_thumbnail_url,
-             COALESCE(i.photographer_name, ib.photographer_name) AS image_photographer,
-             COALESCE(i.license_name, ib.license_name) AS image_license,
-             COALESCE(i.license_url, ib.license_url) AS image_license_url,
-             COALESCE(i.attribution_text, ib.attribution_text) AS image_attribution,
-             COALESCE(i.source_page_url, ib.source_page_url) AS image_source_url,
-             COALESCE(i.status, ib.status, 'verified') AS image_status,
-             ib.display_url AS backup_image_url
-      FROM districts d
-      INNER JOIN states s ON d.state_id = s.id
-      LEFT JOIN entity_images ei ON (ei.entity_type = 'district' AND ei.district_id = d.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
-      LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
-      LEFT JOIN entity_images eib ON (eib.entity_type = 'district' AND eib.district_id = d.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
-      LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
+      ${DISTRICT_IMAGE_SELECT}
       WHERE s.slug = ? AND d.slug = ?
       LIMIT 1
     `;
@@ -65,14 +66,35 @@ export class DistrictModel {
     const pool = getPool();
     const sql = `
       SELECT p.*,
-             COALESCE(i.display_url, p.image_url) AS image_url,
+             COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url,
+             p.image_url AS local_image_url,
              i.id AS online_image_id,
+             i.provider_image_id AS provider_image_id,
+             i.display_url AS online_image_url,
+             COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+             i.provider_name AS image_provider,
              i.photographer_name AS image_photographer,
              i.license_name AS image_license,
-             i.attribution_text AS image_attribution
+             i.license_url AS image_license_url,
+             i.attribution_text AS image_attribution,
+             i.source_page_url AS image_source_url,
+             i.status AS image_status,
+             ib.id AS backup_online_image_id,
+             ib.provider_image_id AS backup_provider_image_id,
+             ib.display_url AS backup_image_url,
+             COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+             ib.provider_name AS backup_image_provider,
+             ib.photographer_name AS backup_image_photographer,
+             ib.license_name AS backup_image_license,
+             ib.license_url AS backup_image_license_url,
+             ib.attribution_text AS backup_image_attribution,
+             ib.source_page_url AS backup_image_source_url,
+             ib.status AS backup_image_status
       FROM tourist_places p
       LEFT JOIN entity_images ei ON (ei.entity_type = 'tourist_place' AND ei.place_id = p.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
       LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
+      LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
+      LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
       WHERE p.district_id = ?
       ORDER BY p.display_order ASC, p.name ASC
     `;

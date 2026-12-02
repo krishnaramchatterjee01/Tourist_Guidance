@@ -1,4 +1,5 @@
 import { getPool } from '../config/db.js';
+import { resolveEntityImageContract } from '../utils/imageContract.js';
 
 export class SearchModel {
   static async search(query, limit = 20) {
@@ -12,17 +13,33 @@ export class SearchModel {
 
     const results = [];
 
-    // 1. Search States / UTs
+    // 1. Search States / UTs (CIMS-aware)
     const [states] = await pool.query(
-      `SELECT id, name, slug, region_type, capital, short_description, image_url, button_url
-       FROM states
-       WHERE name LIKE ? OR capital LIKE ? OR description LIKE ?
-       ORDER BY CASE WHEN name LIKE ? THEN 1 ELSE 2 END, display_order ASC
+      `SELECT s.id, s.name, s.slug, s.region_type, s.capital, s.short_description, s.button_url,
+              s.image_url AS local_image_url,
+              i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
+              COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+              i.provider_name AS image_provider, i.photographer_name AS image_photographer,
+              i.license_name AS image_license, i.license_url AS image_license_url,
+              i.attribution_text AS image_attribution, i.source_page_url AS image_source_url,
+              i.status AS image_status,
+              ib.id AS backup_online_image_id, ib.display_url AS backup_image_url,
+              COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+              ib.photographer_name AS backup_image_photographer, ib.license_name AS backup_image_license,
+              ib.attribution_text AS backup_image_attribution, ib.source_page_url AS backup_image_source_url
+       FROM states s
+       LEFT JOIN entity_images ei ON (ei.entity_type = 'state' AND ei.state_id = s.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
+       LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
+       LEFT JOIN entity_images eib ON (eib.entity_type = 'state' AND eib.state_id = s.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
+       LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
+       WHERE s.name LIKE ? OR s.capital LIKE ? OR s.description LIKE ?
+       ORDER BY CASE WHEN s.name LIKE ? THEN 1 ELSE 2 END, s.display_order ASC
        LIMIT 6`,
       [searchPattern, searchPattern, searchPattern, `${q}%`]
     );
 
-    states.forEach(s => {
+    states.forEach((s) => {
+      const imgContract = resolveEntityImageContract(s);
       results.push({
         id: `state-${s.id}`,
         name: s.name,
@@ -30,22 +47,45 @@ export class SearchModel {
         slug: s.slug,
         subtitle: `Capital: ${s.capital || 'N/A'} • ${s.region_type === 'state' ? 'State Directory' : 'Union Territory'}`,
         url: s.button_url || `/west-bengal.html?state=${s.slug}`,
-        image: s.image_url
+        image: imgContract.image,
+        thumbnailUrl: imgContract.thumbnailUrl,
+        backupImage: imgContract.backupImage,
+        onlineImageId: imgContract.onlineImageId,
+        photographer: imgContract.photographer,
+        license: imgContract.license,
+        attribution: imgContract.attribution,
+        sourcePageUrl: imgContract.sourcePageUrl
       });
     });
 
-    // 2. Search Districts
+    // 2. Search Districts (CIMS-aware)
     const [districts] = await pool.query(
-      `SELECT d.id, d.name, d.slug, d.headquarters, d.tagline, d.short_description, d.image_url, s.name AS state_name, s.slug AS state_slug
+      `SELECT d.id, d.name, d.slug, d.headquarters, d.tagline, d.short_description,
+              d.image_url AS local_image_url, s.name AS state_name, s.slug AS state_slug,
+              i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
+              COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+              i.provider_name AS image_provider, i.photographer_name AS image_photographer,
+              i.license_name AS image_license, i.license_url AS image_license_url,
+              i.attribution_text AS image_attribution, i.source_page_url AS image_source_url,
+              i.status AS image_status,
+              ib.id AS backup_online_image_id, ib.display_url AS backup_image_url,
+              COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+              ib.photographer_name AS backup_image_photographer, ib.license_name AS backup_image_license,
+              ib.attribution_text AS backup_image_attribution, ib.source_page_url AS backup_image_source_url
        FROM districts d
        INNER JOIN states s ON d.state_id = s.id
+       LEFT JOIN entity_images ei ON (ei.entity_type = 'district' AND ei.district_id = d.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
+       LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
+       LEFT JOIN entity_images eib ON (eib.entity_type = 'district' AND eib.district_id = d.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
+       LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
        WHERE d.name LIKE ? OR d.headquarters LIKE ? OR d.tagline LIKE ?
        ORDER BY CASE WHEN d.name LIKE ? THEN 1 ELSE 2 END, d.name ASC
        LIMIT 8`,
       [searchPattern, searchPattern, searchPattern, `${q}%`]
     );
 
-    districts.forEach(d => {
+    districts.forEach((d) => {
+      const imgContract = resolveEntityImageContract(d, { forcePlaceholderFallback: true });
       results.push({
         id: `district-${d.id}`,
         name: d.name,
@@ -55,27 +95,57 @@ export class SearchModel {
         stateSlug: d.state_slug,
         subtitle: `District in ${d.state_name} • HQ: ${d.headquarters || d.name}`,
         url: `/district.html?name=${d.slug}&state=${d.state_slug}`,
-        image: d.image_url
+        image: imgContract.image,
+        thumbnailUrl: imgContract.thumbnailUrl,
+        backupImage: imgContract.backupImage,
+        onlineImageId: imgContract.onlineImageId,
+        photographer: imgContract.photographer,
+        license: imgContract.license,
+        attribution: imgContract.attribution,
+        sourcePageUrl: imgContract.sourcePageUrl
       });
     });
 
-    // 3. Search Tourist Places & Collections
+    // 3. Search Tourist Places (CIMS-aware)
     const [places] = await pool.query(
-      `SELECT id, name, category, location, image_url, badge, description
-       FROM tourist_places
-       WHERE name LIKE ? OR location LIKE ? OR description LIKE ? OR category LIKE ?
+      `SELECT p.id, p.name, p.category, p.location, p.badge, p.description,
+              p.image_url AS local_image_url,
+              i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
+              COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+              i.provider_name AS image_provider, i.photographer_name AS image_photographer,
+              i.license_name AS image_license, i.license_url AS image_license_url,
+              i.attribution_text AS image_attribution, i.source_page_url AS image_source_url,
+              i.status AS image_status,
+              ib.id AS backup_online_image_id, ib.display_url AS backup_image_url,
+              COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+              ib.photographer_name AS backup_image_photographer, ib.license_name AS backup_image_license,
+              ib.attribution_text AS backup_image_attribution, ib.source_page_url AS backup_image_source_url
+       FROM tourist_places p
+       LEFT JOIN entity_images ei ON (ei.entity_type = 'tourist_place' AND ei.place_id = p.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
+       LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
+       LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
+       LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
+       WHERE p.name LIKE ? OR p.location LIKE ? OR p.description LIKE ? OR p.category LIKE ?
        LIMIT 8`,
       [searchPattern, searchPattern, searchPattern, searchPattern]
     );
 
-    places.forEach(p => {
+    places.forEach((p) => {
+      const imgContract = resolveEntityImageContract(p);
       results.push({
         id: `place-${p.id}`,
         name: p.name,
         type: p.badge || p.category || 'Tourist Attraction',
         subtitle: p.location || p.category || 'Scenic Landmark',
         url: `/top-places.html`,
-        image: p.image_url
+        image: imgContract.image,
+        thumbnailUrl: imgContract.thumbnailUrl,
+        backupImage: imgContract.backupImage,
+        onlineImageId: imgContract.onlineImageId,
+        photographer: imgContract.photographer,
+        license: imgContract.license,
+        attribution: imgContract.attribution,
+        sourcePageUrl: imgContract.sourcePageUrl
       });
     });
 

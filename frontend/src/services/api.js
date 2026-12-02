@@ -159,14 +159,53 @@ export async function getAdminImageOverview({ signal } = {}) {
   return res.data || null;
 }
 
-export async function getAdminImagesList({ status, districtId, signal } = {}) {
+export async function getAdminImageFilters({ stateId, stateSlug, districtId, signal } = {}) {
   const params = new URLSearchParams();
-  if (status) params.append('status', status);
+  if (stateId) params.append('stateId', String(stateId));
+  if (stateSlug) params.append('stateSlug', String(stateSlug));
   if (districtId) params.append('districtId', String(districtId));
 
   const queryStr = params.toString() ? `?${params.toString()}` : '';
+  const res = await request(`/admin/images/filters${queryStr}`, { signal });
+  return res.data || { states: [], districts: [], touristPlaces: [] };
+}
+
+export async function getAdminImagesList({
+  status,
+  stateId,
+  stateSlug,
+  districtId,
+  placeId,
+  entityType,
+  imageRole,
+  search,
+  includeInactive,
+  page = 1,
+  limit = 25,
+  signal
+} = {}) {
+  const params = new URLSearchParams();
+  if (status && status !== 'all') params.append('status', status);
+  if (stateId) params.append('stateId', String(stateId));
+  if (stateSlug && stateSlug !== 'all') params.append('stateSlug', String(stateSlug));
+  if (districtId) params.append('districtId', String(districtId));
+  if (placeId) params.append('placeId', String(placeId));
+  if (entityType && entityType !== 'all') params.append('entityType', entityType);
+  if (imageRole && imageRole !== 'all') params.append('imageRole', imageRole);
+  if (search && search.trim()) params.append('search', search.trim());
+  if (includeInactive) params.append('includeInactive', 'true');
+  if (page) params.append('page', String(page));
+  if (limit) params.append('limit', String(limit));
+
+  const queryStr = params.toString() ? `?${params.toString()}` : '';
   const res = await request(`/admin/images${queryStr}`, { signal });
-  return res.data || [];
+  return {
+    items: res.data || [],
+    total: typeof res.total === 'number' ? res.total : (res.data || []).length,
+    page: res.page || page || 1,
+    limit: res.limit || limit || 25,
+    totalPages: typeof res.totalPages === 'number' ? res.totalPages : 1
+  };
 }
 
 export async function verifyAdminImage(id) {
@@ -197,6 +236,7 @@ export default {
   searchDestinations,
   reportImageFailure,
   getAdminImageOverview,
+  getAdminImageFilters,
   getAdminImagesList,
   verifyAdminImage,
   collectWestBengalPilot

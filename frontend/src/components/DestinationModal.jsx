@@ -56,7 +56,19 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
         </button>
 
         <div className="detail-modal-image">
-          <SmartImage id="modal-img" src={item.img} alt={item.name} />
+          <SmartImage
+            id="modal-img"
+            src={item.img || item.image}
+            alt={item.name}
+            onlineImageId={item.onlineImageId}
+            provider={item.provider}
+            photographer={item.photographer}
+            license={item.license}
+            attribution={item.attribution}
+            sourcePageUrl={item.sourcePageUrl}
+            backupImage={item.backupImage}
+            backupImageMeta={item.backupImageMeta}
+          />
           <span className="detail-modal-badge" id="modal-badge">
             {item.badge || (isExplore ? 'Destination' : 'Attraction')}
           </span>

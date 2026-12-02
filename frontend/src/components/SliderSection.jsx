@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState, useImperativeHandle, forwardRef } f
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import SmartImage from './common/SmartImage';
+import { getEntityImageProps } from '../utils/imageFallback';
 
 const SliderSection = forwardRef(function SliderSection(
   {
@@ -300,6 +301,7 @@ const SliderSection = forwardRef(function SliderSection(
                       src={slide.image}
                       alt={slide.alt || slide.title}
                       loading={idx === 0 ? 'eager' : 'lazy'}
+                      {...getEntityImageProps(slide)}
                     />
                     <div className="carousel-overlay">
                       <span className="type-badge ut">{slide.badge || 'Union Territory'}</span>
@@ -331,6 +333,7 @@ const SliderSection = forwardRef(function SliderSection(
                         src={slide.image}
                         alt={slide.alt || slide.title}
                         loading={idx === 0 ? 'eager' : 'lazy'}
+                        {...getEntityImageProps(slide)}
                       />
                     </div>
                     <div className="card-body">
@@ -371,6 +374,7 @@ const SliderSection = forwardRef(function SliderSection(
                       src={slide.image}
                       alt={slide.alt || slide.title}
                       loading={idx === 0 ? 'eager' : 'lazy'}
+                      {...getEntityImageProps(slide)}
                     />
                   </div>
                   <div className="card-body">

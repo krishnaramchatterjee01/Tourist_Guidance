@@ -11,4 +11,15 @@ export const apiLimiter = rateLimit({
   }
 });
 
+export const reportFailureLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: 120,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    message: 'Too many image failure reports from this IP, please try again later'
+  }
+});
+
 export default apiLimiter;

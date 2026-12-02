@@ -1,49 +1,95 @@
-import { useState, useEffect } from 'react';
-import defaultFallbackImage from '../assets/images/destination-placeholder.svg';
-
-const isValidString = (val) => typeof val === 'string' && val.trim().length > 0;
+import { useState, useEffect, useMemo } from 'react';
+import {
+  buildImageCandidates,
+  defaultFallbackImage,
+  PUBLIC_PLACEHOLDER_URL
+} from '../utils/imageFallback';
 
 /**
  * useBackgroundImage — Reusable React hook for handling CSS background-image fallback.
- * Attempts to load the original image first; falls back to the local SVG placeholder on failure.
- * Cleans up pending image event listeners on unmount/source change to prevent memory leaks and stale state.
+ * Attempts primary URL -> backup URL -> local placeholder -> bundled SVG asset cleanly.
+ * Discards pending listeners on unmount or source change to prevent memory leaks/stale state.
  */
-export function useBackgroundImage(src, fallbackSrc = defaultFallbackImage) {
-  const isValid = isValidString(src);
-  const resolvedFallback = fallbackSrc || defaultFallbackImage;
-  const [bgUrl, setBgUrl] = useState(isValid ? src : resolvedFallback);
+export function useBackgroundImage(src, fallbackOrOptions = PUBLIC_PLACEHOLDER_URL) {
+  const options =
+    typeof fallbackOrOptions === 'object' && fallbackOrOptions !== null
+      ? fallbackOrOptions
+      : { fallbackSrc: fallbackOrOptions };
+
+  const backupImage = options.backupImage || null;
+  const fallbackSrc = options.fallbackSrc || PUBLIC_PLACEHOLDER_URL;
+
+  const candidates = useMemo(
+    () =>
+      buildImageCandidates({
+        src,
+        backupImage,
+        fallbackSrc,
+        defaultFallback: defaultFallbackImage
+      }),
+    [src, backupImage, fallbackSrc]
+  );
+
+  const initialUrl = candidates[0]?.url || PUBLIC_PLACEHOLDER_URL;
+  const [bgUrl, setBgUrl] = useState(initialUrl);
 
   useEffect(() => {
-    if (!isValid) {
-      setBgUrl(resolvedFallback);
+    if (!candidates.length) {
+      setBgUrl(PUBLIC_PLACEHOLDER_URL);
       return;
     }
 
-    setBgUrl(src); // Attempt original image first
+    if (typeof Image === 'undefined') {
+      setBgUrl(candidates[0].url);
+      return;
+    }
 
     let isCancelled = false;
-    const img = new Image();
+    let activeImg = null;
 
-    img.onload = () => {
-      if (!isCancelled) {
-        setBgUrl(src);
+    const tryCandidate = (index) => {
+      if (isCancelled) return;
+      const candidate = candidates[index];
+      if (!candidate) {
+        setBgUrl(defaultFallbackImage);
+        return;
       }
+
+      if (candidate.isPlaceholder || candidate.tier === 'terminal') {
+        setBgUrl(candidate.url);
+        return;
+      }
+
+      const img = new Image();
+      activeImg = img;
+      img.referrerPolicy = 'no-referrer';
+
+      img.onload = () => {
+        if (!isCancelled) {
+          setBgUrl(candidate.url);
+        }
+      };
+
+      img.onerror = () => {
+        if (!isCancelled) {
+          tryCandidate(index + 1);
+        }
+      };
+
+      img.src = candidate.url;
     };
 
-    img.onerror = () => {
-      if (!isCancelled) {
-        setBgUrl(resolvedFallback);
-      }
-    };
-
-    img.src = src;
+    setBgUrl(candidates[0].url);
+    tryCandidate(0);
 
     return () => {
       isCancelled = true;
-      img.onload = null;
-      img.onerror = null;
+      if (activeImg) {
+        activeImg.onload = null;
+        activeImg.onerror = null;
+      }
     };
-  }, [src, resolvedFallback, isValid]);
+  }, [candidates]);
 
   return bgUrl;
 }

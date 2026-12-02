@@ -1,7 +1,13 @@
+import { validateExternalImageUrl } from '../../../utils/urlSecurity.js';
+
 /**
  * Base Abstract Provider for Centralized Image Management System
- * Enforces Zero-Cost Policy, Rate Limiting, and Standardized Metadata Extraction
+ * Enforces Zero-Cost Policy, SSRF Protection, Redirect Validation, Rate Limiting,
+ * and Standardized Metadata Extraction.
  */
+
+const ALLOWED_IMAGE_MIME_PATTERN = /^image\/(jpeg|jpg|png|webp|gif|avif|svg\+xml)\b/i;
+const MAX_REDIRECT_HOPS = 3;
 
 export class BaseImageProvider {
   constructor(name, options = {}) {
@@ -9,6 +15,7 @@ export class BaseImageProvider {
     this.isFreeTier = true;
     this.maxRequestsPerMinute = options.maxRequestsPerMinute || 60;
     this.dailyRequestLimit = options.dailyRequestLimit || 10000;
+    this.fetchImpl = options.fetchImpl || fetch;
   }
 
   /**
@@ -19,52 +26,103 @@ export class BaseImageProvider {
   }
 
   /**
-   * Verify an image URL's availability and content headers
+   * Performs a redirect-safe fetch while validating every hop against SSRF rules.
+   */
+  async safeFetchWithRedirects(initialUrl, fetchOptions) {
+    let currentUrl = initialUrl;
+
+    for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop += 1) {
+      const check = validateExternalImageUrl(currentUrl);
+      if (!check.valid) {
+        return {
+          blocked: true,
+          status: check.status,
+          error: check.error
+        };
+      }
+
+      const res = await this.fetchImpl(currentUrl, {
+        ...fetchOptions,
+        redirect: 'manual'
+      });
+
+      if (res.status >= 300 && res.status < 400) {
+        const location = res.headers.get('location');
+        if (!location) {
+          return { blocked: false, res, finalUrl: currentUrl };
+        }
+        const resolvedNext = new URL(location, currentUrl).toString();
+        const redirectCheck = validateExternalImageUrl(resolvedNext);
+        if (!redirectCheck.valid) {
+          return {
+            blocked: true,
+            status: redirectCheck.status,
+            error: `SSRF Redirect Block: ${redirectCheck.error}`
+          };
+        }
+        currentUrl = resolvedNext;
+        continue;
+      }
+
+      return { blocked: false, res, finalUrl: currentUrl };
+    }
+
+    return {
+      blocked: true,
+      status: 400,
+      error: 'Too many redirects during image verification'
+    };
+  }
+
+  /**
+   * Verify an image URL's availability, MIME type, content headers, and redirect safety
    */
   async verifyUrl(url, timeoutMs = 6000) {
     try {
-      // Security check: Must be valid HTTPS URL
-      const parsed = new URL(url);
-      if (parsed.protocol !== 'https:') {
-        return { isAccessible: false, status: 400, error: 'Insecure protocol: HTTPS required' };
-      }
-
-      // Block SSRF to local/private addresses
-      const hostname = parsed.hostname.toLowerCase();
-      if (
-        hostname === 'localhost' ||
-        hostname === '127.0.0.1' ||
-        hostname === '0.0.0.0' ||
-        hostname.startsWith('192.168.') ||
-        hostname.startsWith('10.') ||
-        hostname.endsWith('.local')
-      ) {
-        return { isAccessible: false, status: 403, error: 'SSRF Block: Private network addresses prohibited' };
+      const initialCheck = validateExternalImageUrl(url);
+      if (!initialCheck.valid) {
+        return {
+          isAccessible: false,
+          status: initialCheck.status,
+          isTransient: false,
+          error: initialCheck.error
+        };
       }
 
       const startTime = Date.now();
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+      const customUserAgent =
+        'ExploreIndia/2.0 (https://github.com/explore-india; tourist-platform@exploreindia.org) BuiltInFetch/2.0';
 
-      const customUserAgent = 'ExploreIndia/2.0 (https://github.com/explore-india; tourist-platform@exploreindia.org) BuiltInFetch/2.0';
-
-      // Perform HEAD request first
-      let res;
+      let outcome;
       try {
-        res = await fetch(url, {
+        outcome = await this.safeFetchWithRedirects(initialCheck.normalizedUrl, {
           method: 'HEAD',
           signal: controller.signal,
-          headers: {
-            'User-Agent': customUserAgent
-          }
+          headers: { 'User-Agent': customUserAgent }
         });
-      } catch (headErr) {
-        // CDN endpoints often block HEAD requests; fallback to GET with Range 0-1024
-        res = await fetch(url, {
+
+        // Fall back to byte-range GET when HEAD fails or CDN rejects HEAD (403/405/501)
+        if (
+          !outcome.blocked &&
+          (outcome.res.status === 405 || outcome.res.status === 403 || outcome.res.status === 501)
+        ) {
+          outcome = await this.safeFetchWithRedirects(outcome.finalUrl, {
+            method: 'GET',
+            signal: controller.signal,
+            headers: {
+              Range: 'bytes=0-1024',
+              'User-Agent': customUserAgent
+            }
+          });
+        }
+      } catch {
+        outcome = await this.safeFetchWithRedirects(initialCheck.normalizedUrl, {
           method: 'GET',
           signal: controller.signal,
           headers: {
-            'Range': 'bytes=0-1024',
+            Range: 'bytes=0-1024',
             'User-Agent': customUserAgent
           }
         });
@@ -73,32 +131,61 @@ export class BaseImageProvider {
       }
 
       const responseTime = Date.now() - startTime;
-      const contentType = res.headers.get('content-type') || '';
-      const isImage = contentType.startsWith('image/');
 
-      if ((res.ok || res.status === 206) && isImage) {
+      if (outcome.blocked) {
+        return {
+          isAccessible: false,
+          status: outcome.status || 403,
+          responseTimeMs: responseTime,
+          isTransient: false,
+          error: outcome.error
+        };
+      }
+
+      const { res, finalUrl } = outcome;
+      const contentType = (res.headers.get('content-type') || '').trim();
+      const isAllowedImageMime = ALLOWED_IMAGE_MIME_PATTERN.test(contentType);
+      const contentLengthHeader = res.headers.get('content-length');
+      const contentLength = contentLengthHeader !== null ? Number(contentLengthHeader) : null;
+      const hasValidSize = contentLength === null || (!Number.isNaN(contentLength) && contentLength > 0);
+
+      if ((res.ok || res.status === 206) && isAllowedImageMime && hasValidSize) {
         return {
           isAccessible: true,
           status: res.status,
           responseTimeMs: responseTime,
           contentType,
-          redirectedUrl: res.url !== url ? res.url : null
+          contentLength,
+          isTransient: false,
+          redirectedUrl: finalUrl !== url ? finalUrl : null
         };
       }
 
       const isRateLimited = res.status === 429;
+      const isTransient = isRateLimited || res.status === 408 || (res.status >= 500 && res.status <= 504);
+
       return {
         isAccessible: false,
         status: res.status,
         responseTimeMs: responseTime,
+        contentType,
         isRateLimited,
-        error: isRateLimited ? 'Rate limited (HTTP 429)' : `HTTP ${res.status}: Not a valid image or inaccessible`
+        isTransient,
+        error: isRateLimited
+          ? 'Rate limited (HTTP 429)'
+          : !isAllowedImageMime && res.ok
+            ? `Invalid MIME type: ${contentType || 'unknown'}`
+            : `HTTP ${res.status}: Not a valid image or inaccessible`
       };
     } catch (err) {
+      const isTimeout = err.name === 'AbortError';
       return {
         isAccessible: false,
         status: 0,
-        error: err.name === 'AbortError' ? 'Request timed out' : err.message
+        isRateLimited: false,
+        isTransient: true,
+        isTimeout,
+        error: isTimeout ? 'Request timed out' : err.message
       };
     }
   }

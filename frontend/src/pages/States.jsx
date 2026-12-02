@@ -210,6 +210,14 @@ export default function States() {
                     src={region.image}
                     alt={region.alt || region.name}
                     loading="lazy"
+                    onlineImageId={region.onlineImageId}
+                    provider={region.provider}
+                    photographer={region.photographer}
+                    license={region.license}
+                    attribution={region.attribution}
+                    sourcePageUrl={region.sourcePageUrl}
+                    backupImage={region.backupImage}
+                    backupImageMeta={region.backupImageMeta}
                   />
                   <div className="state-overlay">
                     <h3>{region.name}</h3>
