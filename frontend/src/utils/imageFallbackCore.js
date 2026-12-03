@@ -217,6 +217,33 @@ export function advanceCandidateState(currentState, candidates) {
 }
 
 /**
+ * Computes normalized chainKey and resets error state when the underlying entity/source changes.
+ */
+export function buildChainKey({ src, backupImage, backupImageMeta, onlineImageId } = {}) {
+  return `${src || ''}||${backupImage || backupImageMeta?.url || ''}||${onlineImageId || ''}`;
+}
+
+export function resolveChainStateReset(currentState, nextChainKey) {
+  if (currentState && currentState.chainKey === nextChainKey) {
+    return currentState;
+  }
+  return {
+    chainKey: nextChainKey,
+    candidateIndex: 0,
+    failedUrls: []
+  };
+}
+
+/**
+ * Guards async img load/error handlers against stale events from superseded sources.
+ */
+export function isStaleImageEvent({ activeChainKey, eventChainKey, activeUrl, eventSrc }) {
+  if (activeChainKey !== eventChainKey) return true;
+  if (eventSrc && activeUrl && eventSrc !== activeUrl) return true;
+  return false;
+}
+
+/**
  * Extracts standardized CIMS props from any serialized entity object for <SmartImage />.
  */
 export function getEntityImageProps(entity) {

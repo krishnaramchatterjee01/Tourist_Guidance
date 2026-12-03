@@ -1,6 +1,8 @@
+import dns from 'dns';
+
 /**
  * URL security, validation, and normalization helpers for CIMS.
- * Guards against SSRF/private network targets while preserving valid query parameters.
+ * Guards against SSRF/private network targets and DNS rebinding while preserving valid query parameters.
  */
 
 const MAX_URL_LENGTH = 2048;
@@ -142,6 +144,47 @@ export function isSafeExternalUrl(rawUrl, options = {}) {
 }
 
 /**
+ * Validates both the lexical URL and all DNS-resolved IP addresses to guard against DNS rebinding.
+ */
+export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
+  const lexical = validateExternalImageUrl(rawUrl, options);
+  if (!lexical.valid) return lexical;
+
+  const hostname = lexical.parsed.hostname.replace(/^\[|\]$/g, '');
+  const isLiteralIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) || hostname.includes(':');
+  if (isLiteralIp || options.skipDnsLookup) {
+    return lexical;
+  }
+
+  const lookupFn = options.dnsLookup || ((host, opts) => dns.promises.lookup(host, opts));
+  try {
+    const records = await lookupFn(hostname, { all: true });
+    const list = Array.isArray(records) ? records : [records];
+    if (list.length === 0) {
+      return { valid: false, status: 403, error: 'SSRF DNS Block: No DNS records returned' };
+    }
+    for (const rec of list) {
+      const addr = typeof rec === 'string' ? rec : rec?.address;
+      if (!addr || isBlockedHostname(addr)) {
+        return {
+          valid: false,
+          status: 403,
+          error: `SSRF DNS Rebinding Block: Resolved address '${addr || 'unknown'}' is restricted`
+        };
+      }
+    }
+    return { ...lexical, resolvedAddresses: list.map((r) => (typeof r === 'string' ? r : r.address)) };
+  } catch (err) {
+    return {
+      valid: false,
+      status: 0,
+      isTransient: true,
+      error: `DNS lookup failed: ${err.message}`
+    };
+  }
+}
+
+/**
  * Safely normalizes a display URL (external HTTPS or app-relative /path) without
  * stripping query parameters or silently rewriting http:// to https://.
  */
@@ -171,6 +214,7 @@ export function normalizeImageUrl(rawUrl, options = {}) {
 export default {
   isBlockedHostname,
   validateExternalImageUrl,
+  resolveAndValidateExternalUrl,
   isSafeExternalUrl,
   normalizeImageUrl
 };

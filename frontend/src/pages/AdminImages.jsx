@@ -7,6 +7,13 @@ import {
   collectWestBengalPilot
 } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
+import {
+  applyStateFilterChange,
+  applyDistrictFilterChange,
+  applyResetFilters,
+  createLatestRequestTracker,
+  computePaginationRange
+} from '../utils/adminDashboardState';
 
 const STATUS_OPTIONS = [
   { key: 'all', label: 'All Statuses' },
@@ -49,8 +56,8 @@ export default function AdminImages() {
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(25);
 
-  const listReqSeqRef = useRef(0);
-  const filterReqSeqRef = useRef(0);
+  const listReqTrackerRef = useRef(createLatestRequestTracker());
+  const filterReqTrackerRef = useRef(createLatestRequestTracker());
 
   // Debounce search input
   useEffect(() => {
@@ -82,14 +89,14 @@ export default function AdminImages() {
   // Load dependent cascading filter options (States -> Districts -> Tourist Places)
   const loadFilterOptions = useCallback(
     async (signal) => {
-      const reqId = ++filterReqSeqRef.current;
+      const reqId = filterReqTrackerRef.current.begin();
       try {
         const opts = await getAdminImageFilters({
           stateId: selectedStateId || undefined,
           districtId: selectedDistrictId || undefined,
           signal
         });
-        if (filterReqSeqRef.current !== reqId) return;
+        if (!filterReqTrackerRef.current.isCurrent(reqId, signal)) return;
         setFilterOptions({
           states: opts.states || [],
           districts: opts.districts || [],
@@ -113,7 +120,7 @@ export default function AdminImages() {
   // Load paginated nationwide admin images list with stale-response cancellation
   const loadImages = useCallback(
     async (signal) => {
-      const reqId = ++listReqSeqRef.current;
+      const reqId = listReqTrackerRef.current.begin();
       try {
         setListLoading(true);
         setError(null);
@@ -129,7 +136,7 @@ export default function AdminImages() {
           limit,
           signal
         });
-        if (listReqSeqRef.current !== reqId) return;
+        if (!listReqTrackerRef.current.isCurrent(reqId, signal)) return;
         setImages(result.items || []);
         setPagination({
           total: result.total || 0,
@@ -138,11 +145,11 @@ export default function AdminImages() {
           totalPages: result.totalPages || 0
         });
       } catch (err) {
-        if (err.name !== 'AbortError' && listReqSeqRef.current === reqId) {
+        if (err.name !== 'AbortError' && listReqTrackerRef.current.isCurrent(reqId, signal)) {
           setError(err.message || 'Failed to load image management data.');
         }
       } finally {
-        if (listReqSeqRef.current === reqId) {
+        if (listReqTrackerRef.current.isCurrent(reqId, signal)) {
           setLoading(false);
           setListLoading(false);
         }
@@ -168,17 +175,36 @@ export default function AdminImages() {
   }, [loadImages]);
 
   // Filter change handlers with parent-child cleanup
+  const applyFilterState = (next) => {
+    setFilterStatus(next.filterStatus);
+    setSelectedStateId(next.selectedStateId);
+    setSelectedDistrictId(next.selectedDistrictId);
+    setSelectedPlaceId(next.selectedPlaceId);
+    setFilterEntityType(next.filterEntityType);
+    setFilterRole(next.filterRole);
+    setSearchInput(next.searchInput);
+    setDebouncedSearch(next.debouncedSearch);
+    setPage(next.page);
+  };
+
+  const currentFilterState = {
+    filterStatus,
+    selectedStateId,
+    selectedDistrictId,
+    selectedPlaceId,
+    filterEntityType,
+    filterRole,
+    searchInput,
+    debouncedSearch,
+    page
+  };
+
   const handleStateChange = (e) => {
-    setSelectedStateId(e.target.value);
-    setSelectedDistrictId('');
-    setSelectedPlaceId('');
-    setPage(1);
+    applyFilterState(applyStateFilterChange(currentFilterState, e.target.value));
   };
 
   const handleDistrictChange = (e) => {
-    setSelectedDistrictId(e.target.value);
-    setSelectedPlaceId('');
-    setPage(1);
+    applyFilterState(applyDistrictFilterChange(currentFilterState, e.target.value));
   };
 
   const handlePlaceChange = (e) => {
@@ -187,15 +213,7 @@ export default function AdminImages() {
   };
 
   const handleResetFilters = () => {
-    setFilterStatus('all');
-    setSelectedStateId('');
-    setSelectedDistrictId('');
-    setSelectedPlaceId('');
-    setFilterEntityType('all');
-    setFilterRole('all');
-    setSearchInput('');
-    setDebouncedSearch('');
-    setPage(1);
+    applyFilterState(applyResetFilters(currentFilterState));
   };
 
   const hasActiveFilters =
@@ -256,8 +274,11 @@ export default function AdminImages() {
     }
   };
 
-  const startRange = pagination.total === 0 ? 0 : (pagination.page - 1) * pagination.limit + 1;
-  const endRange = Math.min(pagination.page * pagination.limit, pagination.total);
+  const { startRange, endRange } = computePaginationRange(
+    pagination.total,
+    pagination.page,
+    pagination.limit
+  );
 
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '100px 24px 60px' }}>

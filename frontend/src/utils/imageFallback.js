@@ -11,6 +11,9 @@ export const {
   isRemoteHttpUrl,
   normalizePositiveId,
   advanceCandidateState,
+  buildChainKey,
+  resolveChainStateReset,
+  isStaleImageEvent,
   getEntityImageProps
 } = core;
 

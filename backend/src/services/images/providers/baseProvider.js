@@ -1,9 +1,12 @@
-import { validateExternalImageUrl } from '../../../utils/urlSecurity.js';
+import {
+  validateExternalImageUrl,
+  resolveAndValidateExternalUrl
+} from '../../../utils/urlSecurity.js';
 
 /**
  * Base Abstract Provider for Centralized Image Management System
- * Enforces Zero-Cost Policy, SSRF Protection, Redirect Validation, Rate Limiting,
- * and Standardized Metadata Extraction.
+ * Enforces Zero-Cost Policy, SSRF Protection, DNS Rebinding Defense,
+ * Redirect Validation, Rate Limiting, and Standardized Metadata Extraction.
  */
 
 const ALLOWED_IMAGE_MIME_PATTERN = /^image\/(jpeg|jpg|png|webp|gif|avif|svg\+xml)\b/i;
@@ -16,6 +19,7 @@ export class BaseImageProvider {
     this.maxRequestsPerMinute = options.maxRequestsPerMinute || 60;
     this.dailyRequestLimit = options.dailyRequestLimit || 10000;
     this.fetchImpl = options.fetchImpl || fetch;
+    this.dnsLookup = options.dnsLookup || null;
   }
 
   /**
@@ -26,17 +30,24 @@ export class BaseImageProvider {
   }
 
   /**
-   * Performs a redirect-safe fetch while validating every hop against SSRF rules.
+   * Performs a redirect-safe & DNS-rebinding-safe fetch across hops.
    */
   async safeFetchWithRedirects(initialUrl, fetchOptions) {
     let currentUrl = initialUrl;
+    const useDnsValidation = Boolean(this.dnsLookup) || this.fetchImpl === fetch;
 
     for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop += 1) {
-      const check = validateExternalImageUrl(currentUrl);
+      const check = useDnsValidation
+        ? await resolveAndValidateExternalUrl(currentUrl, {
+            dnsLookup: this.dnsLookup || undefined
+          })
+        : validateExternalImageUrl(currentUrl);
+
       if (!check.valid) {
         return {
           blocked: true,
           status: check.status,
+          isTransient: Boolean(check.isTransient),
           error: check.error
         };
       }
@@ -52,11 +63,17 @@ export class BaseImageProvider {
           return { blocked: false, res, finalUrl: currentUrl };
         }
         const resolvedNext = new URL(location, currentUrl).toString();
-        const redirectCheck = validateExternalImageUrl(resolvedNext);
+        const redirectCheck = useDnsValidation
+          ? await resolveAndValidateExternalUrl(resolvedNext, {
+              dnsLookup: this.dnsLookup || undefined
+            })
+          : validateExternalImageUrl(resolvedNext);
+
         if (!redirectCheck.valid) {
           return {
             blocked: true,
             status: redirectCheck.status,
+            isTransient: Boolean(redirectCheck.isTransient),
             error: `SSRF Redirect Block: ${redirectCheck.error}`
           };
         }
@@ -117,7 +134,10 @@ export class BaseImageProvider {
             }
           });
         }
-      } catch {
+      } catch (headErr) {
+        if (controller.signal.aborted || headErr?.name === 'AbortError') {
+          throw headErr;
+        }
         outcome = await this.safeFetchWithRedirects(initialCheck.normalizedUrl, {
           method: 'GET',
           signal: controller.signal,
@@ -135,9 +155,9 @@ export class BaseImageProvider {
       if (outcome.blocked) {
         return {
           isAccessible: false,
-          status: outcome.status || 403,
+          status: outcome.status ?? 403,
           responseTimeMs: responseTime,
-          isTransient: false,
+          isTransient: Boolean(outcome.isTransient),
           error: outcome.error
         };
       }

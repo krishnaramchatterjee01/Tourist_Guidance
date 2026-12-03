@@ -5,6 +5,7 @@ import app from '../src/app.js';
 import { closePool } from '../src/config/db.js';
 import {
   validateExternalImageUrl,
+  resolveAndValidateExternalUrl,
   normalizeImageUrl
 } from '../src/utils/urlSecurity.js';
 import {
@@ -628,5 +629,212 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
     assert.equal(resA.recovered, true);
     assert.equal(resA.newImageId, 8888);
     assert.equal(resB, resA);
+  });
+
+  // =========================================================================
+  // 8. DNS Rebinding, Provider Timeouts, DB Concurrency & Backup Promotion,
+  //    Unauthorized Route Mutations, & Public Collection Compatibility
+  // =========================================================================
+  test('DNS rebinding validation blocks domains resolving to private/loopback/metadata IPs', async () => {
+    const reboundIpv4 = await resolveAndValidateExternalUrl('https://evil.example.com/photo.jpg', {
+      dnsLookup: async () => [{ address: '127.0.0.1', family: 4 }]
+    });
+    assert.equal(reboundIpv4.valid, false);
+    assert.equal(reboundIpv4.status, 403);
+    assert.match(reboundIpv4.error, /Rebinding/i);
+
+    const reboundMetadata = await resolveAndValidateExternalUrl('https://rebind.example.org/img.png', {
+      dnsLookup: async () => [{ address: '169.254.169.254', family: 4 }]
+    });
+    assert.equal(reboundMetadata.valid, false);
+    assert.equal(reboundMetadata.status, 403);
+
+    const safeDnsProvider = new BaseImageProvider('wikimedia', {
+      dnsLookup: async () => [{ address: '10.0.0.1', family: 4 }],
+      fetchImpl: async () => {
+        throw new Error('fetchImpl should never be invoked when DNS resolves to private IP');
+      }
+    });
+    const blockedFetch = await safeDnsProvider.verifyUrl('https://evil-dns.example.com/a.jpg');
+    assert.equal(blockedFetch.isAccessible, false);
+    assert.equal(blockedFetch.status, 403);
+    assert.match(blockedFetch.error, /Rebinding/i);
+  });
+
+  test('BaseImageProvider & ImageVerifier classify provider timeouts and HTTP 503 as transient without demoting verified status', async () => {
+    const timeoutProvider = new BaseImageProvider('wikimedia', {
+      dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }],
+      fetchImpl: async () => {
+        const err = new Error('The operation was aborted due to timeout');
+        err.name = 'AbortError';
+        throw err;
+      }
+    });
+    const timeoutCheck = await timeoutProvider.verifyUrl('https://upload.wikimedia.org/slow.jpg');
+    assert.equal(timeoutCheck.isAccessible, false);
+    assert.equal(timeoutCheck.isTransient, true);
+    assert.equal(timeoutCheck.isTimeout, true);
+
+    const unavailableProvider = new BaseImageProvider('wikimedia', {
+      dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }],
+      fetchImpl: async () => ({
+        status: 503,
+        ok: false,
+        headers: new Headers({ 'content-type': 'text/plain' })
+      })
+    });
+    const check503 = await unavailableProvider.verifyUrl('https://upload.wikimedia.org/503.jpg');
+    assert.equal(check503.isTransient, true);
+    assert.equal(check503.status, 503);
+
+    let updatedSqls = [];
+    const verifier = new ImageVerifier();
+    const res503 = await verifier.verifyImage(22, 'manual', {
+      pool: {
+        async query(sql, params) {
+          if (sql.includes('SELECT * FROM images')) {
+            return [[{ id: 22, provider_name: 'wikimedia', display_url: 'https://upload.wikimedia.org/503.jpg', consecutive_failures: 2, status: 'verified' }]];
+          }
+          updatedSqls.push({ sql, params });
+          return [{ insertId: 1 }];
+        }
+      },
+      providerManager: {
+        trackUsage: async () => {},
+        getProvider: () => ({ verifyUrl: async () => check503 })
+      }
+    });
+    assert.equal(res503.isTransient, true);
+    assert.equal(res503.imageStatus, 'verified');
+    assert.equal(updatedSqls.some((u) => /status = 'broken'/.test(u.sql)), false);
+  });
+
+  test('Unauthorized HTTP requests to POST /api/admin/images mutations are rejected with 403 when CIMS_ADMIN_KEY is configured', async () => {
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+    try {
+      process.env.CIMS_ADMIN_KEY = 'phase01-lock-key';
+      const verifyRes = await request(app).post('/api/admin/images/1/verify');
+      assert.equal(verifyRes.status, 403);
+      assert.equal(verifyRes.body.success, false);
+
+      const collectRes = await request(app).post('/api/admin/images/collect-wb');
+      assert.equal(collectRes.status, 403);
+      assert.equal(collectRes.body.success, false);
+    } finally {
+      if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+      else delete process.env.CIMS_ADMIN_KEY;
+    }
+  });
+
+  test('ImageRecoveryService promotes verified active backup cleanly and aborts stale concurrent DB replacements', async () => {
+    const recovery = new ImageRecoveryService();
+
+    // Case 1: Active backup promotion deactivates old primary cleanly
+    const promoQueries = [];
+    const promoPool = {
+      async getConnection() {
+        return createMockConnection(async (sql, params) => {
+          promoQueries.push({ sql, params });
+          if (sql.includes('FROM districts d')) {
+            return [[{ id: 601, name: 'Jodhpur', slug: 'jodhpur', state_id: 21, state_name: 'Rajasthan', state_slug: 'rajasthan', region_type: 'state' }]];
+          }
+          if (sql.includes('FOR UPDATE')) {
+            return [[{ id: 10, image_id: 700 }]];
+          }
+          if (sql.includes("ei.image_role = 'backup'")) {
+            return [[{ id: 11, image_id: 701, display_url: 'https://upload.wikimedia.org/jodhpur-backup.jpg', provider_name: 'wikimedia' }]];
+          }
+          return [{ affectedRows: 1 }];
+        });
+      }
+    };
+
+    const promoted = await recovery.recoverEntityImage('district', 601, 700, 'Broken primary', {
+      pool: promoPool,
+      providerManager: {
+        getProvider: () => ({ verifyUrl: async () => ({ isAccessible: true, status: 200 }) })
+      }
+    });
+    assert.equal(promoted.recovered, true);
+    assert.equal(promoted.promotedBackup, true);
+    assert.equal(promoted.newImageId, 701);
+    assert.ok(promoQueries.some((q) => /SET is_active = FALSE/i.test(q.sql)));
+    assert.ok(promoQueries.some((q) => /auto_backup_promoter/.test(q.sql)));
+
+    // Case 2: DB FOR UPDATE lock detects primary was already updated by another worker
+    let selectUpdateCount = 0;
+    const stalePool = {
+      async getConnection() {
+        return createMockConnection(async (sql) => {
+          if (sql.includes('FROM districts d')) {
+            return [[{ id: 602, name: 'Bikaner', slug: 'bikaner', state_id: 21, state_name: 'Rajasthan', state_slug: 'rajasthan', region_type: 'state' }]];
+          }
+          if (sql.includes('FOR UPDATE')) {
+            selectUpdateCount += 1;
+            return [[{ id: 12, image_id: selectUpdateCount === 1 ? 800 : 999 }]];
+          }
+          if (sql.includes("ei.image_role = 'backup'")) {
+            return [[]];
+          }
+          return [{ affectedRows: 1 }];
+        });
+      }
+    };
+
+    const raceOutcome = await recovery.recoverEntityImage('district', 602, 800, 'Race test', {
+      pool: stalePool,
+      deduplicator: { isDuplicatePrimaryDistrictImage: async () => false },
+      providerManager: {
+        getProvider: () => ({
+          search: async () => ([{
+            providerName: 'wikimedia',
+            providerImageId: 'File:Bikaner_Rajasthan.jpg',
+            originalUrl: 'https://upload.wikimedia.org/bikaner.jpg',
+            displayUrl: 'https://upload.wikimedia.org/bikaner.jpg',
+            title: 'Junagarh Fort Bikaner Rajasthan India',
+            photographerName: 'Photographer',
+            licenseName: 'CC BY 4.0',
+            width: 1200
+          }]),
+          verifyUrl: async () => ({ isAccessible: true, status: 200 })
+        })
+      },
+      delayFn: async () => {}
+    });
+    assert.equal(raceOutcome.recovered, false);
+    assert.equal(raceOutcome.skipped, true);
+  });
+
+  test('Public API backward compatibility verified across states, collections, places, and featured endpoints', async () => {
+    const [statesRes, destRes, topRes, featRes, placesRes] = await Promise.all([
+      request(app).get('/api/states'),
+      request(app).get('/api/destinations'),
+      request(app).get('/api/top-places'),
+      request(app).get('/api/featured'),
+      request(app).get('/api/places?limit=5')
+    ]);
+
+    assert.equal(statesRes.status, 200);
+    assert.equal(statesRes.body.data.length, 36);
+    assert.ok(statesRes.body.data[0].image);
+    assert.ok(statesRes.body.data[0].heroImage);
+    assert.ok(statesRes.body.data[0].buttonUrl);
+
+    assert.equal(destRes.status, 200);
+    assert.ok(destRes.body.data.length > 0);
+    assert.ok(destRes.body.data[0].img);
+    assert.ok(destRes.body.data[0].image);
+
+    assert.equal(topRes.status, 200);
+    assert.ok(topRes.body.data.length > 0);
+    assert.ok(topRes.body.data[0].img);
+
+    assert.equal(featRes.status, 200);
+    assert.ok(Array.isArray(featRes.body.data.explore));
+    assert.ok(Array.isArray(featRes.body.data.topPlaces));
+
+    assert.equal(placesRes.status, 200);
+    assert.ok(placesRes.body.data.length > 0);
+    assert.ok(placesRes.body.data[0].image);
   });
 });

@@ -11,6 +11,9 @@ import {
   isPlaceholderUrl,
   buildImageCandidates,
   advanceCandidateState,
+  buildChainKey,
+  resolveChainStateReset,
+  isStaleImageEvent,
   getEntityImageProps
 } from '../src/utils/imageFallbackCore.js';
 
@@ -122,5 +125,95 @@ describe('Frontend CIMS Image Fallback, Attribution, & Deduplication Suite', () 
     assert.equal(props.backupOnlineImageId, 444);
     assert.equal(props.photographer, 'Test Photographer');
     assert.equal(props.backupPhotographer, 'Backup Name');
+  });
+
+  test('Fallback state resets when entity/source changes and discards stale image events', () => {
+    const chainKeyA = buildChainKey({
+      src: 'https://upload.wikimedia.org/district-a.jpg',
+      backupImage: 'https://upload.wikimedia.org/district-a-backup.jpg',
+      onlineImageId: 11
+    });
+    const chainKeyB = buildChainKey({
+      src: 'https://upload.wikimedia.org/district-b.jpg',
+      backupImage: 'https://upload.wikimedia.org/district-b-backup.jpg',
+      onlineImageId: 22
+    });
+
+    const erroredStateA = {
+      chainKey: chainKeyA,
+      candidateIndex: 2,
+      failedUrls: ['https://upload.wikimedia.org/district-a.jpg']
+    };
+
+    assert.deepEqual(resolveChainStateReset(erroredStateA, chainKeyA), erroredStateA);
+
+    const resetStateB = resolveChainStateReset(erroredStateA, chainKeyB);
+    assert.equal(resetStateB.chainKey, chainKeyB);
+    assert.equal(resetStateB.candidateIndex, 0);
+    assert.deepEqual(resetStateB.failedUrls, []);
+
+    // Late error or load from old entity A or old URL must be discarded as stale
+    assert.equal(
+      isStaleImageEvent({
+        activeChainKey: chainKeyB,
+        eventChainKey: chainKeyA,
+        activeUrl: 'https://upload.wikimedia.org/district-b.jpg',
+        eventSrc: 'https://upload.wikimedia.org/district-a.jpg'
+      }),
+      true
+    );
+    assert.equal(
+      isStaleImageEvent({
+        activeChainKey: chainKeyB,
+        eventChainKey: chainKeyB,
+        activeUrl: 'https://upload.wikimedia.org/district-b-backup.jpg',
+        eventSrc: 'https://upload.wikimedia.org/district-b.jpg'
+      }),
+      true
+    );
+    assert.equal(
+      isStaleImageEvent({
+        activeChainKey: chainKeyB,
+        eventChainKey: chainKeyB,
+        activeUrl: 'https://upload.wikimedia.org/district-b.jpg',
+        eventSrc: 'https://upload.wikimedia.org/district-b.jpg'
+      }),
+      false
+    );
+  });
+
+  test('Identity and attribution stay synchronized at every tier and clear cleanly when reaching placeholder or terminal', () => {
+    const chain = buildImageCandidates({
+      src: 'https://upload.wikimedia.org/primary-kerala.jpg',
+      onlineImageId: 901,
+      photographer: 'Alice',
+      license: 'CC BY 4.0',
+      attribution: 'Photo by Alice (CC BY 4.0)',
+      backupImage: 'https://upload.wikimedia.org/backup-kerala.jpg',
+      backupOnlineImageId: 902,
+      backupPhotographer: 'Bob',
+      backupLicense: 'CC0',
+      backupAttribution: 'Photo by Bob (CC0)'
+    });
+
+    let state = { candidateIndex: 0, failedUrls: [] };
+    assert.equal(chain[state.candidateIndex].onlineImageId, 901);
+    assert.equal(chain[state.candidateIndex].photographer, 'Alice');
+
+    state = advanceCandidateState(state, chain); // backup
+    assert.equal(chain[state.candidateIndex].tier, 'backup');
+    assert.equal(chain[state.candidateIndex].onlineImageId, 902);
+    assert.equal(chain[state.candidateIndex].photographer, 'Bob');
+
+    state = advanceCandidateState(state, chain); // placeholder
+    assert.equal(chain[state.candidateIndex].tier, 'placeholder');
+    assert.equal(chain[state.candidateIndex].onlineImageId, null);
+    assert.equal(chain[state.candidateIndex].photographer, null);
+    assert.equal(chain[state.candidateIndex].attribution, null);
+
+    state = advanceCandidateState(state, chain); // terminal fallback when placeholder fails
+    assert.equal(chain[state.candidateIndex].tier, 'terminal');
+    assert.equal(chain[state.candidateIndex].url, TERMINAL_FALLBACK);
+    assert.equal(chain[state.candidateIndex].onlineImageId, null);
   });
 });

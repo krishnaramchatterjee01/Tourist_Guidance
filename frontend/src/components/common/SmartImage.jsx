@@ -3,6 +3,9 @@ import { reportImageFailure } from '../../services/api';
 import {
   buildImageCandidates,
   advanceCandidateState,
+  buildChainKey,
+  resolveChainStateReset,
+  isStaleImageEvent,
   defaultFallbackImage,
   TERMINAL_FALLBACK
 } from '../../utils/imageFallback';
@@ -110,35 +113,21 @@ const SmartImage = forwardRef(function SmartImage(
 
   // Key representing the logical source chain to cleanly reset failure state when props change
   const chainKey = useMemo(
-    () => `${src || ''}||${backupImage || backupImageMeta?.url || ''}||${onlineImageId || ''}`,
+    () => buildChainKey({ src, backupImage, backupImageMeta, onlineImageId }),
     [src, backupImage, backupImageMeta?.url, onlineImageId]
   );
 
-  const [state, setState] = useState(() => ({
-    chainKey,
-    candidateIndex: 0,
-    failedUrls: []
-  }));
+  const [state, setState] = useState(() => resolveChainStateReset(null, chainKey));
 
   // Track latest active URL to discard stale async browser img events
   const activeChainKeyRef = useRef(chainKey);
   activeChainKeyRef.current = chainKey;
 
   useEffect(() => {
-    setState((prev) => {
-      if (prev.chainKey === chainKey) return prev;
-      return {
-        chainKey,
-        candidateIndex: 0,
-        failedUrls: []
-      };
-    });
+    setState((prev) => resolveChainStateReset(prev, chainKey));
   }, [chainKey]);
 
-  const effectiveState =
-    state.chainKey === chainKey
-      ? state
-      : { chainKey, candidateIndex: 0, failedUrls: [] };
+  const effectiveState = resolveChainStateReset(state, chainKey);
 
   const activeCandidate =
     candidates[effectiveState.candidateIndex] ||
@@ -157,8 +146,12 @@ const SmartImage = forwardRef(function SmartImage(
     // Discard stale events from superseded sources
     const eventSrc = e?.currentTarget?.getAttribute?.('src');
     if (
-      activeChainKeyRef.current !== chainKey ||
-      (eventSrc && eventSrc !== activeUrlRef.current)
+      isStaleImageEvent({
+        activeChainKey: activeChainKeyRef.current,
+        eventChainKey: chainKey,
+        activeUrl: activeUrlRef.current,
+        eventSrc
+      })
     ) {
       return;
     }
@@ -203,8 +196,12 @@ const SmartImage = forwardRef(function SmartImage(
   const handleLoad = (e) => {
     const eventSrc = e?.currentTarget?.getAttribute?.('src');
     if (
-      activeChainKeyRef.current !== chainKey ||
-      (eventSrc && eventSrc !== activeUrlRef.current)
+      isStaleImageEvent({
+        activeChainKey: activeChainKeyRef.current,
+        eventChainKey: chainKey,
+        activeUrl: activeUrlRef.current,
+        eventSrc
+      })
     ) {
       return;
     }
