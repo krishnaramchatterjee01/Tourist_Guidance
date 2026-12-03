@@ -1,11 +1,14 @@
+import { EventEmitter } from 'events';
 import { test, describe, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
-import { closePool } from '../src/config/db.js';
+import { getPool, closePool } from '../src/config/db.js';
 import {
   validateExternalImageUrl,
   resolveAndValidateExternalUrl,
+  createPinnedLookup,
+  createPinnedHttpsFetch,
   normalizeImageUrl
 } from '../src/utils/urlSecurity.js';
 import {
@@ -559,9 +562,10 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
     assert.equal(outcome.recovered, false);
     assert.equal(outcome.queuedForManualReview, true);
-    assert.equal(outcome.reviewStatus, 'manual_review');
+    assert.equal(outcome.status, 'manual_review');
+    assert.equal(outcome.reviewStatus, 'pending_review');
     assert.equal(insertedImages.length, 1);
-    assert.match(insertedImages[0].sql, /'pending', 'manual_review'/);
+    assert.match(insertedImages[0].sql, /'manual_review', 'pending_review'/);
     assert.equal(insertedImages[0].params.includes('Rajasthan'), true);
     assert.equal(insertedImages[0].params.includes('West Bengal'), false);
   });
@@ -836,5 +840,205 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
     assert.equal(placesRes.status, 200);
     assert.ok(placesRes.body.data.length > 0);
     assert.ok(placesRes.body.data[0].image);
+  });
+
+  // =========================================================================
+  // 9. P0 Security & Strict-Mode DB Integrity Verification Tests
+  // =========================================================================
+  test('SEC-01: DNS lookup timeout, mixed public/private records, IPv6 multicast, and socket IP pinning', async () => {
+    // 1. IPv6 multicast blocked cleanly
+    assert.equal(validateExternalImageUrl('https://[ff02::1]/a.jpg').valid, false);
+
+    // 2. Mixed public + private DNS record must reject
+    const mixed = await resolveAndValidateExternalUrl('https://mixed.example.com/a.jpg', {
+      dnsLookup: async () => [
+        { address: '93.184.216.34', family: 4 },
+        { address: '127.0.0.1', family: 4 }
+      ]
+    });
+    assert.equal(mixed.valid, false);
+    assert.equal(mixed.status, 403);
+
+    // 3. Slow DNS lookup enforces timeout cleanly
+    const timedOut = await resolveAndValidateExternalUrl('https://slow-dns.example.com/a.jpg', {
+      dnsTimeoutMs: 25,
+      dnsLookup: () => new Promise(() => {})
+    });
+    assert.equal(timedOut.valid, false);
+    assert.equal(timedOut.isTimeout, true);
+    assert.equal(timedOut.isTransient, true);
+
+    // 4. Socket lookup pinning prevents TOCTOU DNS rebinding
+    const capturedLookups = [];
+    const mockHttps = {
+      request(reqOpts, cb) {
+        capturedLookups.push({ servername: reqOpts.servername, lookup: reqOpts.lookup });
+        // Simulate net.Socket invoking reqOpts.lookup
+        reqOpts.lookup('photos.example.org', { all: false }, (err, ip, fam) => {
+          assert.ifError(err);
+          assert.equal(ip, '93.184.216.34');
+          assert.equal(fam, 4);
+        });
+        // Reject unexpected hostname during connect
+        reqOpts.lookup('evil.internal', { all: false }, (err) => {
+          assert.ok(err && /SSRF Pinning Block/i.test(err.message));
+        });
+
+        const reqEmitter = new EventEmitter();
+        reqEmitter.end = () => {
+          const resEmitter = new EventEmitter();
+          resEmitter.statusCode = 200;
+          resEmitter.headers = { 'content-type': 'image/jpeg', 'content-length': '2048' };
+          resEmitter.destroy = () => {};
+          cb(resEmitter);
+        };
+        reqEmitter.destroy = () => {};
+        return reqEmitter;
+      }
+    };
+
+    const pinnedProvider = new BaseImageProvider('wikimedia', {
+      httpsModule: mockHttps,
+      dnsLookup: async () => [{ address: '93.184.216.34', family: 4 }]
+    });
+
+    const verifyRes = await pinnedProvider.verifyUrl('https://photos.example.org/pic.jpg');
+    assert.equal(verifyRes.isAccessible, true);
+    assert.equal(capturedLookups.length, 1);
+    assert.equal(capturedLookups[0].servername, 'photos.example.org');
+  });
+
+  test('SEC-02: ImageRecoveryService ENUM values succeed under live MySQL strict mode (rolled back cleanly)', async () => {
+    const pool = getPool();
+    const conn = await pool.getConnection();
+
+    try {
+      await conn.beginTransaction();
+
+      // Test state / tourist_place geographic_confidence + manual_review/pending_review ENUMs inside real MySQL
+      await conn.query(
+        `INSERT INTO images (
+          provider_name, provider_image_id, original_url, display_url, thumbnail_url,
+          country, state, district, geographic_confidence, status, review_status
+        ) VALUES ('wikimedia', 'p0-test-state', 'https://upload.wikimedia.org/p0s.jpg', 'https://upload.wikimedia.org/p0s.jpg', 'https://upload.wikimedia.org/p0s.jpg',
+          'India', 'Rajasthan', NULL, 'regional_landscape', 'verified', 'auto_approved')`
+      );
+
+      await conn.query(
+        `INSERT INTO images (
+          provider_name, provider_image_id, original_url, display_url, thumbnail_url,
+          country, state, district, geographic_confidence, status, review_status
+        ) VALUES ('wikimedia', 'p0-test-place', 'https://upload.wikimedia.org/p0p.jpg', 'https://upload.wikimedia.org/p0p.jpg', 'https://upload.wikimedia.org/p0p.jpg',
+          'India', 'Rajasthan', 'Jaipur', 'verified_monument', 'manual_review', 'pending_review')`
+      );
+
+      // Verify ImageRecoveryService against transaction-scoped wrapper that never commits
+      const txPool = {
+        async getConnection() {
+          return {
+            beginTransaction: async () => {},
+            commit: async () => {},
+            rollback: async () => {},
+            release: () => {},
+            query: (sql, params) => conn.query(sql, params)
+          };
+        }
+      };
+
+      const recovery = new ImageRecoveryService();
+      const [rajState] = await conn.query("SELECT id FROM states WHERE slug = 'rajasthan' LIMIT 1");
+      assert.ok(rajState[0]?.id);
+
+      const stateResult = await recovery.recoverEntityImage('state', rajState[0].id, null, 'P0 strict check', {
+        pool: txPool,
+        dryRun: true,
+        providerManager: {
+          getProvider: () => ({
+            search: async () => ([{
+              providerName: 'wikimedia',
+              providerImageId: 'File:Rajasthan_Fort_India.jpg',
+              originalUrl: 'https://upload.wikimedia.org/raj.jpg',
+              displayUrl: 'https://upload.wikimedia.org/raj.jpg',
+              title: 'Rajasthan India heritage fort landscape',
+              photographerName: 'Photographer',
+              licenseName: 'CC BY 4.0',
+              width: 1200
+            }]),
+            verifyUrl: async () => ({ isAccessible: true, status: 200 })
+          })
+        }
+      });
+      assert.equal(stateResult.context.geographicConfidence, 'regional_landscape');
+
+      await conn.rollback();
+    } finally {
+      await conn.rollback().catch(() => {});
+      conn.release();
+    }
+  });
+
+  test('SEC-03: Proxy headers cannot bypass unset CIMS_ADMIN_KEY, and cookie session login/logout works end-to-end', async () => {
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+
+    try {
+      // 1. With CIMS_ADMIN_KEY unset, proxied requests must be rejected on both read & mutation routes
+      delete process.env.CIMS_ADMIN_KEY;
+      const proxiedRead = await request(app)
+        .get('/api/admin/images/overview')
+        .set('X-Forwarded-For', '203.0.113.99');
+      assert.equal(proxiedRead.status, 403);
+
+      const proxiedMutation = await request(app)
+        .post('/api/admin/images/1/verify')
+        .set('Forwarded', 'for=203.0.113.99');
+      assert.equal(proxiedMutation.status, 403);
+
+      // 2. With CIMS_ADMIN_KEY configured, read & write require x-admin-key or signed session cookie
+      process.env.CIMS_ADMIN_KEY = 'p0-session-secret-key';
+
+      const unauthOverview = await request(app).get('/api/admin/images/overview');
+      assert.equal(unauthOverview.status, 403);
+
+      const unauthFilters = await request(app).get('/api/admin/images/filters');
+      assert.equal(unauthFilters.status, 403);
+
+      const badLogin = await request(app)
+        .post('/api/admin/auth/login')
+        .send({ adminKey: 'wrong-key' });
+      assert.equal(badLogin.status, 403);
+
+      const goodLogin = await request(app)
+        .post('/api/admin/auth/login')
+        .send({ adminKey: 'p0-session-secret-key' });
+      assert.equal(goodLogin.status, 200);
+      assert.equal(goodLogin.body.authenticated, true);
+
+      const setCookies = goodLogin.headers['set-cookie'];
+      assert.ok(Array.isArray(setCookies) && setCookies.length > 0);
+      assert.match(setCookies[0], /HttpOnly/i);
+      assert.match(setCookies[0], /SameSite=Strict/i);
+      const cookiePair = setCookies[0].split(';')[0];
+
+      const authedOverview = await request(app)
+        .get('/api/admin/images/overview')
+        .set('Cookie', cookiePair);
+      assert.equal(authedOverview.status, 200);
+      assert.equal(authedOverview.body.success, true);
+
+      const authedStatus = await request(app)
+        .get('/api/admin/auth/status')
+        .set('Cookie', cookiePair);
+      assert.equal(authedStatus.status, 200);
+      assert.equal(authedStatus.body.authenticated, true);
+
+      const logoutRes = await request(app)
+        .post('/api/admin/auth/logout')
+        .set('Cookie', cookiePair);
+      assert.equal(logoutRes.status, 200);
+      assert.equal(logoutRes.body.authenticated, false);
+    } finally {
+      if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+      else delete process.env.CIMS_ADMIN_KEY;
+    }
   });
 });

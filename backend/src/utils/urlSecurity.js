@@ -1,11 +1,15 @@
 import dns from 'dns';
+import https from 'https';
+import net from 'net';
 
 /**
  * URL security, validation, and normalization helpers for CIMS.
- * Guards against SSRF/private network targets and DNS rebinding while preserving valid query parameters.
+ * Guards against SSRF/private network targets and DNS rebinding (with socket IP pinning)
+ * while preserving valid query parameters.
  */
 
 const MAX_URL_LENGTH = 2048;
+const DEFAULT_DNS_TIMEOUT_MS = 2000;
 
 const BLOCKED_HOSTNAMES = new Set([
   'localhost',
@@ -65,9 +69,23 @@ function isPrivateOrReservedIpv6(hostname) {
     return isPrivateOrReservedIpv4(reconstructedIpv4);
   }
 
-  // Unique local fc00::/7 (fc.. or fd..) and link-local fe80::/10 (fe8..fe9..fea..feb..)
-  if (/^(fc|fd)/i.test(clean) || /^fe[89ab]/i.test(clean)) {
+  // Unique local fc00::/7, link-local fe80::/10, multicast ff00::/8, documentation 2001:db8::/32
+  if (
+    /^(fc|fd)/i.test(clean) ||
+    /^fe[89ab]/i.test(clean) ||
+    /^ff/i.test(clean) ||
+    /^2001:0?db8:/i.test(clean)
+  ) {
     return true;
+  }
+
+  // IPv4-compatible IPv6 ::a.b.c.d (WHATWG ::xxxx:yyyy)
+  const compatHexMatch = clean.match(/^::([0-9a-f]{1,4}):([0-9a-f]{1,4})$/i);
+  if (compatHexMatch) {
+    const hi = parseInt(compatHexMatch[1], 16);
+    const lo = parseInt(compatHexMatch[2], 16);
+    const reconstructedIpv4 = `${(hi >> 8) & 0xff}.${hi & 0xff}.${(lo >> 8) & 0xff}.${lo & 0xff}`;
+    return isPrivateOrReservedIpv4(reconstructedIpv4);
   }
 
   return false;
@@ -144,7 +162,8 @@ export function isSafeExternalUrl(rawUrl, options = {}) {
 }
 
 /**
- * Validates both the lexical URL and all DNS-resolved IP addresses to guard against DNS rebinding.
+ * Validates both the lexical URL and all DNS-resolved IP addresses with bounded lookup timeout
+ * to guard against DNS rebinding and slow DNS DoS.
  */
 export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
   const lexical = validateExternalImageUrl(rawUrl, options);
@@ -153,16 +172,37 @@ export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
   const hostname = lexical.parsed.hostname.replace(/^\[|\]$/g, '');
   const isLiteralIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(hostname) || hostname.includes(':');
   if (isLiteralIp || options.skipDnsLookup) {
-    return lexical;
+    const family = net.isIP(hostname) || undefined;
+    const records = isLiteralIp ? [{ address: hostname, family }] : [];
+    return {
+      ...lexical,
+      resolvedRecords: records,
+      resolvedAddresses: records.map((r) => r.address)
+    };
   }
 
   const lookupFn = options.dnsLookup || ((host, opts) => dns.promises.lookup(host, opts));
+  const dnsTimeoutMs = Number(options.dnsTimeoutMs) > 0 ? Number(options.dnsTimeoutMs) : DEFAULT_DNS_TIMEOUT_MS;
+
+  let timeoutId = null;
   try {
-    const records = await lookupFn(hostname, { all: true });
+    const records = await Promise.race([
+      Promise.resolve(lookupFn(hostname, { all: true })),
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(() => {
+          const err = new Error('DNS lookup timed out');
+          err.name = 'AbortError';
+          reject(err);
+        }, dnsTimeoutMs);
+      })
+    ]);
+
     const list = Array.isArray(records) ? records : [records];
     if (list.length === 0) {
       return { valid: false, status: 403, error: 'SSRF DNS Block: No DNS records returned' };
     }
+
+    const validatedRecords = [];
     for (const rec of list) {
       const addr = typeof rec === 'string' ? rec : rec?.address;
       if (!addr || isBlockedHostname(addr)) {
@@ -172,16 +212,173 @@ export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
           error: `SSRF DNS Rebinding Block: Resolved address '${addr || 'unknown'}' is restricted`
         };
       }
+      const family = (typeof rec === 'object' && rec?.family) || net.isIP(addr) || 4;
+      validatedRecords.push({ address: addr, family });
     }
-    return { ...lexical, resolvedAddresses: list.map((r) => (typeof r === 'string' ? r : r.address)) };
+
+    return {
+      ...lexical,
+      resolvedRecords: validatedRecords,
+      resolvedAddresses: validatedRecords.map((r) => r.address)
+    };
   } catch (err) {
     return {
       valid: false,
       status: 0,
       isTransient: true,
+      isTimeout: err?.name === 'AbortError',
       error: `DNS lookup failed: ${err.message}`
     };
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
   }
+}
+
+/**
+ * Creates a strict socket-level DNS lookup callback pinned exclusively to pre-validated public IPs.
+ * Prevents TOCTOU DNS rebinding between validation and TCP/TLS connect.
+ */
+export function createPinnedLookup(expectedHostname, pinnedRecords = []) {
+  const normalizedExpected = String(expectedHostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+  const safeRecords = (Array.isArray(pinnedRecords) ? pinnedRecords : []).filter(
+    (rec) => rec?.address && !isBlockedHostname(rec.address)
+  );
+
+  return (lookupHostname, opts, cb) => {
+    let callback = cb;
+    let options = opts;
+    if (typeof opts === 'function') {
+      callback = opts;
+      options = {};
+    }
+
+    const normalizedLookup = String(lookupHostname || '').toLowerCase().replace(/^\[|\]$/g, '');
+    if (!normalizedLookup || normalizedLookup !== normalizedExpected) {
+      return callback(new Error(`SSRF Pinning Block: Unexpected lookup host '${lookupHostname}'`));
+    }
+
+    if (safeRecords.length === 0) {
+      return callback(new Error(`SSRF Pinning Block: No validated IPs available for '${lookupHostname}'`));
+    }
+
+    if (options && options.all) {
+      return callback(null, safeRecords);
+    }
+
+    const primary = safeRecords[0];
+    return callback(null, primary.address, primary.family || net.isIP(primary.address) || 4);
+  };
+}
+
+/**
+ * Creates a fetch-compatible HTTPS client that pins TCP socket resolution to pre-validated IPs
+ * while preserving TLS SNI (`servername`) and Host certificate validation.
+ */
+export function createPinnedHttpsFetch({ httpsModule = https } = {}) {
+  return (rawUrl, fetchOptions = {}) =>
+    new Promise((resolve, reject) => {
+      let parsed;
+      try {
+        parsed = new URL(rawUrl);
+      } catch (err) {
+        return reject(err);
+      }
+
+      if (parsed.protocol !== 'https:') {
+        return reject(new Error('Insecure protocol: HTTPS required for pinned fetch'));
+      }
+
+      const cleanHost = parsed.hostname.replace(/^\[|\]$/g, '');
+      const isLiteralIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(cleanHost) || cleanHost.includes(':');
+      const resolvedRecords =
+        Array.isArray(fetchOptions.resolvedRecords) && fetchOptions.resolvedRecords.length > 0
+          ? fetchOptions.resolvedRecords
+          : isLiteralIp && !isBlockedHostname(cleanHost)
+            ? [{ address: cleanHost, family: net.isIP(cleanHost) || 4 }]
+            : [];
+
+      if (resolvedRecords.length === 0) {
+        return reject(new Error(`SSRF Pinning Block: Missing validated IP records for '${cleanHost}'`));
+      }
+
+      if (fetchOptions.signal?.aborted) {
+        const abortErr = new Error('The operation was aborted');
+        abortErr.name = 'AbortError';
+        return reject(abortErr);
+      }
+
+      const pinnedLookup = createPinnedLookup(cleanHost, resolvedRecords);
+
+      let settled = false;
+      const req = httpsModule.request(
+        {
+          protocol: 'https:',
+          hostname: cleanHost,
+          port: parsed.port ? Number(parsed.port) : 443,
+          path: `${parsed.pathname}${parsed.search}`,
+          method: fetchOptions.method || 'GET',
+          headers: {
+            Host: parsed.host,
+            ...(fetchOptions.headers || {})
+          },
+          servername: net.isIP(cleanHost) ? undefined : cleanHost,
+          lookup: pinnedLookup
+        },
+        (res) => {
+          if (settled) {
+            res.destroy();
+            return;
+          }
+          settled = true;
+          if (fetchOptions.signal) {
+            fetchOptions.signal.removeEventListener('abort', onAbort);
+          }
+
+          const headers = new Headers();
+          for (const [k, v] of Object.entries(res.headers || {})) {
+            if (Array.isArray(v)) {
+              for (const val of v) headers.append(k, val);
+            } else if (v !== undefined) {
+              headers.set(k, String(v));
+            }
+          }
+
+          // Release socket cleanly; verification inspects status/headers/range without buffering full body
+          res.destroy();
+
+          resolve({
+            status: res.statusCode || 0,
+            ok: (res.statusCode || 0) >= 200 && (res.statusCode || 0) < 300,
+            headers,
+            url: rawUrl
+          });
+        }
+      );
+
+      const onAbort = () => {
+        if (settled) return;
+        settled = true;
+        req.destroy();
+        const abortErr = new Error('The operation was aborted');
+        abortErr.name = 'AbortError';
+        reject(abortErr);
+      };
+
+      if (fetchOptions.signal) {
+        fetchOptions.signal.addEventListener('abort', onAbort, { once: true });
+      }
+
+      req.on('error', (err) => {
+        if (settled) return;
+        settled = true;
+        if (fetchOptions.signal) {
+          fetchOptions.signal.removeEventListener('abort', onAbort);
+        }
+        reject(err);
+      });
+
+      req.end();
+    });
 }
 
 /**
@@ -215,6 +412,8 @@ export default {
   isBlockedHostname,
   validateExternalImageUrl,
   resolveAndValidateExternalUrl,
+  createPinnedLookup,
+  createPinnedHttpsFetch,
   isSafeExternalUrl,
   normalizeImageUrl
 };

@@ -1,11 +1,12 @@
 import {
   validateExternalImageUrl,
-  resolveAndValidateExternalUrl
+  resolveAndValidateExternalUrl,
+  createPinnedHttpsFetch
 } from '../../../utils/urlSecurity.js';
 
 /**
  * Base Abstract Provider for Centralized Image Management System
- * Enforces Zero-Cost Policy, SSRF Protection, DNS Rebinding Defense,
+ * Enforces Zero-Cost Policy, SSRF Protection, Connection-Level DNS Rebinding Pinning,
  * Redirect Validation, Rate Limiting, and Standardized Metadata Extraction.
  */
 
@@ -18,7 +19,8 @@ export class BaseImageProvider {
     this.isFreeTier = true;
     this.maxRequestsPerMinute = options.maxRequestsPerMinute || 60;
     this.dailyRequestLimit = options.dailyRequestLimit || 10000;
-    this.fetchImpl = options.fetchImpl || fetch;
+    this.hasCustomFetch = Boolean(options.fetchImpl);
+    this.fetchImpl = options.fetchImpl || createPinnedHttpsFetch({ httpsModule: options.httpsModule });
     this.dnsLookup = options.dnsLookup || null;
   }
 
@@ -30,16 +32,17 @@ export class BaseImageProvider {
   }
 
   /**
-   * Performs a redirect-safe & DNS-rebinding-safe fetch across hops.
+   * Performs a redirect-safe & DNS-rebinding-pinned fetch across hops.
    */
   async safeFetchWithRedirects(initialUrl, fetchOptions) {
     let currentUrl = initialUrl;
-    const useDnsValidation = Boolean(this.dnsLookup) || this.fetchImpl === fetch;
+    const useDnsValidation = Boolean(this.dnsLookup) || !this.hasCustomFetch;
 
     for (let hop = 0; hop <= MAX_REDIRECT_HOPS; hop += 1) {
       const check = useDnsValidation
         ? await resolveAndValidateExternalUrl(currentUrl, {
-            dnsLookup: this.dnsLookup || undefined
+            dnsLookup: this.dnsLookup || undefined,
+            dnsTimeoutMs: fetchOptions.dnsTimeoutMs
           })
         : validateExternalImageUrl(currentUrl);
 
@@ -54,6 +57,7 @@ export class BaseImageProvider {
 
       const res = await this.fetchImpl(currentUrl, {
         ...fetchOptions,
+        resolvedRecords: check.resolvedRecords,
         redirect: 'manual'
       });
 
@@ -65,7 +69,8 @@ export class BaseImageProvider {
         const resolvedNext = new URL(location, currentUrl).toString();
         const redirectCheck = useDnsValidation
           ? await resolveAndValidateExternalUrl(resolvedNext, {
-              dnsLookup: this.dnsLookup || undefined
+              dnsLookup: this.dnsLookup || undefined,
+              dnsTimeoutMs: fetchOptions.dnsTimeoutMs
             })
           : validateExternalImageUrl(resolvedNext);
 

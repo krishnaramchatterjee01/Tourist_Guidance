@@ -107,7 +107,7 @@ export class ImageService {
       `SELECT id FROM image_jobs
        WHERE image_id = ?
          AND job_type = 'verify'
-         AND status IN ('queued', 'running')
+         AND status IN ('queued', 'processing')
          AND created_at >= DATE_SUB(CURRENT_TIMESTAMP, INTERVAL 5 MINUTE)
        LIMIT 1`,
       [parsedId]

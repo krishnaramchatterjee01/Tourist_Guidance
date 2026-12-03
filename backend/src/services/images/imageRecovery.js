@@ -50,7 +50,7 @@ export class ImageRecoveryService {
         regionType: s.region_type || 'state',
         country: 'India',
         role: 'primary',
-        geographicConfidence: 'verified_state'
+        geographicConfidence: 'regional_landscape'
       };
     }
 
@@ -113,7 +113,7 @@ export class ImageRecoveryService {
         regionType: p.region_type || 'state',
         country: 'India',
         role: 'primary',
-        geographicConfidence: 'landmark_exact'
+        geographicConfidence: 'verified_monument'
       };
     }
 
@@ -525,7 +525,7 @@ export class ImageRecoveryService {
             license_name, license_url, attribution_text, width, height, format,
             country, state, district, geographic_confidence, geographic_evidence,
             status, review_status
-          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'pending', 'manual_review')`,
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'manual_review', 'pending_review')`,
           [
             cand.providerName || 'wikimedia',
             cand.providerImageId,
@@ -554,7 +554,8 @@ export class ImageRecoveryService {
         return {
           recovered: false,
           queuedForManualReview: true,
-          reviewStatus: 'manual_review',
+          status: 'manual_review',
+          reviewStatus: 'pending_review',
           candidateImageId: insertRes.insertId,
           context,
           searchQueries

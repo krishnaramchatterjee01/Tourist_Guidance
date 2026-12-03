@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
+  getAdminAuthStatus,
+  loginAdminSession,
+  logoutAdminSession,
   getAdminImageOverview,
   getAdminImageFilters,
   getAdminImagesList,
@@ -43,6 +46,14 @@ export default function AdminImages() {
   const [verifyingId, setVerifyingId] = useState(null);
   const [error, setError] = useState(null);
   const [actionNotice, setActionNotice] = useState(null);
+  const [authState, setAuthState] = useState({
+    checked: false,
+    authRequired: false,
+    authenticated: false,
+    submitting: false,
+    authError: null
+  });
+  const [adminKeyInput, setAdminKeyInput] = useState('');
 
   // Filters & pagination state
   const [filterStatus, setFilterStatus] = useState('all');
@@ -59,6 +70,79 @@ export default function AdminImages() {
   const listReqTrackerRef = useRef(createLatestRequestTracker());
   const filterReqTrackerRef = useRef(createLatestRequestTracker());
 
+  // Check initial admin authentication state
+  useEffect(() => {
+    const controller = new AbortController();
+    getAdminAuthStatus({ signal: controller.signal })
+      .then((res) => {
+        setAuthState({
+          checked: true,
+          authRequired: Boolean(res?.authRequired),
+          authenticated: Boolean(res?.authenticated),
+          submitting: false,
+          authError: null
+        });
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setAuthState({
+            checked: true,
+            authRequired: true,
+            authenticated: false,
+            submitting: false,
+            authError: err.message || 'Unable to verify admin authentication status'
+          });
+        }
+      });
+    return () => controller.abort();
+  }, []);
+
+  const handleAdminLogin = async (e) => {
+    e.preventDefault();
+    const trimmed = adminKeyInput.trim();
+    if (!trimmed) {
+      setAuthState((prev) => ({ ...prev, authError: 'Please enter the administrator key.' }));
+      return;
+    }
+
+    setAuthState((prev) => ({ ...prev, submitting: true, authError: null }));
+    try {
+      const res = await loginAdminSession(trimmed);
+      setAdminKeyInput('');
+      setAuthState({
+        checked: true,
+        authRequired: Boolean(res?.authRequired ?? true),
+        authenticated: Boolean(res?.authenticated ?? true),
+        submitting: false,
+        authError: null
+      });
+      setLoading(true);
+    } catch (err) {
+      setAuthState((prev) => ({
+        ...prev,
+        submitting: false,
+        authenticated: false,
+        authError: err.message || 'Authentication failed'
+      }));
+    }
+  };
+
+  const handleAdminLogout = async () => {
+    try {
+      await logoutAdminSession();
+    } catch {
+      // Ignore network errors during logout cleanup
+    }
+    setOverview(null);
+    setImages([]);
+    setActionNotice(null);
+    setAuthState((prev) => ({
+      ...prev,
+      authenticated: false,
+      authError: null
+    }));
+  };
+
   // Debounce search input
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -70,25 +154,32 @@ export default function AdminImages() {
 
   // Load overview metrics
   const loadOverview = useCallback(async (signal) => {
+    if (!authState.checked || !authState.authenticated) return;
     try {
       const overviewData = await getAdminImageOverview({ signal });
       setOverview(overviewData);
     } catch (err) {
+      if (err.status === 403 || err.status === 401) {
+        setAuthState((prev) => ({ ...prev, authRequired: true, authenticated: false }));
+        return;
+      }
       if (err.name !== 'AbortError') {
         console.warn('Overview fetch failed:', err.message);
       }
     }
-  }, []);
+  }, [authState.checked, authState.authenticated]);
 
   useEffect(() => {
+    if (!authState.checked || !authState.authenticated) return;
     const controller = new AbortController();
     loadOverview(controller.signal);
     return () => controller.abort();
-  }, [loadOverview]);
+  }, [loadOverview, authState.checked, authState.authenticated]);
 
   // Load dependent cascading filter options (States -> Districts -> Tourist Places)
   const loadFilterOptions = useCallback(
     async (signal) => {
+      if (!authState.checked || !authState.authenticated) return;
       const reqId = filterReqTrackerRef.current.begin();
       try {
         const opts = await getAdminImageFilters({
@@ -103,23 +194,29 @@ export default function AdminImages() {
           touristPlaces: opts.touristPlaces || []
         });
       } catch (err) {
+        if (err.status === 403 || err.status === 401) {
+          setAuthState((prev) => ({ ...prev, authRequired: true, authenticated: false }));
+          return;
+        }
         if (err.name !== 'AbortError') {
           console.warn('Filter options fetch failed:', err.message);
         }
       }
     },
-    [selectedStateId, selectedDistrictId]
+    [selectedStateId, selectedDistrictId, authState.checked, authState.authenticated]
   );
 
   useEffect(() => {
+    if (!authState.checked || !authState.authenticated) return;
     const controller = new AbortController();
     loadFilterOptions(controller.signal);
     return () => controller.abort();
-  }, [loadFilterOptions]);
+  }, [loadFilterOptions, authState.checked, authState.authenticated]);
 
   // Load paginated nationwide admin images list with stale-response cancellation
   const loadImages = useCallback(
     async (signal) => {
+      if (!authState.checked || !authState.authenticated) return;
       const reqId = listReqTrackerRef.current.begin();
       try {
         setListLoading(true);
@@ -145,6 +242,10 @@ export default function AdminImages() {
           totalPages: result.totalPages || 0
         });
       } catch (err) {
+        if (err.status === 403 || err.status === 401) {
+          setAuthState((prev) => ({ ...prev, authRequired: true, authenticated: false }));
+          return;
+        }
         if (err.name !== 'AbortError' && listReqTrackerRef.current.isCurrent(reqId, signal)) {
           setError(err.message || 'Failed to load image management data.');
         }
@@ -164,15 +265,18 @@ export default function AdminImages() {
       filterRole,
       debouncedSearch,
       page,
-      limit
+      limit,
+      authState.checked,
+      authState.authenticated
     ]
   );
 
   useEffect(() => {
+    if (!authState.checked || !authState.authenticated) return;
     const controller = new AbortController();
     loadImages(controller.signal);
     return () => controller.abort();
-  }, [loadImages]);
+  }, [loadImages, authState.checked, authState.authenticated]);
 
   // Filter change handlers with parent-child cleanup
   const applyFilterState = (next) => {
@@ -280,21 +384,108 @@ export default function AdminImages() {
     pagination.limit
   );
 
+  if (!authState.checked) {
+    return (
+      <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '120px 24px 60px', textAlign: 'center' }}>
+        <div style={{ width: '36px', height: '36px', border: '3px solid rgba(0, 113, 227, 0.2)', borderTopColor: 'var(--accent)', borderRadius: '50%', margin: '0 auto 12px', animation: 'spin 0.8s linear infinite' }} />
+        <p style={{ color: 'var(--text-secondary)' }}>Checking CIMS administrator session...</p>
+      </div>
+    );
+  }
+
+  if (!authState.authenticated) {
+    return (
+      <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '120px 24px 60px' }}>
+        <div style={{ maxWidth: '460px', margin: '0 auto', background: 'var(--bg-glass-heavy)', backdropFilter: 'blur(16px)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '32px' }}>
+          <div style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 'var(--radius-full)', background: 'var(--accent-light)', color: 'var(--accent)', fontSize: '0.82rem', fontWeight: 600, marginBottom: '12px' }}>
+            Protected Admin Registry
+          </div>
+          <h1 style={{ fontSize: '1.6rem', fontWeight: 700, color: 'var(--text-primary)', margin: '0 0 8px' }}>
+            CIMS Administrator Sign In
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: '0.92rem', marginBottom: '20px' }}>
+            Enter your server-configured CIMS administrator key to establish an encrypted HttpOnly session.
+          </p>
+          {authState.authError && (
+            <div style={{ padding: '10px 14px', borderRadius: 'var(--radius-md)', background: 'rgba(255, 59, 48, 0.1)', border: '1px solid rgba(255, 59, 48, 0.3)', color: '#d32f2f', fontSize: '0.88rem', marginBottom: '16px' }}>
+              {authState.authError}
+            </div>
+          )}
+          <form onSubmit={handleAdminLogin} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+            <input
+              type="password"
+              aria-label="Administrator key"
+              placeholder="Enter CIMS Admin Key"
+              value={adminKeyInput}
+              onChange={(e) => setAdminKeyInput(e.target.value)}
+              autoComplete="current-password"
+              style={{
+                padding: '10px 14px',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)',
+                background: 'var(--bg-primary)',
+                color: 'var(--text-primary)',
+                fontSize: '0.95rem'
+              }}
+            />
+            <button
+              type="submit"
+              disabled={authState.submitting}
+              style={{
+                padding: '10px 18px',
+                borderRadius: 'var(--radius-md)',
+                background: 'var(--accent)',
+                color: '#ffffff',
+                border: 'none',
+                fontWeight: 600,
+                fontSize: '0.95rem',
+                cursor: authState.submitting ? 'wait' : 'pointer',
+                opacity: authState.submitting ? 0.7 : 1
+              }}
+            >
+              {authState.submitting ? 'Verifying...' : 'Unlock Dashboard'}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div style={{ minHeight: '100vh', background: 'var(--bg-primary)', padding: '100px 24px 60px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* Header */}
-        <div style={{ marginBottom: '32px' }}>
-          <div style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 'var(--radius-full)', background: 'var(--accent-light)', color: 'var(--accent)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '8px' }}>
-            Nationwide Registry • 36 States &amp; UTs
+        <div style={{ marginBottom: '32px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px' }}>
+          <div>
+            <div style={{ display: 'inline-block', padding: '4px 12px', borderRadius: 'var(--radius-full)', background: 'var(--accent-light)', color: 'var(--accent)', fontSize: '0.85rem', fontWeight: 600, marginBottom: '8px' }}>
+              Nationwide Registry • 36 States &amp; UTs
+            </div>
+            <h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.02em', margin: '4px 0 8px' }}>
+              Centralized Image Management System (CIMS)
+            </h1>
+            <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '780px' }}>
+              Zero-cost, database-driven online image architecture across all Indian States, Union Territories,
+              Districts, and Tourist Places with automated health verification and multi-tier fallback protection.
+            </p>
           </div>
-          <h1 style={{ fontSize: 'clamp(1.75rem, 3vw, 2.4rem)', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.02em', margin: '4px 0 8px' }}>
-            Centralized Image Management System (CIMS)
-          </h1>
-          <p style={{ color: 'var(--text-secondary)', fontSize: '1.05rem', maxWidth: '780px' }}>
-            Zero-cost, database-driven online image architecture across all Indian States, Union Territories,
-            Districts, and Tourist Places with automated health verification and multi-tier fallback protection.
-          </p>
+          {authState.authRequired && (
+            <button
+              type="button"
+              onClick={handleAdminLogout}
+              style={{
+                padding: '8px 14px',
+                borderRadius: 'var(--radius-md)',
+                border: '1px solid var(--border)',
+                background: 'var(--bg-glass-heavy)',
+                color: 'var(--text-primary)',
+                fontSize: '0.85rem',
+                fontWeight: 600,
+                cursor: 'pointer'
+              }}
+            >
+              Sign Out
+            </button>
+          )}
         </div>
 
         {/* Action Notice Banner */}

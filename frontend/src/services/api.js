@@ -154,8 +154,28 @@ export async function reportImageFailure(imageId, reason = 'Client image load fa
   });
 }
 
+export async function getAdminAuthStatus({ signal } = {}) {
+  return request('/admin/auth/status', { signal, credentials: 'include' });
+}
+
+export async function loginAdminSession(adminKey) {
+  return request('/admin/auth/login', {
+    method: 'POST',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ adminKey })
+  });
+}
+
+export async function logoutAdminSession() {
+  return request('/admin/auth/logout', {
+    method: 'POST',
+    credentials: 'include'
+  });
+}
+
 export async function getAdminImageOverview({ signal } = {}) {
-  const res = await request('/admin/images/overview', { signal });
+  const res = await request('/admin/images/overview', { signal, credentials: 'include' });
   return res.data || null;
 }
 
@@ -166,7 +186,7 @@ export async function getAdminImageFilters({ stateId, stateSlug, districtId, sig
   if (districtId) params.append('districtId', String(districtId));
 
   const queryStr = params.toString() ? `?${params.toString()}` : '';
-  const res = await request(`/admin/images/filters${queryStr}`, { signal });
+  const res = await request(`/admin/images/filters${queryStr}`, { signal, credentials: 'include' });
   return res.data || { states: [], districts: [], touristPlaces: [] };
 }
 
@@ -198,7 +218,7 @@ export async function getAdminImagesList({
   if (limit) params.append('limit', String(limit));
 
   const queryStr = params.toString() ? `?${params.toString()}` : '';
-  const res = await request(`/admin/images${queryStr}`, { signal });
+  const res = await request(`/admin/images${queryStr}`, { signal, credentials: 'include' });
   return {
     items: res.data || [],
     total: typeof res.total === 'number' ? res.total : (res.data || []).length,
@@ -211,13 +231,15 @@ export async function getAdminImagesList({
 export async function verifyAdminImage(id) {
   if (!id) return null;
   return request(`/admin/images/${encodeURIComponent(id)}/verify`, {
-    method: 'POST'
+    method: 'POST',
+    credentials: 'include'
   });
 }
 
 export async function collectWestBengalPilot() {
   return request('/admin/images/collect-wb', {
-    method: 'POST'
+    method: 'POST',
+    credentials: 'include'
   });
 }
 
@@ -235,6 +257,9 @@ export default {
   getFeaturedDestinations,
   searchDestinations,
   reportImageFailure,
+  getAdminAuthStatus,
+  loginAdminSession,
+  logoutAdminSession,
   getAdminImageOverview,
   getAdminImageFilters,
   getAdminImagesList,
