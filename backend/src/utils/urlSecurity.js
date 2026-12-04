@@ -122,7 +122,7 @@ export function isBlockedHostname(rawHostname) {
  * Validates an external URL strictly for CIMS server-side fetch / verification / persistence.
  */
 export function validateExternalImageUrl(rawUrl, options = {}) {
-  const { allowHttp = false } = options;
+  const { allowHttp = false, addressBlockCheck = isBlockedHostname } = options;
 
   if (!rawUrl || typeof rawUrl !== 'string') {
     return { valid: false, status: 400, error: 'URL must be a non-empty string' };
@@ -144,7 +144,7 @@ export function validateExternalImageUrl(rawUrl, options = {}) {
     return { valid: false, status: 400, error: 'Embedded credentials are not allowed in image URLs' };
   }
 
-  if (isBlockedHostname(parsed.hostname)) {
+  if (addressBlockCheck(parsed.hostname)) {
     return { valid: false, status: 403, error: 'SSRF Block: Private or internal network addresses prohibited' };
   }
 
@@ -166,6 +166,7 @@ export function isSafeExternalUrl(rawUrl, options = {}) {
  * to guard against DNS rebinding and slow DNS DoS.
  */
 export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
+  const addressBlockCheck = options.addressBlockCheck || isBlockedHostname;
   const lexical = validateExternalImageUrl(rawUrl, options);
   if (!lexical.valid) return lexical;
 
@@ -205,7 +206,7 @@ export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
     const validatedRecords = [];
     for (const rec of list) {
       const addr = typeof rec === 'string' ? rec : rec?.address;
-      if (!addr || isBlockedHostname(addr)) {
+      if (!addr || addressBlockCheck(addr)) {
         return {
           valid: false,
           status: 403,
@@ -238,18 +239,19 @@ export async function resolveAndValidateExternalUrl(rawUrl, options = {}) {
  * Creates a strict socket-level DNS lookup callback pinned exclusively to pre-validated public IPs.
  * Prevents TOCTOU DNS rebinding between validation and TCP/TLS connect.
  */
-export function createPinnedLookup(expectedHostname, pinnedRecords = []) {
+export function createPinnedLookup(expectedHostname, pinnedRecords = [], options = {}) {
+  const addressBlockCheck = options.addressBlockCheck || isBlockedHostname;
   const normalizedExpected = String(expectedHostname || '').toLowerCase().replace(/^\[|\]$/g, '');
   const safeRecords = (Array.isArray(pinnedRecords) ? pinnedRecords : []).filter(
-    (rec) => rec?.address && !isBlockedHostname(rec.address)
+    (rec) => rec?.address && !addressBlockCheck(rec.address)
   );
 
   return (lookupHostname, opts, cb) => {
     let callback = cb;
-    let options = opts;
+    let lookupOpts = opts;
     if (typeof opts === 'function') {
       callback = opts;
-      options = {};
+      lookupOpts = {};
     }
 
     const normalizedLookup = String(lookupHostname || '').toLowerCase().replace(/^\[|\]$/g, '');
@@ -261,7 +263,7 @@ export function createPinnedLookup(expectedHostname, pinnedRecords = []) {
       return callback(new Error(`SSRF Pinning Block: No validated IPs available for '${lookupHostname}'`));
     }
 
-    if (options && options.all) {
+    if (lookupOpts && lookupOpts.all) {
       return callback(null, safeRecords);
     }
 
@@ -274,7 +276,12 @@ export function createPinnedLookup(expectedHostname, pinnedRecords = []) {
  * Creates a fetch-compatible HTTPS client that pins TCP socket resolution to pre-validated IPs
  * while preserving TLS SNI (`servername`) and Host certificate validation.
  */
-export function createPinnedHttpsFetch({ httpsModule = https } = {}) {
+export function createPinnedHttpsFetch({
+  httpsModule = https,
+  ca = undefined,
+  addressBlockCheck = isBlockedHostname,
+  maxBodyBytes = 5 * 1024 * 1024
+} = {}) {
   return (rawUrl, fetchOptions = {}) =>
     new Promise((resolve, reject) => {
       let parsed;
@@ -288,12 +295,13 @@ export function createPinnedHttpsFetch({ httpsModule = https } = {}) {
         return reject(new Error('Insecure protocol: HTTPS required for pinned fetch'));
       }
 
+      const effectiveBlockCheck = fetchOptions.addressBlockCheck || addressBlockCheck;
       const cleanHost = parsed.hostname.replace(/^\[|\]$/g, '');
       const isLiteralIp = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(cleanHost) || cleanHost.includes(':');
       const resolvedRecords =
         Array.isArray(fetchOptions.resolvedRecords) && fetchOptions.resolvedRecords.length > 0
           ? fetchOptions.resolvedRecords
-          : isLiteralIp && !isBlockedHostname(cleanHost)
+          : isLiteralIp && !effectiveBlockCheck(cleanHost)
             ? [{ address: cleanHost, family: net.isIP(cleanHost) || 4 }]
             : [];
 
@@ -307,53 +315,114 @@ export function createPinnedHttpsFetch({ httpsModule = https } = {}) {
         return reject(abortErr);
       }
 
-      const pinnedLookup = createPinnedLookup(cleanHost, resolvedRecords);
+      const pinnedLookup = createPinnedLookup(cleanHost, resolvedRecords, {
+        addressBlockCheck: effectiveBlockCheck
+      });
+      const readBody = Boolean(fetchOptions.readBody);
+      const effectiveCa = fetchOptions.ca || ca;
 
       let settled = false;
-      const req = httpsModule.request(
-        {
-          protocol: 'https:',
-          hostname: cleanHost,
-          port: parsed.port ? Number(parsed.port) : 443,
-          path: `${parsed.pathname}${parsed.search}`,
-          method: fetchOptions.method || 'GET',
-          headers: {
-            Host: parsed.host,
-            ...(fetchOptions.headers || {})
-          },
-          servername: net.isIP(cleanHost) ? undefined : cleanHost,
-          lookup: pinnedLookup
+      const reqOptions = {
+        protocol: 'https:',
+        hostname: cleanHost,
+        port: parsed.port ? Number(parsed.port) : 443,
+        path: `${parsed.pathname}${parsed.search}`,
+        method: fetchOptions.method || 'GET',
+        headers: {
+          Host: parsed.host,
+          ...(fetchOptions.headers || {})
         },
-        (res) => {
-          if (settled) {
-            res.destroy();
-            return;
+        servername: net.isIP(cleanHost) ? undefined : cleanHost,
+        lookup: pinnedLookup
+      };
+
+      if (effectiveCa) {
+        reqOptions.ca = effectiveCa;
+      }
+
+      const req = httpsModule.request(reqOptions, (res) => {
+        if (settled) {
+          res.destroy();
+          return;
+        }
+
+        const headers = new Headers();
+        for (const [k, v] of Object.entries(res.headers || {})) {
+          if (Array.isArray(v)) {
+            for (const val of v) headers.append(k, val);
+          } else if (v !== undefined) {
+            headers.set(k, String(v));
           }
+        }
+
+        const socketRemoteAddress = res.socket?.remoteAddress || req.socket?.remoteAddress || null;
+        const status = res.statusCode || 0;
+        const ok = status >= 200 && status < 300;
+
+        if (!readBody) {
           settled = true;
           if (fetchOptions.signal) {
             fetchOptions.signal.removeEventListener('abort', onAbort);
           }
-
-          const headers = new Headers();
-          for (const [k, v] of Object.entries(res.headers || {})) {
-            if (Array.isArray(v)) {
-              for (const val of v) headers.append(k, val);
-            } else if (v !== undefined) {
-              headers.set(k, String(v));
-            }
-          }
-
-          // Release socket cleanly; verification inspects status/headers/range without buffering full body
+          // Release socket cleanly; verification inspects status/headers without buffering full body
           res.destroy();
-
           resolve({
-            status: res.statusCode || 0,
-            ok: (res.statusCode || 0) >= 200 && (res.statusCode || 0) < 300,
+            status,
+            ok,
             headers,
-            url: rawUrl
+            url: rawUrl,
+            remoteAddress: socketRemoteAddress
           });
+          return;
         }
-      );
+
+        const chunks = [];
+        let totalBytes = 0;
+        res.on('data', (chunk) => {
+          totalBytes += chunk.length;
+          if (totalBytes > maxBodyBytes) {
+            settled = true;
+            if (fetchOptions.signal) {
+              fetchOptions.signal.removeEventListener('abort', onAbort);
+            }
+            res.destroy();
+            reject(new Error(`Response body exceeded maximum allowed limit of ${maxBodyBytes} bytes`));
+            return;
+          }
+          chunks.push(chunk);
+        });
+
+        res.on('end', () => {
+          if (settled) return;
+          settled = true;
+          if (fetchOptions.signal) {
+            fetchOptions.signal.removeEventListener('abort', onAbort);
+          }
+          const rawBody = Buffer.concat(chunks).toString('utf8');
+          resolve({
+            status,
+            ok,
+            headers,
+            url: rawUrl,
+            remoteAddress: socketRemoteAddress,
+            async text() {
+              return rawBody;
+            },
+            async json() {
+              return JSON.parse(rawBody);
+            }
+          });
+        });
+
+        res.on('error', (err) => {
+          if (settled) return;
+          settled = true;
+          if (fetchOptions.signal) {
+            fetchOptions.signal.removeEventListener('abort', onAbort);
+          }
+          reject(err);
+        });
+      });
 
       const onAbort = () => {
         if (settled) return;

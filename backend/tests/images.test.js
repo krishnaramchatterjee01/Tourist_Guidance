@@ -1,11 +1,21 @@
-import { test, describe, after } from 'node:test';
+import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
 import { closePool } from '../src/config/db.js';
 
 describe('CIMS Image System - Route & Validation Tests', () => {
+  const testAdminKey = 'images-suite-temp-admin-key';
+  let prevKey;
+
+  before(() => {
+    prevKey = process.env.CIMS_ADMIN_KEY;
+    process.env.CIMS_ADMIN_KEY = testAdminKey;
+  });
+
   after(async () => {
+    if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+    else delete process.env.CIMS_ADMIN_KEY;
     await closePool();
   });
 
@@ -21,7 +31,8 @@ describe('CIMS Image System - Route & Validation Tests', () => {
 
   test('POST /api/admin/images/:id/verify with non-numeric ID returns 400', async () => {
     const res = await request(app)
-      .post('/api/admin/images/abc/verify');
+      .post('/api/admin/images/abc/verify')
+      .set('x-admin-key', testAdminKey);
 
     assert.equal(res.status, 400);
     assert.equal(res.body.success, false);
@@ -29,13 +40,17 @@ describe('CIMS Image System - Route & Validation Tests', () => {
   });
 
   test('GET /api/admin/images/overview returns JSON status without crash', async () => {
-    const res = await request(app).get('/api/admin/images/overview');
+    const res = await request(app)
+      .get('/api/admin/images/overview')
+      .set('x-admin-key', testAdminKey);
     assert.ok(res.status === 200 || res.status === 500);
     assert.equal(typeof res.body.success, 'boolean');
   });
 
   test('GET /api/admin/images returns JSON status without crash', async () => {
-    const res = await request(app).get('/api/admin/images');
+    const res = await request(app)
+      .get('/api/admin/images')
+      .set('x-admin-key', testAdminKey);
     assert.ok(res.status === 200 || res.status === 500);
     assert.equal(typeof res.body.success, 'boolean');
   });

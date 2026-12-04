@@ -1,9 +1,10 @@
+import https from 'https';
 import { EventEmitter } from 'events';
 import { test, describe, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
-import { getPool, closePool } from '../src/config/db.js';
+import { closePool } from '../src/config/db.js';
 import {
   validateExternalImageUrl,
   resolveAndValidateExternalUrl,
@@ -23,10 +24,23 @@ import {
   serializeSliderItem
 } from '../src/utils/serializer.js';
 import { BaseImageProvider } from '../src/services/images/providers/baseProvider.js';
+import { WikimediaProvider } from '../src/services/images/providers/wikimediaProvider.js';
+import { OpenverseProvider } from '../src/services/images/providers/openverseProvider.js';
+import { UnsplashProvider } from '../src/services/images/providers/unsplashProvider.js';
 import { ImageVerifier } from '../src/services/images/imageVerifier.js';
 import { ImageService } from '../src/services/images/imageService.js';
 import { ImageRecoveryService } from '../src/services/images/imageRecovery.js';
-import { requireAdminMutationAuth } from '../src/middleware/adminAuth.js';
+import {
+  requireAdminMutationAuth,
+  createAdminSessionToken
+} from '../src/middleware/adminAuth.js';
+import { generateSelfSignedCert } from './helpers/tlsTestCert.js';
+import {
+  createIsolatedTestPool,
+  resetAndSeedSyntheticFixtures,
+  ISOLATED_DB_NAME,
+  STRICT_TEST_SQL_MODE
+} from './helpers/isolatedDb.js';
 
 function createMockConnection(handler) {
   const queries = [];
@@ -71,59 +85,92 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
   // 1. Admin Dashboard Nationwide API Contract, Filters, Pagination, Uniqueness
   // =========================================================================
   test('Admin overview exposes nationwide metrics across all 36 States/UTs without WB-only cap', async () => {
-    const res = await request(app).get('/api/admin/images/overview');
-    assert.equal(res.status, 200);
-    assert.equal(res.body.success, true);
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    try {
+      const res = await request(app)
+        .get('/api/admin/images/overview')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(res.status, 200);
+      assert.equal(res.body.success, true);
 
-    const overview = res.body.data;
-    assert.ok(overview.totalImages >= 2000);
-    assert.ok(overview.activeEntityImages >= 1500);
-    assert.equal(overview.coverage.statesTotal, 36);
-    assert.equal(overview.coverage.statesCovered, 36);
-    assert.equal(overview.coverage.districtsTotal, 784);
-    assert.ok(overview.statusCounts && typeof overview.statusCounts.verified === 'number');
-    assert.ok(typeof overview.statusCounts.broken === 'number');
+      const overview = res.body.data;
+      assert.ok(overview.totalImages >= 2000);
+      assert.ok(overview.activeEntityImages >= 1500);
+      assert.equal(overview.coverage.statesTotal, 36);
+      assert.equal(overview.coverage.statesCovered, 36);
+      assert.equal(overview.coverage.districtsTotal, 784);
+      assert.ok(overview.statusCounts && typeof overview.statusCounts.verified === 'number');
+      assert.ok(typeof overview.statusCounts.broken === 'number');
+    } finally {
+      if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+      else delete process.env.CIMS_ADMIN_KEY;
+    }
   });
 
   test('Admin filter options return all 36 States/UTs and scoped cascading Districts & Tourist Places', async () => {
-    const allRes = await request(app).get('/api/admin/images/filters');
-    assert.equal(allRes.status, 200);
-    assert.equal(allRes.body.data.states.length, 36);
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    try {
+      const allRes = await request(app)
+        .get('/api/admin/images/filters')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(allRes.status, 200);
+      assert.equal(allRes.body.data.states.length, 36);
 
-    const rajasthanRes = await request(app).get('/api/admin/images/filters?stateSlug=rajasthan');
-    assert.equal(rajasthanRes.status, 200);
-    assert.equal(rajasthanRes.body.data.districts.length, 41);
-    assert.ok(rajasthanRes.body.data.districts.every((d) => d.stateSlug === 'rajasthan'));
+      const rajasthanRes = await request(app)
+        .get('/api/admin/images/filters?stateSlug=rajasthan')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(rajasthanRes.status, 200);
+      assert.equal(rajasthanRes.body.data.districts.length, 41);
+      assert.ok(rajasthanRes.body.data.districts.every((d) => d.stateSlug === 'rajasthan'));
+    } finally {
+      if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+      else delete process.env.CIMS_ADMIN_KEY;
+    }
   });
 
   test('Admin images endpoint supports nationwide filtering, server pagination, search, and zero duplicate rowKeys', async () => {
-    const keralaRes = await request(app).get('/api/admin/images?stateSlug=kerala&page=1&limit=10');
-    assert.equal(keralaRes.status, 200);
-    assert.equal(keralaRes.body.success, true);
-    assert.ok(keralaRes.body.total > 0);
-    assert.equal(keralaRes.body.limit, 10);
-    assert.ok(keralaRes.body.data.length <= 10);
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    try {
+      const keralaRes = await request(app)
+        .get('/api/admin/images?stateSlug=kerala&page=1&limit=10')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(keralaRes.status, 200);
+      assert.equal(keralaRes.body.success, true);
+      assert.ok(keralaRes.body.total > 0);
+      assert.equal(keralaRes.body.limit, 10);
+      assert.ok(keralaRes.body.data.length <= 10);
 
-    const rowKeys = new Set();
-    for (const item of keralaRes.body.data) {
-      assert.ok(item.rowKey, 'Missing unique rowKey');
-      assert.ok(!rowKeys.has(item.rowKey), `Duplicate rowKey detected: ${item.rowKey}`);
-      rowKeys.add(item.rowKey);
+      const rowKeys = new Set();
+      for (const item of keralaRes.body.data) {
+        assert.ok(item.rowKey, 'Missing unique rowKey');
+        assert.ok(!rowKeys.has(item.rowKey), `Duplicate rowKey detected: ${item.rowKey}`);
+        rowKeys.add(item.rowKey);
 
-      assert.equal(item.stateName, 'Kerala');
-      assert.ok(item.thumbnailUrl, 'thumbnailUrl must never be undefined');
-      assert.ok(item.url, 'url must never be undefined');
-      assert.ok(!String(item.thumbnailUrl).includes('/assets/images/destination-placeholder.svg'));
+        assert.equal(item.stateName, 'Kerala');
+        assert.ok(item.thumbnailUrl, 'thumbnailUrl must never be undefined');
+        assert.ok(item.url, 'url must never be undefined');
+        assert.ok(!String(item.thumbnailUrl).includes('/assets/images/destination-placeholder.svg'));
+      }
+
+      const searchRes = await request(app)
+        .get('/api/admin/images?search=Darjeeling&page=1&limit=5')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(searchRes.status, 200);
+      assert.ok(searchRes.body.data.some((row) => /darjeeling/i.test(`${row.entityName} ${row.title}`)));
+
+      const brokenRes = await request(app)
+        .get('/api/admin/images?status=broken&page=1&limit=10')
+        .set('x-admin-key', 'phase01-read-test-key');
+      assert.equal(brokenRes.status, 200);
+      assert.ok(brokenRes.body.total >= 1);
+      assert.ok(brokenRes.body.data.every((row) => row.status === 'broken'));
+    } finally {
+      if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
+      else delete process.env.CIMS_ADMIN_KEY;
     }
-
-    const searchRes = await request(app).get('/api/admin/images?search=Darjeeling&page=1&limit=5');
-    assert.equal(searchRes.status, 200);
-    assert.ok(searchRes.body.data.some((row) => /darjeeling/i.test(`${row.entityName} ${row.title}`)));
-
-    const brokenRes = await request(app).get('/api/admin/images?status=broken&page=1&limit=10');
-    assert.equal(brokenRes.status, 200);
-    assert.ok(brokenRes.body.total >= 1);
-    assert.ok(brokenRes.body.data.every((row) => row.status === 'broken'));
   });
 
   // =========================================================================
@@ -908,117 +955,473 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
     assert.equal(capturedLookups[0].servername, 'photos.example.org');
   });
 
-  test('SEC-02: ImageRecoveryService ENUM values succeed under live MySQL strict mode (rolled back cleanly)', async () => {
-    const pool = getPool();
-    const conn = await pool.getConnection();
+  test('SEC-01B: Real HTTPS TLS servers prove socket-level IP pinning, zero second DNS lookup, and hardened Wikimedia/Openverse/Unsplash transports', async () => {
+    const testHost = 'cims-pinning-test.example';
+    const { cert, key } = generateSelfSignedCert({ commonName: testHost });
+    const allowLoopbackTestHost = (addr) =>
+      addr !== '127.0.0.1' && addr !== '127.0.0.2' && addr !== testHost;
+
+    let primaryHits = 0;
+    let decoyHits = 0;
+
+    const primaryServer = https.createServer({ cert, key }, (req, res) => {
+      primaryHits += 1;
+      if (req.url.startsWith('/photo.jpg')) {
+        res.writeHead(200, { 'content-type': 'image/jpeg', 'content-length': '12' });
+        res.end('JPEG_BYTES__');
+        return;
+      }
+      if (req.url.startsWith('/redirect-ssrf')) {
+        res.writeHead(302, { location: 'https://169.254.169.254/latest/meta-data/' });
+        res.end();
+        return;
+      }
+      if (req.url.startsWith('/wikimedia')) {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            query: {
+              pages: {
+                '101': {
+                  pageid: 101,
+                  title: 'File:Hawa_Mahal_Jaipur_Rajasthan.jpg',
+                  imageinfo: [
+                    {
+                      url: 'https://upload.wikimedia.org/wikipedia/commons/hawa.jpg',
+                      thumburl: 'https://upload.wikimedia.org/wikipedia/commons/thumb/hawa.jpg',
+                      descriptionurl: 'https://commons.wikimedia.org/wiki/File:Hawa_Mahal.jpg',
+                      width: 1600,
+                      height: 1000,
+                      mime: 'image/jpeg',
+                      extmetadata: {
+                        Artist: { value: 'Synthetic Photographer' },
+                        LicenseShortName: { value: 'CC BY-SA 4.0' }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          })
+        );
+        return;
+      }
+      if (req.url.startsWith('/openverse')) {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            results: [
+              {
+                id: 'ov-1',
+                url: 'https://upload.wikimedia.org/ov/hawa.jpg',
+                thumbnail: 'https://upload.wikimedia.org/ov/hawa-thumb.jpg',
+                foreign_landing_url: 'https://openverse.org/image/ov-1',
+                title: 'Hawa Mahal Jaipur facade',
+                creator: 'Openverse Photog',
+                license: 'cc-by',
+                width: 1400,
+                height: 900
+              }
+            ]
+          })
+        );
+        return;
+      }
+      if (req.url.startsWith('/unsplash')) {
+        res.writeHead(200, { 'content-type': 'application/json' });
+        res.end(
+          JSON.stringify({
+            results: [
+              {
+                id: 'un-1',
+                urls: {
+                  raw: 'https://images.unsplash.com/photo-1',
+                  thumb: 'https://images.unsplash.com/photo-1?w=400'
+                },
+                links: { html: 'https://unsplash.com/photos/un-1' },
+                description: 'Amber Fort Jaipur Rajasthan',
+                user: { name: 'Unsplash Creator', links: { html: 'https://unsplash.com/@creator' } },
+                width: 1920,
+                height: 1080
+              }
+            ]
+          })
+        );
+        return;
+      }
+      res.writeHead(404);
+      res.end();
+    });
+
+    const decoyServer = https.createServer({ cert, key }, (req, res) => {
+      decoyHits += 1;
+      res.writeHead(500);
+      res.end('Decoy IP should never receive socket connections');
+    });
+
+    await new Promise((resolve) => primaryServer.listen(0, '127.0.0.1', resolve));
+    const port = primaryServer.address().port;
+    await new Promise((resolve) => decoyServer.listen(port, '127.0.0.2', resolve));
 
     try {
-      await conn.beginTransaction();
-
-      // Test state / tourist_place geographic_confidence + manual_review/pending_review ENUMs inside real MySQL
-      await conn.query(
-        `INSERT INTO images (
-          provider_name, provider_image_id, original_url, display_url, thumbnail_url,
-          country, state, district, geographic_confidence, status, review_status
-        ) VALUES ('wikimedia', 'p0-test-state', 'https://upload.wikimedia.org/p0s.jpg', 'https://upload.wikimedia.org/p0s.jpg', 'https://upload.wikimedia.org/p0s.jpg',
-          'India', 'Rajasthan', NULL, 'regional_landscape', 'verified', 'auto_approved')`
-      );
-
-      await conn.query(
-        `INSERT INTO images (
-          provider_name, provider_image_id, original_url, display_url, thumbnail_url,
-          country, state, district, geographic_confidence, status, review_status
-        ) VALUES ('wikimedia', 'p0-test-place', 'https://upload.wikimedia.org/p0p.jpg', 'https://upload.wikimedia.org/p0p.jpg', 'https://upload.wikimedia.org/p0p.jpg',
-          'India', 'Rajasthan', 'Jaipur', 'verified_monument', 'manual_review', 'pending_review')`
-      );
-
-      // Verify ImageRecoveryService against transaction-scoped wrapper that never commits
-      const txPool = {
-        async getConnection() {
-          return {
-            beginTransaction: async () => {},
-            commit: async () => {},
-            rollback: async () => {},
-            release: () => {},
-            query: (sql, params) => conn.query(sql, params)
-          };
-        }
+      // 1. Socket IP pinning against real fluctuating DNS: call #1 returns 127.0.0.1; subsequent calls would return 127.0.0.2
+      let dnsLookupCalls = 0;
+      const rebindingDns = async () => {
+        dnsLookupCalls += 1;
+        return dnsLookupCalls === 1
+          ? [{ address: '127.0.0.1', family: 4 }]
+          : [{ address: '127.0.0.2', family: 4 }];
       };
 
-      const recovery = new ImageRecoveryService();
-      const [rajState] = await conn.query("SELECT id FROM states WHERE slug = 'rajasthan' LIMIT 1");
-      assert.ok(rajState[0]?.id);
-
-      const stateResult = await recovery.recoverEntityImage('state', rajState[0].id, null, 'P0 strict check', {
-        pool: txPool,
-        dryRun: true,
-        providerManager: {
-          getProvider: () => ({
-            search: async () => ([{
-              providerName: 'wikimedia',
-              providerImageId: 'File:Rajasthan_Fort_India.jpg',
-              originalUrl: 'https://upload.wikimedia.org/raj.jpg',
-              displayUrl: 'https://upload.wikimedia.org/raj.jpg',
-              title: 'Rajasthan India heritage fort landscape',
-              photographerName: 'Photographer',
-              licenseName: 'CC BY 4.0',
-              width: 1200
-            }]),
-            verifyUrl: async () => ({ isAccessible: true, status: 200 })
-          })
-        }
+      const provider = new BaseImageProvider('wikimedia', {
+        ca: cert,
+        addressBlockCheck: allowLoopbackTestHost,
+        dnsLookup: rebindingDns
       });
-      assert.equal(stateResult.context.geographicConfidence, 'regional_landscape');
 
-      await conn.rollback();
+      const verifyRes = await provider.verifyUrl(`https://${testHost}:${port}/photo.jpg`);
+      assert.equal(verifyRes.isAccessible, true);
+      assert.equal(verifyRes.status, 200);
+      assert.equal(primaryHits, 1);
+      assert.equal(decoyHits, 0, 'Decoy IP 127.0.0.2 must receive zero packets');
+      assert.equal(dnsLookupCalls, 1, 'Pinned socket lookup must not trigger a second DNS resolution');
+
+      // 2. Real redirect to internal metadata IP is blocked by redirect SSRF guard
+      const staticTestDns = async () => [{ address: '127.0.0.1', family: 4 }];
+      const safeRedirectProvider = new BaseImageProvider('wikimedia', {
+        ca: cert,
+        addressBlockCheck: allowLoopbackTestHost,
+        dnsLookup: staticTestDns
+      });
+      const ssrfRedirect = await safeRedirectProvider.verifyUrl(`https://${testHost}:${port}/redirect-ssrf`);
+      assert.equal(ssrfRedirect.isAccessible, false);
+      assert.equal(ssrfRedirect.status, 403);
+      assert.match(ssrfRedirect.error, /SSRF Redirect Block/i);
+      assert.equal(decoyHits, 0);
+
+      // 3. Real HTTPS search calls across Wikimedia, Openverse, and Unsplash all route through pinned HTTPS transport
+      const wikimedia = new WikimediaProvider({
+        endpoint: `https://${testHost}:${port}/wikimedia`,
+        ca: cert,
+        addressBlockCheck: allowLoopbackTestHost,
+        dnsLookup: staticTestDns
+      });
+      const wmResults = await wikimedia.search('Hawa Mahal Jaipur');
+      assert.equal(wmResults.length, 1);
+      assert.equal(wmResults[0].providerName, 'wikimedia');
+
+      const openverse = new OpenverseProvider({
+        endpoint: `https://${testHost}:${port}/openverse`,
+        ca: cert,
+        addressBlockCheck: allowLoopbackTestHost,
+        dnsLookup: staticTestDns
+      });
+      const ovResults = await openverse.search('Hawa Mahal Jaipur');
+      assert.equal(ovResults.length, 1);
+      assert.equal(ovResults[0].providerName, 'openverse');
+
+      const unsplash = new UnsplashProvider('test-unsplash-key', {
+        endpoint: `https://${testHost}:${port}/unsplash`,
+        ca: cert,
+        addressBlockCheck: allowLoopbackTestHost,
+        dnsLookup: staticTestDns
+      });
+      const unResults = await unsplash.search('Amber Fort Jaipur');
+      assert.equal(unResults.length, 1);
+      assert.equal(unResults[0].providerName, 'unsplash');
+
+      assert.equal(decoyHits, 0);
+      assert.equal(primaryHits, 5);
     } finally {
-      await conn.rollback().catch(() => {});
-      conn.release();
+      primaryServer.close();
+      decoyServer.close();
     }
   });
 
-  test('SEC-03: Proxy headers cannot bypass unset CIMS_ADMIN_KEY, and cookie session login/logout works end-to-end', async () => {
-    const prevKey = process.env.CIMS_ADMIN_KEY;
+  test('SEC-02: Isolated strict MySQL test DB (restricted credentials) verifies ENUMs, evidence-based confidence, and lock/unverified promotion guards', async () => {
+    const isoPool = await createIsolatedTestPool();
 
     try {
-      // 1. With CIMS_ADMIN_KEY unset, proxied requests must be rejected on both read & mutation routes
-      delete process.env.CIMS_ADMIN_KEY;
-      const proxiedRead = await request(app)
-        .get('/api/admin/images/overview')
-        .set('X-Forwarded-For', '203.0.113.99');
-      assert.equal(proxiedRead.status, 403);
+      // 1. Confirm connection runs strictly in isolated DB with zero access to live explore_india
+      const [dbInfo] = await isoPool.query('SELECT DATABASE() AS db, @@SESSION.sql_mode AS sqlMode');
+      assert.equal(dbInfo[0].db, ISOLATED_DB_NAME);
+      assert.match(dbInfo[0].sqlMode, /STRICT_TRANS_TABLES/i);
+      assert.match(dbInfo[0].sqlMode, /STRICT_ALL_TABLES/i);
 
-      const proxiedMutation = await request(app)
-        .post('/api/admin/images/1/verify')
-        .set('Forwarded', 'for=203.0.113.99');
-      assert.equal(proxiedMutation.status, 403);
+      await assert.rejects(
+        () => isoPool.query('SELECT COUNT(*) FROM explore_india.images'),
+        /denied|ER_TABLEACCESS_DENIED_ERROR|ER_DBACCESS_DENIED_ERROR/i
+      );
 
-      // 2. With CIMS_ADMIN_KEY configured, read & write require x-admin-key or signed session cookie
+      const fixtures = await resetAndSeedSyntheticFixtures(isoPool);
+
+      // 2. Verify strict-mode compatibility across all 4 ENUM columns in isolated schema
+      await isoPool.query(`SET SESSION sql_mode = '${STRICT_TEST_SQL_MODE}'`);
+      for (const confidence of ['verified_monument', 'district_headquarters', 'regional_landscape', 'unverified']) {
+        const [ins] = await isoPool.query(
+          `INSERT INTO images (
+             provider_name, provider_image_id, original_url, display_url, thumbnail_url,
+             country, state, geographic_confidence, status, review_status
+           ) VALUES ('wikimedia', ?, 'https://upload.wikimedia.org/e.jpg', 'https://upload.wikimedia.org/e.jpg', 'https://upload.wikimedia.org/e.jpg',
+             'India', 'Rajasthan', ?, 'manual_review', 'pending_review')`,
+          [`enum-conf-${confidence}`, confidence]
+        );
+        assert.ok(ins.insertId > 0);
+      }
+
+      for (const jobStatus of ['queued', 'processing', 'completed', 'failed']) {
+        const [jobIns] = await isoPool.query(
+          `INSERT INTO image_jobs (job_type, target_entity_type, target_entity_id, status)
+           VALUES ('recover', 'district', ?, ?)`,
+          [fixtures.districts.jaipurId, jobStatus]
+        );
+        assert.ok(jobIns.insertId > 0);
+      }
+
+      const recovery = new ImageRecoveryService();
+
+      // 3. Prove geographicConfidence is computed from candidate evidence — NOT hardcoded from entityType
+      // Same entity (district Udaipur) evaluated with 3 distinct candidate metadata profiles:
+      const makeCandidateProvider = (candidate) => ({
+        getProvider: () => ({
+          search: async () => [candidate],
+          verifyUrl: async () => ({ isAccessible: true, status: 200 })
+        })
+      });
+
+      // 3a. Generic state-only landscape for a district -> routes to manual_review with 'regional_landscape'
+      const weakDistrictRes = await recovery.recoverEntityImage(
+        'district',
+        fixtures.districts.udaipurId,
+        fixtures.images.brokenUdaipurImgId,
+        'Strict evidence test - weak regional',
+        {
+          pool: isoPool,
+          dryRun: true,
+          deduplicator: { isDuplicatePrimaryDistrictImage: async () => false },
+          providerManager: makeCandidateProvider({
+            providerName: 'wikimedia',
+            providerImageId: 'File:Raj_Generic.jpg',
+            originalUrl: 'https://upload.wikimedia.org/raj-generic.jpg',
+            displayUrl: 'https://upload.wikimedia.org/raj-generic.jpg',
+            title: 'Rajasthan India desert sunset landscape',
+            photographerName: 'Synthetic Photog',
+            licenseName: 'CC BY 4.0',
+            width: 1600
+          })
+        }
+      );
+      assert.equal(weakDistrictRes.plannedAction, 'manual_review');
+      assert.equal(weakDistrictRes.geographicConfidence, 'regional_landscape');
+
+      // 3b. District + headquarters + state -> 'district_headquarters'
+      const hqDistrictRes = await recovery.recoverEntityImage(
+        'district',
+        fixtures.districts.udaipurId,
+        fixtures.images.brokenUdaipurImgId,
+        'Strict evidence test - district HQ',
+        {
+          pool: isoPool,
+          dryRun: true,
+          deduplicator: { isDuplicatePrimaryDistrictImage: async () => false },
+          providerManager: makeCandidateProvider({
+            providerName: 'wikimedia',
+            providerImageId: 'File:Udaipur_HQ.jpg',
+            originalUrl: 'https://upload.wikimedia.org/udaipur-hq.jpg',
+            displayUrl: 'https://upload.wikimedia.org/udaipur-hq.jpg',
+            title: 'Udaipur city headquarters view Rajasthan India',
+            photographerName: 'Synthetic Photog',
+            licenseName: 'CC BY 4.0',
+            width: 1600
+          })
+        }
+      );
+      assert.equal(hqDistrictRes.plannedAction, 'replace_primary');
+      assert.equal(hqDistrictRes.geographicConfidence, 'district_headquarters');
+
+      // 3c. Explicit landmark/monument + coordinates for same district -> 'verified_monument' committed to isolated DB
+      const monumentDistrictRes = await recovery.recoverEntityImage(
+        'district',
+        fixtures.districts.udaipurId,
+        fixtures.images.brokenUdaipurImgId,
+        'Strict evidence test - monument in district',
+        {
+          pool: isoPool,
+          deduplicator: { isDuplicatePrimaryDistrictImage: async () => false },
+          providerManager: makeCandidateProvider({
+            providerName: 'wikimedia',
+            providerImageId: 'File:City_Palace_Udaipur_Monument.jpg',
+            originalUrl: 'https://upload.wikimedia.org/udaipur-palace.jpg',
+            displayUrl: 'https://upload.wikimedia.org/udaipur-palace.jpg',
+            title: 'City Palace Udaipur Rajasthan India heritage palace monument',
+            photographerName: 'Synthetic Photog',
+            licenseName: 'CC BY 4.0',
+            latitude: 24.5764,
+            longitude: 73.6835,
+            width: 1920
+          })
+        }
+      );
+      assert.equal(monumentDistrictRes.recovered, true);
+      assert.equal(monumentDistrictRes.geographicConfidence, 'verified_monument');
+
+      const [persistedImg] = await isoPool.query(
+        'SELECT geographic_confidence, status, review_status FROM images WHERE id = ?',
+        [monumentDistrictRes.newImageId]
+      );
+      assert.equal(persistedImg[0].geographic_confidence, 'verified_monument');
+      assert.equal(persistedImg[0].status, 'verified');
+      assert.equal(persistedImg[0].review_status, 'auto_approved');
+
+      // 4. Ambiguous/unverified/locked backups are NEVER promoted automatically (Amber Fort fixture)
+      const amberOutcome = await recovery.recoverEntityImage(
+        'tourist_place',
+        fixtures.places.amberFortId,
+        fixtures.images.brokenAmberImgId,
+        'Should not promote pending/locked backup',
+        {
+          pool: isoPool,
+          providerManager: makeCandidateProvider({
+            providerName: 'wikimedia',
+            providerImageId: 'File:Ambiguous_Amber.jpg',
+            originalUrl: 'https://upload.wikimedia.org/amber-ambiguous.jpg',
+            displayUrl: 'https://upload.wikimedia.org/amber-ambiguous.jpg',
+            title: 'Jaipur Rajasthan busy market view',
+            photographerName: 'Synthetic Photog',
+            licenseName: 'CC BY 4.0',
+            width: 1400
+          })
+        }
+      );
+      assert.equal(amberOutcome.recovered, false);
+      assert.equal(amberOutcome.queuedForManualReview, true);
+      assert.equal(amberOutcome.status, 'manual_review');
+      assert.equal(amberOutcome.reviewStatus, 'pending_review');
+      assert.equal(amberOutcome.geographicConfidence, 'district_headquarters');
+
+      // Verify Amber Fort primary image stayed pointing to brokenAmberImgId (no unapproved/locked backup promoted)
+      const [amberPrimaryRows] = await isoPool.query(
+        `SELECT image_id FROM entity_images
+         WHERE entity_type = 'tourist_place' AND place_id = ? AND image_role = 'primary' AND is_active = TRUE`,
+        [fixtures.places.amberFortId]
+      );
+      assert.equal(amberPrimaryRows[0].image_id, fixtures.images.brokenAmberImgId);
+
+      // 5. Locked primary image refuses automatic replacement; unlocking allows approved backup promotion
+      await isoPool.query('UPDATE images SET is_locked = TRUE WHERE id = ?', [fixtures.images.brokenHawaImgId]);
+      const lockedAttempt = await recovery.recoverEntityImage(
+        'tourist_place',
+        fixtures.places.hawaMahalId,
+        fixtures.images.brokenHawaImgId,
+        'Locked primary guard check',
+        {
+          pool: isoPool,
+          providerManager: makeCandidateProvider({
+            providerName: 'wikimedia',
+            providerImageId: 'File:Hawa_Ignore.jpg',
+            originalUrl: 'https://upload.wikimedia.org/hawa-ignore.jpg',
+            displayUrl: 'https://upload.wikimedia.org/hawa-ignore.jpg',
+            title: 'Hawa Mahal Jaipur Rajasthan',
+            photographerName: 'Synthetic Photog',
+            licenseName: 'CC BY 4.0',
+            width: 1600
+          })
+        }
+      );
+      assert.equal(lockedAttempt.recovered, false);
+      assert.equal(lockedAttempt.locked, true);
+
+      await isoPool.query('UPDATE images SET is_locked = FALSE WHERE id = ?', [fixtures.images.brokenHawaImgId]);
+      const unlockedPromotion = await recovery.recoverEntityImage(
+        'tourist_place',
+        fixtures.places.hawaMahalId,
+        fixtures.images.brokenHawaImgId,
+        'Promote auto_approved backup',
+        {
+          pool: isoPool,
+          providerManager: {
+            getProvider: () => ({ verifyUrl: async () => ({ isAccessible: true, status: 200 }) })
+          }
+        }
+      );
+      assert.equal(unlockedPromotion.recovered, true);
+      assert.equal(unlockedPromotion.promotedBackup, true);
+      assert.equal(unlockedPromotion.newImageId, fixtures.images.approvedHawaBackupId);
+    } finally {
+      await isoPool.end();
+    }
+  });
+
+  test('SEC-03: Strict fail-closed admin auth (missing/empty key, HttpOnly cookie, expiry, logout revocation, CSRF, Origin, rate-limit 429)', async () => {
+    const prevKey = process.env.CIMS_ADMIN_KEY;
+    const prevEnv = process.env.NODE_ENV;
+
+    try {
+      // 1. Missing or empty CIMS_ADMIN_KEY MUST fail closed in both development and production (no loopback bypass)
+      for (const [mode, badKeyVal] of [
+        ['development', undefined],
+        ['development', ''],
+        ['production', '   ']
+      ]) {
+        process.env.NODE_ENV = mode;
+        if (badKeyVal === undefined) delete process.env.CIMS_ADMIN_KEY;
+        else process.env.CIMS_ADMIN_KEY = badKeyVal;
+
+        const statusRes = await request(app).get('/api/admin/auth/status');
+        assert.equal(statusRes.status, 200);
+        assert.equal(statusRes.body.authRequired, true);
+        assert.equal(statusRes.body.authenticated, false);
+
+        if (badKeyVal === undefined) {
+          const loginDenied = await request(app)
+            .post('/api/admin/auth/login')
+            .send({ adminKey: 'anything' });
+          assert.equal(loginDenied.status, 403);
+        }
+
+        const overviewDenied = await request(app).get('/api/admin/images/overview');
+        assert.equal(overviewDenied.status, 403);
+
+        const filtersDenied = await request(app).get('/api/admin/images/filters');
+        assert.equal(filtersDenied.status, 403);
+
+        const listDenied = await request(app).get('/api/admin/images');
+        assert.equal(listDenied.status, 403);
+
+        const verifyDenied = await request(app).post('/api/admin/images/1/verify');
+        assert.equal(verifyDenied.status, 403);
+
+        const collectDenied = await request(app).post('/api/admin/images/collect-wb');
+        assert.equal(collectDenied.status, 403);
+      }
+
+      // 2. Valid key login issues HttpOnly cookie + session-bound CSRF token
+      process.env.NODE_ENV = 'development';
       process.env.CIMS_ADMIN_KEY = 'p0-session-secret-key';
-
-      const unauthOverview = await request(app).get('/api/admin/images/overview');
-      assert.equal(unauthOverview.status, 403);
-
-      const unauthFilters = await request(app).get('/api/admin/images/filters');
-      assert.equal(unauthFilters.status, 403);
-
-      const badLogin = await request(app)
-        .post('/api/admin/auth/login')
-        .send({ adminKey: 'wrong-key' });
-      assert.equal(badLogin.status, 403);
 
       const goodLogin = await request(app)
         .post('/api/admin/auth/login')
         .send({ adminKey: 'p0-session-secret-key' });
       assert.equal(goodLogin.status, 200);
       assert.equal(goodLogin.body.authenticated, true);
+      assert.ok(goodLogin.body.csrfToken && goodLogin.body.csrfToken.length >= 32);
 
       const setCookies = goodLogin.headers['set-cookie'];
       assert.ok(Array.isArray(setCookies) && setCookies.length > 0);
       assert.match(setCookies[0], /HttpOnly/i);
       assert.match(setCookies[0], /SameSite=Strict/i);
+      assert.match(setCookies[0], /Path=\/api\/admin/i);
       const cookiePair = setCookies[0].split(';')[0];
+      const csrfToken = goodLogin.body.csrfToken;
 
+      // 3. Expired token is rejected
+      const expiredToken = createAdminSessionToken('p0-session-secret-key', -5000);
+      const expiredRes = await request(app)
+        .get('/api/admin/images/overview')
+        .set('Cookie', `cims_admin_session=${encodeURIComponent(expiredToken)}`);
+      assert.equal(expiredRes.status, 403);
+
+      // 4. Valid cookie works on GET read & auth status restores CSRF token
       const authedOverview = await request(app)
         .get('/api/admin/images/overview')
         .set('Cookie', cookiePair);
@@ -1030,15 +1433,75 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
         .set('Cookie', cookiePair);
       assert.equal(authedStatus.status, 200);
       assert.equal(authedStatus.body.authenticated, true);
+      assert.equal(authedStatus.body.csrfToken, csrfToken);
+
+      // 5. CSRF & Origin enforcement on cookie-authenticated POST mutations
+      const missingCsrfPost = await request(app)
+        .post('/api/admin/images/abc/verify')
+        .set('Cookie', cookiePair);
+      assert.equal(missingCsrfPost.status, 403);
+      assert.match(missingCsrfPost.body.message, /CSRF/i);
+
+      const wrongCsrfPost = await request(app)
+        .post('/api/admin/images/abc/verify')
+        .set('Cookie', cookiePair)
+        .set('x-csrf-token', 'tampered-csrf-token');
+      assert.equal(wrongCsrfPost.status, 403);
+
+      const evilOriginPost = await request(app)
+        .post('/api/admin/images/abc/verify')
+        .set('Cookie', cookiePair)
+        .set('x-csrf-token', csrfToken)
+        .set('Origin', 'https://evil-attacker.example');
+      assert.equal(evilOriginPost.status, 403);
+      assert.match(evilOriginPost.body.message, /cross-origin/i);
+
+      // Valid cookie + valid CSRF passes auth & CSRF guard cleanly and hits input validation (zero DB mutation)
+      const validCsrfPost = await request(app)
+        .post('/api/admin/images/abc/verify')
+        .set('Cookie', cookiePair)
+        .set('x-csrf-token', csrfToken);
+      assert.equal(validCsrfPost.status, 400);
+      assert.ok(validCsrfPost.body.message.includes('Invalid image ID'));
+
+      // 6. Server-side session revocation on logout
+      const csrfBlockedLogout = await request(app)
+        .post('/api/admin/auth/logout')
+        .set('Cookie', cookiePair);
+      assert.equal(csrfBlockedLogout.status, 403);
 
       const logoutRes = await request(app)
         .post('/api/admin/auth/logout')
-        .set('Cookie', cookiePair);
+        .set('Cookie', cookiePair)
+        .set('x-csrf-token', csrfToken);
       assert.equal(logoutRes.status, 200);
       assert.equal(logoutRes.body.authenticated, false);
+
+      // Replaying old cookie after server-side logout MUST fail with 403
+      const replayedAfterLogout = await request(app)
+        .get('/api/admin/images/overview')
+        .set('Cookie', cookiePair);
+      assert.equal(replayedAfterLogout.status, 403);
+      assert.match(replayedAfterLogout.body.message, /logged out/i);
+
+      // 7. Login brute-force rate limiter returns HTTP 429 after 5 total failed login attempts
+      for (let attempt = 1; attempt <= 4; attempt += 1) {
+        const wrongAttempt = await request(app)
+          .post('/api/admin/auth/login')
+          .send({ adminKey: `wrong-key-${attempt}` });
+        assert.equal(wrongAttempt.status, 403);
+      }
+
+      const rateLimitedRes = await request(app)
+        .post('/api/admin/auth/login')
+        .send({ adminKey: 'wrong-key-6' });
+      assert.equal(rateLimitedRes.status, 429);
+      assert.equal(rateLimitedRes.body.success, false);
     } finally {
       if (prevKey !== undefined) process.env.CIMS_ADMIN_KEY = prevKey;
       else delete process.env.CIMS_ADMIN_KEY;
+      if (prevEnv !== undefined) process.env.NODE_ENV = prevEnv;
+      else delete process.env.NODE_ENV;
     }
   });
 });

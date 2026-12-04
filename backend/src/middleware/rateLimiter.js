@@ -22,4 +22,20 @@ export const reportFailureLimiter = rateLimit({
   }
 });
 
+export function createAdminLoginLimiter({ windowMs = 15 * 60 * 1000, max = 5 } = {}) {
+  return rateLimit({
+    windowMs,
+    max,
+    skipSuccessfulRequests: true,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+      success: false,
+      message: 'Too many failed admin login attempts from this IP, please try again later'
+    }
+  });
+}
+
+export const adminLoginLimiter = createAdminLoginLimiter();
+
 export default apiLimiter;

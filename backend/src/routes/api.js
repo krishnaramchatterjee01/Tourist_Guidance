@@ -12,7 +12,7 @@ import {
   loginAdminSession,
   logoutAdminSession
 } from '../middleware/adminAuth.js';
-import { reportFailureLimiter } from '../middleware/rateLimiter.js';
+import { reportFailureLimiter, adminLoginLimiter } from '../middleware/rateLimiter.js';
 
 const router = Router();
 
@@ -83,9 +83,10 @@ router.get('/search', searchController.search);
 router.post('/images/report-failure', reportFailureLimiter, imageController.reportFailure);
 
 router.get('/admin/auth/status', getAdminAuthStatus);
-router.post('/admin/auth/login', loginAdminSession);
+router.post('/admin/auth/login', adminLoginLimiter, loginAdminSession);
 router.post('/admin/auth/logout', logoutAdminSession);
 
+router.use('/admin/images', requireAdminAuth);
 router.get('/admin/images/overview', requireAdminAuth, imageController.getDashboardOverview);
 router.get('/admin/images/filters', requireAdminAuth, imageController.getAdminFilterOptions);
 router.get('/admin/images', requireAdminAuth, imageController.getAdminImagesList);

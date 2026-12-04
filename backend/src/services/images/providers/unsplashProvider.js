@@ -5,13 +5,14 @@ import BaseImageProvider from './baseProvider.js';
  * Professional travel photography
  */
 export class UnsplashProvider extends BaseImageProvider {
-  constructor(accessKey = null) {
+  constructor(accessKey = null, options = {}) {
     super('unsplash', {
       maxRequestsPerMinute: 50,
-      dailyRequestLimit: 5000
+      dailyRequestLimit: 5000,
+      ...options
     });
     this.accessKey = accessKey || process.env.UNSPLASH_ACCESS_KEY || null;
-    this.endpoint = 'https://api.unsplash.com/search/photos';
+    this.endpoint = options.endpoint || 'https://api.unsplash.com/search/photos';
   }
 
   async search(query, { limit = 8 } = {}) {
@@ -27,16 +28,17 @@ export class UnsplashProvider extends BaseImageProvider {
         orientation: 'landscape'
       });
 
-      const res = await fetch(`${this.endpoint}?${params.toString()}`, {
+      const result = await this.safeFetchJson(`${this.endpoint}?${params.toString()}`, {
+        timeoutMs: 8000,
         headers: {
           'Authorization': `Client-ID ${this.accessKey}`,
           'Accept-Version': 'v1'
         }
       });
 
-      if (!res.ok) return [];
+      if (result.blocked || !result.ok) return [];
 
-      const json = await res.json();
+      const json = result.data || {};
       if (!json.results || !Array.isArray(json.results)) return [];
 
       return json.results.map(item => this.normalizeCandidate({

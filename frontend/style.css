@@ -965,10 +965,12 @@ input {
 #attractions .attractions-track {
   display: flex !important;
   gap: 10px !important;
-  padding-top: 38px !important;
-  padding-bottom: 14px !important;
-  padding-left: 0 !important;
-  padding-right: 0 !important;
+  padding-top: 48px !important;
+  padding-bottom: 36px !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  margin-left: -16px !important;
+  margin-right: -16px !important;
   overflow-x: auto !important;
   overflow-y: visible !important;
   overscroll-behavior-x: contain;
@@ -977,7 +979,7 @@ input {
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  width: 100% !important;
+  width: calc(100% + 32px) !important;
 }
 
 #attractions .attractions-track::-webkit-scrollbar {
@@ -1028,7 +1030,7 @@ input {
 #attractions .attraction-card-wrapper:hover .attraction-card,
 #attractions .attraction-card-wrapper.is-active .attraction-card {
   transform: translateY(-28px);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.24) !important;
+  box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.24) !important;
 }
 
 #attractions .attraction-card-img {
@@ -1311,9 +1313,10 @@ input {
   width: calc(var(--td-cards) * var(--td-card-w) + (var(--td-cards) - 1) * 10px) !important;
   max-width: 100% !important;
   margin: 0 auto !important;
-  overflow: hidden !important;
-  padding-top: 38px !important; /* Top clearance reserved for 28px translateY lift */
-  padding-bottom: 14px !important;
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+  padding-top: 48px !important; /* Top clearance reserved for 28px translateY lift + shadow */
+  padding-bottom: 32px !important;
   box-sizing: border-box !important;
   touch-action: pan-y !important;
   overscroll-behavior-x: contain !important;
@@ -1357,10 +1360,15 @@ input {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
 }
 
+#top-places .travel-diaries-card-wrapper.is-active,
+#top-places .travel-diaries-card-wrapper:hover {
+  z-index: 4 !important;
+}
+
 #top-places .travel-diaries-card-wrapper.is-active .travel-diaries-card,
 #top-places .travel-diaries-card-wrapper:hover .travel-diaries-card {
   transform: translateY(-28px) !important;
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5) !important;
+  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.45) !important;
 }
 
 #top-places .travel-diaries-card-img-wrapper {

@@ -5,18 +5,22 @@
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
+// Held strictly in JS memory (never persisted to storage) for CSRF defense on cookie-authenticated admin POSTs
+let inMemoryAdminCsrfToken = null;
+
 /**
  * Generic request helper with error handling
  */
 async function request(endpoint, options = {}) {
   const url = `${API_BASE}${endpoint}`;
+  const mergedHeaders = {
+    'Accept': 'application/json',
+    ...(options.headers || {})
+  };
   try {
     const response = await fetch(url, {
-      headers: {
-        'Accept': 'application/json',
-        ...(options.headers || {})
-      },
-      ...options
+      ...options,
+      headers: mergedHeaders
     });
 
     if (!response.ok) {
@@ -155,23 +159,32 @@ export async function reportImageFailure(imageId, reason = 'Client image load fa
 }
 
 export async function getAdminAuthStatus({ signal } = {}) {
-  return request('/admin/auth/status', { signal, credentials: 'include' });
+  const res = await request('/admin/auth/status', { signal, credentials: 'include' });
+  inMemoryAdminCsrfToken = res?.authenticated && res?.csrfToken ? res.csrfToken : null;
+  return res;
 }
 
 export async function loginAdminSession(adminKey) {
-  return request('/admin/auth/login', {
+  const res = await request('/admin/auth/login', {
     method: 'POST',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ adminKey })
   });
+  inMemoryAdminCsrfToken = res?.authenticated && res?.csrfToken ? res.csrfToken : null;
+  return res;
 }
 
 export async function logoutAdminSession() {
-  return request('/admin/auth/logout', {
-    method: 'POST',
-    credentials: 'include'
-  });
+  try {
+    return await request('/admin/auth/logout', {
+      method: 'POST',
+      credentials: 'include',
+      headers: inMemoryAdminCsrfToken ? { 'x-csrf-token': inMemoryAdminCsrfToken } : {}
+    });
+  } finally {
+    inMemoryAdminCsrfToken = null;
+  }
 }
 
 export async function getAdminImageOverview({ signal } = {}) {
@@ -232,14 +245,16 @@ export async function verifyAdminImage(id) {
   if (!id) return null;
   return request(`/admin/images/${encodeURIComponent(id)}/verify`, {
     method: 'POST',
-    credentials: 'include'
+    credentials: 'include',
+    headers: inMemoryAdminCsrfToken ? { 'x-csrf-token': inMemoryAdminCsrfToken } : {}
   });
 }
 
 export async function collectWestBengalPilot() {
   return request('/admin/images/collect-wb', {
     method: 'POST',
-    credentials: 'include'
+    credentials: 'include',
+    headers: inMemoryAdminCsrfToken ? { 'x-csrf-token': inMemoryAdminCsrfToken } : {}
   });
 }
 

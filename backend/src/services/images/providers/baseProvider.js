@@ -20,8 +20,15 @@ export class BaseImageProvider {
     this.maxRequestsPerMinute = options.maxRequestsPerMinute || 60;
     this.dailyRequestLimit = options.dailyRequestLimit || 10000;
     this.hasCustomFetch = Boolean(options.fetchImpl);
-    this.fetchImpl = options.fetchImpl || createPinnedHttpsFetch({ httpsModule: options.httpsModule });
+    this.addressBlockCheck = options.addressBlockCheck || undefined;
     this.dnsLookup = options.dnsLookup || null;
+    this.fetchImpl =
+      options.fetchImpl ||
+      createPinnedHttpsFetch({
+        httpsModule: options.httpsModule,
+        ca: options.ca,
+        addressBlockCheck: this.addressBlockCheck
+      });
   }
 
   /**
@@ -34,7 +41,7 @@ export class BaseImageProvider {
   /**
    * Performs a redirect-safe & DNS-rebinding-pinned fetch across hops.
    */
-  async safeFetchWithRedirects(initialUrl, fetchOptions) {
+  async safeFetchWithRedirects(initialUrl, fetchOptions = {}) {
     let currentUrl = initialUrl;
     const useDnsValidation = Boolean(this.dnsLookup) || !this.hasCustomFetch;
 
@@ -42,15 +49,19 @@ export class BaseImageProvider {
       const check = useDnsValidation
         ? await resolveAndValidateExternalUrl(currentUrl, {
             dnsLookup: this.dnsLookup || undefined,
-            dnsTimeoutMs: fetchOptions.dnsTimeoutMs
+            dnsTimeoutMs: fetchOptions.dnsTimeoutMs,
+            addressBlockCheck: this.addressBlockCheck
           })
-        : validateExternalImageUrl(currentUrl);
+        : validateExternalImageUrl(currentUrl, {
+            addressBlockCheck: this.addressBlockCheck
+          });
 
       if (!check.valid) {
         return {
           blocked: true,
           status: check.status,
           isTransient: Boolean(check.isTransient),
+          isTimeout: Boolean(check.isTimeout),
           error: check.error
         };
       }
@@ -70,15 +81,19 @@ export class BaseImageProvider {
         const redirectCheck = useDnsValidation
           ? await resolveAndValidateExternalUrl(resolvedNext, {
               dnsLookup: this.dnsLookup || undefined,
-              dnsTimeoutMs: fetchOptions.dnsTimeoutMs
+              dnsTimeoutMs: fetchOptions.dnsTimeoutMs,
+              addressBlockCheck: this.addressBlockCheck
             })
-          : validateExternalImageUrl(resolvedNext);
+          : validateExternalImageUrl(resolvedNext, {
+              addressBlockCheck: this.addressBlockCheck
+            });
 
         if (!redirectCheck.valid) {
           return {
             blocked: true,
             status: redirectCheck.status,
             isTransient: Boolean(redirectCheck.isTransient),
+            isTimeout: Boolean(redirectCheck.isTimeout),
             error: `SSRF Redirect Block: ${redirectCheck.error}`
           };
         }
@@ -94,6 +109,57 @@ export class BaseImageProvider {
       status: 400,
       error: 'Too many redirects during image verification'
     };
+  }
+
+  /**
+   * Performs a bounded JSON GET request via the SSRF-hardened, DNS-pinned transport.
+   */
+  async safeFetchJson(url, { headers = {}, timeoutMs = 10000, dnsTimeoutMs } = {}) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const outcome = await this.safeFetchWithRedirects(url, {
+        method: 'GET',
+        signal: controller.signal,
+        dnsTimeoutMs,
+        readBody: true,
+        headers: {
+          Accept: 'application/json',
+          ...headers
+        }
+      });
+
+      if (outcome.blocked) {
+        return {
+          ok: false,
+          blocked: true,
+          status: outcome.status ?? 403,
+          error: outcome.error
+        };
+      }
+
+      const { res, finalUrl } = outcome;
+      if (!res.ok) {
+        return {
+          ok: false,
+          blocked: false,
+          status: res.status,
+          finalUrl
+        };
+      }
+
+      const data = await res.json();
+      return {
+        ok: true,
+        blocked: false,
+        status: res.status,
+        finalUrl,
+        remoteAddress: res.remoteAddress || null,
+        data
+      };
+    } finally {
+      clearTimeout(timeoutId);
+    }
   }
 
   /**

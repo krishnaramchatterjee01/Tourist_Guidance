@@ -35,7 +35,9 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       return callback(null, true);
     }
-    return callback(new Error('Cross-Origin Request Blocked by CORS policy'));
+    const corsError = new Error('Cross-Origin Request Blocked by CORS policy');
+    corsError.statusCode = 403;
+    return callback(corsError);
   },
   credentials: true,
   methods: ['GET', 'POST', 'HEAD', 'OPTIONS']

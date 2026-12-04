@@ -49,8 +49,7 @@ export class ImageRecoveryService {
         capital: s.capital || null,
         regionType: s.region_type || 'state',
         country: 'India',
-        role: 'primary',
-        geographicConfidence: 'regional_landscape'
+        role: 'primary'
       };
     }
 
@@ -79,8 +78,7 @@ export class ImageRecoveryService {
         stateSlug: d.state_slug,
         regionType: d.region_type || 'state',
         country: 'India',
-        role: 'primary',
-        geographicConfidence: 'district_headquarters'
+        role: 'primary'
       };
     }
 
@@ -112,8 +110,7 @@ export class ImageRecoveryService {
         stateSlug: p.state_slug || null,
         regionType: p.region_type || 'state',
         country: 'India',
-        role: 'primary',
-        geographicConfidence: 'verified_monument'
+        role: 'primary'
       };
     }
 
@@ -182,6 +179,7 @@ export class ImageRecoveryService {
       return {
         accepted: false,
         requiresManualReview: false,
+        geographicConfidence: 'unverified',
         reason: assessment.rejectionReason || 'Ineligible candidate metadata'
       };
     }
@@ -190,6 +188,8 @@ export class ImageRecoveryService {
     const normEntity = (context.entityName || '').toLowerCase().trim();
     const normState = (context.stateName || '').toLowerCase().trim();
     const normDistrict = (context.districtName || '').toLowerCase().trim();
+    const normCapital = (context.capital || '').toLowerCase().trim();
+    const normHeadquarters = (context.headquarters || '').toLowerCase().trim();
 
     // Reject candidates explicitly belonging to a different Indian State/UT
     if (normState) {
@@ -199,6 +199,7 @@ export class ImageRecoveryService {
           return {
             accepted: false,
             requiresManualReview: false,
+            geographicConfidence: 'unverified',
             reason: `Geographic conflict: candidate references '${otherState}' instead of '${context.stateName}'`
           };
         }
@@ -206,35 +207,80 @@ export class ImageRecoveryService {
     }
 
     const entityMatched = Boolean(normEntity && hay.includes(normEntity));
+    const stateMatched = Boolean(normState && hay.includes(normState));
+    const districtMatched = Boolean(normDistrict && hay.includes(normDistrict));
+    const capitalMatched = Boolean(normCapital && hay.includes(normCapital));
+    const headquartersMatched = Boolean(normHeadquarters && hay.includes(normHeadquarters));
+    const hasCoordinates =
+      candidate.latitude !== undefined &&
+      candidate.latitude !== null &&
+      candidate.longitude !== undefined &&
+      candidate.longitude !== null &&
+      Number.isFinite(Number(candidate.latitude)) &&
+      Number.isFinite(Number(candidate.longitude));
+    const hasLandmarkEvidence =
+      /\b(temple|fort|mahal|palace|monument|memorial|stupa|tomb|museum|masjid|mosque|church|basilica|cave|waterfall|gateway|ghat|sanctuary|national park|lake|dam|observatory|minar)\b/i.test(
+        hay
+      );
+    const hasRegionalEvidence =
+      /\b(landscape|scenery|panorama|valley|backwaters|hills|countryside|skyline|aerial|vista|coast|tourism|heritage|india)\b/i.test(
+        hay
+      );
+
     const hasParentRegionConfirmation =
       context.entityType === 'state'
-        ? Boolean(normState && hay.includes(normState) && (hay.includes('india') || assessment.scores.geo >= 20))
+        ? Boolean(stateMatched && (hay.includes('india') || hasRegionalEvidence || capitalMatched || assessment.scores.geo >= 20))
         : context.entityType === 'district'
-          ? Boolean(normState && hay.includes(normState))
-          : Boolean(
-              (normState && hay.includes(normState)) ||
-              (normDistrict && normDistrict !== normEntity && hay.includes(normDistrict))
-            );
+          ? Boolean(stateMatched)
+          : Boolean(stateMatched || (normDistrict && normDistrict !== normEntity && districtMatched));
+
+    // Derive geographicConfidence strictly from observed metadata signals in candidate
+    let geographicConfidence = 'unverified';
+    if (
+      (context.entityType === 'tourist_place' && entityMatched && hasParentRegionConfirmation) ||
+      (hasParentRegionConfirmation &&
+        (entityMatched || districtMatched || capitalMatched) &&
+        ((hasLandmarkEvidence && assessment.scores.geo >= 20) || (hasCoordinates && assessment.scores.geo >= 18)))
+    ) {
+      geographicConfidence = 'verified_monument';
+    } else if (
+      (context.entityType === 'district' && (entityMatched || headquartersMatched) && stateMatched) ||
+      (context.entityType === 'tourist_place' && districtMatched && stateMatched) ||
+      (context.entityType === 'state' && stateMatched && capitalMatched)
+    ) {
+      geographicConfidence = 'district_headquarters';
+    } else if (stateMatched && (hasRegionalEvidence || assessment.scores.geo >= 18)) {
+      geographicConfidence = 'regional_landscape';
+    }
 
     const hasAttribution = Boolean(candidate.licenseName && candidate.photographerName);
     const widthOk = !candidate.width || Number(candidate.width) >= 400;
 
-    if (entityMatched && hasParentRegionConfirmation && assessment.scores.geo >= 18 && hasAttribution && widthOk) {
+    if (
+      entityMatched &&
+      hasParentRegionConfirmation &&
+      geographicConfidence !== 'unverified' &&
+      assessment.scores.geo >= 18 &&
+      hasAttribution &&
+      widthOk
+    ) {
       return {
         accepted: true,
         requiresManualReview: false,
         confidence: 'strong',
+        geographicConfidence,
         assessment
       };
     }
 
-    // Partial/ambiguous evidence (e.g. only entity name without parent state/district confirmation) routes to manual_review
-    if ((entityMatched || hasParentRegionConfirmation) && widthOk) {
+    // Partial/ambiguous evidence (e.g. only entity name or only region without full match) routes to manual_review
+    if ((entityMatched || hasParentRegionConfirmation || geographicConfidence !== 'unverified') && widthOk) {
       return {
         accepted: false,
         requiresManualReview: true,
         confidence: 'ambiguous',
-        reason: 'Insufficient multi-signal geographic evidence; routed to manual_review',
+        geographicConfidence,
+        reason: `Insufficient multi-signal geographic evidence (${geographicConfidence}); routed to manual_review`,
         assessment
       };
     }
@@ -242,6 +288,7 @@ export class ImageRecoveryService {
     return {
       accepted: false,
       requiresManualReview: false,
+      geographicConfidence: 'unverified',
       reason: 'Candidate does not match entity location context'
     };
   }
@@ -331,8 +378,9 @@ export class ImageRecoveryService {
       }
 
       const [primaryRows] = await readConn.query(
-        `SELECT ei.id, ei.image_id
+        `SELECT ei.id, ei.image_id, i.is_locked AS primary_is_locked
          FROM entity_images ei
+         LEFT JOIN images i ON ei.image_id = i.id
          WHERE ei.entity_type = ?
            AND ei.${idField} = ?
            AND ei.image_role = 'primary'
@@ -342,6 +390,16 @@ export class ImageRecoveryService {
         [entityType, entityId]
       );
       currentPrimary = primaryRows[0] || null;
+
+      if (currentPrimary?.primary_is_locked) {
+        await readConn.rollback();
+        return {
+          recovered: false,
+          skipped: true,
+          locked: true,
+          message: 'Active primary image is locked and cannot be automatically replaced'
+        };
+      }
 
       // Guard against stale recovery triggers if primary was already replaced
       if (oldImageId && currentPrimary && Number(currentPrimary.image_id) !== Number(oldImageId)) {
@@ -354,7 +412,7 @@ export class ImageRecoveryService {
       }
 
       const [backupRows] = await readConn.query(
-        `SELECT ei.id, ei.image_id, i.display_url, i.provider_name
+        `SELECT ei.id, ei.image_id, i.display_url, i.provider_name, i.geographic_confidence
          FROM entity_images ei
          JOIN images i ON ei.image_id = i.id
          WHERE ei.entity_type = ?
@@ -362,10 +420,14 @@ export class ImageRecoveryService {
            AND ei.image_role = 'backup'
            AND ei.is_active = TRUE
            AND i.status = 'verified'
+           AND i.review_status IN ('auto_approved', 'manual_approved')
+           AND i.is_locked = FALSE
+           AND i.geographic_confidence IN ('verified_monument', 'district_headquarters', 'regional_landscape')
+           AND (? != 'tourist_place' OR i.geographic_confidence != 'regional_landscape')
            AND (? IS NULL OR ei.image_id != ?)
          ORDER BY ei.display_order ASC
          LIMIT 1`,
-        [entityType, entityId, oldImageId || null, oldImageId || null]
+        [entityType, entityId, entityType, oldImageId || null, oldImageId || null]
       );
       candidateBackup = backupRows[0] || null;
 
@@ -399,11 +461,23 @@ export class ImageRecoveryService {
           await promoConn.beginTransaction();
 
           const [lockedPrimary] = await promoConn.query(
-            `SELECT id, image_id FROM entity_images
-             WHERE entity_type = ? AND ${idField} = ? AND image_role = 'primary' AND is_active = TRUE
+            `SELECT ei.id, ei.image_id, i.is_locked AS primary_is_locked
+             FROM entity_images ei
+             LEFT JOIN images i ON ei.image_id = i.id
+             WHERE ei.entity_type = ? AND ei.${idField} = ? AND ei.image_role = 'primary' AND ei.is_active = TRUE
              FOR UPDATE`,
             [entityType, entityId]
           );
+
+          if (lockedPrimary[0]?.primary_is_locked) {
+            await promoConn.rollback();
+            return {
+              recovered: false,
+              skipped: true,
+              locked: true,
+              message: 'Active primary image is locked and cannot be automatically replaced'
+            };
+          }
 
           if (oldImageId && lockedPrimary[0] && Number(lockedPrimary[0].image_id) !== Number(oldImageId)) {
             await promoConn.rollback();
@@ -429,17 +503,21 @@ export class ImageRecoveryService {
             [candidateBackup.id]
           );
 
-          await promoConn.query(
-            `INSERT INTO image_replacement_history (
-              entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
-            ) VALUES (?, ?, ?, ?, ?, 'auto_backup_promoter')`,
-            [entityType, entityId, oldImageId || lockedPrimary[0]?.image_id || null, candidateBackup.image_id, `Promoted backup: ${reason}`]
-          );
+          const resolvedOldImageId = oldImageId || lockedPrimary[0]?.image_id || null;
+          if (resolvedOldImageId) {
+            await promoConn.query(
+              `INSERT INTO image_replacement_history (
+                entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
+              ) VALUES (?, ?, ?, ?, ?, 'auto_backup_promoter')`,
+              [entityType, entityId, resolvedOldImageId, candidateBackup.image_id, `Promoted backup: ${reason}`]
+            );
+          }
 
           await promoConn.commit();
           return {
             recovered: true,
             promotedBackup: true,
+            geographicConfidence: candidateBackup.geographic_confidence || null,
             context,
             newImageId: candidateBackup.image_id,
             displayUrl: candidateBackup.display_url
@@ -503,6 +581,10 @@ export class ImageRecoveryService {
         dryRun: true,
         context,
         searchQueries,
+        geographicConfidence:
+          strongCandidate?.evaluation?.geographicConfidence ||
+          ambiguousCandidate?.evaluation?.geographicConfidence ||
+          'unverified',
         plannedAction: strongCandidate
           ? 'replace_primary'
           : ambiguousCandidate
@@ -515,6 +597,7 @@ export class ImageRecoveryService {
     // Phase 4A: Persist ambiguous candidate under manual_review without overwriting active primary
     if (!strongCandidate && ambiguousCandidate) {
       const cand = ambiguousCandidate.candidate;
+      const computedConfidence = ambiguousCandidate.evaluation.geographicConfidence || 'unverified';
       const reviewConn = await pool.getConnection();
       try {
         await reviewConn.beginTransaction();
@@ -546,7 +629,7 @@ export class ImageRecoveryService {
             context.country,
             context.stateName || null,
             context.districtName || null,
-            context.geographicConfidence,
+            computedConfidence,
             ambiguousCandidate.evaluation.reason
           ]
         );
@@ -556,6 +639,7 @@ export class ImageRecoveryService {
           queuedForManualReview: true,
           status: 'manual_review',
           reviewStatus: 'pending_review',
+          geographicConfidence: computedConfidence,
           candidateImageId: insertRes.insertId,
           context,
           searchQueries
@@ -579,16 +663,29 @@ export class ImageRecoveryService {
 
     // Phase 4B: Commit validated geographic replacement atomically
     const cand = strongCandidate.candidate;
+    const computedConfidence = strongCandidate.evaluation.geographicConfidence || 'unverified';
     const writeConn = await pool.getConnection();
     try {
       await writeConn.beginTransaction();
 
       const [lockedPrimary] = await writeConn.query(
-        `SELECT id, image_id FROM entity_images
-         WHERE entity_type = ? AND ${idField} = ? AND image_role = 'primary' AND is_active = TRUE
+        `SELECT ei.id, ei.image_id, i.is_locked AS primary_is_locked
+         FROM entity_images ei
+         LEFT JOIN images i ON ei.image_id = i.id
+         WHERE ei.entity_type = ? AND ei.${idField} = ? AND ei.image_role = 'primary' AND ei.is_active = TRUE
          FOR UPDATE`,
         [entityType, entityId]
       );
+
+      if (lockedPrimary[0]?.primary_is_locked) {
+        await writeConn.rollback();
+        return {
+          recovered: false,
+          skipped: true,
+          locked: true,
+          message: 'Active primary image is locked and cannot be automatically replaced'
+        };
+      }
 
       if (oldImageId && lockedPrimary[0] && Number(lockedPrimary[0].image_id) !== Number(oldImageId)) {
         await writeConn.rollback();
@@ -627,7 +724,7 @@ export class ImageRecoveryService {
           context.country,
           context.stateName || null,
           context.districtName || null,
-          context.geographicConfidence,
+          computedConfidence,
           `Matched ${context.entityName}${context.stateName ? ` (${context.stateName})` : ''}`
         ]
       );
@@ -654,24 +751,28 @@ export class ImageRecoveryService {
         [entityType, entityId, newImageId]
       );
 
-      await writeConn.query(
-        `INSERT INTO image_replacement_history (
-          entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
-        ) VALUES (?, ?, ?, ?, ?, 'auto_provider_search')`,
-        [
-          entityType,
-          entityId,
-          oldImageId || lockedPrimary[0]?.image_id || null,
-          newImageId,
-          `Self-healed (${context.stateName || context.entityName}): ${reason}`
-        ]
-      );
+      const resolvedOldImageId = oldImageId || lockedPrimary[0]?.image_id || null;
+      if (resolvedOldImageId) {
+        await writeConn.query(
+          `INSERT INTO image_replacement_history (
+            entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
+          ) VALUES (?, ?, ?, ?, ?, 'auto_provider_search')`,
+          [
+            entityType,
+            entityId,
+            resolvedOldImageId,
+            newImageId,
+            `Self-healed (${context.stateName || context.entityName}): ${reason}`
+          ]
+        );
+      }
 
       await writeConn.commit();
       return {
         recovered: true,
         replacementFound: true,
         newImageId,
+        geographicConfidence: computedConfidence,
         displayUrl: cand.displayUrl,
         context,
         searchQueries

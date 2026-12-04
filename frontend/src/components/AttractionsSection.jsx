@@ -11,6 +11,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   },
   ref
 ) {
+  const sectionRef = useRef(null);
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const linkRefs = useRef([]);
@@ -19,6 +20,13 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   const [selectedIndex, setSelectedIndex] = useState(null);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [focusedIndex, setFocusedIndex] = useState(null);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const [isSectionVisible, setIsSectionVisible] = useState(true);
+  const [isDocHidden, setIsDocHidden] = useState(
+    typeof document !== 'undefined' ? document.hidden : false
+  );
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [hasOverflow, setHasOverflow] = useState(false);
 
   const [canScrollPrev, setCanScrollPrev] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(true);
@@ -31,6 +39,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     const track = trackRef.current;
     if (!track) return;
     const { scrollLeft, scrollWidth, clientWidth } = track;
+    setHasOverflow(scrollWidth - clientWidth > 5);
     setCanScrollPrev(scrollLeft > 5);
     setCanScrollNext(scrollLeft < scrollWidth - clientWidth - 5);
   }, []);
@@ -43,6 +52,71 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     window.addEventListener('resize', updateScrollState, { passive: true });
     return () => window.removeEventListener('resize', updateScrollState);
   }, [updateScrollState, destinations]);
+
+  useEffect(() => {
+    const mq =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (mq) {
+      setPrefersReducedMotion(mq.matches);
+      const handler = (e) => setPrefersReducedMotion(e.matches);
+      mq.addEventListener('change', handler);
+      return () => mq.removeEventListener('change', handler);
+    }
+  }, []);
+
+  useEffect(() => {
+    const handleVisibility = () => setIsDocHidden(document.hidden);
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    let io;
+    if (typeof IntersectionObserver !== 'undefined' && sectionRef.current) {
+      io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry) setIsSectionVisible(entry.isIntersecting);
+        },
+        { threshold: 0.02 }
+      );
+      io.observe(sectionRef.current);
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      if (io) io.disconnect();
+    };
+  }, []);
+
+  // Gentle auto-swipe for overflowing Attractions carousel; pauses cleanly on user interaction
+  const isAutoplayPaused =
+    hoveredIndex !== null ||
+    focusedIndex !== null ||
+    selectedIndex !== null ||
+    isInteracting ||
+    prefersReducedMotion ||
+    !hasOverflow ||
+    !isSectionVisible ||
+    isDocHidden;
+
+  useEffect(() => {
+    if (isAutoplayPaused) return undefined;
+    const timerId = setInterval(() => {
+      const track = trackRef.current;
+      if (!track) return;
+      const { scrollLeft, scrollWidth, clientWidth } = track;
+      const card = track.querySelector('.attraction-card-wrapper');
+      const step = card ? card.offsetWidth + 10 : 282;
+
+      if (scrollLeft + clientWidth >= scrollWidth - 8) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: step, behavior: 'smooth' });
+      }
+    }, 3200);
+
+    return () => clearInterval(timerId);
+  }, [isAutoplayPaused]);
 
   // Imperative handle for search autocomplete integration
   useImperativeHandle(ref, () => ({
@@ -93,7 +167,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   };
 
   return (
-    <section className="section attractions-section home-attractions-section" id={id} aria-label="Attractions">
+    <section ref={sectionRef} className="section attractions-section home-attractions-section" id={id} aria-label="Attractions">
       <div className="attractions-header">
         <h2 className="attractions-title">ATTRACTIONS</h2>
         <div className="attractions-tagline-wrapper">
@@ -109,6 +183,11 @@ const AttractionsSection = forwardRef(function AttractionsSection(
           className="attractions-track"
           ref={trackRef}
           onScroll={updateScrollState}
+          onPointerDown={() => setIsInteracting(true)}
+          onPointerUp={() => setIsInteracting(false)}
+          onPointerCancel={() => setIsInteracting(false)}
+          onTouchStart={() => setIsInteracting(true)}
+          onTouchEnd={() => setIsInteracting(false)}
           role="region"
           aria-label="Attractions destination cards carousel"
           tabIndex={0}

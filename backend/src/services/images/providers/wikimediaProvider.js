@@ -5,12 +5,13 @@ import BaseImageProvider from './baseProvider.js';
  * 100% Free, Public Domain & Creative Commons cultural media
  */
 export class WikimediaProvider extends BaseImageProvider {
-  constructor() {
+  constructor(options = {}) {
     super('wikimedia', {
       maxRequestsPerMinute: 120,
-      dailyRequestLimit: 50000
+      dailyRequestLimit: 50000,
+      ...options
     });
-    this.endpoint = 'https://commons.wikimedia.org/w/api.php';
+    this.endpoint = options.endpoint || 'https://commons.wikimedia.org/w/api.php';
     this.userAgent = 'ExploreIndia/2.0 (tourism-platform@exploreindia.local; contact: open-source-tourism)';
   }
 
@@ -34,19 +35,18 @@ export class WikimediaProvider extends BaseImageProvider {
 
     for (let attempt = 1; attempt <= 3; attempt++) {
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 12000);
-
-        const res = await fetch(`${this.endpoint}?${params.toString()}`, {
-          signal: controller.signal,
+        const result = await this.safeFetchJson(`${this.endpoint}?${params.toString()}`, {
+          timeoutMs: 12000,
           headers: {
-            'User-Agent': this.userAgent,
-            'Accept': 'application/json'
+            'User-Agent': this.userAgent
           }
         });
-        clearTimeout(timeoutId);
 
-        if (!res.ok) {
+        if (result.blocked) {
+          return [];
+        }
+
+        if (!result.ok) {
           if (attempt < 3) {
             await new Promise(r => setTimeout(r, 1000 * attempt));
             continue;
@@ -54,7 +54,7 @@ export class WikimediaProvider extends BaseImageProvider {
           return [];
         }
 
-        const json = await res.json();
+        const json = result.data || {};
         if (!json.query || !json.query.pages) {
           return [];
         }

@@ -5,12 +5,13 @@ import BaseImageProvider from './baseProvider.js';
  * 100% Free, Public Domain & Creative Commons licensed media search
  */
 export class OpenverseProvider extends BaseImageProvider {
-  constructor() {
+  constructor(options = {}) {
     super('openverse', {
       maxRequestsPerMinute: 60,
-      dailyRequestLimit: 10000
+      dailyRequestLimit: 10000,
+      ...options
     });
-    this.endpoint = 'https://api.openverse.org/v1/images/';
+    this.endpoint = options.endpoint || 'https://api.openverse.org/v1/images/';
     this.userAgent = 'ExploreIndia/2.0 (tourism-platform@exploreindia.local; contact: open-source-tourism)';
   }
 
@@ -22,23 +23,18 @@ export class OpenverseProvider extends BaseImageProvider {
         license_type: 'commercial,modification'
       });
 
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 6000);
-
-      const res = await fetch(`${this.endpoint}?${params.toString()}`, {
-        signal: controller.signal,
+      const result = await this.safeFetchJson(`${this.endpoint}?${params.toString()}`, {
+        timeoutMs: 6000,
         headers: {
-          'User-Agent': this.userAgent,
-          'Accept': 'application/json'
+          'User-Agent': this.userAgent
         }
       });
-      clearTimeout(timeoutId);
 
-      if (!res.ok) {
+      if (result.blocked || !result.ok) {
         return [];
       }
 
-      const json = await res.json();
+      const json = result.data || {};
       if (!json.results || !Array.isArray(json.results)) {
         return [];
       }

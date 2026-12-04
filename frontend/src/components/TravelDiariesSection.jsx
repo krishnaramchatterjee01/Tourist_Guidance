@@ -292,7 +292,9 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     if (isPausedRef.current || allFitStationary || prefersReducedMotion) return;
     wrapPosition();
     const stepSize = getStep();
-    const targetX = currentXRef.current + stepSize;
+    const base = getBaseOffset();
+    const nearestCardIndex = Math.round((currentXRef.current - base) / stepSize);
+    const targetX = base + (nearestCardIndex + 1) * stepSize;
 
     startSlideTo(targetX, 450, () => {
       if (!isPausedRef.current) {
@@ -301,7 +303,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
         }, 3000);
       }
     });
-  }, [allFitStationary, prefersReducedMotion, getStep, startSlideTo, wrapPosition]);
+  }, [allFitStationary, prefersReducedMotion, getStep, getBaseOffset, startSlideTo, wrapPosition]);
 
   // Manage Autoplay cycle and immediate pause / mid-slide resume
   useEffect(() => {
