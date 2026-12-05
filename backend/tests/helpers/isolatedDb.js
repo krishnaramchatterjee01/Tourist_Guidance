@@ -179,6 +179,11 @@ export async function resetAndSeedSyntheticFixtures(pool) {
        VALUES (?, ?, 'state', ?, ?, ?)`,
       ['Kerala', 'kerala', 'Thiruvananthapuram', 'Synthetic coastal state fixture', 'Backwaters and Hills']
     );
+    const [stWb] = await conn.query(
+      `INSERT INTO states (name, slug, region_type, capital, description, tagline)
+       VALUES (?, ?, 'state', ?, ?, ?)`,
+      ['West Bengal', 'west-bengal', 'Kolkata', 'Synthetic eastern state fixture for WB Pilot UI test', 'Sweetest Part of India']
+    );
 
     // Synthetic districts
     const [distJaipur] = await conn.query(
@@ -196,6 +201,16 @@ export async function resetAndSeedSyntheticFixtures(pool) {
        VALUES (?, ?, ?, ?, ?)`,
       [stKer.insertId, 'Idukki', 'idukki', 'Painavu', 'Synthetic Western Ghats district']
     );
+    const [distDarjeeling] = await conn.query(
+      `INSERT INTO districts (state_id, name, slug, headquarters, short_description)
+       VALUES (?, ?, ?, ?, ?)`,
+      [stWb.insertId, 'Darjeeling', 'darjeeling', 'Darjeeling', 'Synthetic Queen of Hills district']
+    );
+    const [distHowrah] = await conn.query(
+      `INSERT INTO districts (state_id, name, slug, headquarters, short_description)
+       VALUES (?, ?, ?, ?, ?)`,
+      [stWb.insertId, 'Howrah', 'howrah', 'Howrah', 'Synthetic river bridge district']
+    );
 
     // Synthetic tourist places
     const [placeHawa] = await conn.query(
@@ -209,6 +224,18 @@ export async function resetAndSeedSyntheticFixtures(pool) {
       [stRaj.insertId, distJaipur.insertId, 'Amber Fort', 'amber-fort', 'Synthetic hill fort monument', 'Amer, Jaipur']
     );
 
+
+
+
+// Synchronize district counts for all synthetic states
+await conn.query(`
+ UPDATE states s
+ SET total_districts = (
+   SELECT COUNT(*)
+   FROM districts d
+   WHERE d.state_id = s.id
+ )
+`);
     // Synthetic images
     const insertImg = async ({
       provider = 'wikimedia',
@@ -358,6 +385,27 @@ export async function resetAndSeedSyntheticFixtures(pool) {
         distIdukki.insertId, healthyIdukkiImgId
       ]
     );
+
+    // Seed 20 extra synthetic gallery items on Jaipur/Idukki so AdminImages has >25 rows for real multi-page pagination
+    for (let g = 1; g <= 20; g++) {
+      const targetState = g <= 10 ? 'Rajasthan' : 'Kerala';
+      const targetDistName = g <= 10 ? 'Jaipur' : 'Idukki';
+      const targetDistId = g <= 10 ? distJaipur.insertId : distIdukki.insertId;
+      const gImgId = await insertImg({
+        providerImageId: `syn-gallery-${g}`,
+        url: `https://upload.wikimedia.org/synthetic/gallery-${g}.jpg`,
+        title: `${targetDistName} Synthetic View ${g}`,
+        state: targetState,
+        district: targetDistName,
+        geoConfidence: 'district_headquarters',
+        status: 'verified'
+      });
+      await conn.query(
+        `INSERT INTO entity_images (entity_type, state_id, district_id, place_id, image_id, image_role, display_order, is_active)
+         VALUES ('district', NULL, ?, NULL, ?, 'gallery', ?, TRUE)`,
+        [targetDistId, gImgId, g]
+      );
+    }
 
     // Synthetic curated collections for isolated Homepage carousel verification
     const collections = [

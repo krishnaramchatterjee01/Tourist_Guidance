@@ -124,6 +124,18 @@ export async function triggerManualVerify(req, res, next) {
 export async function triggerCollectPilot(req, res, next) {
   try {
     const result = await imageCollector.collectWestBengalPilot({ forceRefresh: false });
+    if (!result || !result.success) {
+      return res.status(500).json(
+        result || {
+          success: false,
+          added: 0,
+          updated: 0,
+          unchanged: 0,
+          errors: 1,
+          message: 'West Bengal pilot sync failed'
+        }
+      );
+    }
     res.json(result);
   } catch (error) {
     next(error);

@@ -64,3 +64,43 @@ export function computePaginationRange(total, page, limit) {
   const endRange = Math.min(safePage * safeLimit, safeTotal);
   return { startRange, endRange };
 }
+
+export function formatSyncPilotNotice(res) {
+  if (!res || !res.success) {
+    return {
+      type: 'error',
+      message: res?.message || res?.error || 'Pilot sync encountered an issue.'
+    };
+  }
+
+  const metrics = res.data && typeof res.data === 'object' ? res.data : res;
+  const hasCounts = ['added', 'updated', 'errors'].every(
+    (key) => typeof metrics[key] === 'number' && Number.isFinite(metrics[key])
+  );
+
+  if (!hasCounts) {
+    return {
+      type: 'warning',
+      message: 'Sync completed, but count metrics were omitted by the server response.'
+    };
+  }
+
+  const parts = [
+    `Added: ${metrics.added}`,
+    `Updated: ${metrics.updated}`
+  ];
+  if (typeof metrics.unchanged === 'number' && Number.isFinite(metrics.unchanged)) {
+    parts.push(`Unchanged: ${metrics.unchanged}`);
+  }
+  parts.push(`Errors: ${metrics.errors}`);
+
+  const districtSuffix =
+    typeof metrics.districtsCovered === 'number' && typeof metrics.totalDistricts === 'number'
+      ? ` (${metrics.districtsCovered}/${metrics.totalDistricts} districts covered)`
+      : '';
+
+  return {
+    type: 'success',
+    message: `Sync complete! ${parts.join(', ')}${districtSuffix}`
+  };
+}

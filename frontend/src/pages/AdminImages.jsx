@@ -15,7 +15,8 @@ import {
   applyDistrictFilterChange,
   applyResetFilters,
   createLatestRequestTracker,
-  computePaginationRange
+  computePaginationRange,
+  formatSyncPilotNotice
 } from '../utils/adminDashboardState';
 
 const STATUS_OPTIONS = [
@@ -334,14 +335,10 @@ export default function AdminImages() {
       setSyncing(true);
       setActionNotice({ type: 'info', message: 'Syncing West Bengal Pilot images from Wikimedia Commons...' });
       const res = await collectWestBengalPilot();
+      const notice = formatSyncPilotNotice(res);
+      setActionNotice(notice);
       if (res && res.success) {
-        setActionNotice({
-          type: 'success',
-          message: `Sync complete! Added: ${res.data?.added || 0}, Updated: ${res.data?.updated || 0}, Errors: ${res.data?.errors || 0}`
-        });
         await Promise.all([loadOverview(), loadImages()]);
-      } else {
-        setActionNotice({ type: 'error', message: res?.message || 'Pilot sync encountered an issue.' });
       }
     } catch (err) {
       setActionNotice({ type: 'error', message: err.message || 'Failed to sync pilot images.' });

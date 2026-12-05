@@ -106,7 +106,9 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       if (!track) return;
       const { scrollLeft, scrollWidth, clientWidth } = track;
       const card = track.querySelector('.attraction-card-wrapper');
-      const step = card ? card.offsetWidth + 10 : 282;
+      const cs = typeof window !== 'undefined' ? window.getComputedStyle(track) : null;
+      const gap = cs ? parseFloat(cs.columnGap || cs.gap) || 10 : 10;
+      const step = card ? card.offsetWidth + gap : 282;
 
       if (scrollLeft + clientWidth >= scrollWidth - 8) {
         track.scrollTo({ left: 0, behavior: 'smooth' });
@@ -146,7 +148,9 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     const track = trackRef.current;
     if (!track) return;
     const card = track.querySelector('.attraction-card-wrapper');
-    const step = card ? card.offsetWidth + 10 : 282;
+    const cs = typeof window !== 'undefined' ? window.getComputedStyle(track) : null;
+    const gap = cs ? parseFloat(cs.columnGap || cs.gap) || 10 : 10;
+    const step = card ? card.offsetWidth + gap : 282;
     track.scrollBy({
       left: direction === 'prev' ? -step : step,
       behavior: 'smooth'
@@ -202,8 +206,14 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                 key={`${title}-${idx}`}
                 ref={(el) => (cardRefs.current[idx] = el)}
                 className={`attraction-card-wrapper ${isRaised ? 'is-active' : ''}`}
-                onMouseEnter={() => setHoveredIndex(idx)}
-                onMouseLeave={() => setHoveredIndex(null)}
+                onPointerEnter={(e) => {
+                  if (e.pointerType !== 'touch') setHoveredIndex(idx);
+                }}
+                onPointerLeave={(e) => {
+                  if (e.pointerType !== 'touch') {
+                    setHoveredIndex((prev) => (prev === idx ? null : prev));
+                  }
+                }}
               >
                 {/* Visual Card Surface */}
                 <div className="attraction-card">

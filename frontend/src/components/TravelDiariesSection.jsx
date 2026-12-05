@@ -81,13 +81,22 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     return arr;
   }, [destinations, n]);
 
-  // Compute step distance (card width + 10px gap)
-  const getStep = useCallback(() => {
-    if (!trackRef.current) return 282; // fallback: 272 + 10
-    const firstCard = trackRef.current.querySelector('.travel-diaries-card-wrapper');
-    if (!firstCard) return 282;
-    return firstCard.offsetWidth + 10;
+  // Read current CSS horizontal gap dynamically across responsive breakpoints
+  const getGap = useCallback(() => {
+    if (!trackRef.current || typeof window === 'undefined') return 20;
+    const cs = window.getComputedStyle(trackRef.current);
+    const parsedGap = parseFloat(cs.columnGap || cs.gap);
+    return Number.isFinite(parsedGap) ? parsedGap : 20;
   }, []);
+
+  // Compute step distance (card width + dynamic CSS gap)
+  const getStep = useCallback(() => {
+    const gap = getGap();
+    if (!trackRef.current) return 272 + gap;
+    const firstCard = trackRef.current.querySelector('.travel-diaries-card-wrapper');
+    if (!firstCard) return 272 + gap;
+    return firstCard.offsetWidth + gap;
+  }, [getGap]);
 
   // Total width of one full set of destinations
   const getSetLength = useCallback(() => {
@@ -100,13 +109,16 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     return -(MIDDLE_SET_INDEX * getSetLength());
   }, [getSetLength]);
 
-  // Check if all destinations fit within viewport without scrolling
+  // Check if all destinations fit within inner viewport width (excluding horizontal shadow gutters)
   const updateStationaryState = useCallback(() => {
     if (!viewportRef.current || !n) return;
-    const viewportWidth = viewportRef.current.clientWidth;
-    const totalContentWidth = n * getStep() - 10; // n cards + (n - 1) gaps
-    setAllFitStationary(viewportWidth >= totalContentWidth - 1);
-  }, [n, getStep]);
+    const cs = typeof window !== 'undefined' ? window.getComputedStyle(viewportRef.current) : null;
+    const padLeft = cs ? parseFloat(cs.paddingLeft) || 0 : 0;
+    const padRight = cs ? parseFloat(cs.paddingRight) || 0 : 0;
+    const innerViewportWidth = viewportRef.current.clientWidth - padLeft - padRight;
+    const totalContentWidth = n * getStep() - getGap(); // n cards + (n - 1) gaps
+    setAllFitStationary(innerViewportWidth >= totalContentWidth - 1);
+  }, [n, getStep, getGap]);
 
   // Check prefers-reduced-motion
   useEffect(() => {
@@ -597,8 +609,14 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
                   key={item._uniqueKey}
                   ref={(el) => (cardRefs.current[flatIdx] = el)}
                   className={`travel-diaries-card-wrapper ${isRaised ? 'is-active' : ''}`}
-                  onMouseEnter={() => setHoveredFlatIdx(flatIdx)}
-                  onMouseLeave={() => setHoveredFlatIdx((prev) => (prev === flatIdx ? null : prev))}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== 'touch') setHoveredFlatIdx(flatIdx);
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType !== 'touch') {
+                      setHoveredFlatIdx((prev) => (prev === flatIdx ? null : prev));
+                    }
+                  }}
                 >
                   <div className="travel-diaries-card">
                     {/* Top Image: ~160px */}

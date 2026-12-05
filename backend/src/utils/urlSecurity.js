@@ -8,8 +8,8 @@ import net from 'net';
  * while preserving valid query parameters.
  */
 
-const MAX_URL_LENGTH = 2048;
-const DEFAULT_DNS_TIMEOUT_MS = 2000;
+export const MAX_URL_LENGTH = 2048;
+export const DEFAULT_DNS_TIMEOUT_MS = 2000;
 
 const BLOCKED_HOSTNAMES = new Set([
   'localhost',

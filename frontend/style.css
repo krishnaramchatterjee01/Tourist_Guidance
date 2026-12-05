@@ -967,8 +967,8 @@ input {
   gap: 10px !important;
   padding-top: 48px !important;
   padding-bottom: 36px !important;
-  padding-left: 16px !important;
-  padding-right: 16px !important;
+  padding-left: 24px !important;
+  padding-right: 24px !important;
   margin-left: -16px !important;
   margin-right: -16px !important;
   overflow-x: auto !important;
@@ -1030,7 +1030,7 @@ input {
 #attractions .attraction-card-wrapper:hover .attraction-card,
 #attractions .attraction-card-wrapper.is-active .attraction-card {
   transform: translateY(-28px);
-  box-shadow: 0 18px 34px -6px rgba(0, 0, 0, 0.24) !important;
+  box-shadow: 0 16px 26px -8px rgba(0, 0, 0, 0.28) !important;
 }
 
 #attractions .attraction-card-img {
@@ -1253,6 +1253,8 @@ input {
 [data-theme="dark"] #top-places.travel-diaries-section {
   --td-cards: 4;
   --td-card-w: 272px;
+  --td-gap: 34px;
+  --td-pad-x: 18px;
   position: relative !important;
   background-color: #FCBE59 !important;
   background-image:
@@ -1302,7 +1304,7 @@ input {
 
 #top-places .travel-diaries-container {
   position: relative !important;
-  max-width: 1166px !important;
+  max-width: 1274px !important;
   margin: 0 auto !important;
   padding: 0 24px !important;
   box-sizing: border-box !important;
@@ -1310,13 +1312,15 @@ input {
 
 #top-places .travel-diaries-viewport {
   position: relative !important;
-  width: calc(var(--td-cards) * var(--td-card-w) + (var(--td-cards) - 1) * 10px) !important;
+  width: calc(var(--td-cards) * var(--td-card-w) + (var(--td-cards) - 1) * var(--td-gap, 34px) + 2 * var(--td-pad-x, 18px)) !important;
   max-width: 100% !important;
   margin: 0 auto !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
   padding-top: 48px !important; /* Top clearance reserved for 28px translateY lift + shadow */
   padding-bottom: 32px !important;
+  padding-left: var(--td-pad-x, 18px) !important;
+  padding-right: var(--td-pad-x, 18px) !important;
   box-sizing: border-box !important;
   touch-action: pan-y !important;
   overscroll-behavior-x: contain !important;
@@ -1331,7 +1335,7 @@ input {
 #top-places .travel-diaries-track {
   display: flex !important;
   align-items: stretch !important;
-  gap: 10px !important;
+  gap: var(--td-gap, 20px) !important;
   width: max-content !important;
   will-change: transform !important;
   user-select: none !important;
@@ -1357,7 +1361,7 @@ input {
   flex-direction: column !important;
   transform: translateY(0) !important;
   transition: transform 180ms ease-out, box-shadow 180ms ease-out !important;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.25) !important;
 }
 
 #top-places .travel-diaries-card-wrapper.is-active,
@@ -1368,7 +1372,7 @@ input {
 #top-places .travel-diaries-card-wrapper.is-active .travel-diaries-card,
 #top-places .travel-diaries-card-wrapper:hover .travel-diaries-card {
   transform: translateY(-28px) !important;
-  box-shadow: 0 18px 28px -8px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 16px 22px -8px rgba(0, 0, 0, 0.45) !important;
 }
 
 #top-places .travel-diaries-card-img-wrapper {
@@ -1585,19 +1589,23 @@ input {
 }
 
 /* Responsive adjustments */
-@media (max-width: 1165px) {
+@media (max-width: 1273px) {
   #top-places.travel-diaries-section,
   [data-theme="dark"] #top-places.travel-diaries-section {
     --td-cards: 3;
     --td-card-w: 260px;
+    --td-gap: 34px;
+    --td-pad-x: 18px;
   }
 }
 
-@media (max-width: 859px) {
+@media (max-width: 899px) {
   #top-places.travel-diaries-section,
   [data-theme="dark"] #top-places.travel-diaries-section {
     --td-cards: 2;
     --td-card-w: 245px;
+    --td-gap: 34px;
+    --td-pad-x: 18px;
   }
   #top-places .travel-diaries-card {
     min-height: 300px !important;
@@ -1611,11 +1619,13 @@ input {
   #top-places.travel-diaries-section,
   [data-theme="dark"] #top-places.travel-diaries-section {
     --td-cards: 1;
-    --td-card-w: min(280px, calc(100vw - 48px));
+    --td-card-w: min(272px, calc(100vw - 72px));
+    --td-gap: 34px;
+    --td-pad-x: 18px;
     padding: 72px 0 64px !important;
   }
   #top-places .travel-diaries-container {
-    padding: 0 16px !important;
+    padding: 0 12px !important;
   }
   #top-places .travel-diaries-title {
     font-size: 1.75rem !important;

@@ -174,55 +174,91 @@ export class ImageCollectorService {
    * Helper to upsert a verified image into `images` table
    */
   async upsertImage(conn, imgData, districtName = null, stateName = 'West Bengal') {
+    const { imageId } = await this.upsertImageWithChangeStatus(conn, imgData, districtName, stateName);
+    return imageId;
+  }
+
+  /**
+   * Helper to insert/update image and report whether the row materially changed
+   */
+  async upsertImageWithChangeStatus(conn, imgData, districtName = null, stateName = 'West Bengal') {
     const providerImageId = imgData.pageId ? `Page:${imgData.pageId}` : `File:${imgData.title}.jpg`;
     const cleanTitle = (imgData.title || 'Landmark').substring(0, 255);
     const cleanPhotographer = (imgData.photographer || 'Wikimedia Contributor').replace(/\s+/g, ' ').trim().substring(0, 150);
     const cleanLicense = (imgData.licenseName || 'CC BY-SA 4.0').substring(0, 100);
     const cleanAlt = `${cleanTitle} in ${stateName}`.substring(0, 255);
-    
+    const targetThumb = imgData.thumbnailUrl || imgData.displayUrl;
+    const targetSourcePageUrl = imgData.sourcePageUrl ?? null;
+    const targetAttribution = imgData.attribution ?? null;
+    const targetLicenseUrl = imgData.licenseUrl || 'https://creativecommons.org/licenses/by-sa/4.0/';
+
     let [existing] = await conn.query(
-      'SELECT id FROM images WHERE (provider_name = "wikimedia" AND provider_image_id = ?) OR display_url = ?',
+      `SELECT id, provider_image_id, original_url, display_url, thumbnail_url,
+              source_page_url, title, photographer_name, license_name,
+              license_url, attribution_text, status, review_status, consecutive_failures
+       FROM images
+       WHERE (provider_name = "wikimedia" AND provider_image_id = ?) OR display_url = ?`,
       [providerImageId, imgData.displayUrl]
     );
 
     let imgId;
+    let changed = false;
     if (existing.length > 0) {
-      imgId = existing[0].id;
-      await conn.query(
-        `UPDATE images SET
-          provider_image_id = ?,
-          original_url = ?,
-          display_url = ?,
-          thumbnail_url = ?,
-          source_page_url = ?,
-          title = ?,
-          description = ?,
-          alt_text = ?,
-          photographer_name = ?,
-          license_name = ?,
-          license_url = ?,
-          attribution_text = ?,
-          status = 'verified',
-          review_status = 'auto_approved',
-          consecutive_failures = 0,
-          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 24 HOUR)
-        WHERE id = ?`,
-        [
-          providerImageId,
-          imgData.originalUrl,
-          imgData.displayUrl,
-          imgData.thumbnailUrl || imgData.displayUrl,
-          imgData.sourcePageUrl,
-          cleanTitle,
-          cleanTitle,
-          cleanAlt,
-          cleanPhotographer,
-          cleanLicense,
-          imgData.licenseUrl || 'https://creativecommons.org/licenses/by-sa/4.0/',
-          imgData.attribution,
-          imgId
-        ]
+      const row = existing[0];
+      imgId = row.id;
+      changed = (
+        row.provider_image_id !== providerImageId ||
+        row.original_url !== imgData.originalUrl ||
+        row.display_url !== imgData.displayUrl ||
+        (row.thumbnail_url ?? null) !== (targetThumb ?? null) ||
+        (row.source_page_url ?? null) !== targetSourcePageUrl ||
+        row.title !== cleanTitle ||
+        row.photographer_name !== cleanPhotographer ||
+        row.license_name !== cleanLicense ||
+        (row.license_url ?? null) !== targetLicenseUrl ||
+        (row.attribution_text ?? null) !== targetAttribution ||
+        row.status !== 'verified' ||
+        row.review_status !== 'auto_approved' ||
+        Number(row.consecutive_failures) !== 0
       );
+
+      if (changed) {
+        await conn.query(
+          `UPDATE images SET
+            provider_image_id = ?,
+            original_url = ?,
+            display_url = ?,
+            thumbnail_url = ?,
+            source_page_url = ?,
+            title = ?,
+            description = ?,
+            alt_text = ?,
+            photographer_name = ?,
+            license_name = ?,
+            license_url = ?,
+            attribution_text = ?,
+            status = 'verified',
+            review_status = 'auto_approved',
+            consecutive_failures = 0,
+            next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 24 HOUR)
+          WHERE id = ?`,
+          [
+            providerImageId,
+            imgData.originalUrl,
+            imgData.displayUrl,
+            targetThumb,
+            targetSourcePageUrl,
+            cleanTitle,
+            cleanTitle,
+            cleanAlt,
+            cleanPhotographer,
+            cleanLicense,
+            targetLicenseUrl,
+            targetAttribution,
+            imgId
+          ]
+        );
+      }
     } else {
       const [insertRes] = await conn.query(
         `INSERT INTO images (
@@ -235,15 +271,15 @@ export class ImageCollectorService {
           providerImageId,
           imgData.originalUrl,
           imgData.displayUrl,
-          imgData.thumbnailUrl || imgData.displayUrl,
-          imgData.sourcePageUrl,
+          targetThumb,
+          targetSourcePageUrl,
           cleanTitle,
           cleanTitle,
           cleanAlt,
           cleanPhotographer,
           cleanLicense,
-          imgData.licenseUrl || 'https://creativecommons.org/licenses/by-sa/4.0/',
-          imgData.attribution,
+          targetLicenseUrl,
+          targetAttribution,
           imgData.width || 960,
           imgData.height || 640,
           imgData.mime || 'image/jpeg',
@@ -252,17 +288,18 @@ export class ImageCollectorService {
         ]
       );
       imgId = insertRes.insertId;
+      changed = true;
     }
 
-    return imgId;
+    return { imageId: imgId, changed, inserted: existing.length === 0 };
   }
 
   /**
-   * Helper to upsert entity_images mapping
+   * Helper to upsert entity_images mapping without overwriting unchanged active links
    */
   async upsertEntityImage(conn, { entityType, stateId = null, districtId = null, placeId = null, imageId, role = 'primary' }) {
     const [existing] = await conn.query(
-      `SELECT id FROM entity_images
+      `SELECT id, image_id, is_active FROM entity_images
        WHERE entity_type = ?
          AND (state_id <=> ?)
          AND (district_id <=> ?)
@@ -272,29 +309,55 @@ export class ImageCollectorService {
     );
 
     if (existing.length > 0) {
-      await conn.query(
-        'UPDATE entity_images SET image_id = ?, is_active = TRUE WHERE id = ?',
-        [imageId, existing[0].id]
-      );
+      const current = existing[0];
+      const needsUpdate = Number(current.image_id) !== Number(imageId) || !Boolean(current.is_active);
+      if (needsUpdate) {
+        await conn.query(
+          'UPDATE entity_images SET image_id = ?, is_active = TRUE WHERE id = ?',
+          [imageId, current.id]
+        );
+        return { action: 'updated', mappingId: current.id };
+      }
+      return { action: 'unchanged', mappingId: current.id };
     } else {
-      await conn.query(
+      const [insertRes] = await conn.query(
         `INSERT INTO entity_images (entity_type, state_id, district_id, place_id, image_id, image_role, is_active)
          VALUES (?, ?, ?, ?, ?, ?, TRUE)`,
         [entityType, stateId, districtId, placeId, imageId, role]
       );
+      return { action: 'added', mappingId: insertRes.insertId };
     }
   }
 
   /**
    * Seeds/Collects Centralized Images for West Bengal Pilot
    */
-  async collectWestBengalPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
-    if (!pool) return { success: false, message: 'Database connection offline' };
+  async collectWestBengalPilot({ pool: injectedPool = null, forceRefresh = false } = {}) {
+    const failurePayload = (message, totalDistricts = 0) => {
+      const metrics = {
+        districtsCovered: 0,
+        backupsConfigured: 0,
+        totalDistricts,
+        added: 0,
+        updated: 0,
+        unchanged: 0,
+        errors: 1
+      };
+      return {
+        success: false,
+        error: message,
+        message,
+        ...metrics,
+        data: metrics
+      };
+    };
+
+    const pool = injectedPool || getPool();
+    if (!pool) return failurePayload('Database connection offline');
 
     const dataset = this.getVerifiedDataset();
     if (!dataset) {
-      return { success: false, message: 'Verified dataset file not found' };
+      return failurePayload('Verified dataset file not found');
     }
 
     console.log('[CIMS] Starting West Bengal Pilot Image Collection from Authentic Wikimedia Dataset...');
@@ -302,11 +365,11 @@ export class ImageCollectorService {
     // 1. Fetch West Bengal State Record
     const [stateRows] = await pool.query('SELECT * FROM states WHERE slug = "west-bengal"');
     if (!stateRows || stateRows.length === 0) {
-      return { success: false, message: 'West Bengal state record not found in database' };
+      return failurePayload('West Bengal state record not found in database');
     }
     const wbState = stateRows[0];
 
-    // 2. Fetch all 23 West Bengal districts
+    // 2. Fetch all West Bengal districts
     const [districtRows] = await pool.query(
       'SELECT * FROM districts WHERE state_id = ? ORDER BY display_order ASC',
       [wbState.id]
@@ -318,83 +381,105 @@ export class ImageCollectorService {
     try {
       await conn.beginTransaction();
 
+      let added = 0;
+      let updated = 0;
+      let unchanged = 0;
+      let errors = 0;
+      let districtsUpdated = 0;
+      let backupsConfigured = 0;
+
+      const syncMapping = async (imgData, districtName, mappingParams) => {
+        const { imageId, changed: imageChanged } = await this.upsertImageWithChangeStatus(
+          conn,
+          imgData,
+          districtName,
+          'West Bengal'
+        );
+        if (!imageId) {
+          errors += 1;
+          return;
+        }
+        const mappingRes = await this.upsertEntityImage(conn, {
+          ...mappingParams,
+          imageId
+        });
+        if (mappingRes.action === 'added') {
+          added += 1;
+        } else if (mappingRes.action === 'updated' || (mappingRes.action === 'unchanged' && imageChanged)) {
+          updated += 1;
+        } else {
+          unchanged += 1;
+        }
+      };
+
       // Seed State Hero Image
       if (dataset.state.hero) {
-        const heroImgId = await this.upsertImage(conn, dataset.state.hero, null);
-        if (heroImgId) {
-          await this.upsertEntityImage(conn, {
-            entityType: 'state',
-            stateId: wbState.id,
-            imageId: heroImgId,
-            role: 'hero'
-          });
-        }
+        await syncMapping(dataset.state.hero, null, {
+          entityType: 'state',
+          stateId: wbState.id,
+          role: 'hero'
+        });
       }
 
       // Seed State Card Image
       if (dataset.state.card) {
-        const cardImgId = await this.upsertImage(conn, dataset.state.card, null);
-        if (cardImgId) {
-          await this.upsertEntityImage(conn, {
-            entityType: 'state',
-            stateId: wbState.id,
-            imageId: cardImgId,
-            role: 'primary'
-          });
-        }
+        await syncMapping(dataset.state.card, null, {
+          entityType: 'state',
+          stateId: wbState.id,
+          role: 'primary'
+        });
       }
 
-      // Seed all 23 Districts (Primary + Backup)
-      let districtsUpdated = 0;
-      let backupsConfigured = 0;
-
+      // Seed Districts (Primary + Backup)
       for (const d of districtRows) {
         const distData = dataset.districts[d.slug];
         if (!distData || !distData.primary) continue;
 
         // Primary Image
-        const primaryImgId = await this.upsertImage(conn, distData.primary, d.name);
-        if (primaryImgId) {
-          await this.upsertEntityImage(conn, {
-            entityType: 'district',
-            districtId: d.id,
-            imageId: primaryImgId,
-            role: 'primary'
-          });
-          districtsUpdated++;
-        }
+        await syncMapping(distData.primary, d.name, {
+          entityType: 'district',
+          districtId: d.id,
+          role: 'primary'
+        });
+        districtsUpdated++;
 
         // Backup Image (if present)
         if (distData.backup) {
-          const backupImgId = await this.upsertImage(conn, distData.backup, d.name);
-          if (backupImgId) {
-            await this.upsertEntityImage(conn, {
-              entityType: 'district',
-              districtId: d.id,
-              imageId: backupImgId,
-              role: 'backup'
-            });
-            backupsConfigured++;
-          }
+          await syncMapping(distData.backup, d.name, {
+            entityType: 'district',
+            districtId: d.id,
+            role: 'backup'
+          });
+          backupsConfigured++;
         }
       }
 
       await conn.commit();
       console.log(`[CIMS] West Bengal Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / 23`);
+      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
       console.log(`  - Districts backup images: ${backupsConfigured}`);
+      console.log(`  - Counts => Added: ${added}, Updated: ${updated}, Unchanged: ${unchanged}, Errors: ${errors}`);
+
+      const metrics = {
+        districtsCovered: districtsUpdated,
+        backupsConfigured,
+        totalDistricts: districtRows.length,
+        added,
+        updated,
+        unchanged,
+        errors
+      };
 
       return {
         success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
+        ...metrics,
+        data: metrics
       };
     } catch (err) {
       await conn.rollback();
       console.error('[CIMS Collection Error]:', err.message);
-      return { success: false, error: err.message };
+      return failurePayload(err.message, districtRows.length);
     } finally {
       conn.release();
     }

@@ -5,7 +5,8 @@ import {
   applyDistrictFilterChange,
   applyResetFilters,
   createLatestRequestTracker,
-  computePaginationRange
+  computePaginationRange,
+  formatSyncPilotNotice
 } from '../src/utils/adminDashboardState.js';
 
 describe('Frontend AdminImages Dependent Filters, Stale Response Guard & Pagination Suite', () => {
@@ -64,5 +65,65 @@ describe('Frontend AdminImages Dependent Filters, Stale Response Guard & Paginat
     assert.deepEqual(computePaginationRange(84, 1, 25), { startRange: 1, endRange: 25 });
     assert.deepEqual(computePaginationRange(84, 4, 25), { startRange: 76, endRange: 84 });
     assert.deepEqual(computePaginationRange(28, 2, 25), { startRange: 26, endRange: 28 });
+  });
+
+  test('WB Pilot Sync notification renders exact first-sync, repeat-sync, missing-metric, and error states', () => {
+    const firstSync = formatSyncPilotNotice({
+      success: true,
+      districtsCovered: 2,
+      backupsConfigured: 1,
+      totalDistricts: 2,
+      added: 5,
+      updated: 0,
+      unchanged: 0,
+      errors: 0,
+      data: {
+        districtsCovered: 2,
+        backupsConfigured: 1,
+        totalDistricts: 2,
+        added: 5,
+        updated: 0,
+        unchanged: 0,
+        errors: 0
+      }
+    });
+    assert.equal(firstSync.type, 'success');
+    assert.equal(firstSync.message, 'Sync complete! Added: 5, Updated: 0, Unchanged: 0, Errors: 0 (2/2 districts covered)');
+
+    const repeatSync = formatSyncPilotNotice({
+      success: true,
+      districtsCovered: 2,
+      backupsConfigured: 1,
+      totalDistricts: 2,
+      added: 0,
+      updated: 0,
+      unchanged: 5,
+      errors: 0,
+      data: {
+        districtsCovered: 2,
+        backupsConfigured: 1,
+        totalDistricts: 2,
+        added: 0,
+        updated: 0,
+        unchanged: 5,
+        errors: 0
+      }
+    });
+    assert.equal(repeatSync.type, 'success');
+    assert.equal(repeatSync.message, 'Sync complete! Added: 0, Updated: 0, Unchanged: 5, Errors: 0 (2/2 districts covered)');
+
+    const omittedMetrics = formatSyncPilotNotice({
+      success: true,
+      districtsCovered: 2
+    });
+    assert.equal(omittedMetrics.type, 'warning');
+    assert.doesNotMatch(omittedMetrics.message, /Added:\s*0/);
+
+    const failedSync = formatSyncPilotNotice({
+      success: false,
+      message: 'Sync rolled back safely'
+    });
+    assert.equal(failedSync.type, 'error');
+    assert.match(failedSync.message, /Sync rolled back safely/);
   });
 });
