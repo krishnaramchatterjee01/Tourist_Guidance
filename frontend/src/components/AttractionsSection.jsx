@@ -4,6 +4,7 @@ import React, {
   useEffect,
   useLayoutEffect,
   useCallback,
+  useMemo,
   useImperativeHandle,
   forwardRef
 } from 'react';
@@ -12,11 +13,16 @@ import SmartImage from './common/SmartImage';
 import { getEntityImageProps } from '../utils/imageFallback';
 import {
   computeAttractionsLayout,
-  clampStartIndex,
-  getAlignedScrollLeft,
-  getNearestAlignedIndex,
-  computeRevealStartIndex
+  computeRevealStartIndex,
+  wrapLoopX
 } from '../utils/attractionsCarousel';
+
+const SET_COUNT = 5;
+const MIDDLE_SET_INDEX = 2;
+const AUTOPLAY_INTERVAL_MS = 2000;
+const SLIDE_DURATION_MS = 420;
+
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
 
 const AttractionsSection = forwardRef(function AttractionsSection(
   {
@@ -28,206 +34,207 @@ const AttractionsSection = forwardRef(function AttractionsSection(
 ) {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
+  const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
   const linkRefs = useRef([]);
 
-  const layoutRef = useRef(
+  const n = destinations.length;
+
+  const [layout, setLayout] = useState(() =>
     computeAttractionsLayout({
       viewportWidth: typeof window !== 'undefined' ? window.innerWidth : 1440,
       containerInnerWidth: typeof window !== 'undefined' ? Math.min(1272, window.innerWidth - 48) : 1272,
-      itemCount: destinations.length
+      itemCount: n
     })
   );
-  const activeStartIndexRef = useRef(0);
-  const isProgrammaticScrollRef = useRef(false);
-  const programmaticTimerRef = useRef(null);
-  const scrollSettleTimerRef = useRef(null);
+  const layoutRef = useRef(layout);
+  layoutRef.current = layout;
 
-  // Distinct states for hover, selection, and keyboard focus
-  const [selectedIndex, setSelectedIndex] = useState(null);
-  const [hoveredIndex, setHoveredIndex] = useState(null);
-  const [focusedIndex, setFocusedIndex] = useState(null);
+  // Distinct active states so hover, focus, or click/tap cleanly pauses autoplay
+  const [selectedFlatIdx, setSelectedFlatIdx] = useState(null);
+  const [hoveredFlatIdx, setHoveredFlatIdx] = useState(null);
+  const [focusedFlatIdx, setFocusedFlatIdx] = useState(null);
   const [isInteracting, setIsInteracting] = useState(false);
   const [isSectionVisible, setIsSectionVisible] = useState(true);
   const [isDocHidden, setIsDocHidden] = useState(
     typeof document !== 'undefined' ? document.hidden : false
   );
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
-  const [hasOverflow, setHasOverflow] = useState(layoutRef.current.hasOverflow);
 
-  const [canScrollPrev, setCanScrollPrev] = useState(false);
-  const [canScrollNext, setCanScrollNext] = useState(layoutRef.current.hasOverflow);
+  // Seamless loop translation & animation refs
+  const currentXRef = useRef(0);
+  const targetXRef = useRef(0);
+  const startXRef = useRef(0);
+  const animStartTimeRef = useRef(0);
+  const animDurationRef = useRef(SLIDE_DURATION_MS);
+  const isSlidingRef = useRef(false);
+  const slideSourceRef = useRef('autoplay');
+  const interruptedSlideRef = useRef(false);
+  const animFrameIdRef = useRef(null);
+  const autoplayTimerRef = useRef(null);
+  const lastSlideStartRef = useRef(0);
 
-  // Active card: keyboard focus has highest priority, then hover, then explicit click/touch selection
-  const activeIndex = focusedIndex !== null ? focusedIndex : (hoveredIndex !== null ? hoveredIndex : selectedIndex);
+  // Touch swipe tracking refs
+  const touchStartPosRef = useRef({ x: 0, y: 0 });
+  const dragStartXRef = useRef(0);
+  const isDraggingRef = useRef(false);
+  const gestureLockRef = useRef(null);
+  const suppressClickUntilRef = useRef(0);
+  const suppressOutsideClearUntilRef = useRef(0);
 
-  const getCardOffsets = useCallback(() => {
-    const count = destinations.length;
-    const offsets = new Array(count);
-    for (let i = 0; i < count; i += 1) {
-      const el = cardRefs.current[i];
-      if (!el) return [];
-      offsets[i] = el.offsetLeft;
+  const shouldClone = n > layout.visibleCount;
+  const allFitStationary = !layout.hasOverflow;
+
+  const renderedItems = useMemo(() => {
+    if (!n) return [];
+    if (!shouldClone) {
+      return destinations.map((d, i) => ({
+        ...d,
+        _setIndex: 0,
+        _origIndex: i,
+        _uniqueKey: `0-${i}-${d.title || d.destination || i}`
+      }));
     }
-    return offsets;
-  }, [destinations.length]);
+    const items = [];
+    for (let setIdx = 0; setIdx < SET_COUNT; setIdx += 1) {
+      for (let i = 0; i < n; i += 1) {
+        items.push({
+          ...destinations[i],
+          _setIndex: setIdx,
+          _origIndex: i,
+          _uniqueKey: `${setIdx}-${i}-${destinations[i].title || destinations[i].destination || i}`
+        });
+      }
+    }
+    return items;
+  }, [destinations, n, shouldClone]);
 
-  // Update scroll boundaries
-  const updateScrollState = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const { scrollLeft, scrollWidth, clientWidth } = track;
-    const overflow = scrollWidth - clientWidth > 4;
-    setHasOverflow(overflow);
-    setCanScrollPrev(overflow && scrollLeft > 4);
-    setCanScrollNext(overflow && scrollLeft < scrollWidth - clientWidth - 4);
+  const activeFlatIdx =
+    focusedFlatIdx !== null
+      ? focusedFlatIdx
+      : hoveredFlatIdx !== null
+      ? hoveredFlatIdx
+      : selectedFlatIdx;
+
+  const setTrackTransform = useCallback((x) => {
+    if (trackRef.current) {
+      trackRef.current.style.transform = `translate3d(${x}px, 0, 0)`;
+    }
   }, []);
 
-  const syncIndexFromScroll = useCallback(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const layout = layoutRef.current;
-    const nearest = getNearestAlignedIndex(track.scrollLeft, {
-      cardOffsets: getCardOffsets(),
-      stepWidth: layout.stepWidth,
-      padX: layout.padX,
-      maxIndex: layout.maxIndex
+  const shiftActiveFlatIndices = useCallback(
+    (deltaCards) => {
+      if (!deltaCards) return;
+      const total = SET_COUNT * n;
+      const shift = (prev) => {
+        if (prev === null) return null;
+        return ((prev + deltaCards) % total + total) % total;
+      };
+      setSelectedFlatIdx(shift);
+      setHoveredFlatIdx(shift);
+      setFocusedFlatIdx(shift);
+    },
+    [n]
+  );
+
+  const wrapPosition = useCallback(() => {
+    const activeLayout = layoutRef.current;
+    if (!n || !activeLayout.hasOverflow) return;
+    const setLength = n * activeLayout.stepWidth;
+    const { x, deltaSets } = wrapLoopX(currentXRef.current, setLength);
+    if (deltaSets !== 0) {
+      currentXRef.current = x;
+      targetXRef.current += deltaSets * setLength;
+      startXRef.current += deltaSets * setLength;
+      setTrackTransform(x);
+      shiftActiveFlatIndices(-deltaSets * n);
+    }
+  }, [n, setTrackTransform, shiftActiveFlatIndices]);
+
+  // Compute and apply exact responsive card/track sizing before paint & on resize
+  const recomputeLayout = useCallback(() => {
+    const container = containerRef.current;
+    if (!container || typeof window === 'undefined') return;
+
+    const cs = window.getComputedStyle(container);
+    const padLeft = parseFloat(cs.paddingLeft) || 0;
+    const padRight = parseFloat(cs.paddingRight) || 0;
+    const containerInnerWidth = container.clientWidth - padLeft - padRight;
+    if (containerInnerWidth <= 0) return;
+
+    const nextLayout = computeAttractionsLayout({
+      viewportWidth: window.innerWidth,
+      containerInnerWidth,
+      itemCount: n
     });
-    activeStartIndexRef.current = nearest;
-    isProgrammaticScrollRef.current = false;
-    updateScrollState();
-  }, [getCardOffsets, updateScrollState]);
 
-  const scrollToCardIndex = useCallback(
-    (targetIndex, behaviorOverride = null) => {
-      const track = trackRef.current;
-      if (!track) return;
-      const layout = layoutRef.current;
-      const clampedIdx = clampStartIndex(targetIndex, layout.maxIndex);
-      const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft = layout.hasOverflow
-        ? getAlignedScrollLeft(clampedIdx, {
-            cardOffsets: getCardOffsets(),
-            stepWidth: layout.stepWidth,
-            padX: layout.padX,
-            maxIndex: layout.maxIndex,
-            maxScrollLeft
-          })
-        : 0;
+    const prevLayout = layoutRef.current;
+    const layoutChanged =
+      prevLayout.visibleCount !== nextLayout.visibleCount ||
+      prevLayout.gap !== nextLayout.gap ||
+      prevLayout.padX !== nextLayout.padX ||
+      prevLayout.cardWidth !== nextLayout.cardWidth ||
+      prevLayout.cardHeight !== nextLayout.cardHeight ||
+      prevLayout.trackWidth !== nextLayout.trackWidth ||
+      prevLayout.hasOverflow !== nextLayout.hasOverflow;
 
-      const behavior =
-        behaviorOverride || (prefersReducedMotion ? 'auto' : 'smooth');
-
-      activeStartIndexRef.current = clampedIdx;
-      isProgrammaticScrollRef.current = behavior === 'smooth';
-      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
-      if (isProgrammaticScrollRef.current) {
-        programmaticTimerRef.current = setTimeout(() => {
-          isProgrammaticScrollRef.current = false;
-        }, 550);
+    // Preserve leftmost card alignment seamlessly across viewport transitions
+    if (n > 0 && nextLayout.hasOverflow) {
+      let alignedOrigIdx = 0;
+      if (prevLayout.hasOverflow && prevLayout.stepWidth > 0) {
+        const prevBase = -(MIDDLE_SET_INDEX * n * prevLayout.stepWidth);
+        const offsetFromBase = Math.round((prevBase - currentXRef.current) / prevLayout.stepWidth);
+        alignedOrigIdx = ((offsetFromBase % n) + n) % n;
       }
+      const nextBase = -(MIDDLE_SET_INDEX * n * nextLayout.stepWidth);
+      const nextX = nextBase - alignedOrigIdx * nextLayout.stepWidth;
+      const setLen = n * nextLayout.stepWidth;
+      const { x: wrappedX } = wrapLoopX(nextX, setLen);
+      currentXRef.current = wrappedX;
+      targetXRef.current = wrappedX;
+      isSlidingRef.current = false;
+      interruptedSlideRef.current = false;
+      setTrackTransform(wrappedX);
+    } else {
+      currentXRef.current = 0;
+      targetXRef.current = 0;
+      isSlidingRef.current = false;
+      interruptedSlideRef.current = false;
+      setTrackTransform(0);
+    }
 
-      setCanScrollPrev(layout.hasOverflow && clampedIdx > 0);
-      setCanScrollNext(layout.hasOverflow && clampedIdx < layout.maxIndex);
-      track.scrollTo({ left: targetLeft, behavior });
-    },
-    [getCardOffsets, prefersReducedMotion]
-  );
-
-  const applyResponsiveLayout = useCallback(
-    (realign = true) => {
-      const container = containerRef.current;
-      const track = trackRef.current;
-      if (!container || !track || typeof window === 'undefined') return;
-
-      const cs = window.getComputedStyle(container);
-      const padLeft = parseFloat(cs.paddingLeft) || 0;
-      const padRight = parseFloat(cs.paddingRight) || 0;
-      const containerInnerWidth = container.clientWidth - padLeft - padRight;
-      if (containerInnerWidth <= 0) return;
-
-      const nextLayout = computeAttractionsLayout({
-        viewportWidth: window.innerWidth,
-        containerInnerWidth,
-        itemCount: destinations.length
-      });
+    if (layoutChanged) {
       layoutRef.current = nextLayout;
-
-      track.style.setProperty('--att-visible', String(nextLayout.visibleCount));
-      track.style.setProperty('--att-gap', `${nextLayout.gap}px`);
-      track.style.setProperty('--att-pad-x', `${nextLayout.padX}px`);
-      track.style.setProperty('--att-card-w', `${nextLayout.cardWidth}px`);
-      track.style.setProperty('--att-card-h', `${nextLayout.cardHeight}px`);
-      track.style.setProperty('--att-track-w', `${nextLayout.trackWidth}px`);
-
-      const clampedIndex = clampStartIndex(activeStartIndexRef.current, nextLayout.maxIndex);
-      activeStartIndexRef.current = clampedIndex;
-      setHasOverflow(nextLayout.hasOverflow);
-
-      if (realign) {
-        isProgrammaticScrollRef.current = false;
-        const maxScrollLeft = Math.max(0, track.scrollWidth - track.clientWidth);
-        const alignedLeft = nextLayout.hasOverflow
-          ? getAlignedScrollLeft(clampedIndex, {
-              cardOffsets: getCardOffsets(),
-              stepWidth: nextLayout.stepWidth,
-              padX: nextLayout.padX,
-              maxIndex: nextLayout.maxIndex,
-              maxScrollLeft
-            })
-          : 0;
-        track.scrollTo({ left: alignedLeft, behavior: 'auto' });
-      }
-
-      updateScrollState();
-    },
-    [destinations.length, getCardOffsets, updateScrollState]
-  );
+      setLayout(nextLayout);
+    }
+  }, [n, setTrackTransform]);
 
   useLayoutEffect(() => {
-    cardRefs.current = cardRefs.current.slice(0, destinations.length);
-    applyResponsiveLayout(true);
-  }, [applyResponsiveLayout, destinations.length]);
+    const targetCount = shouldClone ? SET_COUNT * n : n;
+    cardRefs.current = cardRefs.current.slice(0, targetCount);
+    recomputeLayout();
+  }, [recomputeLayout, n, shouldClone]);
 
   useEffect(() => {
     const container = containerRef.current;
-    const track = trackRef.current;
-    if (!container || !track || typeof window === 'undefined') return;
+    if (!container || typeof window === 'undefined') return undefined;
 
-    const handleResize = () => applyResponsiveLayout(true);
     let ro;
     if (typeof ResizeObserver !== 'undefined') {
-      ro = new ResizeObserver(() => applyResponsiveLayout(true));
+      ro = new ResizeObserver(() => recomputeLayout());
       ro.observe(container);
     }
 
-    const handleScrollEnd = () => syncIndexFromScroll();
-    track.addEventListener('scrollend', handleScrollEnd);
-    window.addEventListener('resize', handleResize, { passive: true });
-    window.addEventListener('orientationchange', handleResize, { passive: true });
+    window.addEventListener('resize', recomputeLayout, { passive: true });
+    window.addEventListener('orientationchange', recomputeLayout, { passive: true });
 
     return () => {
       if (ro) ro.disconnect();
-      track.removeEventListener('scrollend', handleScrollEnd);
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('orientationchange', handleResize);
-      if (programmaticTimerRef.current) clearTimeout(programmaticTimerRef.current);
-      if (scrollSettleTimerRef.current) clearTimeout(scrollSettleTimerRef.current);
+      window.removeEventListener('resize', recomputeLayout);
+      window.removeEventListener('orientationchange', recomputeLayout);
     };
-  }, [applyResponsiveLayout, syncIndexFromScroll]);
-
-  const handleTrackScroll = useCallback(() => {
-    updateScrollState();
-    if (scrollSettleTimerRef.current) clearTimeout(scrollSettleTimerRef.current);
-    scrollSettleTimerRef.current = setTimeout(() => {
-      if (!isProgrammaticScrollRef.current) {
-        syncIndexFromScroll();
-      } else {
-        isProgrammaticScrollRef.current = false;
-      }
-    }, 140);
-  }, [syncIndexFromScroll, updateScrollState]);
+  }, [recomputeLayout]);
 
   useEffect(() => {
     const mq =
@@ -240,6 +247,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       mq.addEventListener('change', handler);
       return () => mq.removeEventListener('change', handler);
     }
+    return undefined;
   }, []);
 
   useEffect(() => {
@@ -264,107 +272,386 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     };
   }, []);
 
-  // Gentle auto-swipe for overflowing Attractions carousel; pauses cleanly on user interaction
+  // Autoplay pauses cleanly during user interaction, selection, offscreen, or reduced-motion
   const isAutoplayPaused =
-    hoveredIndex !== null ||
-    focusedIndex !== null ||
-    selectedIndex !== null ||
+    hoveredFlatIdx !== null ||
+    focusedFlatIdx !== null ||
+    selectedFlatIdx !== null ||
     isInteracting ||
     prefersReducedMotion ||
-    !hasOverflow ||
+    allFitStationary ||
     !isSectionVisible ||
     isDocHidden;
 
-  useEffect(() => {
-    if (isAutoplayPaused) return undefined;
-    const timerId = setInterval(() => {
-      const track = trackRef.current;
-      if (!track) return;
-      const layout = layoutRef.current;
-      if (!layout.hasOverflow || layout.maxIndex <= 0) return;
+  const isAutoplayPausedRef = useRef(isAutoplayPaused);
+  isAutoplayPausedRef.current = isAutoplayPaused;
 
-      const { scrollLeft, scrollWidth, clientWidth } = track;
-      const currentIdx = getNearestAlignedIndex(scrollLeft, {
-        cardOffsets: getCardOffsets(),
-        stepWidth: layout.stepWidth,
-        padX: layout.padX,
-        maxIndex: layout.maxIndex
-      });
-
-      if (currentIdx >= layout.maxIndex || scrollLeft + clientWidth >= scrollWidth - 4) {
-        scrollToCardIndex(0, 'smooth');
-      } else {
-        scrollToCardIndex(currentIdx + 1, 'smooth');
+  const startSlideTo = useCallback(
+    (targetX, duration = SLIDE_DURATION_MS, onDone = null, source = 'autoplay') => {
+      if (animFrameIdRef.current) {
+        cancelAnimationFrame(animFrameIdRef.current);
+        animFrameIdRef.current = null;
       }
-    }, 3200);
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
 
-    return () => clearInterval(timerId);
-  }, [isAutoplayPaused, getCardOffsets, scrollToCardIndex]);
+      slideSourceRef.current = source;
+
+      if (prefersReducedMotion || duration <= 0) {
+        currentXRef.current = targetX;
+        targetXRef.current = targetX;
+        isSlidingRef.current = false;
+        interruptedSlideRef.current = false;
+        setTrackTransform(targetX);
+        wrapPosition();
+        if (onDone) onDone();
+        return;
+      }
+
+      startXRef.current = currentXRef.current;
+      targetXRef.current = targetX;
+      animStartTimeRef.current = performance.now();
+      animDurationRef.current = duration;
+      isSlidingRef.current = true;
+      interruptedSlideRef.current = false;
+
+      const tick = (now) => {
+        const elapsed = now - animStartTimeRef.current;
+        const progress = Math.min(1, elapsed / animDurationRef.current);
+        const eased = easeOutCubic(progress);
+        const nextX = startXRef.current + (targetXRef.current - startXRef.current) * eased;
+
+        currentXRef.current = nextX;
+        setTrackTransform(nextX);
+
+        if (progress < 1) {
+          animFrameIdRef.current = requestAnimationFrame(tick);
+        } else {
+          currentXRef.current = targetXRef.current;
+          setTrackTransform(targetXRef.current);
+          isSlidingRef.current = false;
+          interruptedSlideRef.current = false;
+          animFrameIdRef.current = null;
+          wrapPosition();
+          if (onDone) onDone();
+        }
+      };
+
+      animFrameIdRef.current = requestAnimationFrame(tick);
+    },
+    [prefersReducedMotion, setTrackTransform, wrapPosition]
+  );
+
+  // Strict forward 2000ms autoplay step
+  const triggerAutoplaySlide = useCallback(() => {
+    const activeLayout = layoutRef.current;
+    if (isAutoplayPausedRef.current || !n || !activeLayout.hasOverflow || prefersReducedMotion) {
+      return;
+    }
+
+    wrapPosition();
+    const stepSize = activeLayout.stepWidth;
+    const base = -(MIDDLE_SET_INDEX * n * stepSize);
+    const nearestOffset = Math.round((currentXRef.current - base) / stepSize);
+    const nextTargetX = base + (nearestOffset - 1) * stepSize;
+
+    lastSlideStartRef.current = performance.now();
+    startSlideTo(nextTargetX, SLIDE_DURATION_MS, () => {
+      if (!isAutoplayPausedRef.current) {
+        const elapsed = performance.now() - lastSlideStartRef.current;
+        const delay = Math.max(200, AUTOPLAY_INTERVAL_MS - elapsed);
+        autoplayTimerRef.current = setTimeout(() => {
+          triggerAutoplaySlide();
+        }, delay);
+      }
+    });
+  }, [n, prefersReducedMotion, startSlideTo, wrapPosition]);
+
+  useEffect(() => {
+    return () => {
+      if (animFrameIdRef.current) {
+        cancelAnimationFrame(animFrameIdRef.current);
+        animFrameIdRef.current = null;
+      }
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isAutoplayPaused) {
+      if (animFrameIdRef.current && slideSourceRef.current === 'autoplay') {
+        cancelAnimationFrame(animFrameIdRef.current);
+        animFrameIdRef.current = null;
+        if (isSlidingRef.current) {
+          interruptedSlideRef.current = true;
+          isSlidingRef.current = false;
+        }
+      }
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
+    } else if (isSlidingRef.current) {
+      // A user-initiated snap or scroll slide is already in flight; its onDone schedules autoplay
+    } else if (interruptedSlideRef.current && Math.abs(targetXRef.current - currentXRef.current) > 0.5) {
+      const stepSize = Math.max(1, layoutRef.current.stepWidth);
+      const remaining = Math.abs(targetXRef.current - currentXRef.current);
+      const remainingDuration = Math.max(80, Math.round((remaining / stepSize) * SLIDE_DURATION_MS));
+      lastSlideStartRef.current = performance.now();
+      startSlideTo(targetXRef.current, remainingDuration, () => {
+        if (!isAutoplayPausedRef.current) {
+          const elapsed = performance.now() - lastSlideStartRef.current;
+          const delay = Math.max(200, AUTOPLAY_INTERVAL_MS - elapsed);
+          autoplayTimerRef.current = setTimeout(() => {
+            triggerAutoplaySlide();
+          }, delay);
+        }
+      }, 'autoplay');
+    } else {
+      autoplayTimerRef.current = setTimeout(() => {
+        triggerAutoplaySlide();
+      }, AUTOPLAY_INTERVAL_MS);
+    }
+
+    return () => {
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
+    };
+  }, [isAutoplayPaused, startSlideTo, triggerAutoplaySlide]);
+
+  // Manual navigation controls (prev moves backward 1 card, next moves forward 1 card)
+  const scrollByCard = useCallback(
+    (direction) => {
+      const activeLayout = layoutRef.current;
+      if (!n || !activeLayout.hasOverflow) return;
+
+      if (animFrameIdRef.current) {
+        cancelAnimationFrame(animFrameIdRef.current);
+        animFrameIdRef.current = null;
+      }
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
+      interruptedSlideRef.current = false;
+      wrapPosition();
+
+      const stepSize = activeLayout.stepWidth;
+      const base = -(MIDDLE_SET_INDEX * n * stepSize);
+      const refX = isSlidingRef.current ? targetXRef.current : currentXRef.current;
+      const nearestOffset = Math.round((refX - base) / stepSize);
+      const stepDelta = direction === 'prev' ? 1 : -1;
+      const targetX = base + (nearestOffset + stepDelta) * stepSize;
+
+      lastSlideStartRef.current = performance.now();
+      startSlideTo(targetX, SLIDE_DURATION_MS, () => {
+        if (!isAutoplayPausedRef.current) {
+          autoplayTimerRef.current = setTimeout(() => {
+            triggerAutoplaySlide();
+          }, AUTOPLAY_INTERVAL_MS);
+        }
+      }, 'user');
+    },
+    [n, startSlideTo, triggerAutoplaySlide, wrapPosition]
+  );
 
   // Imperative handle for search autocomplete integration
   useImperativeHandle(ref, () => ({
     revealCard: (name) => {
-      if (!name || !destinations.length) return false;
+      if (!name || !n) return false;
       const cleanName = name.toLowerCase().trim();
-      const matchIdx = destinations.findIndex(
+      let matchIdx = destinations.findIndex(
         (d) =>
-          (d.title && d.title.toLowerCase().includes(cleanName)) ||
-          (d.destination && d.destination.toLowerCase().includes(cleanName))
+          (d.title && d.title.toLowerCase().trim() === cleanName) ||
+          (d.destination && d.destination.toLowerCase().trim() === cleanName)
       );
+      if (matchIdx === -1) {
+        matchIdx = destinations.findIndex(
+          (d) =>
+            (d.title && d.title.toLowerCase().includes(cleanName)) ||
+            (d.destination && d.destination.toLowerCase().includes(cleanName))
+        );
+      }
 
-      if (matchIdx !== -1) {
-        setSelectedIndex(matchIdx);
-        const layout = layoutRef.current;
-        const targetStart = computeRevealStartIndex(matchIdx, {
-          currentStartIndex: activeStartIndexRef.current,
-          visibleCount: layout.visibleCount,
-          itemCount: destinations.length
-        });
+      if (matchIdx === -1) return false;
+
+      if (autoplayTimerRef.current) {
+        clearTimeout(autoplayTimerRef.current);
+        autoplayTimerRef.current = null;
+      }
+      interruptedSlideRef.current = false;
+      suppressOutsideClearUntilRef.current = Date.now() + 450;
+
+      const activeLayout = layoutRef.current;
+      if (!activeLayout.hasOverflow) {
+        setSelectedFlatIdx(matchIdx);
         if (sectionRef.current) {
           sectionRef.current.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
             block: 'nearest'
           });
         }
-        scrollToCardIndex(targetStart);
         return true;
       }
-      return false;
+
+      wrapPosition();
+      const stepSize = activeLayout.stepWidth;
+      const base = -(MIDDLE_SET_INDEX * n * stepSize);
+      const offsetFromBase = Math.round((base - currentXRef.current) / stepSize);
+      const normCurrent = ((offsetFromBase % n) + n) % n;
+
+      const targetStart = computeRevealStartIndex(matchIdx, {
+        currentStartIndex: normCurrent,
+        visibleCount: activeLayout.visibleCount,
+        itemCount: n
+      });
+
+      let targetFlatIdx = MIDDLE_SET_INDEX * n + matchIdx;
+      for (let off = 0; off < activeLayout.visibleCount; off += 1) {
+        if ((targetStart + off) % n === matchIdx) {
+          const setShift = Math.floor((targetStart + off) / n);
+          targetFlatIdx = (MIDDLE_SET_INDEX + setShift) * n + matchIdx;
+          break;
+        }
+      }
+
+      setSelectedFlatIdx(targetFlatIdx);
+      if (sectionRef.current) {
+        sectionRef.current.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'nearest'
+        });
+      }
+      startSlideTo(base - targetStart * stepSize, 450, null, 'user');
+      return true;
     }
   }));
 
-  // Scroll controls
-  const scrollByCard = (direction) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const layout = layoutRef.current;
-    const baseIdx = isProgrammaticScrollRef.current
-      ? activeStartIndexRef.current
-      : getNearestAlignedIndex(track.scrollLeft, {
-          cardOffsets: getCardOffsets(),
-          stepWidth: layout.stepWidth,
-          padX: layout.padX,
-          maxIndex: layout.maxIndex
-        });
+  // Touch swipe handlers
+  const handleTouchStart = (e) => {
+    setIsInteracting(true);
+    if (allFitStationary) return;
+    if (animFrameIdRef.current) {
+      cancelAnimationFrame(animFrameIdRef.current);
+      animFrameIdRef.current = null;
+      if (isSlidingRef.current) {
+        interruptedSlideRef.current = true;
+        isSlidingRef.current = false;
+      }
+    }
+    if (autoplayTimerRef.current) {
+      clearTimeout(autoplayTimerRef.current);
+      autoplayTimerRef.current = null;
+    }
 
-    const nextIdx = direction === 'prev' ? baseIdx - 1 : baseIdx + 1;
-    scrollToCardIndex(nextIdx);
+    const touch = e.touches[0];
+    touchStartPosRef.current = { x: touch.clientX, y: touch.clientY };
+    dragStartXRef.current = currentXRef.current;
+    isDraggingRef.current = false;
+    gestureLockRef.current = null;
   };
 
-  // Touch and click selection
-  const handleCardSelect = (idx) => {
-    setSelectedIndex((prev) => (prev === idx ? null : idx));
-  };
+  const handleTouchMove = (e) => {
+    if (allFitStationary || gestureLockRef.current === 'vertical') return;
+    const touch = e.touches[0];
+    const dx = touch.clientX - touchStartPosRef.current.x;
+    const dy = touch.clientY - touchStartPosRef.current.y;
 
-  // Keyboard navigation on trigger button
-  const handleTriggerKeyDown = (e, idx) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleCardSelect(idx);
+    if (!isDraggingRef.current) {
+      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+        gestureLockRef.current = 'vertical';
+        return;
+      }
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        gestureLockRef.current = 'horizontal';
+        isDraggingRef.current = true;
+        interruptedSlideRef.current = false;
+      }
+    }
+
+    if (isDraggingRef.current) {
+      const setLen = n * layoutRef.current.stepWidth;
+      const { x: wrapped, deltaSets } = wrapLoopX(dragStartXRef.current + dx, setLen);
+      if (deltaSets !== 0) {
+        dragStartXRef.current += deltaSets * setLen;
+      }
+      currentXRef.current = wrapped;
+      setTrackTransform(wrapped);
     }
   };
 
-  const handleTrackKeyDown = (e) => {
+  const handleTouchEnd = (e) => {
+    setIsInteracting(false);
+    gestureLockRef.current = null;
+    if (allFitStationary) return;
+    if (isDraggingRef.current) {
+      isDraggingRef.current = false;
+      suppressClickUntilRef.current = Date.now() + 250;
+
+      const activeLayout = layoutRef.current;
+      const stepSize = activeLayout.stepWidth;
+      const base = -(MIDDLE_SET_INDEX * n * stepSize);
+      const startGridIdx = Math.round((dragStartXRef.current - base) / stepSize);
+      let snapIdx = Math.round((currentXRef.current - base) / stepSize);
+
+      const endTouch = e.changedTouches && e.changedTouches[0];
+      const dx = endTouch ? endTouch.clientX - touchStartPosRef.current.x : 0;
+      if (snapIdx === startGridIdx && Math.abs(dx) >= 36) {
+        snapIdx = startGridIdx + (dx < 0 ? -1 : 1);
+      }
+
+      const snappedX = base + snapIdx * stepSize;
+      startSlideTo(snappedX, 250, () => {
+        if (!isAutoplayPausedRef.current) {
+          autoplayTimerRef.current = setTimeout(() => {
+            triggerAutoplaySlide();
+          }, AUTOPLAY_INTERVAL_MS);
+        }
+      }, 'user');
+    }
+  };
+
+  // Clear selection when tapping/clicking outside carousel viewport
+  useEffect(() => {
+    if (selectedFlatIdx === null) return undefined;
+    const handleOutside = (e) => {
+      if (Date.now() < suppressOutsideClearUntilRef.current) return;
+      if (viewportRef.current && !viewportRef.current.contains(e.target)) {
+        setSelectedFlatIdx(null);
+      }
+    };
+    window.addEventListener('click', handleOutside);
+    window.addEventListener('touchend', handleOutside);
+    return () => {
+      window.removeEventListener('click', handleOutside);
+      window.removeEventListener('touchend', handleOutside);
+    };
+  }, [selectedFlatIdx]);
+
+  // Card click/tap selection
+  const handleCardSelect = (flatIdx) => {
+    if (Date.now() < suppressClickUntilRef.current) return;
+    setSelectedFlatIdx((prev) => (prev === flatIdx ? null : flatIdx));
+  };
+
+  const handleTriggerKeyDown = (e, flatIdx) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleCardSelect(flatIdx);
+    } else if (e.key === 'Escape') {
+      setSelectedFlatIdx(null);
+      setFocusedFlatIdx(null);
+    }
+  };
+
+  const handleViewportKeyDown = (e) => {
     if (e.key === 'ArrowLeft') {
       e.preventDefault();
       scrollByCard('prev');
@@ -374,8 +661,22 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     }
   };
 
+  const viewportStyle = {
+    '--att-visible': layout.visibleCount,
+    '--att-gap': `${layout.gap}px`,
+    '--att-pad-x': `${layout.padX}px`,
+    '--att-card-w': `${layout.cardWidth}px`,
+    '--att-card-h': `${layout.cardHeight}px`,
+    '--att-track-w': `${layout.trackWidth}px`
+  };
+
   return (
-    <section ref={sectionRef} className="section attractions-section home-attractions-section" id={id} aria-label="Attractions">
+    <section
+      ref={sectionRef}
+      className="section attractions-section home-attractions-section"
+      id={id}
+      aria-label="Attractions"
+    >
       <div className="attractions-header">
         <h2 className="attractions-title">ATTRACTIONS</h2>
         <div className="attractions-tagline-wrapper">
@@ -386,92 +687,87 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       </div>
 
       <div className="attractions-container" ref={containerRef}>
-        {/* Scrollable Track */}
         <div
-          className={`attractions-track${!hasOverflow ? ' is-centered' : ''}`}
-          ref={trackRef}
-          onScroll={handleTrackScroll}
-          onPointerDown={() => {
-            isProgrammaticScrollRef.current = false;
-            setIsInteracting(true);
-          }}
-          onPointerUp={() => setIsInteracting(false)}
-          onPointerCancel={() => setIsInteracting(false)}
-          onTouchStart={() => {
-            isProgrammaticScrollRef.current = false;
-            setIsInteracting(true);
-          }}
-          onTouchEnd={() => setIsInteracting(false)}
-          onWheel={() => {
-            isProgrammaticScrollRef.current = false;
-          }}
-          onKeyDown={handleTrackKeyDown}
+          className="attractions-viewport"
+          ref={viewportRef}
+          style={viewportStyle}
+          onTouchStart={handleTouchStart}
+          onTouchMove={handleTouchMove}
+          onTouchEnd={handleTouchEnd}
+          onTouchCancel={handleTouchEnd}
+          onKeyDown={handleViewportKeyDown}
           role="region"
           aria-label="Attractions destination cards carousel"
           tabIndex={0}
         >
-          {destinations.map((dest, idx) => {
-            const isRaised = activeIndex === idx;
-            const title = dest.title || dest.destination;
-            const destUrl = dest.buttonUrl || '/explore';
+          {/* Seamless Infinite Sliding Track */}
+          <div
+            className={`attractions-track${allFitStationary ? ' is-centered' : ''}`}
+            ref={trackRef}
+          >
+            {renderedItems.map((dest, flatIdx) => {
+              const isCanonicalSet = !shouldClone || dest._setIndex === MIDDLE_SET_INDEX;
+              const isRaised = activeFlatIdx === flatIdx;
+              const title = dest.title || dest.destination;
+              const destUrl = dest.buttonUrl || '/explore';
 
-            return (
-              <div
-                key={`${title}-${idx}`}
-                ref={(el) => (cardRefs.current[idx] = el)}
-                className={`attraction-card-wrapper ${isRaised ? 'is-active' : ''}`}
-                onPointerEnter={(e) => {
-                  if (e.pointerType !== 'touch') setHoveredIndex(idx);
-                }}
-                onPointerLeave={(e) => {
-                  if (e.pointerType !== 'touch') {
-                    setHoveredIndex((prev) => (prev === idx ? null : prev));
-                  }
-                }}
-              >
-                {/* Visual Card Surface */}
-                <div className="attraction-card">
-                  <SmartImage
-                    src={dest.image}
-                    alt={dest.alt || title}
-                    className="attraction-card-img"
-                    loading={idx < 4 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    {...getEntityImageProps(dest)}
-                  />
-                  <div className="attraction-card-gradient" aria-hidden="true"></div>
+              return (
+                <div
+                  key={dest._uniqueKey}
+                  ref={(el) => (cardRefs.current[flatIdx] = el)}
+                  className={`attraction-card-wrapper ${isRaised ? 'is-active' : ''}`}
+                  aria-hidden={!isCanonicalSet ? true : undefined}
+                  onPointerEnter={(e) => {
+                    if (e.pointerType !== 'touch') setHoveredFlatIdx(flatIdx);
+                  }}
+                  onPointerLeave={(e) => {
+                    if (e.pointerType !== 'touch') {
+                      setHoveredFlatIdx((prev) => (prev === flatIdx ? null : prev));
+                    }
+                  }}
+                >
+                  <div className="attraction-card">
+                    <SmartImage
+                      src={dest.image}
+                      alt={isCanonicalSet ? (dest.alt || title) : ''}
+                      className="attraction-card-img"
+                      loading={!shouldClone || (dest._setIndex >= 1 && dest._setIndex <= 3) ? 'eager' : 'lazy'}
+                      decoding="async"
+                      {...getEntityImageProps(dest)}
+                    />
+                    <div className="attraction-card-gradient" aria-hidden="true"></div>
 
-                  {/* Semantic selection trigger for click, touch, and keyboard activation */}
-                  <button
-                    type="button"
-                    className="attraction-card-trigger"
-                    onClick={() => handleCardSelect(idx)}
-                    onKeyDown={(e) => handleTriggerKeyDown(e, idx)}
-                    aria-label={`Select ${title} attraction`}
-                    aria-pressed={isRaised}
-                  >
-                    <span className="sr-only">Select {title}</span>
-                  </button>
-
-                  {/* Card Content & Revealed Explore Button */}
-                  <div className="attraction-card-content">
-                    <h3 className="attraction-card-name">{title}</h3>
-                    <Link
-                      to={destUrl}
-                      ref={(el) => (linkRefs.current[idx] = el)}
-                      className="attraction-explore-btn"
-                      tabIndex={isRaised ? 0 : -1}
-                      aria-hidden={!isRaised}
-                      onFocus={() => setFocusedIndex(idx)}
-                      onBlur={() => setFocusedIndex(null)}
+                    <button
+                      type="button"
+                      className="attraction-card-trigger"
+                      tabIndex={isCanonicalSet ? 0 : -1}
+                      onClick={() => handleCardSelect(flatIdx)}
+                      onKeyDown={(e) => handleTriggerKeyDown(e, flatIdx)}
+                      aria-label={isCanonicalSet ? `Select ${title} attraction` : undefined}
+                      aria-pressed={isCanonicalSet ? isRaised : undefined}
                     >
-                      Explore
-                    </Link>
+                      {isCanonicalSet && <span className="sr-only">Select {title}</span>}
+                    </button>
+
+                    <div className="attraction-card-content">
+                      <h3 className="attraction-card-name">{title}</h3>
+                      <Link
+                        to={destUrl}
+                        ref={(el) => (linkRefs.current[flatIdx] = el)}
+                        className="attraction-explore-btn"
+                        tabIndex={isCanonicalSet && isRaised ? 0 : -1}
+                        aria-hidden={!(isCanonicalSet && isRaised)}
+                        onFocus={() => setFocusedFlatIdx(flatIdx)}
+                        onBlur={() => setFocusedFlatIdx((prev) => (prev === flatIdx ? null : prev))}
+                      >
+                        Explore
+                      </Link>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
 
         {/* Carousel Navigation Arrows */}
@@ -480,7 +776,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
             type="button"
             className="attractions-nav-arrow"
             onClick={() => scrollByCard('prev')}
-            disabled={!canScrollPrev}
+            disabled={allFitStationary}
             aria-label="Previous attractions"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -493,7 +789,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
             type="button"
             className="attractions-nav-arrow"
             onClick={() => scrollByCard('next')}
-            disabled={!canScrollNext}
+            disabled={allFitStationary}
             aria-label="Next attractions"
           >
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

@@ -5,7 +5,8 @@ import {
   computeAttractionsLayout,
   getAlignedScrollLeft,
   getNearestAlignedIndex,
-  computeRevealStartIndex
+  computeRevealStartIndex,
+  wrapLoopX
 } from '../src/utils/attractionsCarousel.js';
 
 describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
@@ -110,22 +111,57 @@ describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
     }
   });
 
-  test('revealCard keeps aligned window if target is already visible and snaps cleanly when offscreen', () => {
+  test('revealCard keeps aligned window if target is already visible and snaps cleanly in loop when offscreen', () => {
     assert.equal(
       computeRevealStartIndex(2, { currentStartIndex: 0, visibleCount: 5, itemCount: 8 }),
       0
     );
     assert.equal(
       computeRevealStartIndex(6, { currentStartIndex: 0, visibleCount: 5, itemCount: 8 }),
-      3
+      4
     );
     assert.equal(
-      computeRevealStartIndex(1, { currentStartIndex: 3, visibleCount: 5, itemCount: 8 }),
-      0
+      computeRevealStartIndex(1, { currentStartIndex: 4, visibleCount: 5, itemCount: 8 }),
+      7
     );
     assert.equal(
       computeRevealStartIndex(4, { currentStartIndex: 0, visibleCount: 1, itemCount: 8 }),
       4
+    );
+  });
+
+  test('wrapLoopX keeps translateX within [-3L, -L] for seamless forward and reverse wrapping', () => {
+    const step = 254;
+    const setLen = 6 * step;
+    const forwardWrap = wrapLoopX(-3 * setLen - step, setLen);
+    assert.equal(forwardWrap.x, -2 * setLen - step);
+    assert.equal(forwardWrap.deltaSets, 1);
+
+    const reverseWrap = wrapLoopX(-setLen + step, setLen);
+    assert.equal(reverseWrap.x, -2 * setLen + step);
+    assert.equal(reverseWrap.deltaSets, -1);
+  });
+
+  test('wrapLoopX keeps translateX within [-3L, -L] across 16-card collections for 2+ forward cycles', () => {
+    const layout16 = computeAttractionsLayout({
+      viewportWidth: 1440,
+      containerInnerWidth: 1272,
+      itemCount: 16
+    });
+    const setLen = 16 * layout16.stepWidth;
+    let x = -2 * setLen;
+    const seenStarts = [];
+    for (let step = 0; step < 32; step += 1) {
+      x -= layout16.stepWidth;
+      const wrapped = wrapLoopX(x, setLen);
+      x = wrapped.x;
+      assert.ok(x >= -3 * setLen && x <= -setLen);
+      const startIdx = (Math.round((-2 * setLen - x) / layout16.stepWidth) % 16 + 16) % 16;
+      seenStarts.push(startIdx);
+    }
+    assert.deepEqual(
+      seenStarts,
+      Array.from({ length: 32 }, (_, i) => (i + 1) % 16)
     );
   });
 });

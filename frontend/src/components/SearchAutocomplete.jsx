@@ -53,13 +53,13 @@ export default function SearchAutocomplete({ onCardMatch }) {
     setIsOpen(false);
     setActiveIndex(-1);
 
-    if (item.url) {
-      const target = item.url.startsWith('/') ? item.url : `/${item.url}`;
-      navigate(target);
+    if (onCardMatch && onCardMatch(item.name)) {
       return;
     }
 
-    if (onCardMatch && onCardMatch(item.name)) {
+    if (item.url) {
+      const target = item.url.startsWith('/') ? item.url : `/${item.url}`;
+      navigate(target);
       return;
     }
   };
@@ -73,6 +73,12 @@ export default function SearchAutocomplete({ onCardMatch }) {
 
     if (activeIndex >= 0 && activeIndex < suggestions.length) {
       selectItem(suggestions[activeIndex]);
+      return;
+    }
+
+    if (onCardMatch && onCardMatch(trimmed)) {
+      setIsOpen(false);
+      setActiveIndex(-1);
       return;
     }
 
@@ -187,7 +193,10 @@ export default function SearchAutocomplete({ onCardMatch }) {
               className={`autocomplete-item ${idx === activeIndex ? 'active' : ''}`}
               role="option"
               aria-selected={idx === activeIndex}
-              onMouseDown={() => selectItem(item)}
+              onMouseDown={(e) => {
+                e.preventDefault();
+                selectItem(item);
+              }}
               onMouseEnter={() => setActiveIndex(idx)}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>

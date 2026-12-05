@@ -111,15 +111,31 @@ export function computeRevealStartIndex(
   targetIndex,
   { currentStartIndex = 0, visibleCount = 5, itemCount = 0 } = {}
 ) {
-  const maxIndex = Math.max(0, itemCount - visibleCount);
-  if (maxIndex === 0) return 0;
+  if (itemCount <= 0) return 0;
+  const clampedTarget = clampStartIndex(targetIndex, itemCount - 1);
+  if (itemCount <= visibleCount) return 0;
 
-  const clampedTarget = clampStartIndex(targetIndex, Math.max(0, itemCount - 1));
-  const clampedCurrent = clampStartIndex(currentStartIndex, maxIndex);
-
-  if (clampedTarget >= clampedCurrent && clampedTarget < clampedCurrent + visibleCount) {
-    return clampedCurrent;
+  const normCurrent = ((Math.round(currentStartIndex) % itemCount) + itemCount) % itemCount;
+  for (let offset = 0; offset < visibleCount; offset += 1) {
+    if ((normCurrent + offset) % itemCount === clampedTarget) {
+      return normCurrent;
+    }
   }
 
-  return clampStartIndex(clampedTarget - Math.floor((visibleCount - 1) / 2), maxIndex);
+  return ((clampedTarget - Math.floor((visibleCount - 1) / 2)) % itemCount + itemCount) % itemCount;
+}
+
+export function wrapLoopX(x, setLength) {
+  if (!setLength || setLength <= 0) return { x: 0, deltaSets: 0 };
+  let wrapped = x;
+  let deltaSets = 0;
+  while (wrapped > -setLength) {
+    wrapped -= setLength;
+    deltaSets -= 1;
+  }
+  while (wrapped < -3 * setLength) {
+    wrapped += setLength;
+    deltaSets += 1;
+  }
+  return { x: wrapped, deltaSets };
 }
