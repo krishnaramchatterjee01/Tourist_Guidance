@@ -1,0 +1,131 @@
+import { test, describe } from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  getAttractionsVisibleCount,
+  computeAttractionsLayout,
+  getAlignedScrollLeft,
+  getNearestAlignedIndex,
+  computeRevealStartIndex
+} from '../src/utils/attractionsCarousel.js';
+
+describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
+  test('Breakpoint tiers assign exact visible card counts across desktop, tablet, and mobile', () => {
+    for (const w of [1920, 1440, 1366, 1280, 1025]) {
+      assert.equal(getAttractionsVisibleCount(w), 5, `Expected 5 cards at ${w}px`);
+    }
+    for (const w of [1024, 820, 768]) {
+      assert.equal(getAttractionsVisibleCount(w), 3, `Expected 3 cards at ${w}px`);
+    }
+    for (const w of [767, 430, 390, 360]) {
+      assert.equal(getAttractionsVisibleCount(w), 1, `Expected 1 card at ${w}px`);
+    }
+  });
+
+  test('Calculated trackWidth fits visibleCount equal integer cards cleanly with gap > padX shadow buffer', () => {
+    const cases = [
+      { viewportWidth: 1920, containerInnerWidth: 1272 },
+      { viewportWidth: 1440, containerInnerWidth: 1272 },
+      { viewportWidth: 1366, containerInnerWidth: 1272 },
+      { viewportWidth: 1280, containerInnerWidth: 1222 },
+      { viewportWidth: 1025, containerInnerWidth: 983 },
+      { viewportWidth: 1024, containerInnerWidth: 974 },
+      { viewportWidth: 820, containerInnerWidth: 770 },
+      { viewportWidth: 768, containerInnerWidth: 718 },
+      { viewportWidth: 767, containerInnerWidth: 725 },
+      { viewportWidth: 430, containerInnerWidth: 388 },
+      { viewportWidth: 390, containerInnerWidth: 348 },
+      { viewportWidth: 360, containerInnerWidth: 318 }
+    ];
+
+    for (const c of cases) {
+      const layout = computeAttractionsLayout({ ...c, itemCount: 8 });
+      assert.equal(Number.isInteger(layout.cardWidth), true, `cardWidth must be integer at ${c.viewportWidth}`);
+      assert.equal(
+        layout.trackWidth,
+        layout.visibleCount * layout.cardWidth + (layout.visibleCount - 1) * layout.gap + 2 * layout.padX
+      );
+      assert.ok(
+        layout.trackWidth <= c.containerInnerWidth,
+        `trackWidth (${layout.trackWidth}) must fit inside containerInnerWidth (${c.containerInnerWidth}) at ${c.viewportWidth}`
+      );
+      assert.ok(
+        layout.gap > layout.padX,
+        `gap (${layout.gap}) must exceed padX (${layout.padX}) to prevent adjacent peek clipping`
+      );
+      assert.equal(layout.hasOverflow, true);
+      assert.equal(layout.maxIndex, 8 - layout.visibleCount);
+    }
+  });
+
+  test('Handles empty list and lists smaller than visibleCount without overflow', () => {
+    const empty = computeAttractionsLayout({
+      viewportWidth: 1440,
+      containerInnerWidth: 1272,
+      itemCount: 0
+    });
+    assert.equal(empty.hasOverflow, false);
+    assert.equal(empty.maxIndex, 0);
+
+    const threeOnDesktop = computeAttractionsLayout({
+      viewportWidth: 1440,
+      containerInnerWidth: 1272,
+      itemCount: 3
+    });
+    assert.equal(threeOnDesktop.visibleCount, 5);
+    assert.equal(threeOnDesktop.hasOverflow, false);
+    assert.equal(threeOnDesktop.maxIndex, 0);
+    assert.equal(
+      threeOnDesktop.trackWidth,
+      3 * threeOnDesktop.cardWidth + 2 * threeOnDesktop.gap + 2 * threeOnDesktop.padX
+    );
+  });
+
+  test('Aligned scrollLeft and nearest index lookup avoid cumulative fractional drift', () => {
+    const layout = computeAttractionsLayout({
+      viewportWidth: 1440,
+      containerInnerWidth: 1272,
+      itemCount: 8
+    });
+    const offsets = Array.from({ length: 8 }, (_, i) => layout.padX + i * layout.stepWidth);
+    const maxScrollLeft = layout.maxIndex * layout.stepWidth;
+
+    for (let i = 0; i <= layout.maxIndex; i += 1) {
+      const left = getAlignedScrollLeft(i, {
+        cardOffsets: offsets,
+        stepWidth: layout.stepWidth,
+        padX: layout.padX,
+        maxIndex: layout.maxIndex,
+        maxScrollLeft
+      });
+      assert.equal(left, i * layout.stepWidth);
+      assert.equal(
+        getNearestAlignedIndex(left + 2, {
+          cardOffsets: offsets,
+          stepWidth: layout.stepWidth,
+          padX: layout.padX,
+          maxIndex: layout.maxIndex
+        }),
+        i
+      );
+    }
+  });
+
+  test('revealCard keeps aligned window if target is already visible and snaps cleanly when offscreen', () => {
+    assert.equal(
+      computeRevealStartIndex(2, { currentStartIndex: 0, visibleCount: 5, itemCount: 8 }),
+      0
+    );
+    assert.equal(
+      computeRevealStartIndex(6, { currentStartIndex: 0, visibleCount: 5, itemCount: 8 }),
+      3
+    );
+    assert.equal(
+      computeRevealStartIndex(1, { currentStartIndex: 3, visibleCount: 5, itemCount: 8 }),
+      0
+    );
+    assert.equal(
+      computeRevealStartIndex(4, { currentStartIndex: 0, visibleCount: 1, itemCount: 8 }),
+      4
+    );
+  });
+});
