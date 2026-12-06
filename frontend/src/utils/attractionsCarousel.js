@@ -139,3 +139,26 @@ export function wrapLoopX(x, setLength) {
   }
   return { x: wrapped, deltaSets };
 }
+
+export function normalizeAttractionSlides(slides = []) {
+  if (!Array.isArray(slides)) return [];
+  return slides.map((s) => {
+    const rawUrl = s.buttonUrl || '/explore';
+    const buttonUrl = rawUrl.startsWith('/') ? rawUrl : `/${rawUrl}`;
+    const displayName = s.title || s.destination || s.name || '';
+    return {
+      ...s,
+      title: displayName,
+      destination: s.destination || displayName,
+      alt: s.alt || displayName,
+      buttonUrl
+    };
+  });
+}
+
+export function selectAttractionsSource(exploreItems = [], featuredExploreItems = []) {
+  if (Array.isArray(exploreItems) && exploreItems.length > 0) {
+    return exploreItems;
+  }
+  return Array.isArray(featuredExploreItems) ? featuredExploreItems : [];
+}

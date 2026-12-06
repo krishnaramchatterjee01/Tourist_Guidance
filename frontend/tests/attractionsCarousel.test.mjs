@@ -6,7 +6,9 @@ import {
   getAlignedScrollLeft,
   getNearestAlignedIndex,
   computeRevealStartIndex,
-  wrapLoopX
+  wrapLoopX,
+  normalizeAttractionSlides,
+  selectAttractionsSource
 } from '../src/utils/attractionsCarousel.js';
 
 describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
@@ -163,5 +165,31 @@ describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
       seenStarts,
       Array.from({ length: 32 }, (_, i) => (i + 1) % 16)
     );
+  });
+
+  test('normalizeAttractionSlides preserves CIMS fields and defaults missing slider fields cleanly', () => {
+    const rawExplore = Array.from({ length: 16 }, (_, idx) => ({
+      id: idx + 1,
+      name: `Dest ${idx + 1}`,
+      state: 'State',
+      image: `https://example.com/${idx + 1}.jpg`,
+      onlineImageId: idx + 100,
+      backupImage: `https://example.com/bkp-${idx + 1}.jpg`,
+      attribution: 'CC BY-SA 4.0'
+    }));
+
+    const selected = selectAttractionsSource(rawExplore, [{ title: 'Fallback' }]);
+    assert.equal(selected.length, 16);
+    assert.equal(selectAttractionsSource([], [{ title: 'Fallback' }])[0].title, 'Fallback');
+
+    const normalized = normalizeAttractionSlides(selected);
+    assert.equal(normalized.length, 16);
+    assert.equal(normalized[6].title, 'Dest 7');
+    assert.equal(normalized[6].destination, 'Dest 7');
+    assert.equal(normalized[6].alt, 'Dest 7');
+    assert.equal(normalized[6].buttonUrl, '/explore');
+    assert.equal(normalized[6].onlineImageId, 106);
+    assert.equal(normalized[6].backupImage, 'https://example.com/bkp-7.jpg');
+    assert.equal(normalized[6].attribution, 'CC BY-SA 4.0');
   });
 });

@@ -4,7 +4,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SearchAutocomplete from '../components/SearchAutocomplete';
 import AttractionsSection from '../components/AttractionsSection';
 import TravelDiariesSection from '../components/TravelDiariesSection';
-import { getFeaturedDestinations } from '../services/api';
+import { getFeaturedDestinations, getDestinations } from '../services/api';
+import { normalizeAttractionSlides, selectAttractionsSource } from '../utils/attractionsCarousel';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -36,11 +37,17 @@ export default function Home() {
     setLoading(true);
     setError(null);
 
-    getFeaturedDestinations({ signal })
-      .then((data) => {
+    Promise.all([
+      getFeaturedDestinations({ signal }),
+      getDestinations({ signal }).catch((err) => {
+        if (err.name === 'AbortError') throw err;
+        return [];
+      })
+    ])
+      .then(([featuredData, exploreDestinations]) => {
         setFeatured({
-          explore: data.explore || [],
-          topPlaces: data.topPlaces || []
+          explore: selectAttractionsSource(exploreDestinations, featuredData.explore),
+          topPlaces: featuredData.topPlaces || []
         });
         setLoading(false);
       })
@@ -297,12 +304,7 @@ export default function Home() {
     return false;
   };
 
-  const formatSlides = (slides) => {
-    return slides.map((s) => ({
-      ...s,
-      buttonUrl: s.buttonUrl?.startsWith('/') ? s.buttonUrl : `/${s.buttonUrl || ''}`
-    }));
-  };
+  const formatSlides = (slides) => normalizeAttractionSlides(slides);
 
   return (
     <main ref={mainRef}>
