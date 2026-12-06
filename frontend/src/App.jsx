@@ -8,7 +8,8 @@ import Explore from './pages/Explore';
 import States from './pages/States';
 import TopPlaces from './pages/TopPlaces';
 import StateDirectory from './pages/StateDirectory';
-import DistrictDetail from './pages/DistrictDetail';
+import DistrictLanding from './pages/DistrictLanding';
+import DistrictPlaces from './pages/DistrictPlaces';
 import ComingSoon from './pages/ComingSoon';
 import AdminImages from './pages/AdminImages';
 
@@ -55,9 +56,16 @@ export default function App() {
         <Route path="/state/:stateSlug" element={<StateDirectory />} />
         <Route path="/states/:stateSlug" element={<StateDirectory />} />
 
-        {/* District Detail */}
-        <Route path="/district.html" element={<DistrictDetail />} />
-        <Route path="/district/:districtSlug" element={<DistrictDetail />} />
+        {/* District Landing Page (reusable across all states & districts) */}
+        <Route path="/district.html" element={<DistrictLanding />} />
+        <Route path="/district/:districtSlug" element={<DistrictLanding />} />
+        <Route path="/state/:stateSlug/:districtSlug" element={<DistrictLanding />} />
+        <Route path="/states/:stateSlug/:districtSlug" element={<DistrictLanding />} />
+
+        {/* District Category & Search Tourist Spot Listing Page */}
+        <Route path="/district/:districtSlug/places" element={<DistrictPlaces />} />
+        <Route path="/state/:stateSlug/:districtSlug/places" element={<DistrictPlaces />} />
+        <Route path="/states/:stateSlug/:districtSlug/places" element={<DistrictPlaces />} />
 
         {/* Coming Soon */}
         <Route path="/coming-soon" element={<ComingSoon />} />

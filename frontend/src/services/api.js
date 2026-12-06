@@ -25,8 +25,10 @@ async function request(endpoint, options = {}) {
 
     if (!response.ok) {
       let errorMsg = `HTTP Error ${response.status}: ${response.statusText}`;
+      let errorData = null;
       try {
         const errorJson = await response.json();
+        errorData = errorJson;
         if (errorJson && errorJson.message) {
           errorMsg = errorJson.message;
         }
@@ -35,6 +37,7 @@ async function request(endpoint, options = {}) {
       }
       const error = new Error(errorMsg);
       error.status = response.status;
+      error.data = errorData;
       throw error;
     }
 
@@ -88,6 +91,19 @@ export async function getDistrictDetails(stateSlug, districtSlug, { signal } = {
   if (!stateSlug || !districtSlug) return null;
   const res = await request(
     `/states/${encodeURIComponent(stateSlug)}/districts/${encodeURIComponent(districtSlug)}`,
+    { signal }
+  );
+  return res.data || null;
+}
+
+export async function getDistrictPlaces(stateSlug, districtSlug, { category, search, signal } = {}) {
+  if (!stateSlug || !districtSlug) return null;
+  const params = new URLSearchParams();
+  if (category) params.append('category', category);
+  if (typeof search === 'string' && search.trim()) params.append('search', search.trim());
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await request(
+    `/states/${encodeURIComponent(stateSlug)}/districts/${encodeURIComponent(districtSlug)}/places${qs}`,
     { signal }
   );
   return res.data || null;

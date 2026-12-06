@@ -62,8 +62,29 @@ export class DistrictModel {
   }
 
   static async getAttractions(districtId) {
+    return this.getAttractionsFiltered(districtId, {});
+  }
+
+  static async getAttractionsFiltered(districtId, { search = '' } = {}) {
     if (!districtId) return [];
     const pool = getPool();
+    const cleanSearch = typeof search === 'string' ? search.trim().toLowerCase() : '';
+    const params = [districtId];
+    let searchClause = '';
+
+    if (cleanSearch) {
+      const pattern = `%${cleanSearch}%`;
+      searchClause = `
+        AND (
+          LOWER(p.name) LIKE ?
+          OR LOWER(COALESCE(p.location, '')) LIKE ?
+          OR LOWER(COALESCE(p.highlights, '')) LIKE ?
+          OR LOWER(COALESCE(p.description, '')) LIKE ?
+        )
+      `;
+      params.push(pattern, pattern, pattern, pattern);
+    }
+
     const sql = `
       SELECT p.*,
              COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url,
@@ -96,9 +117,10 @@ export class DistrictModel {
       LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
       LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
       WHERE p.district_id = ?
+      ${searchClause}
       ORDER BY p.display_order ASC, p.name ASC
     `;
-    const [rows] = await pool.query(sql, [districtId]);
+    const [rows] = await pool.query(sql, params);
     return rows;
   }
 }
