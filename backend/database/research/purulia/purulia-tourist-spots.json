@@ -367,7 +367,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A4%2C_%E0%A6%85%E0%A6%AF%E0%A7%8B%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC.jpg/1280px-%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A4%2C_%E0%A6%85%E0%A6%AF%E0%A7%8B%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A4%2C_%E0%A6%85%E0%A6%AF%E0%A7%8B%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC.jpg/400px-%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A4%2C_%E0%A6%85%E0%A6%AF%E0%A7%8B%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File%3A%E0%A6%A4%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A6%BE_%E0%A6%9C%E0%A6%B2%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AA%E0%A6%BE%E0%A6%A4%2C_%E0%A6%85%E0%A6%AF%E0%A7%8B%E0%A6%A7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC.jpg",
+      "photographerName": "Sutanu Ghosh YT",
+      "licenseName": "CC BY 4.0",
+      "attributionText": "Sutanu Ghosh YT (CC BY 4.0) via Wikimedia Commons",
+      "altTitle": "File:তুর্গা জলপ্রপাত, অযোধ্যা পাহাড়.jpg",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false
   },
   {
@@ -425,7 +435,7 @@
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
     "publicAccessStatus": "open",
-    "travelAdvisoryStatus": "precautions_required",
+    "travelAdvisoryStatus": "significant_hazards",
     "publicationStatus": "publishable_with_advisory",
     "decisionReason": "Single canonical record merging Durga Bera, Marble Lake, Nil Jal, Tarpania/Tarapania, and Blue Dam aliases; includes unfenced cliff-depth safety warning.",
     "visitorInfo": {
@@ -714,7 +724,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ajodhya_hills_lower_Dam1.jpg/1280px-Ajodhya_hills_lower_Dam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Ajodhya_hills_lower_Dam1.jpg/400px-Ajodhya_hills_lower_Dam1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Ajodhya_hills_lower_Dam1.jpg",
+      "photographerName": "Tarunsamanta",
+      "licenseName": "CC BY-SA 4.0",
+      "attributionText": "Tarunsamanta (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Ajodhya hills lower Dam1.jpg",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false
   },
   {
@@ -2097,7 +2117,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "flickr",
+      "displayUrl": "https://live.staticflickr.com/2411/2224020156_5ebcfb6a4d_b.jpg",
+      "thumbnailUrl": "https://live.staticflickr.com/2411/2224020156_5ebcfb6a4d_b.jpg",
+      "sourcePageUrl": "https://www.flickr.com/photos/25966716@N00/2224020156",
+      "photographerName": "anirbanbiswas_c8",
+      "licenseName": "CC BY-SA 2.0",
+      "attributionText": "anirbanbiswas_c8 (CC BY-SA 2.0) via Flickr / Openverse",
+      "altTitle": "sun set from Matha top",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false
   },
   {
@@ -5894,7 +5924,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Submerged_Deul_of_Telkupi.jpg/1280px-Submerged_Deul_of_Telkupi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Submerged_Deul_of_Telkupi.jpg/400px-Submerged_Deul_of_Telkupi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Submerged_Deul_of_Telkupi.jpg",
+      "photographerName": "SuvadipSanyal",
+      "licenseName": "CC BY-SA 4.0",
+      "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Submerged Deul of Telkupi.jpg",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false
   },
   {

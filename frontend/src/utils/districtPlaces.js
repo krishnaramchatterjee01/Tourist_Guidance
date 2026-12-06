@@ -195,53 +195,119 @@ export function buildDistrictSpotDetailUrl(stateSlug, districtSlug, spotSlug) {
   return `/places/${safeSpot}`;
 }
 
+const UNCONFIRMED_RESTRICTION_RE = /^(?:current visitor access should be confirmed|not confirmed|not verified|unknown)/i;
+const EXPLICIT_SEASONAL_RESTRICTION_RE = /\b(?:only during|closed|ban|bans|prohibit|restrict|flash-flood|entry restriction)\b/i;
+
+function pickConciseRestrictionLabel(text, fallbackLabel) {
+  if (!text || typeof text !== 'string') return fallbackLabel;
+  const trimmed = text.trim();
+  if (!trimmed || UNCONFIRMED_RESTRICTION_RE.test(trimmed)) return fallbackLabel;
+  if (trimmed.length <= 68 && !/verify|confirm locally/i.test(trimmed)) {
+    return trimmed;
+  }
+  return fallbackLabel;
+}
+
 export function formatAccessWarningSummary(spot) {
   if (!spot) return null;
+
   if (spot.publicationStatus === 'informational_only') {
+    if (spot.publicAccessStatus === 'restricted') {
+      return {
+        level: 'hazard',
+        icon: '⛔',
+        category: 'Restricted Access (Informational)',
+        label: 'Restricted public access',
+        detail:
+          spot.safetyNotes ||
+          spot.decisionReason ||
+          'Public access is restricted due to submergence or preservation hazards. Informational entry only.'
+      };
+    }
     return {
       level: 'informational',
       icon: 'ℹ️',
-      label: 'Informational Only — Access Restricted or Unconfirmed',
+      category: 'Informational Only',
+      label: 'Informational site — public access unconfirmed',
       detail:
         spot.decisionReason ||
         'Listed for heritage/educational awareness. Physical travel or navigation is not encouraged unless official access is confirmed.'
     };
   }
+
   if (spot.publicAccessStatus === 'temporarily_closed') {
     return {
       level: 'hazard',
       icon: '⛔',
+      category: 'Temporarily Closed',
       label: 'Temporarily Closed',
       detail: 'Public entry is currently reported closed. Confirm local administrative notices before travelling.'
     };
   }
+
   if (spot.publicAccessStatus === 'restricted') {
     return {
       level: 'hazard',
       icon: '⛔',
-      label: 'Restricted Access',
-      detail: 'Public entry is restricted. Prior authority clearance or external viewing only applies.'
+      category: 'Restricted Public Access',
+      label: 'Restricted public access',
+      detail: spot.safetyNotes || 'Public entry is restricted. Prior authority clearance or external viewing only applies.'
     };
   }
-  if (spot.travelAdvisoryStatus === 'significant_hazards') {
+
+  const seasonalText = spot.visitorInfo?.seasonalRestrictions;
+  const permText = spot.visitorInfo?.requiredPermissions;
+
+  if (spot.publicAccessStatus === 'seasonal') {
+    const isActualRestriction =
+      (seasonalText && EXPLICIT_SEASONAL_RESTRICTION_RE.test(seasonalText)) ||
+      (permText && EXPLICIT_SEASONAL_RESTRICTION_RE.test(permText)) ||
+      spot.travelAdvisoryStatus === 'significant_hazards';
+
+    if (!isActualRestriction) {
+      return null;
+    }
+
+    const label = pickConciseRestrictionLabel(
+      seasonalText,
+      spot.travelAdvisoryStatus === 'significant_hazards'
+        ? 'Monsoon entry restrictions & flash-flood hazard'
+        : 'Seasonal access restrictions apply'
+    );
+
     return {
-      level: 'hazard',
+      level: spot.travelAdvisoryStatus === 'significant_hazards' ? 'hazard' : 'caution',
       icon: '⚠️',
-      label: 'Significant Hazards & Travel Advisory',
-      detail: spot.safetyNotes || 'Significant terrain, wildlife, or seasonal hazards documented. Read advisories carefully.'
+      category: spot.travelAdvisoryStatus === 'significant_hazards' ? 'Seasonal Restriction & Significant Hazard' : 'Special Visitor Restriction',
+      label,
+      detail: seasonalText || spot.safetyNotes || 'Seasonal entry restrictions apply.'
     };
   }
-  if (spot.travelAdvisoryStatus === 'precautions_required' || spot.publicAccessStatus === 'seasonal' || spot.publicAccessStatus === 'permission_required') {
+
+  if (spot.publicAccessStatus === 'permission_required') {
     return {
       level: 'caution',
       icon: '⚠️',
-      label: spot.publicAccessStatus === 'seasonal'
-        ? 'Seasonal Restrictions Apply'
-        : spot.publicAccessStatus === 'permission_required'
-          ? 'Partial Permission / Restrictions'
-          : 'Travel Precautions Required',
-      detail: spot.safetyNotes || 'Difficult approach or seasonal rules apply. Confirm current access locally.'
+      category: 'Permit / Security Restriction',
+      label: 'Restricted plant zones — prior permit required',
+      detail: permText || spot.safetyNotes || 'Prior written authority clearance required for operational dam zones.'
     };
   }
+
+  if (spot.travelAdvisoryStatus === 'significant_hazards') {
+    const cliffNoSwim =
+      spot.accessibilityDetails?.familySuitability === 'strict_supervision_cliff' ||
+      /swimming.*(?:dangerous|prohibited|discouraged)|deep quarry/i.test(spot.safetyNotes || '');
+    return {
+      level: 'hazard',
+      icon: '⚠️',
+      category: 'Significant Safety Hazard',
+      label: cliffNoSwim
+        ? 'Deep unguarded cliff/water — swimming unsafe'
+        : 'Significant hazards — read safety advisories',
+      detail: spot.safetyNotes || 'Significant terrain, wildlife, or other hazards documented. Read advisories carefully.'
+    };
+  }
+
   return null;
 }

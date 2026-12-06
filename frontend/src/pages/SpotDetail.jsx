@@ -567,34 +567,42 @@ export default function SpotDetail() {
           <section className="sd-card" id="sd-nearby">
             <h2>Nearby Attractions in {resolvedDistrictName}</h2>
             <div className="sd-nearby-grid">
-              {nearbyCards.map((nb) => (
-                <Link
-                  key={nb.id || nb.slug}
-                  to={buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, nb.slug)}
-                  className="sd-nearby-item"
-                >
-                  <div className="sd-nearby-thumb">
-                    <SmartImage
-                      src={nb.image}
-                      alt={nb.name}
-                      loading="lazy"
-                      onlineImageId={nb.onlineImageId}
-                      provider={nb.provider}
-                      photographer={nb.photographer}
-                      license={nb.license}
-                      attribution={nb.attribution}
-                      sourcePageUrl={nb.sourcePageUrl}
-                      backupImage={nb.backupImage}
-                      backupOnlineImageId={nb.backupOnlineImageId}
-                      backupImageMeta={nb.backupImageMeta}
-                    />
-                  </div>
-                  <div className="sd-nearby-copy">
-                    <strong>{nb.name}</strong>
-                    {nb.category && <span>{nb.category}</span>}
-                  </div>
-                </Link>
-              ))}
+              {nearbyCards.map((nb) => {
+                const nbWarn = formatAccessWarningSummary(nb);
+                return (
+                  <Link
+                    key={nb.id || nb.slug}
+                    to={buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, nb.slug)}
+                    className="sd-nearby-item"
+                  >
+                    <div className="sd-nearby-thumb">
+                      <SmartImage
+                        src={nb.image}
+                        alt={nb.name}
+                        loading="lazy"
+                        onlineImageId={nb.onlineImageId}
+                        provider={nb.provider}
+                        photographer={nb.photographer}
+                        license={nb.license}
+                        attribution={nb.attribution}
+                        sourcePageUrl={nb.sourcePageUrl}
+                        backupImage={nb.backupImage}
+                        backupOnlineImageId={nb.backupOnlineImageId}
+                        backupImageMeta={nb.backupImageMeta}
+                      />
+                    </div>
+                    <div className="sd-nearby-copy">
+                      <strong>{nb.name}</strong>
+                      {nb.category && <span>{nb.category}</span>}
+                      {nbWarn && (
+                        <span className={`dpl-card-warning dpl-warn-${nbWarn.level} sd-nearby-warn`}>
+                          <span aria-hidden="true">{nbWarn.icon}</span> {nbWarn.label}
+                        </span>
+                      )}
+                    </div>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}

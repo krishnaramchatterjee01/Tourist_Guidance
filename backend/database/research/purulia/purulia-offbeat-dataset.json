@@ -640,7 +640,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "flickr",
+      "displayUrl": "https://live.staticflickr.com/2411/2224020156_5ebcfb6a4d_b.jpg",
+      "thumbnailUrl": "https://live.staticflickr.com/2411/2224020156_5ebcfb6a4d_b.jpg",
+      "sourcePageUrl": "https://www.flickr.com/photos/25966716@N00/2224020156",
+      "photographerName": "anirbanbiswas_c8",
+      "licenseName": "CC BY-SA 2.0",
+      "attributionText": "anirbanbiswas_c8 (CC BY-SA 2.0) via Flickr / Openverse",
+      "altTitle": "sun set from Matha top",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false,
     "editorialCategory": "Offbeat",
     "existingDbId": null
@@ -2022,7 +2032,17 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null,
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Submerged_Deul_of_Telkupi.jpg/1280px-Submerged_Deul_of_Telkupi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Submerged_Deul_of_Telkupi.jpg/400px-Submerged_Deul_of_Telkupi.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Submerged_Deul_of_Telkupi.jpg",
+      "photographerName": "SuvadipSanyal",
+      "licenseName": "CC BY-SA 4.0",
+      "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Submerged Deul of Telkupi.jpg",
+      "verificationStatus": "verified"
+    },
     "additionalFutureCandidate": false,
     "editorialCategory": "Offbeat",
     "existingDbId": null

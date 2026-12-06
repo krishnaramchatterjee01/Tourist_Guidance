@@ -155,12 +155,49 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(filterDistrictAttractions(aliasSpots, 'pakbira').length, 1);
     assert.equal(filterDistrictAttractions(aliasSpots, 'পাকবিড়রা').length, 1);
 
-    const infoWarn = formatAccessWarningSummary({ publicationStatus: 'informational_only' });
+    const infoWarn = formatAccessWarningSummary({ publicationStatus: 'informational_only', publicAccessStatus: 'unconfirmed' });
     assert.equal(infoWarn.level, 'informational');
-    assert.ok(infoWarn.label.includes('Informational Only'));
+    assert.ok(infoWarn.label.includes('Informational site'));
+
+    const restrictedInfoWarn = formatAccessWarningSummary({ publicationStatus: 'informational_only', publicAccessStatus: 'restricted' });
+    assert.equal(restrictedInfoWarn.level, 'hazard');
+    assert.equal(restrictedInfoWarn.label, 'Restricted public access');
 
     const hazardWarn = formatAccessWarningSummary({ travelAdvisoryStatus: 'significant_hazards', safetyNotes: 'Monsoon flash flood danger' });
     assert.equal(hazardWarn.level, 'hazard');
     assert.equal(hazardWarn.detail, 'Monsoon flash flood danger');
+
+    // Ordinary open spots and general-advice open spots do not show noisy card warnings
+    assert.equal(
+      formatAccessWarningSummary({ publicationStatus: 'publishable', publicAccessStatus: 'open', travelAdvisoryStatus: 'none_identified' }),
+      null
+    );
+    assert.equal(
+      formatAccessWarningSummary({
+        publicationStatus: 'publishable_with_advisory',
+        publicAccessStatus: 'open',
+        travelAdvisoryStatus: 'precautions_required',
+        safetyNotes: 'Winding hillside ghat hairpins; avoid dark forest driving.'
+      }),
+      null
+    );
+
+    // Kashipur Rajbari retains verified Durga Puja seasonal restriction verbatim
+    const kashipurWarn = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'precautions_required',
+      visitorInfo: { seasonalRestrictions: 'Open to visitors only during Durga Puja.' }
+    });
+    assert.equal(kashipurWarn.level, 'caution');
+    assert.equal(kashipurWarn.label, 'Open to visitors only during Durga Puja.');
+
+    // Operational permit restriction retains clear permit warning
+    const permitWarn = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'permission_required',
+      travelAdvisoryStatus: 'precautions_required'
+    });
+    assert.ok(permitWarn.label.includes('permit required'));
   });
 });

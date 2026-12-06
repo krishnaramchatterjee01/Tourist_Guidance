@@ -354,7 +354,9 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
             spot.location || null, spot.nearestTownVillage || null, spot.parentPlaceSlug || null,
             spot.description || null, spot.aboutText || null, spot.historyText || null,
             spot.culturalNaturalSignificance || null, spot.localLegends || null,
-            spot.cimsImage?.displayUrl || '/images/destination-placeholder.svg',
+            spot.cimsImage?.displayUrl && spot.cimsImage.displayUrl.length <= 500
+              ? spot.cimsImage.displayUrl
+              : '/images/destination-placeholder.svg',
             spot.mapQuery || null, spot.mapUrl || null,
             spot.latitude ?? null, spot.longitude ?? null, spot.mapVerificationStatus,
             spot.directionsEnabled ? 1 : 0, spot.physicalAccessibility, spot.publicAccessStatus,
