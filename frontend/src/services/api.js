@@ -109,6 +109,15 @@ export async function getDistrictPlaces(stateSlug, districtSlug, { category, sea
   return res.data || null;
 }
 
+export async function getDistrictPlaceDetail(stateSlug, districtSlug, spotSlug, { signal } = {}) {
+  if (!stateSlug || !districtSlug || !spotSlug) return null;
+  const res = await request(
+    `/states/${encodeURIComponent(stateSlug)}/districts/${encodeURIComponent(districtSlug)}/places/${encodeURIComponent(spotSlug)}`,
+    { signal }
+  );
+  return res.data || null;
+}
+
 // ==========================================
 // 4. Tourist Places
 // ==========================================
@@ -281,6 +290,8 @@ export default {
   getStateBySlug,
   getDistrictsByState,
   getDistrictDetails,
+  getDistrictPlaces,
+  getDistrictPlaceDetail,
   getTouristPlaces,
   getPlaceById,
   getDestinations,

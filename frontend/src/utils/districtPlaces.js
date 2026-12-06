@@ -76,18 +76,49 @@ export function buildDistrictPlacesUrl(stateSlug, districtSlug, { category, sear
   return `${basePath}?${params.toString()}`;
 }
 
+const CURATED_DISTRICT_ABOUT = {
+  purulia:
+    'Discover Purulia, a scenic district in western West Bengal, known for its rolling hills, waterfalls, ancient temples, red soil landscapes and traditional Chhau dance. From famous attractions to lesser-known villages and hidden natural wonders, Purulia offers a unique blend of nature, history and culture.'
+};
+
+export function resolveDistrictAboutText(district) {
+  if (!district) return '';
+  const slug = normalizeSlug(district.slug, '');
+  if (district.aboutDescription && String(district.aboutDescription).trim()) {
+    return String(district.aboutDescription).trim();
+  }
+  if (CURATED_DISTRICT_ABOUT[slug]) {
+    return CURATED_DISTRICT_ABOUT[slug];
+  }
+  const dbShort = typeof district.shortDescription === 'string' ? district.shortDescription.trim() : '';
+  if (dbShort) return dbShort;
+  const dbFull = typeof district.fullDescription === 'string' ? district.fullDescription.trim() : '';
+  if (dbFull) return dbFull;
+  return `Discover ${district.name || 'this district'}, explore verified landmarks, natural retreats, heritage sites, and lesser-known trails.`;
+}
+
 export function filterDistrictAttractions(attractions = [], query = '') {
   if (!Array.isArray(attractions)) return [];
   const trimmed = typeof query === 'string' ? query.trim().toLowerCase() : '';
   if (!trimmed) return attractions;
 
   return attractions.filter((spot) => {
+    const aliasText = Array.isArray(spot?.alternativeNames)
+      ? spot.alternativeNames.join(' ')
+      : spot?.alternativeNames || '';
+    const secondaryCatText = Array.isArray(spot?.secondaryCategories)
+      ? spot.secondaryCategories.join(' ')
+      : spot?.secondaryCategories || '';
     const haystack = [
       spot?.name,
+      spot?.bengaliName,
+      aliasText,
+      spot?.administrativeBlock,
       spot?.location,
       spot?.highlights,
       spot?.description,
-      spot?.category
+      spot?.category,
+      secondaryCatText
     ]
       .filter(Boolean)
       .join(' ')
@@ -153,4 +184,64 @@ export function resolveDistrictHeroProps(district) {
     backupOnlineImageId: district.backupOnlineImageId || null,
     backupImageMeta: district.backupImageMeta || null
   };
+}
+
+export function buildDistrictSpotDetailUrl(stateSlug, districtSlug, spotSlug) {
+  const safeSpot = encodeURIComponent(normalizeSlug(spotSlug, ''));
+  if (!safeSpot) return buildDistrictLandingPath(stateSlug, districtSlug);
+  if (stateSlug && districtSlug) {
+    return `${buildDistrictLandingPath(stateSlug, districtSlug)}/places/${safeSpot}`;
+  }
+  return `/places/${safeSpot}`;
+}
+
+export function formatAccessWarningSummary(spot) {
+  if (!spot) return null;
+  if (spot.publicationStatus === 'informational_only') {
+    return {
+      level: 'informational',
+      icon: 'ℹ️',
+      label: 'Informational Only — Access Restricted or Unconfirmed',
+      detail:
+        spot.decisionReason ||
+        'Listed for heritage/educational awareness. Physical travel or navigation is not encouraged unless official access is confirmed.'
+    };
+  }
+  if (spot.publicAccessStatus === 'temporarily_closed') {
+    return {
+      level: 'hazard',
+      icon: '⛔',
+      label: 'Temporarily Closed',
+      detail: 'Public entry is currently reported closed. Confirm local administrative notices before travelling.'
+    };
+  }
+  if (spot.publicAccessStatus === 'restricted') {
+    return {
+      level: 'hazard',
+      icon: '⛔',
+      label: 'Restricted Access',
+      detail: 'Public entry is restricted. Prior authority clearance or external viewing only applies.'
+    };
+  }
+  if (spot.travelAdvisoryStatus === 'significant_hazards') {
+    return {
+      level: 'hazard',
+      icon: '⚠️',
+      label: 'Significant Hazards & Travel Advisory',
+      detail: spot.safetyNotes || 'Significant terrain, wildlife, or seasonal hazards documented. Read advisories carefully.'
+    };
+  }
+  if (spot.travelAdvisoryStatus === 'precautions_required' || spot.publicAccessStatus === 'seasonal' || spot.publicAccessStatus === 'permission_required') {
+    return {
+      level: 'caution',
+      icon: '⚠️',
+      label: spot.publicAccessStatus === 'seasonal'
+        ? 'Seasonal Restrictions Apply'
+        : spot.publicAccessStatus === 'permission_required'
+          ? 'Partial Permission / Restrictions'
+          : 'Travel Precautions Required',
+      detail: spot.safetyNotes || 'Difficult approach or seasonal rules apply. Confirm current access locally.'
+    };
+  }
+  return null;
 }

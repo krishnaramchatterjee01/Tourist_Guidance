@@ -1,6 +1,12 @@
 import DistrictModel from '../models/District.js';
 import StateModel from '../models/State.js';
-import { serializeDistrict, serializePlace } from '../utils/serializer.js';
+import PlaceModel from '../models/Place.js';
+import {
+  serializeDistrict,
+  serializePlace,
+  serializeAccommodation,
+  serializePlaceSource
+} from '../utils/serializer.js';
 
 export async function getDistrictsByState(req, res, next) {
   try {
@@ -78,28 +84,22 @@ function classifyDistrictPlaces(rows, category) {
   }
 
   if (category === 'top-rated') {
-    const rated = rows.filter(
-      (r) => typeof r.rating === 'number' && Number.isFinite(r.rating) && (r.is_top_rated === true || r.is_top_rated === 1 || r.rating >= 4.0)
-    );
-    const hasRatingMetadata = rows.some((r) => typeof r.rating === 'number' && Number.isFinite(r.rating));
+    const parseNum = (val) => (val == null || val === '' ? NaN : Number(val));
+    const rated = rows.filter((r) => {
+      const num = parseNum(r.rating_value ?? r.rating);
+      return Number.isFinite(num) && (r.is_top_rated === true || r.is_top_rated === 1);
+    });
+    const hasRatingMetadata = rows.some((r) => Number.isFinite(parseNum(r.rating_value ?? r.rating)));
     return {
-      places: hasRatingMetadata ? rated : [],
-      classificationAvailable: hasRatingMetadata,
-      unavailableReason: hasRatingMetadata
+      places: hasRatingMetadata && rated.length > 0 ? rated : [],
+      classificationAvailable: hasRatingMetadata && rated.length > 0,
+      unavailableReason: hasRatingMetadata && rated.length > 0
         ? null
-        : 'Verified rating and review classification fields are not yet available in the database for Top Rated filtering.'
+        : 'Verified rating and review classification fields are not yet available or approved in the database for Top Rated filtering.'
     };
   }
 
   if (category === 'offbeat') {
-    const hasOffbeatMetadata = rows.some(
-      (r) =>
-        r.is_offbeat === true ||
-        r.is_offbeat === 1 ||
-        String(r.tourism_tier || '').toLowerCase() === 'offbeat' ||
-        String(r.category || '').toLowerCase().includes('offbeat') ||
-        String(r.badge || '').toLowerCase().includes('offbeat')
-    );
     const offbeat = rows.filter(
       (r) =>
         r.is_offbeat === true ||
@@ -108,6 +108,7 @@ function classifyDistrictPlaces(rows, category) {
         String(r.category || '').toLowerCase().includes('offbeat') ||
         String(r.badge || '').toLowerCase().includes('offbeat')
     );
+    const hasOffbeatMetadata = offbeat.length > 0 || rows.some((r) => r.is_offbeat !== undefined);
     return {
       places: hasOffbeatMetadata ? offbeat : [],
       classificationAvailable: hasOffbeatMetadata,
@@ -179,8 +180,49 @@ export async function getDistrictPlaces(req, res, next) {
   }
 }
 
+export async function getDistrictPlaceDetail(req, res, next) {
+  try {
+    const { stateSlug, districtSlug, spotSlug } = req.params;
+    const state = await StateModel.getBySlug(stateSlug);
+    if (!state) {
+      return res.status(404).json({ success: false, message: `State '${stateSlug}' not found` });
+    }
+
+    const district = await DistrictModel.getBySlug(stateSlug, districtSlug);
+    if (!district) {
+      return res.status(404).json({ success: false, message: `District '${districtSlug}' not found in state '${stateSlug}'` });
+    }
+
+    const row = await PlaceModel.getByDistrictAndSlug(district.id, spotSlug);
+    if (!row) {
+      return res.status(404).json({ success: false, message: `Tourist place '${spotSlug}' not found in '${districtSlug}'` });
+    }
+
+    const serializedPlace = serializePlace(row);
+    const [accommodations, sources, nearbyRows] = await Promise.all([
+      PlaceModel.getAccommodations(row.id),
+      PlaceModel.getSources(row.id),
+      PlaceModel.getNearbyInDistrict(district.id, row.id, serializedPlace.nearbyAttractions, 6)
+    ]);
+
+    return res.json({
+      success: true,
+      data: {
+        district: serializeDistrict(district, state),
+        place: serializedPlace,
+        accommodations: accommodations.map(serializeAccommodation),
+        sources: sources.map(serializePlaceSource),
+        nearbyAttractions: nearbyRows.map((nr) => serializePlace(nr))
+      }
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 export default {
   getDistrictsByState,
   getDistrictDetails,
-  getDistrictPlaces
+  getDistrictPlaces,
+  getDistrictPlaceDetail
 };

@@ -10,6 +10,8 @@ import {
   normalizeDistrictCategory,
   buildDistrictLandingPath,
   buildDistrictPlacesUrl,
+  buildDistrictSpotDetailUrl,
+  formatAccessWarningSummary,
   getDistrictListingHeading
 } from '../utils/districtPlaces';
 
@@ -370,6 +372,10 @@ export default function DistrictPlaces() {
                 `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                   spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
                 )}`;
+              const warning = formatAccessWarningSummary(spot);
+              const spotDetailUrl = spot.slug
+                ? buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, spot.slug)
+                : null;
 
               return (
                 <article key={spot.id || `${spot.slug || spot.name}-${idx}`} className="attraction-card">
@@ -390,11 +396,24 @@ export default function DistrictPlaces() {
                       backupImageMeta={spot.backupImageMeta}
                     />
                     <span className="attraction-category-badge">{spot.category || spot.badge || 'Attraction'}</span>
+                    {spot.isOffbeat && (
+                      <span className="dpl-offbeat-badge">Offbeat</span>
+                    )}
                   </div>
 
                   <div className="attraction-card-body attraction-body">
                     <h2 className="attraction-name">{spot.name}</h2>
                     {spot.location && <p className="dpl-card-location">{spot.location}</p>}
+                    {spot.ratingValue != null && spot.ratingReviewCount != null && (
+                      <p className="dpl-card-rating">
+                        ★ {spot.ratingValue} / {spot.ratingScale || 5} ({spot.ratingReviewCount} reviews)
+                      </p>
+                    )}
+                    {warning && (
+                      <p className={`dpl-card-warning dpl-warn-${warning.level}`}>
+                        <span aria-hidden="true">{warning.icon}</span> {warning.label}
+                      </p>
+                    )}
                     <p className="attraction-desc">{spot.description}</p>
                     <div className="attraction-actions">
                       <a
@@ -406,14 +425,24 @@ export default function DistrictPlaces() {
                       >
                         Google Maps
                       </a>
-                      <button
-                        type="button"
-                        className="btn-detail open-modal-btn"
-                        onClick={() => setActiveSpot(spot)}
-                        aria-label={`Explore ${spot.name}`}
-                      >
-                        Explore
-                      </button>
+                      {spotDetailUrl ? (
+                        <Link
+                          to={spotDetailUrl}
+                          className="btn-detail open-modal-btn"
+                          aria-label={`Explore ${spot.name}`}
+                        >
+                          Explore
+                        </Link>
+                      ) : (
+                        <button
+                          type="button"
+                          className="btn-detail open-modal-btn"
+                          onClick={() => setActiveSpot(spot)}
+                          aria-label={`Explore ${spot.name}`}
+                        >
+                          Explore
+                        </button>
+                      )}
                     </div>
                   </div>
                 </article>

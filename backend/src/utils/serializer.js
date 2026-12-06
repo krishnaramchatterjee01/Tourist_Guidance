@@ -96,6 +96,17 @@ export function serializeState(row, districts = null) {
   return data;
 }
 
+function safeParseJson(value, fallback = null) {
+  if (value == null) return fallback;
+  if (typeof value === 'object') return value;
+  if (typeof value !== 'string' || !value.trim()) return fallback;
+  try {
+    return JSON.parse(value);
+  } catch {
+    return fallback;
+  }
+}
+
 export function serializeDistrict(row, state = null, attractions = null) {
   if (!row) return null;
   const stateSlug = state?.slug || row.state_slug;
@@ -118,6 +129,7 @@ export function serializeDistrict(row, state = null, attractions = null) {
     tagline: row.tagline || `Heart of ${stateName || 'India'}`,
     shortDescription: row.short_description || `${row.name} is an officially recognized administrative district.`,
     fullDescription: row.full_description || row.short_description,
+    aboutDescription: row.about_description || null,
     image: imgContract.image,
     heroImage: row.hero_image_url || imgContract.image,
     ...extractCommonImageFields(imgContract),
@@ -139,23 +151,68 @@ export function serializeDistrict(row, state = null, attractions = null) {
 export function serializePlace(row) {
   if (!row) return null;
   const imgContract = resolveEntityImageContract(row);
+  const lat = row.latitude != null ? Number(row.latitude) : null;
+  const lon = row.longitude != null ? Number(row.longitude) : null;
+  const ratingVal = row.rating_value != null ? Number(row.rating_value) : null;
+
   return {
     id: row.id,
     sourceId: row.source_id,
     name: row.name,
+    bengaliName: row.bengali_name || null,
+    alternativeNames: safeParseJson(row.alternative_names, []),
     slug: row.slug,
+    administrativeBlock: row.administrative_block || null,
+    nearestTownVillage: row.nearest_town_village || null,
+    parentPlaceSlug: row.parent_place_slug || null,
     category: row.category,
+    secondaryCategories: safeParseJson(row.secondary_categories, []),
     location: row.location,
     description: row.description,
+    aboutText: row.about_text || row.description || null,
+    historyText: row.history_text || null,
+    culturalNaturalSignificance: row.cultural_natural_significance || null,
+    localLegends: row.local_legends || null,
     image: imgContract.image,
     ...extractCommonImageFields(imgContract),
+    latitude: Number.isFinite(lat) ? lat : null,
+    longitude: Number.isFinite(lon) ? lon : null,
     mapQuery: row.map_query,
     mapUrl: row.map_url || (row.map_query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.map_query)}` : null),
+    mapVerificationStatus: row.map_verification_status || 'map_search_only',
+    googlePlaceId: row.google_place_id || null,
+    directionsEnabled: row.directions_enabled === undefined ? true : Boolean(row.directions_enabled),
+    physicalAccessibility: row.physical_accessibility || 'unknown',
+    publicAccessStatus: row.public_access_status || 'unconfirmed',
+    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
+    publicationStatus: row.publication_status || 'publishable',
+    decisionReason: row.decision_reason || null,
     highlights: row.highlights,
+    thingsToDo: safeParseJson(row.things_to_do, []),
+    localFoodCulture: row.local_food_culture || null,
+    nearbyAttractions: safeParseJson(row.nearby_attractions_json, []),
     bestTime: row.best_time_to_visit,
+    visitorInfo: safeParseJson(row.visitor_info_json, null),
+    transportInfo: safeParseJson(row.transport_info_json, null),
+    accessibilityDetails: safeParseJson(row.accessibility_details_json, null),
+    safetyNotes: row.safety_notes || null,
+    budgetInfo: safeParseJson(row.budget_info_json, null),
+    verificationMetadata: safeParseJson(row.verification_metadata_json, null),
     badge: row.badge,
+    isPopular: Boolean(row.is_popular),
+    isOffbeat: Boolean(row.is_offbeat),
+    isTopRated: Boolean(row.is_top_rated),
+    ratingValue: Number.isFinite(ratingVal) ? ratingVal : null,
+    ratingScale: row.rating_scale != null ? Number(row.rating_scale) : null,
+    ratingSource: row.rating_source || null,
+    ratingReviewCount: row.rating_review_count != null ? Number(row.rating_review_count) : null,
+    ratingLastChecked: row.rating_last_checked || null,
     stateId: row.state_id,
-    districtId: row.district_id
+    districtId: row.district_id,
+    stateSlug: row.state_slug || null,
+    stateName: row.state_name || null,
+    districtSlug: row.district_slug || null,
+    districtName: row.district_name || null
   };
 }
 
@@ -215,10 +272,55 @@ export function serializeSliderItem(row) {
   };
 }
 
+export function serializeAccommodation(a) {
+  if (!a) return null;
+  return {
+    id: a.id,
+    sourceId: a.source_id,
+    zoneName: a.zone_name,
+    name: a.name,
+    accommodationType: a.accommodation_type,
+    operatorName: a.operator_name,
+    registrationInfo: a.registration_info,
+    address: a.address,
+    pincode: a.pincode,
+    phone: a.phone,
+    email: a.email,
+    officialWebsite: a.official_website,
+    bookingUrl: a.booking_url,
+    googleMapsUrl: a.google_maps_url,
+    tariffRange: a.tariff_range,
+    publishedFacilities: safeParseJson(a.published_facilities_json, []),
+    safetyEvidence: safeParseJson(a.safety_evidence_json, {}),
+    verificationStatus: a.verification_status,
+    lastVerifiedAt: a.last_verified_at,
+    distanceKm: a.distance_km != null ? Number(a.distance_km) : null,
+    distanceNotes: a.distance_notes || null
+  };
+}
+
+export function serializePlaceSource(s) {
+  if (!s) return null;
+  return {
+    id: s.id,
+    title: s.source_title,
+    url: s.source_url,
+    publisher: s.publisher,
+    sourceType: s.source_type,
+    publicationDate: s.publication_date,
+    accessedAt: s.accessed_at,
+    lastVerifiedAt: s.last_verified_at,
+    supportedFields: safeParseJson(s.supported_fields_json, []),
+    limitations: s.limitations
+  };
+}
+
 export default {
   serializeState,
   serializeDistrict,
   serializePlace,
+  serializeAccommodation,
+  serializePlaceSource,
   serializeExploreItem,
   serializeTopPlaceItem,
   serializeSliderItem

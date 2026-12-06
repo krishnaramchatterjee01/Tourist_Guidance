@@ -10,6 +10,7 @@ import TopPlaces from './pages/TopPlaces';
 import StateDirectory from './pages/StateDirectory';
 import DistrictLanding from './pages/DistrictLanding';
 import DistrictPlaces from './pages/DistrictPlaces';
+import SpotDetail from './pages/SpotDetail';
 import ComingSoon from './pages/ComingSoon';
 import AdminImages from './pages/AdminImages';
 
@@ -66,6 +67,12 @@ export default function App() {
         <Route path="/district/:districtSlug/places" element={<DistrictPlaces />} />
         <Route path="/state/:stateSlug/:districtSlug/places" element={<DistrictPlaces />} />
         <Route path="/states/:stateSlug/:districtSlug/places" element={<DistrictPlaces />} />
+
+        {/* Individual Tourist Spot Detail Page */}
+        <Route path="/district/:districtSlug/places/:spotSlug" element={<SpotDetail />} />
+        <Route path="/state/:stateSlug/:districtSlug/places/:spotSlug" element={<SpotDetail />} />
+        <Route path="/states/:stateSlug/:districtSlug/places/:spotSlug" element={<SpotDetail />} />
+        <Route path="/places/:spotSlug" element={<SpotDetail />} />
 
         {/* Coming Soon */}
         <Route path="/coming-soon" element={<ComingSoon />} />

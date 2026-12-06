@@ -1,5 +1,5 @@
 import PlaceModel from '../models/Place.js';
-import { serializePlace } from '../utils/serializer.js';
+import { serializePlace, serializeAccommodation, serializePlaceSource } from '../utils/serializer.js';
 
 export async function getPlaces(req, res, next) {
   try {
@@ -38,13 +38,27 @@ export async function getPlaceById(req, res, next) {
     if (!place) {
       return res.status(404).json({
         success: false,
-        message: `Tourist place with id '${id}' not found`
+        message: `Tourist place '${id}' not found`
       });
     }
 
+    const serializedPlace = serializePlace(place);
+    const [accommodations, sources, nearbyRows] = await Promise.all([
+      PlaceModel.getAccommodations(place.id),
+      PlaceModel.getSources(place.id),
+      place.district_id
+        ? PlaceModel.getNearbyInDistrict(place.district_id, place.id, serializedPlace.nearbyAttractions, 6)
+        : Promise.resolve([])
+    ]);
+
     res.json({
       success: true,
-      data: serializePlace(place)
+      data: {
+        ...serializedPlace,
+        accommodations: accommodations.map(serializeAccommodation),
+        sources: sources.map(serializePlaceSource),
+        nearbyAttractions: nearbyRows.map((nr) => serializePlace(nr))
+      }
     });
   } catch (error) {
     next(error);

@@ -1,0 +1,585 @@
+[
+  {
+    "sourceId": "acc_wbcadc_ajodhya",
+    "zoneName": "Ajodhya Hills",
+    "name": "WBCADC Ajodhya Hills Guest House (Niharika / Malabika / Bivabari)",
+    "accommodationType": "Government Tourist Guest House",
+    "operatorName": "West Bengal Comprehensive Area Development Corporation (WBCADC)",
+    "registrationInfo": "State Government Corporation Undertaking (PRD)",
+    "address": "Village & P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": null,
+    "email": null,
+    "officialWebsite": "https://prdtourism.wb.gov.in/",
+    "bookingUrl": "https://prdtourism.wb.gov.in/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=WBCADC+Ajodhya+Hills+Guest+House+Purulia",
+    "tariffRange": "₹400 (dormitory) – ₹1,800 (AC Triple)",
+    "publishedFacilities": [
+      "AC & Non-AC rooms",
+      "Dormitory",
+      "Dining with campus-grown produce",
+      "Ground parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Ground-level cottages/guesthouse wings",
+        "On-site caretakers"
+      ],
+      "governmentRegistration": "WBCADC state undertaking",
+      "independentSafetyInspection": "No independent third-party fire/building inspection certificate obtained",
+      "note": "Low-rise nature property; confirm specific fire-safety / emergency arrangements directly via prdtourism.wb.gov.in."
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_kumari_kanan",
+    "zoneName": "Ajodhya Hills / Baghmundi",
+    "name": "Kumari Kanan Eco Tourism Centre",
+    "accommodationType": "Government Eco Tourism Lodge",
+    "operatorName": "WBCADC (Ajodhya Hills Project)",
+    "registrationInfo": "WBCADC / WB PRD Tourism Portal",
+    "address": "Jashudi / Ajodhya Hills Region, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": null,
+    "officialWebsite": "https://prdtourism.wb.gov.in/",
+    "bookingUrl": "https://prdtourism.wb.gov.in/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kumari+Kanan+Eco+Tourism+Baghmundi+Purulia",
+    "tariffRange": "₹1,000 – ₹1,800 approx. per night (confirm at booking)",
+    "publishedFacilities": [
+      "Cottage stays",
+      "Eco-campus dining"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Ground-level nature cottages"
+      ],
+      "governmentRegistration": "WBCADC state undertaking",
+      "independentSafetyInspection": "No independent fire safety certification documented",
+      "note": "Confirm current operational status and direct caretaker contact on prdtourism.wb.gov.in prior to travel."
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_wbfdc_garhpanchkot",
+    "zoneName": "Garh Panchakot",
+    "name": "WBFDC Garhpanchkot Prakriti Bhraman Kendra",
+    "accommodationType": "Government Eco Resort",
+    "operatorName": "West Bengal Forest Development Corporation Limited (WBFDCL)",
+    "registrationInfo": "WBFDCL Official Eco-Tourism Unit",
+    "address": "Village Baghmara, P.O. Rampur, P.S. Neturia, Raghunathpur Sub-Division, Purulia",
+    "pincode": "723121",
+    "phone": null,
+    "officialWebsite": "https://www.wbfdc.com/",
+    "bookingUrl": "https://www.wbfdc.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Garhpanchkot+Prakriti+Bhraman+Kendra+Purulia",
+    "tariffRange": "₹2,000 – ₹3,500+ per night",
+    "publishedFacilities": [
+      "AC Cottages & Rooms",
+      "Attached Baths",
+      "Dining Hall",
+      "Play Area",
+      "Parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Gated forest campus",
+        "Ground-level cottage egress",
+        "Reception fire-safety oversight & no-open-flame rules"
+      ],
+      "governmentRegistration": "WBFDC Govt. Undertaking",
+      "independentSafetyInspection": "No independent automated alarm inspection documented",
+      "note": "Forest campus near Panchet Hill; maintain wildlife precautions at night."
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_kushal_pally",
+    "zoneName": "Ajodhya Hills",
+    "name": "Kushal Pally Resort (PearlTree Hotels & Resorts)",
+    "accommodationType": "Boutique Resort",
+    "operatorName": "PearlTree Hotels & Resorts",
+    "registrationInfo": "Private Commercial Hospitality Operator",
+    "address": "Kachuirekha Hill, Ajodhya Hill Top, Purulia",
+    "pincode": "723152",
+    "phone": "+91 98312 60606 / +91 97351 51515",
+    "email": "reservation@kushalpalli.in",
+    "officialWebsite": "https://www.kushalpalli.in/",
+    "bookingUrl": "https://www.kushalpalli.in/",
+    "googleMapsUrl": "https://maps.app.goo.gl/pu8wbsZzwR6dnUmx7",
+    "tariffRange": "Premium / commercial tariff (check kushalpalli.in)",
+    "publishedFacilities": [
+      "AC Villas & Suites",
+      "Multi-cuisine Restaurant",
+      "Pool",
+      "Parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "24-hour front desk",
+        "Gated resort compound",
+        "Commercial corridor extinguishers"
+      ],
+      "governmentRegistration": "Commercial Hospitality Unit",
+      "independentSafetyInspection": "Room-level smoke detector specs should be confirmed directly at front desk"
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_gp_resort",
+    "zoneName": "Garh Panchakot",
+    "name": "GP Resort & Spa (Garh Panchkot Eco Tourism)",
+    "accommodationType": "Eco Resort",
+    "operatorName": "Private Resort Operator",
+    "address": "Forest Road / Rampur, Neturia, Purulia",
+    "pincode": "723101",
+    "phone": "+91 80016 25777",
+    "email": "info@gpresort.com",
+    "officialWebsite": "https://gpecotourism.com/",
+    "bookingUrl": "https://gpecotourism.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=GP+Resort+Garh+Panchkot+Purulia",
+    "tariffRange": "Mid-range commercial tariff",
+    "publishedFacilities": [
+      "Cottages",
+      "Dining",
+      "Lawn"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Gated lawn property"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_baranti_village",
+    "zoneName": "Baranti",
+    "name": "Baranti Village Resort",
+    "accommodationType": "Lakeside Resort",
+    "operatorName": "Private Resort Operator",
+    "address": "Village Baranti, P.O. Muradi, P.S. Santuri, Purulia",
+    "pincode": "723156",
+    "phone": "+91 79807 97583 / +91 82405 33779",
+    "officialWebsite": "https://barantivillageresort.in/",
+    "bookingUrl": "https://barantivillageresort.in/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Baranti+Village+Resort+Purulia",
+    "publishedFacilities": [
+      "Cottages",
+      "Home-style Dining",
+      "Parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Ground-level cottages"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_baranti_banalata",
+    "zoneName": "Baranti",
+    "name": "Baranti Banalata Resort",
+    "accommodationType": "Lakeside Resort",
+    "operatorName": "Private Resort Operator",
+    "address": "Dandahit, Baranti, Santuri, Near Muradi Dam, Purulia",
+    "pincode": "723156",
+    "phone": "+91 78110 92929 / +91 91530 95182",
+    "officialWebsite": "https://barantibanalataresort.in/",
+    "bookingUrl": "https://barantibanalataresort.in/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Baranti+Banalata+Resort+Purulia",
+    "publishedFacilities": [
+      "AC Cottages",
+      "Restaurant"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Lakeside compound"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_murguma_palash_bitan",
+    "zoneName": "Murguma",
+    "name": "Murguma Palash Bitan Nature Resort",
+    "accommodationType": "Nature Resort",
+    "operatorName": "Private Nature Stay",
+    "address": "Murguma, Jhalda II, Purulia",
+    "pincode": "723202",
+    "phone": "+91 96742 22670",
+    "officialWebsite": "https://www.palashbitan.com/",
+    "bookingUrl": "https://www.palashbitan.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Palash+Bitan+Nature+Resort+Murguma+Purulia",
+    "publishedFacilities": [
+      "Cottages",
+      "Dining"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Ground cottages"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_murguma_eco_hut",
+    "zoneName": "Murguma",
+    "name": "Murguma Eco Hut",
+    "accommodationType": "Eco Stay",
+    "operatorName": "Live Inn Holidays",
+    "address": "Murguma Dam Site, Purulia",
+    "pincode": "723202",
+    "phone": "+91 82402 42398",
+    "officialWebsite": "https://liveinnholidays.com/",
+    "bookingUrl": "https://liveinnholidays.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Murguma+Dam+Purulia",
+    "publishedFacilities": [
+      "Eco Huts",
+      "Camp Dining"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Lakeside huts"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_pearltree_purulia",
+    "zoneName": "Purulia Town",
+    "name": "PearlTree Hotels & Resorts (Purulia Town)",
+    "accommodationType": "Commercial Hotel",
+    "operatorName": "PearlTree Hotels & Resorts",
+    "address": "Munsifdanga, Purulia Town, West Bengal",
+    "pincode": "723101",
+    "officialWebsite": "https://www.pearltreehotels.com/",
+    "bookingUrl": "https://www.pearltreehotels.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=PearlTree+Hotel+Purulia+Town",
+    "publishedFacilities": [
+      "AC Rooms",
+      "Restaurant",
+      "Banquet",
+      "Smoke-free Policy Areas",
+      "Parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Commercial front desk",
+        "Common-corridor fire extinguishers"
+      ],
+      "independentSafetyInspection": "Individual room smoke-detector configuration not independently verified"
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_brindaban_homestay",
+    "zoneName": "Murguma",
+    "name": "Brindaban Homestay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill+P.O. Murguma, P.S. Kotshila, Jhalda-II Block",
+    "pincode": "723202",
+    "phone": "6294497427",
+    "email": "sujitsenapati34@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Brindaban%20Homestay%2C%20Vill%2BP.O.%20Murguma%2C%20P.S.%20Kotshila%2C%20Jhalda-II%20Block",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_roy_homestay",
+    "zoneName": "Bandwan",
+    "name": "Roy Home Stay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill+P.O. Dhadka, P.S. Bandwan, Dist. Purulia",
+    "pincode": "723129",
+    "phone": "9832996696",
+    "email": "priyatoshroy1995@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Roy%20Home%20Stay%2C%20Vill%2BP.O.%20Dhadka%2C%20P.S.%20Bandwan%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_mohul_polash",
+    "zoneName": "Ajodhya Hills",
+    "name": "Mohul Polash Home Stay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill Chhatatar, P.O. Pathardi, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "7908798688",
+    "email": "pabak1993@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mohul%20Polash%20Home%20Stay%2C%20Vill%20Chhatatar%2C%20P.O.%20Pathardi%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_maa_lakshi",
+    "zoneName": "Ajodhya Hills",
+    "name": "Maa Lakshi Homestay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill+P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "7384900915",
+    "email": "rameswarsinglaya@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Maa%20Lakshi%20Homestay%2C%20Vill%2BP.O.%20Ajodhya%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_kalpana",
+    "zoneName": "Baghmundi",
+    "name": "Kalpana Tourist Stay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill+P.O.+P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "8946003125",
+    "email": "raghunathdhan@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kalpana%20Tourist%20Stay%2C%20Vill%2BP.O.%2BP.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_fulmani",
+    "zoneName": "Ajodhya Hills",
+    "name": "Fulmani Homestay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill+P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "7063041401",
+    "email": "fakirlaya391@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Fulmani%20Homestay%2C%20Vill%2BP.O.%20Ajodhya%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_deepjyoti_homestay",
+    "zoneName": "Matha Forest",
+    "name": "Deepjyoti Homestay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill Matha, P.O. Matha Forest, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723143",
+    "phone": "7864085011",
+    "email": "souravparamanik05@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Deepjyoti%20Homestay%2C%20Vill%20Matha%2C%20P.O.%20Matha%20Forest%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_baskey",
+    "zoneName": "Ajodhya Hills",
+    "name": "Baskey Homestay",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill Chhatni, P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "9073858442",
+    "email": "baskeylodge1990@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Baskey%20Homestay%2C%20Vill%20Chhatni%2C%20P.O.%20Ajodhya%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_ajodhya_flame_tree",
+    "zoneName": "Ajodhya Hills",
+    "name": "Ajodhya Flame Tree",
+    "accommodationType": "Hilltop Cottage Resort",
+    "operatorName": "Ajodhya Flame Tree Hospitality",
+    "registrationInfo": "Private Resort Operator (Direct Official Portal)",
+    "address": "Ajodhya Hill Top, Bagmundi, Purulia",
+    "pincode": "723152",
+    "phone": "+91 98044 50123 / +91 98300 22624",
+    "email": "ajodhyaflametree@gmail.com",
+    "officialWebsite": "https://ajodhyaflametree.com/",
+    "bookingUrl": "https://ajodhyaflametree.com/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ajodhya%20Flame%20Tree%20Resort%2C%20Ajodhya%20Hills%2C%20Purulia",
+    "publishedFacilities": [
+      "AC Cottages",
+      "In-house Restaurant",
+      "Parking"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Gated hilltop cottage cluster"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_akash_hilltop",
+    "zoneName": "Ajodhya Hills",
+    "name": "Akash Hilltop Resort",
+    "accommodationType": "Hilltop Resort",
+    "operatorName": "Akash Hilltop Resort",
+    "registrationInfo": "Private Resort Operator (Official Website)",
+    "address": "Baghmundi–Purulia Road, Ajodhya Hills, Purulia",
+    "pincode": "723152",
+    "officialWebsite": "https://akashhilltop.in/",
+    "bookingUrl": "https://akashhilltop.in/",
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Akash+Hilltop+Resort+Ajodhya+Hills+Purulia",
+    "publishedFacilities": [
+      "Hilltop Cottages",
+      "Dining",
+      "Pool"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Hilltop resort compound"
+      ],
+      "independentSafetyInspection": "Not independently inspected"
+    },
+    "verificationStatus": "verified_operational",
+    "lastVerifiedAt": "2026-12-06"
+  },
+  {
+    "sourceId": "acc_anjana_lodge",
+    "zoneName": "Pathardi / Baghmundi",
+    "name": "Anjana Tourist Lodge",
+    "accommodationType": "Registered Rural Homestay / Lodge",
+    "operatorName": "District Directory Registered Host",
+    "registrationInfo": "Listed on purulia.gov.in/accommodation/",
+    "address": "Vill Pathardi, P.O. Pathardi, P.S. Baghmundi, Dist. Purulia",
+    "pincode": "723152",
+    "phone": "9593609963",
+    "email": "sukdevmajhi07@gmail.com",
+    "officialWebsite": "https://purulia.gov.in/accommodation/",
+    "bookingUrl": null,
+    "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Anjana%20Tourist%20Lodge%2C%20Vill%20Pathardi%2C%20P.O.%20Pathardi%2C%20P.S.%20Baghmundi%2C%20Dist.%20Purulia",
+    "publishedFacilities": [
+      "Rural homestay lodging"
+    ],
+    "safetyEvidence": {
+      "operatorListed": [
+        "Host contact listed on purulia.gov.in"
+      ],
+      "governmentRegistration": "purulia.gov.in directory listing",
+      "independentSafetyInspection": "Independent safety & fire inspection not documented by district portal"
+    },
+    "verificationStatus": "operator_listed",
+    "lastVerifiedAt": "2026-12-06"
+  }
+]

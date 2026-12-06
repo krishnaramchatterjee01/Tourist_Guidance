@@ -2,6 +2,10 @@ import { getPool } from '../config/db.js';
 
 const PLACE_IMAGE_SELECT = `
   SELECT p.*,
+         d.name AS district_name,
+         d.slug AS district_slug,
+         s.name AS state_name,
+         s.slug AS state_slug,
          COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url,
          p.image_url AS local_image_url,
          i.id AS online_image_id,
@@ -27,6 +31,8 @@ const PLACE_IMAGE_SELECT = `
          ib.source_page_url AS backup_image_source_url,
          ib.status AS backup_image_status
   FROM tourist_places p
+  LEFT JOIN districts d ON p.district_id = d.id
+  LEFT JOIN states s ON p.state_id = s.id
 `;
 
 const PLACE_IMAGE_JOINS = `
@@ -57,17 +63,114 @@ export class PlaceModel {
     return rows;
   }
 
-  static async getById(id) {
-    if (!id) return null;
+  static async hasEnrichmentSchema(pool) {
+    const [cols] = await pool.query("SHOW COLUMNS FROM tourist_places LIKE 'publication_status'");
+    const [acc] = await pool.query("SHOW TABLES LIKE 'accommodations'");
+    const [src] = await pool.query("SHOW TABLES LIKE 'tourist_place_sources'");
+    return {
+      enrichedColumns: cols.length > 0,
+      hasAccommodations: acc.length > 0,
+      hasSources: src.length > 0
+    };
+  }
+
+  static async getById(idOrSlug) {
+    if (!idOrSlug) return null;
     const pool = getPool();
+    const isNumeric = /^\d+$/.test(String(idOrSlug).trim());
+    const whereClause = isNumeric ? 'WHERE p.id = ?' : 'WHERE p.slug = ?';
+    const param = isNumeric ? Number(idOrSlug) : String(idOrSlug).trim().toLowerCase();
+    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+    const pubFilter = enrichedColumns
+      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+      : '';
     const sql = `
       ${PLACE_IMAGE_SELECT}
       ${PLACE_IMAGE_JOINS}
-      WHERE p.id = ?
+      ${whereClause}
+      ${pubFilter}
       LIMIT 1
     `;
-    const [rows] = await pool.query(sql, [id]);
+    const [rows] = await pool.query(sql, [param]);
     return rows[0] || null;
+  }
+
+  static async getByDistrictAndSlug(districtId, spotSlug) {
+    if (!districtId || !spotSlug) return null;
+    const pool = getPool();
+    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+    const pubFilter = enrichedColumns
+      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+      : '';
+    const sql = `
+      ${PLACE_IMAGE_SELECT}
+      ${PLACE_IMAGE_JOINS}
+      WHERE p.district_id = ? AND p.slug = ?
+      ${pubFilter}
+      LIMIT 1
+    `;
+    const [rows] = await pool.query(sql, [districtId, String(spotSlug).trim().toLowerCase()]);
+    return rows[0] || null;
+  }
+
+  static async getAccommodations(placeId) {
+    if (!placeId) return [];
+    const pool = getPool();
+    const { hasAccommodations } = await this.hasEnrichmentSchema(pool);
+    if (!hasAccommodations) return [];
+    const [rows] = await pool.query(
+      `SELECT a.*, tpa.distance_km, tpa.distance_notes
+         FROM tourist_place_accommodations tpa
+         INNER JOIN accommodations a ON tpa.accommodation_id = a.id
+        WHERE tpa.place_id = ?
+        ORDER BY a.verification_status ASC, a.name ASC`,
+      [placeId]
+    );
+    return rows;
+  }
+
+  static async getSources(placeId) {
+    if (!placeId) return [];
+    const pool = getPool();
+    const { hasSources } = await this.hasEnrichmentSchema(pool);
+    if (!hasSources) return [];
+    const [rows] = await pool.query(
+      'SELECT * FROM tourist_place_sources WHERE place_id = ? ORDER BY id ASC',
+      [placeId]
+    );
+    return rows;
+  }
+
+  static async getNearbyInDistrict(districtId, excludePlaceId, nearbySlugs = [], limit = 6) {
+    if (!districtId) return [];
+    const pool = getPool();
+    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+    const pubFilter = enrichedColumns
+      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+      : '';
+    const cleanSlugs = Array.isArray(nearbySlugs) ? nearbySlugs.filter(Boolean) : [];
+    if (cleanSlugs.length > 0) {
+      const placeholders = cleanSlugs.map(() => '?').join(', ');
+      const [rows] = await pool.query(
+        `${PLACE_IMAGE_SELECT}
+         ${PLACE_IMAGE_JOINS}
+         WHERE p.district_id = ? AND p.id != ? AND p.slug IN (${placeholders})
+         ${pubFilter}
+         LIMIT ?`,
+        [districtId, excludePlaceId || 0, ...cleanSlugs, limit]
+      );
+      if (rows.length > 0) return rows;
+    }
+    const [fallback] = await pool.query(
+      `${PLACE_IMAGE_SELECT}
+       ${PLACE_IMAGE_JOINS}
+       WHERE p.district_id = ? AND p.id != ?
+       ${pubFilter}
+       ORDER BY p.display_order ASC, p.name ASC
+       LIMIT ?`,
+      [districtId, excludePlaceId || 0, limit]
+    );
+    return fallback;
   }
 
   static async getByDistrictId(districtId) {

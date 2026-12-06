@@ -8,7 +8,10 @@ import {
   buildDistrictPlacesUrl,
   filterDistrictAttractions,
   getDistrictListingHeading,
-  resolveDistrictHeroProps
+  resolveDistrictAboutText,
+  resolveDistrictHeroProps,
+  buildDistrictSpotDetailUrl,
+  formatAccessWarningSummary
 } from '../src/utils/districtPlaces.js';
 
 describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
@@ -127,5 +130,37 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
       heroImage: 'https://upload.wikimedia.org/commons/verified-hero.jpg'
     });
     assert.equal(placeholderHero.src, 'https://upload.wikimedia.org/commons/verified-hero.jpg');
+  });
+
+  test('resolveDistrictAboutText, buildDistrictSpotDetailUrl, alias search, and warning formatting work safely', () => {
+    const puruliaAbout = resolveDistrictAboutText({ slug: 'purulia', name: 'Purulia', shortDescription: 'Short' });
+    assert.ok(puruliaAbout.includes('Chhau dance'));
+
+    const genericAbout = resolveDistrictAboutText({ slug: 'bankura', name: 'Bankura', shortDescription: 'Terracotta heritage district' });
+    assert.equal(genericAbout, 'Terracotta heritage district');
+
+    assert.equal(
+      buildDistrictSpotDetailUrl('west-bengal', 'purulia', 'bamni-falls'),
+      '/states/west-bengal/purulia/places/bamni-falls'
+    );
+
+    const aliasSpots = [
+      {
+        name: 'Pakbirra Jain Temple Complex',
+        bengaliName: 'পাকবিড়রা জৈন মন্দির',
+        alternativeNames: ['Pakbira'],
+        administrativeBlock: 'Puncha'
+      }
+    ];
+    assert.equal(filterDistrictAttractions(aliasSpots, 'pakbira').length, 1);
+    assert.equal(filterDistrictAttractions(aliasSpots, 'পাকবিড়রা').length, 1);
+
+    const infoWarn = formatAccessWarningSummary({ publicationStatus: 'informational_only' });
+    assert.equal(infoWarn.level, 'informational');
+    assert.ok(infoWarn.label.includes('Informational Only'));
+
+    const hazardWarn = formatAccessWarningSummary({ travelAdvisoryStatus: 'significant_hazards', safetyNotes: 'Monsoon flash flood danger' });
+    assert.equal(hazardWarn.level, 'hazard');
+    assert.equal(hazardWarn.detail, 'Monsoon flash flood danger');
   });
 });

@@ -59,6 +59,7 @@ router.get('/states/:stateSlug', stateController.getStateBySlug);
 router.get('/states/:stateSlug/districts', districtController.getDistrictsByState);
 router.get('/states/:stateSlug/districts/:districtSlug', districtController.getDistrictDetails);
 router.get('/states/:stateSlug/districts/:districtSlug/places', districtController.getDistrictPlaces);
+router.get('/states/:stateSlug/districts/:districtSlug/places/:spotSlug', districtController.getDistrictPlaceDetail);
 
 // ==========================================
 // 4. Tourist Places

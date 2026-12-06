@@ -7,6 +7,7 @@ import {
   normalizeSlug,
   buildDistrictPlacesUrl,
   filterDistrictAttractions,
+  resolveDistrictAboutText,
   resolveDistrictHeroProps
 } from '../utils/districtPlaces';
 
@@ -204,6 +205,7 @@ export default function DistrictLanding() {
     district.tagline ||
     district.shortDescription ||
     `Discover the timeless heritage and natural beauty of ${district.name}.`;
+  const aboutText = resolveDistrictAboutText(district);
 
   return (
     <main className="dl-page" id="main-content">
@@ -252,6 +254,11 @@ export default function DistrictLanding() {
             <p className="dl-tagline" id="district-tagline">
               {subtitle}
             </p>
+            {aboutText && (
+              <p className="dl-about-text" id="district-about">
+                {aboutText}
+              </p>
+            )}
           </header>
 
           {/* District-Scoped Glassmorphic Search Bar */}

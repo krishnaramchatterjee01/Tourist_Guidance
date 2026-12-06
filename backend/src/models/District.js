@@ -61,6 +61,11 @@ export class DistrictModel {
     return rows[0] || null;
   }
 
+  static async hasEnrichmentColumns(pool) {
+    const [cols] = await pool.query("SHOW COLUMNS FROM tourist_places LIKE 'publication_status'");
+    return cols.length > 0;
+  }
+
   static async getAttractions(districtId) {
     return this.getAttractionsFiltered(districtId, {});
   }
@@ -68,21 +73,47 @@ export class DistrictModel {
   static async getAttractionsFiltered(districtId, { search = '' } = {}) {
     if (!districtId) return [];
     const pool = getPool();
+    const enriched = await this.hasEnrichmentColumns(pool);
     const cleanSearch = typeof search === 'string' ? search.trim().toLowerCase() : '';
     const params = [districtId];
+    let statusClause = '';
     let searchClause = '';
+
+    if (enriched) {
+      statusClause = " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')";
+    }
 
     if (cleanSearch) {
       const pattern = `%${cleanSearch}%`;
-      searchClause = `
-        AND (
-          LOWER(p.name) LIKE ?
-          OR LOWER(COALESCE(p.location, '')) LIKE ?
-          OR LOWER(COALESCE(p.highlights, '')) LIKE ?
-          OR LOWER(COALESCE(p.description, '')) LIKE ?
-        )
-      `;
-      params.push(pattern, pattern, pattern, pattern);
+      const compactPattern = `%${cleanSearch.replace(/[\s\-]+/g, '')}%`;
+      if (enriched) {
+        searchClause = `
+          AND (
+            LOWER(p.name) LIKE ?
+            OR LOWER(COALESCE(p.bengali_name, '')) LIKE ?
+            OR LOWER(COALESCE(CAST(p.alternative_names AS CHAR), '')) LIKE ?
+            OR LOWER(COALESCE(p.administrative_block, '')) LIKE ?
+            OR LOWER(COALESCE(p.location, '')) LIKE ?
+            OR LOWER(COALESCE(p.highlights, '')) LIKE ?
+            OR LOWER(COALESCE(p.description, '')) LIKE ?
+            OR LOWER(COALESCE(p.category, '')) LIKE ?
+            OR REPLACE(REPLACE(LOWER(p.name), ' ', ''), '-', '') LIKE ?
+            OR REPLACE(REPLACE(LOWER(COALESCE(CAST(p.alternative_names AS CHAR), '')), ' ', ''), '-', '') LIKE ?
+          )
+        `;
+        params.push(pattern, pattern, pattern, pattern, pattern, pattern, pattern, pattern, compactPattern, compactPattern);
+      } else {
+        searchClause = `
+          AND (
+            LOWER(p.name) LIKE ?
+            OR LOWER(COALESCE(p.location, '')) LIKE ?
+            OR LOWER(COALESCE(p.highlights, '')) LIKE ?
+            OR LOWER(COALESCE(p.description, '')) LIKE ?
+            OR REPLACE(REPLACE(LOWER(p.name), ' ', ''), '-', '') LIKE ?
+          )
+        `;
+        params.push(pattern, pattern, pattern, pattern, compactPattern);
+      }
     }
 
     const sql = `
@@ -117,6 +148,7 @@ export class DistrictModel {
       LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
       LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
       WHERE p.district_id = ?
+      ${statusClause}
       ${searchClause}
       ORDER BY p.display_order ASC, p.name ASC
     `;

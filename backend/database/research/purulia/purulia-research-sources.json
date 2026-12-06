@@ -1,0 +1,123 @@
+[
+  {
+    "id": "src_purulia_gov_places",
+    "title": "Purulia District Administration — Official Tourist Places Directory",
+    "url": "https://purulia.gov.in/tourist-places/",
+    "publisher": "District Administration, Purulia (NIC / Govt. of West Bengal)",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Covers 14 primary district circuit places; excludes exact GPS coordinates and real-time seasonal closure banners."
+  },
+  {
+    "id": "src_purulia_gov_arch",
+    "title": "Purulia District Administration — State & Central Protected Archaeological Monuments",
+    "url": "https://purulia.gov.in/archeological-monuments/",
+    "publisher": "District Information & Culture Office (D.I.C.O.), Purulia",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Official monument & block table; lacks visiting hour schedules or site custodian phone numbers."
+  },
+  {
+    "id": "src_purulia_gov_reach",
+    "title": "Purulia District Administration — How to Reach",
+    "url": "https://purulia.gov.in/how-to-reach/",
+    "publisher": "District Administration, Purulia",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "District-level rail/air/road baseline from Kolkata (250 km CCU / 322 km rail, min ~5h25m); does not enumerate hyperlocal block bus schedules."
+  },
+  {
+    "id": "src_purulia_gov_acc",
+    "title": "Purulia District Administration — Official Accommodation Registry",
+    "url": "https://purulia.gov.in/accommodation/",
+    "publisher": "District Administration, Purulia",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Lists registered homestays and lodges with postal address, phone, and email; pagination page 2 relies on dynamic AJAX query."
+  },
+  {
+    "id": "src_mdpi_springs",
+    "title": "Inclusive Tourism Adopted to Geosites: A Study in the Ajodhya Hills of West Bengal in India",
+    "url": "https://www.mdpi.com/2673-5768/4/2/20",
+    "publisher": "MDPI — Tourism and Hospitality (Vol. 4, Issue 2, DOI: 10.3390/tourhosp4020020)",
+    "sourceType": "peer_reviewed_academic",
+    "publicationDate": "2023-05-18",
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Bibliographic metadata verified via Crossref API; full HTML blocked (HTTP 403) so spring-line & waterfall table data corroborated via search summaries without independent field GPS survey."
+  },
+  {
+    "id": "src_elsevier_geoheritage",
+    "title": "Assessment of geoheritage and prospects of geotourism: Puruliya district, West Bengal, India",
+    "url": "https://doi.org/10.1016/j.ijgeop.2021.03.001",
+    "publisher": "Elsevier / International Journal of Geoheritage and Parks",
+    "sourceType": "peer_reviewed_academic",
+    "publicationDate": "2021-03-09",
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "DOI metadata verified via Crossref API; full paywalled PDF not directly parsed."
+  },
+  {
+    "id": "src_purulia_police",
+    "title": "Purulia District Police — Places of Interest",
+    "url": "https://puruliapolice.wb.gov.in/PlacesofInterest",
+    "publisher": "Purulia District Police, Govt. of West Bengal",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Direct HTTP fetch failed from workstation TLS/network; corroborated via indexed search summary."
+  },
+  {
+    "id": "src_wbfdc_wbcadc",
+    "title": "WBFDC & WBCADC Official Eco-Tourism Accommodation Listings",
+    "url": "https://prdtourism.wb.gov.in/",
+    "publisher": "WBFDC / WBCADC / West Bengal PRD Tourism",
+    "sourceType": "official_government_enterprise",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Tariffs & property amenities are operator-listed and subject to seasonal revision; real-time room inventory is not queried."
+  },
+  {
+    "id": "src_osm_nominatim",
+    "title": "OpenStreetMap Nominatim Geocoding & Wikimedia/Wikipedia Geotags",
+    "url": "https://nominatim.openstreetmap.org/",
+    "publisher": "OpenStreetMap Contributors & Wikimedia Foundation",
+    "sourceType": "gis_open_data",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "OSM coordinates reflect community-mapped locality/feature centroids, not guaranteed metered entrance turnstiles."
+  },
+  {
+    "id": "src_monsoon_advisory_press",
+    "title": "Regional Monsoon Waterfall Closures & Safety Advisory Reports (Ajodhya Hills)",
+    "url": "https://www.thestatesman.com/",
+    "publisher": "The Statesman / Regional Administration Notices",
+    "sourceType": "news_and_advisory",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Indicates recurring monsoon restriction orders on Bamni Falls, Turga Falls, Machkanda Falls, and Dauri Khal; live daily status requires local Baghmundi/Matha range confirmation."
+  },
+  {
+    "id": "src_ncsm_dsc",
+    "title": "District Science Centre Purulia — NCSM Official Museum Listing",
+    "url": "https://bitm.gov.in/",
+    "publisher": "National Council of Science Museums (Ministry of Culture, Govt. of India)",
+    "sourceType": "official_government",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Established Dec 15, 1982; 3D/Taramandal combo tariffs should be reconfirmed at counter before visit."
+  }
+]
