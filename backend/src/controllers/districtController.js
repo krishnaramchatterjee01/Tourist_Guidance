@@ -85,29 +85,31 @@ function classifyDistrictPlaces(rows, category) {
 
   if (category === 'top-rated') {
     const parseNum = (val) => (val == null || val === '' ? NaN : Number(val));
-    const rated = rows.filter((r) => {
-      const num = parseNum(r.rating_value ?? r.rating);
-      return Number.isFinite(num) && (r.is_top_rated === true || r.is_top_rated === 1);
-    });
-    const hasRatingMetadata = rows.some((r) => Number.isFinite(parseNum(r.rating_value ?? r.rating)));
+    const rated = rows.filter(
+      (r) => r.is_top_rated === true || r.is_top_rated === 1
+    );
+    const hasClassification =
+      rated.length > 0 || rows.some((r) => Number.isFinite(parseNum(r.rating_value ?? r.rating)));
     return {
-      places: hasRatingMetadata && rated.length > 0 ? rated : [],
-      classificationAvailable: hasRatingMetadata && rated.length > 0,
-      unavailableReason: hasRatingMetadata && rated.length > 0
+      places: hasClassification && rated.length > 0 ? rated : [],
+      classificationAvailable: hasClassification && rated.length > 0,
+      unavailableReason: hasClassification && rated.length > 0
         ? null
-        : 'Verified rating and review classification fields are not yet available or approved in the database for Top Rated filtering.'
+        : 'Editorial Top Rated curations and verified rating classifications are not yet available in the database for Top Rated filtering.'
     };
   }
 
   if (category === 'offbeat') {
-    const offbeat = rows.filter(
-      (r) =>
-        r.is_offbeat === true ||
-        r.is_offbeat === 1 ||
+    const offbeat = rows.filter((r) => {
+      if (r.is_offbeat !== undefined && r.is_offbeat !== null) {
+        return r.is_offbeat === true || r.is_offbeat === 1;
+      }
+      return (
         String(r.tourism_tier || '').toLowerCase() === 'offbeat' ||
         String(r.category || '').toLowerCase().includes('offbeat') ||
         String(r.badge || '').toLowerCase().includes('offbeat')
-    );
+      );
+    });
     const hasOffbeatMetadata = offbeat.length > 0 || rows.some((r) => r.is_offbeat !== undefined);
     return {
       places: hasOffbeatMetadata ? offbeat : [],

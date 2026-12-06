@@ -25,7 +25,7 @@
     "badge": "Popular Plateau",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -129,7 +129,8 @@
       "attributionText": "Sumitsurai (CC BY-SA 3.0) via Wikimedia Commons",
       "altTitle": "File:Ayodhya Hills - Purulia - I.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-bamni-falls",
@@ -154,7 +155,7 @@
     "badge": "Major Waterfall",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -163,7 +164,7 @@
     "description": "Dramatic multi-tier gorge waterfall along the scarp of the Ayodhya Hills plateau, reached by descending roughly 400–500 steep stone steps.",
     "aboutText": "Set in a densely wooded gorge on the Baghmundi slope of the Ajodhya Hills, Bamni Falls is Purulia’s most celebrated multi-stage cascade. Moss-covered granite boulders, spruce/sal canopy, and clear hill runoff create dramatic tiers especially vibrant post-monsoon.",
     "historyText": null,
-    "culturalNaturalSignificance": "Highlight scarp-line geomorphosite noted in `purulia.gov.in` and MDPI geotourism literature.",
+    "culturalNaturalSignificance": "Highlight scarp-line geomorphosite noted in purulia.gov.in and MDPI geotourism literature.",
     "localLegends": null,
     "highlights": "Multi-tier granite cascades, wooded gorge trail, rock pools",
     "thingsToDo": [
@@ -253,7 +254,8 @@
       "attributionText": "Tarunsamanta (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Bamni falls.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-turga-falls",
@@ -277,14 +279,14 @@
     "badge": "Scenic Cascade",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Crystal-clear woodland waterfall tumbling over stepped rocky ledges near Turga Dam along the Baghmundi–Ajodhya slope.",
-    "aboutText": "Highlighted on `purulia.gov.in` for its unusually transparent cascading water, Turga Falls flows through a shaded rocky gorge just below Turga Dam on the western Baghmundi flank of Ayodhya Hills.",
+    "aboutText": "Highlighted on purulia.gov.in for its unusually transparent cascading water, Turga Falls flows through a shaded rocky gorge just below Turga Dam on the western Baghmundi flank of Ayodhya Hills.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -365,7 +367,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-marble-lake-durga-bera",
@@ -394,14 +397,14 @@
     "badge": "Geological Wonder",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Deep ~40-foot turquoise quarry lake carved out during PPSP rock extraction, framed by pale banded igneous rock walls and locally named Durga Bera / Nil Jal.",
-    "aboutText": "Designated officially on `purulia.gov.in` as Durga Bera (\"Nil Jal\") and studied in MDPI `2673-5768/4/2/20` as a unique industrial geosite, Marble Lake sits inside an abandoned open-pit stone quarry created while extracting hard igneous rock for the Purulia Pumped Storage Project. Mineral coloration turns the water strikingly blue beneath sunlight.",
+    "aboutText": "Designated officially on purulia.gov.in as Durga Bera (\"Nil Jal\") and studied in MDPI 2673-5768/4/2/20 as a unique industrial geosite, Marble Lake sits inside an abandoned open-pit stone quarry created while extracting hard igneous rock for the Purulia Pumped Storage Project. Mineral coloration turns the water strikingly blue beneath sunlight.",
     "historyText": null,
     "culturalNaturalSignificance": "Academic geoheritage site exhibiting thermal migmatization colour banding (melanosome/palaeosome), dolerite dykes, and pinch-and-swell quartz veins.",
     "localLegends": null,
@@ -477,7 +480,18 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Marble_lake.jpg/1280px-Marble_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Marble_lake.jpg/400px-Marble_lake.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Marble_lake.jpg",
+      "photographerName": "WikiForRay",
+      "licenseName": "CC0",
+      "attributionText": "WikiForRay (CC0) via Wikimedia Commons",
+      "altTitle": "File:Marble lake.jpg",
+      "verificationStatus": "verified"
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-ppsp-upper-dam",
@@ -502,7 +516,7 @@
     "badge": "Hilltop Reservoir",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -522,10 +536,10 @@
       "mayur-pahar"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.204,
-    "longitude": 86.091,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "PPSP Upper Dam (Ajodhya), Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.204,86.091",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=PPSP%20Upper%20Dam%20(Ajodhya)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -594,7 +608,8 @@
       "attributionText": "Ayan Mukherjee (CC BY 3.0) via Wikimedia Commons",
       "altTitle": "File:Purulia Pumped storage project.JPG",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-ppsp-lower-dam",
@@ -618,7 +633,7 @@
     "badge": "Foothills Reservoir",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -638,10 +653,10 @@
       "bamni-falls"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.1904,
-    "longitude": 86.088,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "PPSP Lower Dam (Loharia Foothills), Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.1904,86.088",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=PPSP%20Lower%20Dam%20(Loharia%20Foothills)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -699,7 +714,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-garhpanchkot-ruins-panchet-dam",
@@ -718,7 +734,7 @@
     "slug": "garhpanchkot-ruins-panchet-dam",
     "administrativeBlock": "Neturia",
     "nearestTownVillage": "Rampur / Baghmara",
-    "location": "Rampur / Baghmara, Neturia, Purulia",
+    "location": "Neturia, Purulia",
     "parentPlaceSlug": null,
     "category": "Historical Monument",
     "secondaryCategories": [
@@ -729,7 +745,7 @@
     "badge": "Royal Heritage Ruins",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -740,7 +756,7 @@
     "historyText": "Capital of the Panchakot dynasty until Bargi invasions forced Maharaja’s family to relocate south to Kashipur (~1750 CE). Documented in 19th-century Bengal Archaeological surveys and `purulia.gov.in`.",
     "culturalNaturalSignificance": null,
     "localLegends": null,
-    "highlights": "Pancharatna Temple ruins, stone rampart gates, Panchet Hill forest backdrop, WBFDC Prakriti Bhraman Kendra",
+    "highlights": "Pancharatna Temple Ruins, Fort Gateway, Jor-Bangla Ruin, Panchet Hill Backdrop",
     "thingsToDo": [
       "Walk among the terracotta Pancharatna temple arches",
       "Explore stone fort gateways amidst sal woods",
@@ -748,7 +764,7 @@
     ],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "panchet-hill-and-dam",
+      "panchet-hill",
       "baranti-muradi-dam",
       "telkupi-temples"
     ],
@@ -825,7 +841,8 @@
       "attributionText": "Bodhisattwa (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Pancharatna Temple, Garh Panchakot 02.JPG",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-baranti-muradi-dam",
@@ -854,14 +871,14 @@
     "badge": "Lakeside Retreat",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Serene irrigation reservoir nestled between Baranti and Muradi/Gorongi hills under Ramchandrapur Dam, renowned for crimson sunsets, winter birds, and spring Palash.",
-    "aboutText": "Listed on `purulia.gov.in` as Muradi Dam & Boronti, this expansive man-made lake (~15 km from Panchet Hill) draws birdwatchers in winter and leisure travelers seeking quiet lakeside trails flanked by dry-deciduous hills.",
+    "aboutText": "Listed on purulia.gov.in as Muradi Dam & Boronti, this expansive man-made lake (~15 km from Panchet Hill) draws birdwatchers in winter and leisure travelers seeking quiet lakeside trails flanked by dry-deciduous hills.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -869,9 +886,8 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "garh-panchakot",
       "joychandi-pahar",
-      "panchet-hill-and-dam"
+      "panchet-hill"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
     "latitude": 23.5932,
@@ -946,7 +962,8 @@
       "attributionText": "Pinakpani (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Pump house at Baranti, Purulia.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-joychandi-pahar",
@@ -973,7 +990,7 @@
     "badge": "Climbing & Cinema Hill",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -1064,7 +1081,8 @@
       "attributionText": "Paul Hamilton (CC BY-SA 2.0) via Wikimedia Commons",
       "altTitle": "File:Joychandi Pahar (14900550243).jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-charida-mask-village",
@@ -1091,14 +1109,14 @@
     "badge": "UNESCO Craft Hub",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "World-famous artisan hamlet (\"Mukhosh Gram\") in Baghmundi where ~250 craftspeople sculpt intricate papier-mâché and clay masks for Purulia Chhau dance.",
-    "aboutText": "Official `purulia.gov.in` heritage village Charida lines the Baghmundi–Ajodhya foothills with family workshops crafting vibrant, GI-tagged Purulia Chhau dance masks—recognized alongside Chhau on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity.",
+    "aboutText": "Official purulia.gov.in heritage village Charida lines the Baghmundi–Ajodhya foothills with family workshops crafting vibrant, GI-tagged Purulia Chhau dance masks—recognized alongside Chhau on UNESCO’s Representative List of the Intangible Cultural Heritage of Humanity.",
     "historyText": "Recognized at national artisan awards via collective societies such as Ram Krishna Hasta Shilpa Samity.",
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -1186,20 +1204,21 @@
       "attributionText": "বাক্যবাগীশ (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:A man making the Chhau mask, Charida, Purulia.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-panchet-hill-and-dam",
     "stateSlug": "west-bengal",
     "districtSlug": "purulia",
-    "name": "Panchet Hill & Dam",
+    "name": "Panchet Hill",
     "bengaliName": "পাঞ্চেত পাহাড় ও ড্যাম",
     "alternativeNames": [
-      "Panchyet Hill & Dam",
-      "Panchet Dam DVC",
-      "Gar-Panchyet Hill"
+      "Panchet Hill",
+      "Panchakot Hill",
+      "পঞ্চকোট পাহাড়"
     ],
-    "slug": "panchet-hill-and-dam",
+    "slug": "panchet-hill",
     "administrativeBlock": "Neturia",
     "nearestTownVillage": "Neturia / Panchet",
     "location": "Neturia / Panchet, Neturia, Purulia",
@@ -1212,7 +1231,7 @@
     "badge": "Dam & Escarpment",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -1227,7 +1246,6 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "garh-panchakot",
       "telkupi-temples",
       "baranti-muradi-dam"
     ],
@@ -1242,7 +1260,7 @@
     "publicAccessStatus": "open",
     "travelAdvisoryStatus": "precautions_required",
     "publicationStatus": "publishable_with_advisory",
-    "decisionReason": "Distinct destination separated from Garh Panchakot ruins; dam crest spans Dhanbad/Purulia border so cross-border boundary and DVC security signage apply.",
+    "decisionReason": "Separated from Garh Panchakot (#79) and cross-border Dhanbad-side Panchet Dam crest (Jharkhand); represents Panchet Hill massif and southern reservoir bank inside Neturia, Purulia.",
     "visitorInfo": {
       "openingHours": "Dam roadway open daily; forest trails best explored in daylight before 4:30 PM.",
       "openingHoursConfirmed": false,
@@ -1296,15 +1314,16 @@
     },
     "cimsImage": {
       "providerName": "wikimedia",
-      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Panchet_Dam_%28DVC%29_Dhanbad.jpg/1280px-Panchet_Dam_%28DVC%29_Dhanbad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Panchet_Dam_%28DVC%29_Dhanbad.jpg/400px-Panchet_Dam_%28DVC%29_Dhanbad.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Panchet_Dam_(DVC)_Dhanbad.jpg",
-      "photographerName": "Baranwalalok71",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Panchet_Hill_and_Garh_Panchkot.jpg/1280px-Panchet_Hill_and_Garh_Panchkot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Panchet_Hill_and_Garh_Panchkot.jpg/400px-Panchet_Hill_and_Garh_Panchkot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Panchet_Hill_and_Garh_Panchkot.jpg",
+      "photographerName": "Sumit Surai",
       "licenseName": "CC BY-SA 4.0",
-      "attributionText": "Baranwalalok71 (CC BY-SA 4.0) via Wikimedia Commons",
-      "altTitle": "File:Panchet Dam (DVC) Dhanbad.jpg",
+      "attributionText": "Sumit Surai (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Panchet Hill and Garh Panchkot.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-pakhi-pahar",
@@ -1329,8 +1348,8 @@
     ],
     "badge": "Rock-Carved Art Hill",
     "isPopular": true,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -1420,7 +1439,8 @@
       "attributionText": "Pinakpani (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Pakhi Pahar in Purulia.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-saheb-bandh",
@@ -1445,7 +1465,7 @@
     "badge": "Town Landmark",
     "isPopular": true,
     "isOffbeat": false,
-    "isTopRated": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -1460,7 +1480,6 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "district-science-centre-purulia",
       "surulia-eco-park"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
@@ -1525,7 +1544,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-district-science-centre-purulia",
@@ -1569,10 +1589,10 @@
       "surulia-eco-park"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.3335,
-    "longitude": 86.3555,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "District Science Centre, Purulia, Purulia I (Purulia Municipality), Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.3335,86.3555",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=District%20Science%20Centre%2C%20Purulia%2C%20Purulia%20I%20(Purulia%20Municipality)%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -1629,7 +1649,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-surulia-eco-park",
@@ -1652,8 +1673,8 @@
       "Riverfront"
     ],
     "badge": "Forest Eco Park",
-    "isPopular": true,
-    "isOffbeat": false,
+    "isPopular": false,
+    "isOffbeat": true,
     "isTopRated": false,
     "ratingValue": null,
     "ratingScale": null,
@@ -1669,14 +1690,13 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "saheb-bandh",
-      "district-science-centre-purulia"
+      "saheb-bandh"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.309,
-    "longitude": 86.345,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Surulia Eco Park & Mini Zoo, Purulia I / Hura Road, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.309,86.345",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Surulia%20Eco%20Park%20%26%20Mini%20Zoo%2C%20Purulia%20I%20%2F%20Hura%20Road%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -1733,7 +1753,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-muruguma-dam-lake",
@@ -1750,7 +1771,7 @@
     "slug": "muruguma-dam-lake",
     "administrativeBlock": "Jhalda II",
     "nearestTownVillage": "Begunkodar / Kotshila",
-    "location": "Begunkodar / Kotshila, Jhalda II, Purulia",
+    "location": "Murguma, Jhalda II, Purulia",
     "parentPlaceSlug": null,
     "category": "Dam & Offbeat Lake",
     "secondaryCategories": [
@@ -1760,15 +1781,15 @@
     ],
     "badge": "Offbeat Lakeside",
     "isPopular": true,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Serene offbeat reservoir built on a tributary of the Kangsabati River north of Begunkodar, offering rugged hill views, stargazing, and community eco-stays.",
-    "aboutText": "Featured officially on `purulia.gov.in` within Jhalda block (~55 km from Purulia Town), Muruguma Dam sits nestled against dark wooded ridges and tribal hamlets like Kenkechi, attracting campers and solitude seekers away from crowded Ajodhya viewpoints.",
+    "aboutText": "Featured officially on purulia.gov.in within Jhalda block (~55 km from Purulia Town), Muruguma Dam sits nestled against dark wooded ridges and tribal hamlets like Kenkechi, attracting campers and solitude seekers away from crowded Ajodhya viewpoints.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -1776,7 +1797,6 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "kenkechi-hill",
       "begunkodar-rashmandir",
       "norahara-dam"
     ],
@@ -1855,7 +1875,8 @@
       "attributionText": "Ajay kumar (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Muruguma water reservoir, west bengal.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-khairabera-dam",
@@ -1878,16 +1899,16 @@
       "Palash Bloom"
     ],
     "badge": "Offbeat Reservoir",
-    "isPopular": false,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isPopular": true,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Quiet irrigation reservoir ~70 km from Purulia Town sitting dramatically at the foothills of Chemtaburu and Barra hills amidst crimson Palash forests.",
-    "aboutText": "Highlighted on `purulia.gov.in`, Khairabera Dam collects runoff from the forested southern valleys beneath Chemtaburu Peak, prized during Holi/spring when surrounding Palash trees burst into bloom.",
+    "aboutText": "Highlighted on purulia.gov.in, Khairabera Dam collects runoff from the forested southern valleys beneath Chemtaburu Peak, prized during Holi/spring when surrounding Palash trees burst into bloom.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -1900,10 +1921,10 @@
       "charida-mask-village"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.168,
-    "longitude": 86.075,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Khairabera Dam, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.168,86.075",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Khairabera%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -1968,7 +1989,8 @@
       "attributionText": "SnehasishAcharjeee (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Ajodhya Chemtaburu Hill - Khairabera Dam.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-mathaburu",
@@ -2014,10 +2036,10 @@
       "pardi-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.14,
-    "longitude": 86.09,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Mathaburu (Matha Forest & Hills), Baghmundi / Arsha fringe, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.14,86.09",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mathaburu%20(Matha%20Forest%20%26%20Hills)%2C%20Baghmundi%20%2F%20Arsha%20fringe%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -2075,7 +2097,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-mayur-pahar",
@@ -2097,9 +2120,9 @@
       "Sunset Point"
     ],
     "badge": "Plateau Viewpoint",
-    "isPopular": false,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isPopular": true,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
@@ -2180,7 +2203,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-duarsini",
@@ -2220,15 +2244,13 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "bhalopahar",
-      "keshra-valley",
-      "kuilapal-forest"
+      "bhalopahar"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 22.845,
-    "longitude": 86.44,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Duarsini Forest & Satgurung River, Bandwan, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.845,86.44",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Duarsini%20Forest%20%26%20Satgurung%20River%2C%20Bandwan%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -2285,7 +2307,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-bhalopahar",
@@ -2325,14 +2348,13 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "duarsini",
-      "keshra-valley"
+      "duarsini"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 22.875,
-    "longitude": 86.495,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Bhalopahar Ecological Project, Bandwan, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.875,86.495",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bhalopahar%20Ecological%20Project%2C%20Bandwan%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -2387,7 +2409,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-rakab-forest",
@@ -2419,7 +2442,7 @@
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Dense historic woodland (\"Forest of 16 Crosses\") ~35 km from Purulia Town in Hura block, cradling dilapidated ruins of Maharaja Keshgarh’s fort and Milmoni Mela ground.",
-    "aboutText": "Recorded officially on `purulia.gov.in`, Rakab Forest served historically as a hunting reserve of Kashipur before Maharaja Keshgarh led local resistance against British rulers, leaving ruined fort walls inside the quiet forest.",
+    "aboutText": "Recorded officially on purulia.gov.in, Rakab Forest served historically as a hunting reserve of Kashipur before Maharaja Keshgarh led local resistance against British rulers, leaving ruined fort walls inside the quiet forest.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -2490,7 +2513,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-bero-hills",
@@ -2591,7 +2615,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-futiyari-dam",
@@ -2635,10 +2660,10 @@
       "kroshjuri-shiva-temple"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.40979,
-    "longitude": 86.73215,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Futiyari Dam & Lake, Kashipur / Hura Border, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.40979,86.73215",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Futiyari%20Dam%20%26%20Lake%2C%20Kashipur%20%2F%20Hura%20Border%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -2693,7 +2718,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-pardi-dam",
@@ -2704,7 +2730,8 @@
     "alternativeNames": [
       "Pardi Lake",
       "Pathardi Dam",
-      "Pardih Reservoir"
+      "Pardih Reservoir",
+      "Paparkocha Dam"
     ],
     "slug": "pardi-dam",
     "administrativeBlock": "Baghmundi",
@@ -2733,14 +2760,13 @@
     "localFoodCulture": null,
     "nearbyAttractions": [
       "gorgaburu",
-      "paprakocha-dam",
       "mathaburu"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.165,
-    "longitude": 86.115,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Pardi Dam & Lake, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.165,86.115",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pardi%20Dam%20%26%20Lake%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -2798,7 +2824,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-paprakocha-dam",
@@ -2820,7 +2847,7 @@
     ],
     "badge": "Hillside Dam",
     "isPopular": false,
-    "isOffbeat": true,
+    "isOffbeat": false,
     "isTopRated": false,
     "ratingValue": null,
     "ratingScale": null,
@@ -2840,17 +2867,17 @@
       "turga-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.19038,
-    "longitude": 86.05764,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Paprakocha Dam, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.19038,86.05764",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Paprakocha%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
-    "directionsEnabled": true,
+    "directionsEnabled": false,
     "physicalAccessibility": "easy",
     "publicAccessStatus": "open",
     "travelAdvisoryStatus": "none_identified",
-    "publicationStatus": "publishable",
-    "decisionReason": "Confirmed Baghmundi block offbeat dam.",
+    "publicationStatus": "rejected_merged",
+    "decisionReason": "Merged duplicate/alias of Pardi Dam (also known locally as Paparkocha Dam across Kanthaljhuri River near Balarampur foothills).",
     "visitorInfo": {
       "openingHours": "Opening hours not confirmed.",
       "openingHoursConfirmed": false,
@@ -2940,10 +2967,10 @@
       "ppsp-lower-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.203,
-    "longitude": 86.077,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Turga Dam, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.203,86.077",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Turga%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -2999,7 +3026,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-kumari-dam",
@@ -3099,7 +3127,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-sita-kund",
@@ -3124,15 +3153,15 @@
     ],
     "badge": "Sacred Perennial Spring",
     "isPopular": true,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Sacred cold-water natural spring bubbling out through fine white sand in Bagandi village (47 km from Purulia via Sirkabad), accompanied by a Ram Mandir 500 m away.",
-    "aboutText": "Officially profiled on `purulia.gov.in`, Sita Kund combines a crystal-clear sand-boil aquifer spring surrounded by lotus pools and sal trees with deep Ramayana and indigenous Tundra tribal pilgrimage traditions.",
+    "aboutText": "Officially profiled on purulia.gov.in, Sita Kund combines a crystal-clear sand-boil aquifer spring surrounded by lotus pools and sal trees with deep Ramayana and indigenous Tundra tribal pilgrimage traditions.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": "Regional Ramayana tradition holds that Lord Rama pierced the rocky earth with an arrow to summon fresh spring water for a thirsty Sita during exile.",
@@ -3144,10 +3173,10 @@
       "ppsp-upper-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.22,
-    "longitude": 86.105,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Sita Kund (Bagandi), Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.22,86.105",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sita%20Kund%20(Bagandi)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -3203,7 +3232,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-sirkabad-s-turning",
@@ -3303,7 +3333,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-kestobazar-dam",
@@ -3344,10 +3375,10 @@
       "ppsp-lower-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.192,
-    "longitude": 86.082,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Kestobazar Dam, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.192,86.082",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kestobazar%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -3402,7 +3433,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-ushul-dungri",
@@ -3444,10 +3476,10 @@
       "ppsp-upper-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.218,
-    "longitude": 86.112,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Ushul Dungri Viewpoint, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.218,86.112",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ushul%20Dungri%20Viewpoint%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -3502,7 +3534,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-kenkechi-hill",
@@ -3543,10 +3576,10 @@
       "norahara-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.314,
-    "longitude": 86.043,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Kenkechi Hill (Murguma), Jhalda II, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.314,86.043",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kenkechi%20Hill%20(Murguma)%2C%20Jhalda%20II%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -3604,7 +3637,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-girguri-waterfall",
@@ -3646,10 +3680,10 @@
       "turga-falls"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.255,
-    "longitude": 86.048,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Girguri Waterfall, Baghmundi / Jhalda II Border, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.255,86.048",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Girguri%20Waterfall%2C%20Baghmundi%20%2F%20Jhalda%20II%20Border%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -3704,7 +3738,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-keshra-valley",
@@ -3748,10 +3783,10 @@
       "kuilapal-forest"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 22.84,
-    "longitude": 86.46,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Keshra Valley (Raika Pahar), Bandwan, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.84,86.46",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Keshra%20Valley%20(Raika%20Pahar)%2C%20Bandwan%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -3806,7 +3841,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-kuilapal-forest",
@@ -3848,10 +3884,10 @@
       "keshra-valley"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 22.835,
-    "longitude": 86.625,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Kuilapal Forest, Bandwan / Manbazar II, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=22.835,86.625",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kuilapal%20Forest%2C%20Bandwan%20%2F%20Manbazar%20II%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -3906,7 +3942,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-chemtaburu",
@@ -3950,10 +3987,10 @@
       "mathaburu"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.185,
-    "longitude": 86.068,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Chemtaburu Peak, Baghmundi / Jhalda II, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.185,86.068",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chemtaburu%20Peak%2C%20Baghmundi%20%2F%20Jhalda%20II%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -4019,7 +4056,8 @@
       "attributionText": "SnehasishAcharjeee (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Chemtaburu Hill.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-gorgaburu",
@@ -4063,11 +4101,11 @@
       "ayodhya-hills-ajodhya-hills"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.18,
-    "longitude": 86.118,
+    "latitude": 23.1436944,
+    "longitude": 86.1285556,
     "mapQuery": "Gorgaburu Peak, Baghmundi / Arsha, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.18,86.118",
-    "mapVerificationStatus": "map_search_only",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.1436944,86.1285556",
+    "mapVerificationStatus": "verified_pin",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
     "publicAccessStatus": "open",
@@ -4122,7 +4160,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-machkanda-falls",
@@ -4166,10 +4205,10 @@
       "dauri-khal"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.172,
-    "longitude": 86.082,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Machkanda Falls, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.172,86.082",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Machkanda%20Falls%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -4225,7 +4264,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-ghageswari-falls",
@@ -4267,10 +4307,10 @@
       "machkanda-falls"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.21,
-    "longitude": 86.102,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Ghageswari Falls, Baghmundi / Arsha Slope, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.21,86.102",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ghageswari%20Falls%2C%20Baghmundi%20%2F%20Arsha%20Slope%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -4325,7 +4365,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-dauri-khal",
@@ -4369,10 +4410,10 @@
       "pardi-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.145,
-    "longitude": 86.14,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Dauri Khal (Dahari Khal & Kumirer Haan), Balarampur / Baghmundi Border, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.145,86.14",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dauri%20Khal%20(Dahari%20Khal%20%26%20Kumirer%20Haan)%2C%20Balarampur%20%2F%20Baghmundi%20Border%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "difficult",
@@ -4428,7 +4469,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-norahara-dam",
@@ -4470,10 +4512,10 @@
       "begunkodar-rashmandir"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.368,
-    "longitude": 85.975,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Norahara Dam & Waterfall, Jhalda I / II Belt, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.368,85.975",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Norahara%20Dam%20%26%20Waterfall%2C%20Jhalda%20I%20%2F%20II%20Belt%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -4528,7 +4570,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-deulghata-temples",
@@ -4551,26 +4594,23 @@
       "Terracotta & Stucco Temples"
     ],
     "badge": "Pala-Sena Ruins",
-    "isPopular": false,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isPopular": true,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Riverside archaeological site along the Kangsabati River near Boram holding weathered brick deuls famed for intricate Pala-Sena era stucco ornamentation.",
-    "aboutText": "Profiled on `purulia.gov.in`, Deulghata (\"Land of Temples\") originally counted ~15 ancient shrines beside the Kansai/Kangsabati riverbanks, leaving evocative brick towers entwined with ancient tree roots and crisp floral stucco motifs.",
+    "aboutText": "Profiled on purulia.gov.in, Deulghata (\"Land of Temples\") originally counted ~15 ancient shrines beside the Kansai/Kangsabati riverbanks, leaving evocative brick towers entwined with ancient tree roots and crisp floral stucco motifs.",
     "historyText": "Stylistically attributed in state archaeological records to ~10th–13th c. Pala–Sena cultural craftsmanship across historic Manbhum.",
     "culturalNaturalSignificance": null,
     "localLegends": null,
     "highlights": null,
     "thingsToDo": [],
     "localFoodCulture": null,
-    "nearbyAttractions": [
-      "siddheswar-ashram-boram",
-      "basudeb-temple-arsha"
-    ],
+    "nearbyAttractions": [],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
     "latitude": 23.3796,
     "longitude": 86.1311,
@@ -4641,7 +4681,8 @@
       "attributionText": "Rangan Datta Wiki (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Deulghata 6.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-pakbirra-jain-temple",
@@ -4665,16 +4706,16 @@
       "State Protected Monument"
     ],
     "badge": "State Protected Jain Site",
-    "isPopular": false,
-    "isOffbeat": true,
-    "isTopRated": false,
+    "isPopular": true,
+    "isOffbeat": false,
+    "isTopRated": true,
     "ratingValue": null,
     "ratingScale": null,
     "ratingSource": null,
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Premier 9th–10th century state-protected Jain temple site in Puncha block housing colossal black chlorite-stone Tirthankara statues including an 8-foot Padmaprabha.",
-    "aboutText": "Listed officially on Purulia’s State Govt. Protected Archaeological Monuments register (`purulia.gov.in`), Pakbirra preserves standing rekha-deul stone temples, monolithic votive stupas, and open-air sculptural galleries showcasing ancient Manbhum’s Jain fluorescence.",
+    "aboutText": "Listed officially on Purulia’s State Govt. Protected Archaeological Monuments register (purulia.gov.in), Pakbirra preserves standing rekha-deul stone temples, monolithic votive stupas, and open-air sculptural galleries showcasing ancient Manbhum’s Jain fluorescence.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -4754,7 +4795,8 @@
       "attributionText": "Srikant.c (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Pakbirra Jain Shrine of Purulia 42.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-banda-deul",
@@ -4787,7 +4829,7 @@
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Striking 11th-century ~75-foot sandstone Rekha Deul in Raghunathpur II—the sole Centrally Protected ASI monument in Purulia—documented by J.D. Beglar in 1872.",
-    "aboutText": "Officially listed on `purulia.gov.in` as a Central Govt. Protected Archaeological Monument, Banda Deul features a star-shaped triratha ground plan and soaring Orissan-style gandi spire overlooking rural fields near Cheliyama.",
+    "aboutText": "Officially listed on purulia.gov.in as a Central Govt. Protected Archaeological Monument, Banda Deul features a star-shaped triratha ground plan and soaring Orissan-style gandi spire overlooking rural fields near Cheliyama.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -4869,7 +4911,8 @@
       "attributionText": "Amitabha Gupta (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Deul at Banda, Purulia WLM2016-0207.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-cheliyama-radha-govinda",
@@ -4902,7 +4945,7 @@
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Intricately carved 1697 CE (Saka 1619) atchala terracotta temple in Cheliyama village adorned with crisp Ramayana, Krishnalila, and mythic facade plaques.",
-    "aboutText": "State-protected archaeological monument listed by D.I.C.O. Purulia (`purulia.gov.in`), representing late-17th-century classical Bengal terracotta architecture in northern Purulia.",
+    "aboutText": "State-protected archaeological monument listed by D.I.C.O. Purulia (purulia.gov.in), representing late-17th-century classical Bengal terracotta architecture in northern Purulia.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -4914,10 +4957,10 @@
       "telkupi-temples"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.628,
-    "longitude": 86.555,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Radha Govinda Temple, Cheliyama, Raghunathpur II, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.628,86.555",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Radha%20Govinda%20Temple%2C%20Cheliyama%2C%20Raghunathpur%20II%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -4982,7 +5025,8 @@
       "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Radha Vinod temple of Cheliama 02.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-para-durga-temple",
@@ -5021,8 +5065,6 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "haraktore-mound",
-      "chharrah-deul",
       "banda-deul"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
@@ -5095,7 +5137,8 @@
       "attributionText": "Sumitsurai (CC BY-SA 3.0) via Wikimedia Commons",
       "altTitle": "File:Para Stone Deul Remaining Works (17).jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-haraktore-mound",
@@ -5138,10 +5181,10 @@
       "para-durga-temple"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.505,
-    "longitude": 86.465,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Haraktore Archaeological Mound, Para, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.505,86.465",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Haraktore%20Archaeological%20Mound%2C%20Para%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": false,
     "physicalAccessibility": "moderate",
@@ -5206,7 +5249,8 @@
       "attributionText": "Amitabha Gupta (CC BY 4.0) via Wikimedia Commons",
       "altTitle": "File:Shiva Lingam on road side in Haraktore at Purulia.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-kroshjuri-shiva-temple",
@@ -5249,10 +5293,10 @@
       "futiyari-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.43,
-    "longitude": 86.715,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Kroshjuri Siddheshwar Shiva Temple, Kashipur, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.43,86.715",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kroshjuri%20Siddheshwar%20Shiva%20Temple%2C%20Kashipur%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -5317,7 +5361,8 @@
       "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Temple of Kroshjuri in Purulia district 02.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-basudeb-temple-arsha",
@@ -5418,7 +5463,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-suissa-jain-sculptures",
@@ -5458,7 +5504,6 @@
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
-      "deuli-temple-ruins",
       "charida-mask-village"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
@@ -5531,7 +5576,8 @@
       "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Idols of Jain Tirthankars in the State preserved museum at Suissa in Purulia 04.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-begunkodar-rashmandir",
@@ -5632,7 +5678,18 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Begunkodar_Rasmancha.jpg/1280px-Begunkodar_Rasmancha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Begunkodar_Rasmancha.jpg/400px-Begunkodar_Rasmancha.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Begunkodar_Rasmancha.jpg",
+      "photographerName": "Rangan Datta Wiki",
+      "licenseName": "CC BY-SA 4.0",
+      "attributionText": "Rangan Datta Wiki (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Begunkodar Rasmancha.jpg",
+      "verificationStatus": "verified"
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-siddheswar-ashram-boram",
@@ -5675,10 +5732,10 @@
       "begunkodar-rashmandir"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.42,
-    "longitude": 86.14,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Siddheswar Ashram, Boram, Jaipur (Joypur), Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.42,86.14",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Siddheswar%20Ashram%2C%20Boram%2C%20Jaipur%20(Joypur)%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "moderate",
@@ -5733,7 +5790,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-telkupi-temples",
@@ -5765,7 +5823,7 @@
     "ratingReviewCount": null,
     "ratingLastChecked": null,
     "description": "Ancient riverine temple city (\"Tailakampa\") on the Damodar where over 20 medieval stone deuls stood before Panchet Dam’s reservoir submerged most structures in 1959.",
-    "aboutText": "Profiled prominently on `purulia.gov.in`, Telkupi was described by J.D. Beglar as having the finest concentration of temples in Chutia Nagpur. Only two shoreline temples and half-submerged remnants remain seasonally visible above Damodar waters.",
+    "aboutText": "Profiled prominently on purulia.gov.in, Telkupi was described by J.D. Beglar as having the finest concentration of temples in Chutia Nagpur. Only two shoreline temples and half-submerged remnants remain seasonally visible above Damodar waters.",
     "historyText": null,
     "culturalNaturalSignificance": null,
     "localLegends": null,
@@ -5774,8 +5832,7 @@
     "localFoodCulture": null,
     "nearbyAttractions": [
       "cheliyama-radha-govinda",
-      "garh-panchakot",
-      "panchet-hill-and-dam"
+      "panchet-hill"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
     "latitude": 23.66636,
@@ -5837,7 +5894,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-kashipur-rajbari",
@@ -5871,40 +5929,38 @@
     "ratingLastChecked": null,
     "description": "Grand 1916 neo-classical estate palace in Kashipur built after the Panchakot Raj family moved their capital from Garh Panchakot; interiors generally closed outside Durga Puja.",
     "aboutText": "Standing ~7 km from Adra Junction, Kashipur Rajbari displays imposing Indo-European arches and royal Durga temple traditions. Outside the four public days of Durga Puja (Saptami to Dashami), interior grounds are private family property.",
-    "historyText": null,
+    "historyText": "Historically associated with the Panchakot Raj dynasty, who relocated their royal capital from Garh Panchakot to Kashipur around 1750 CE following repeated Maratha (Bargi) incursions. The present palatial mansion complex was constructed around 1916 CE by Maharaja Jyoti Prasad Singh Deo.",
     "culturalNaturalSignificance": null,
-    "localLegends": null,
+    "localLegends": "Famous across West Bengal for its ~400-year-old Bonedi Bari royal Durga Puja honoring Devi Rajeshwari under strict hereditary timing rules; animal sacrifice (bali) was abolished decades ago by the royal family.",
     "highlights": null,
     "thingsToDo": [],
     "localFoodCulture": null,
     "nearbyAttractions": [
       "futiyari-dam",
-      "kroshjuri-shiva-temple",
-      "garh-panchakot"
+      "kroshjuri-shiva-temple"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.40979,
-    "longitude": 86.73215,
-    "mapQuery": "Kashipur Rajbari (Panchakot Palace), Kashipur, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.40979,86.73215",
+    "latitude": 23.43639,
+    "longitude": 86.67028,
+    "mapQuery": "Kashipur Rajbari, Kashipur, Purulia, West Bengal",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.43639,86.67028",
     "mapVerificationStatus": "verified_pin",
-    "directionsEnabled": false,
+    "directionsEnabled": true,
     "physicalAccessibility": "easy",
-    "publicAccessStatus": "permission_required",
+    "publicAccessStatus": "seasonal",
     "travelAdvisoryStatus": "precautions_required",
-    "publicationStatus": "informational_only",
-    "decisionReason": "Verified private royal palace open mainly 4 days of Durga Puja; classified informational_only so tourists do not assume year-round interior entry.",
+    "publicationStatus": "publishable_with_advisory",
+    "decisionReason": "Verified private royal palace distinct from Garh Panchakot ruins (#79); Open to visitors only during Durga Puja.",
     "visitorInfo": {
-      "openingHours": "Inner courtyards restricted most of year; open to public typically during 4 days of Durga Puja (Saptami–Dashami). Outside Puja, exterior gate facade view only.",
+      "openingHours": "Open to visitors only during Durga Puja.",
       "openingHoursConfirmed": true,
       "entryFeeStatus": "unconfirmed",
-      "entryFeeText": "Entry fee not applicable / not open as a daily ticketed museum.",
-      "parkingFeeText": "Not confirmed",
-      "photographyRestrictions": "General personal photography permitted where public access allows; avoid restricted infrastructure or sacred interiors.",
+      "entryFeeText": "Entry fee not confirmed.",
+      "parkingFeeText": null,
+      "parkingConfirmed": false,
       "recommendedDuration": null,
-      "seasonalRestrictions": "Current visitor access should be confirmed before travelling.",
-      "requiredPermissions": "Private residential heritage estate—no casual walk-in tours on regular days.",
-      "facilities": []
+      "requiredPermissions": "Private royal heritage property; closed to general visitors year-round except Saptami–Dashami.",
+      "seasonalRestrictions": "Open to visitors only during Durga Puja."
     },
     "transportInfo": {
       "nearestAirport": "Netaji Subhas Chandra Bose International Airport (CCU), Kolkata (~250 km to Purulia Town); Birsa Munda Airport (IXR), Ranchi (~120–145 km west depending on block)",
@@ -5927,12 +5983,12 @@
       "guideRequired": "Not specified",
       "emergencyAccessNotes": "Rural medical clinics at block headquarters; district hospital at Purulia Town. Plan daylight exits from hilly or forest trails."
     },
-    "safetyNotes": "Respect private residence gates and local Puja crowd regulations.",
+    "safetyNotes": "Private heritage residence; do not attempt unauthorized entry into private royal quarters outside the four days of Durga Puja (Saptami to Dashami).",
     "budgetInfo": null,
     "accommodationIds": [],
     "sourceIds": [
-      "src_osm_nominatim",
-      "src_wbfdc_wbcadc"
+      "src_wb_wikipedia_gis",
+      "src_bengali_heritage_press"
     ],
     "verificationMetadata": {
       "identityVerified": true,
@@ -5942,7 +5998,18 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": {
+      "providerName": "wikimedia",
+      "displayUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kashipur_Rajbari_05.jpg/1280px-Kashipur_Rajbari_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "thumbnailUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Kashipur_Rajbari_05.jpg/400px-Kashipur_Rajbari_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Kashipur_Rajbari_05.jpg",
+      "photographerName": "Tisha Mukherjee",
+      "licenseName": "CC BY-SA 4.0",
+      "attributionText": "Tisha Mukherjee (CC BY-SA 4.0) via Wikimedia Commons",
+      "altTitle": "File:Kashipur Rajbari 05.jpg",
+      "verificationStatus": "verified"
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-loharia-shiva-temple",
@@ -5985,10 +6052,10 @@
       "ayodhya-hills-ajodhya-hills"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.1904,
-    "longitude": 86.081,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Loharia Shiva Mandir, Baghmundi, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.1904,86.081",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Loharia%20Shiva%20Mandir%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -6043,7 +6110,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-moutor-temple",
@@ -6085,10 +6153,10 @@
       "cheliyama-radha-govinda"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.56,
-    "longitude": 86.64,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Moutor Boro Kali Temple, Raghunathpur I / II Belt, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.56,86.64",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Moutor%20Boro%20Kali%20Temple%2C%20Raghunathpur%20I%20%2F%20II%20Belt%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -6143,7 +6211,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": null
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-ganpur-temple",
@@ -6155,7 +6224,7 @@
       "Ganpur Temple Santuri"
     ],
     "slug": "ganpur-temple",
-    "administrativeBlock": "Santuri",
+    "administrativeBlock": "Mohammad Bazar (Birbhum District — Outside Purulia)",
     "nearestTownVillage": "Ganpur",
     "location": "Ganpur, Santuri, Purulia",
     "parentPlaceSlug": null,
@@ -6165,7 +6234,7 @@
     ],
     "badge": "Quiet Rural Shrine",
     "isPopular": false,
-    "isOffbeat": true,
+    "isOffbeat": false,
     "isTopRated": false,
     "ratingValue": null,
     "ratingScale": null,
@@ -6184,17 +6253,17 @@
       "garhpanchkot-ruins-panchet-dam"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.57,
-    "longitude": 86.825,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Ganpur Heritage Village Temple, Santuri, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.57,86.825",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ganpur%20Heritage%20Village%20Temple%2C%20Santuri%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
-    "directionsEnabled": true,
+    "directionsEnabled": false,
     "physicalAccessibility": "moderate",
     "publicAccessStatus": "unconfirmed",
     "travelAdvisoryStatus": "none_identified",
-    "publicationStatus": "publishable_with_advisory",
-    "decisionReason": "Verified village-level Bengal heritage shrine near Santuri; local access & maintenance unconfirmed.",
+    "publicationStatus": "rejected_merged",
+    "decisionReason": "Verified outside Purulia district: Ganpur (Gonpur) Heritage Terracotta Temple Village sits in Mohammad Bazar CD Block, Birbhum District, West Bengal (distinct from small Purulia census village Gangpur in Santuri).",
     "visitorInfo": {
       "openingHours": "Opening hours not confirmed.",
       "openingHoursConfirmed": false,
@@ -6353,7 +6422,8 @@
       "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Budhpur Siva temple of Purulia 03.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-anai-jambad",
@@ -6398,10 +6468,10 @@
       "saheb-bandh"
     ],
     "bestTimeToVisit": "October to March (Palash blooms Feb–Mar)",
-    "latitude": 23.485,
-    "longitude": 86.445,
+    "latitude": null,
+    "longitude": null,
     "mapQuery": "Anai Jambad (Mahadev Berra) Jain Centre, Purulia II, Purulia, West Bengal",
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.485,86.445",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Anai%20Jambad%20(Mahadev%20Berra)%20Jain%20Centre%2C%20Purulia%20II%2C%20Purulia%2C%20West%20Bengal",
     "mapVerificationStatus": "map_search_only",
     "directionsEnabled": true,
     "physicalAccessibility": "easy",
@@ -6466,7 +6536,8 @@
       "attributionText": "Amitabha Gupta (CC BY 4.0) via Wikimedia Commons",
       "altTitle": "File:Jain Devotees pouring water on Tirthankar deities in Anai Jambad alias Mahadev Berra at Purulia.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-chharrah-deul",
@@ -6578,7 +6649,8 @@
       "attributionText": "SuvadipSanyal (CC BY-SA 4.0) via Wikimedia Commons",
       "altTitle": "File:Highly renovated Deul of Charra in Purulia. 03.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-deuli-temple-ruins",
@@ -6688,7 +6760,8 @@
       "attributionText": "Sumitsurai (CC BY-SA 3.0) via Wikimedia Commons",
       "altTitle": "File:Wikimedians at broken temple of Deuli - VI.jpg",
       "verificationStatus": "verified"
-    }
+    },
+    "additionalFutureCandidate": true
   },
   {
     "sourceId": "west-bengal-purulia-bhuigara-spring",
@@ -6781,7 +6854,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-puniasasan-spring",
@@ -6874,7 +6948,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-chunkati-spring",
@@ -6967,7 +7042,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-shimulghutu-spring",
@@ -7060,7 +7136,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-dharkuli-spring",
@@ -7153,7 +7230,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-edelbera-spring",
@@ -7246,7 +7324,8 @@
       "lastVerifiedAt": "2026-12-06",
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
-    "cimsImage": null
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   },
   {
     "sourceId": "west-bengal-purulia-kurpahar-spring",
@@ -9014,5 +9093,203 @@
       "limitations": "Exact metered entrance coordinates unverified; search-level map pin used only where public."
     },
     "cimsImage": null
+  },
+  {
+    "sourceId": "west-bengal-purulia-charan-pahari-puncha",
+    "stateSlug": "west-bengal",
+    "districtSlug": "purulia",
+    "name": "Puncha Charan Pahari",
+    "bengaliName": "পুঞ্চা চরণ পাহাড়ি",
+    "alternativeNames": [
+      "Charan Pahari",
+      "Charan Pahari Kali Mandir",
+      "Maa Charan Pahari Temple",
+      "চরণ পাহাড়ি কালী মন্দির"
+    ],
+    "slug": "charan-pahari-puncha",
+    "administrativeBlock": "Puncha",
+    "nearestTownVillage": "Puncha (near Puncha Police Station)",
+    "location": "Puncha, Manbazar Subdivision, Purulia (PIN 723151)",
+    "parentPlaceSlug": null,
+    "category": "Hill & Religious Heritage",
+    "secondaryCategories": [
+      "Cultural Heritage",
+      "Temple",
+      "Offbeat"
+    ],
+    "badge": "Offbeat Heritage",
+    "isPopular": false,
+    "isOffbeat": true,
+    "isTopRated": false,
+    "ratingValue": null,
+    "ratingScale": null,
+    "ratingSource": null,
+    "ratingReviewCount": null,
+    "ratingLastChecked": null,
+    "description": "A rocky sacred hillock adjacent to Puncha Police Station famous for the Maa Charan Pahari Kali Temple (~160 steps uphill) and celebrated across Bengal as an enduring symbol of Hindu–Muslim communal harmony.",
+    "aboutText": "Situated beside the Puncha Police Station in Manbazar subdivision (Puncha CD Block, PIN 723151), Charan Pahari rises roughly 130 feet above the surrounding plains as a revered granite outcrop. Visitors climb approximately 160 stone steps to reach the Maa Charan Pahari Kali Temple built around a black stone bearing sacred footprints (charan).",
+    "historyText": "According to widely corroborated Bengali historical accounts and press archives, the temple shrine took shape around 1950 after then Puncha Police Station Officer-in-Charge G. T. Latif experienced a dream directing him to the rock footprints on the adjacent wooded hillock.",
+    "culturalNaturalSignificance": "Renowned regionally as a living emblem of interfaith unity where Hindu and Muslim residents jointly organize rituals and annual celebrations.",
+    "localLegends": "Local tradition relates that OC G. T. Latif discovered the footprint motif carved on black rock atop the forested hillock and initiated daily Kali worship together with the village community.",
+    "highlights": "Maa Charan Pahari Kali Temple, Sacred Stone Footprint Shrine, Communal Harmony Heritage, Dipanwita Kali Puja Mela",
+    "thingsToDo": [
+      "Climb the ~160 steps to the hilltop Maa Charan Pahari Kali Temple",
+      "Witness the annual Dipanwita Kali Puja festival if visiting around Kartik Amavasya",
+      "Combine with nearby Pakbirra Jain Temple Complex in Puncha Block"
+    ],
+    "localFoodCulture": "Simple roadside snacks and tea stalls around Puncha bazaar; larger dining options in Manbazar or Purulia Town.",
+    "nearbyAttractions": [
+      "pakbirra-jain-temple",
+      "budhpur-temple",
+      "saheb-bandh"
+    ],
+    "bestTimeToVisit": "October to March (peak festival atmosphere during Dipanwita Kali Puja)",
+    "latitude": null,
+    "longitude": null,
+    "mapQuery": "Charan Pahari Kali Mandir, Puncha, Purulia, West Bengal",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Charan%20Pahari%20Kali%20Mandir%2C%20Puncha%2C%20Purulia%2C%20West%20Bengal",
+    "mapVerificationStatus": "map_search_only",
+    "directionsEnabled": true,
+    "physicalAccessibility": "moderate",
+    "publicAccessStatus": "open",
+    "travelAdvisoryStatus": "precautions_required",
+    "publicationStatus": "publishable_with_advisory",
+    "decisionReason": "Verified via Bengali press (ABP Live, TV9 Bangla, Ei Samay, Bongo Dorshon) and Wikipedia Puncha block records; no fabricated coords used.",
+    "visitorInfo": {
+      "openingHours": null,
+      "openingHoursConfirmed": false,
+      "entryFeeStatus": "unconfirmed",
+      "entryFeeText": "Entry fee not confirmed.",
+      "parkingFeeText": null,
+      "parkingConfirmed": false,
+      "recommendedDuration": "1–2 hours"
+    },
+    "transportInfo": {
+      "nearestRailwayStation": "Purulia Junction (PRR) or Bankura Junction (via Manbazar road corridor)",
+      "byBus": "Regular regional buses connecting Purulia Town and Manbazar pass through Puncha bazaar.",
+      "byCar": "Accessible by tarred state highway connecting Purulia Town and Manbazar/Khatra via Puncha."
+    },
+    "accessibilityDetails": {
+      "roadCondition": "Tarred state highway through Puncha",
+      "walkingRequirement": "~160 steps up the 130-ft rocky hillock",
+      "wheelchairAccessible": "no",
+      "familySuitability": "suitable_with_precautions",
+      "seniorSuitability": "unknown"
+    },
+    "safetyNotes": "Stairway ascent (~160 steps) has steep stretches and becomes crowded during Dipanwita Kali Puja nights; visit in daylight for comfortable climbing.",
+    "budgetInfo": null,
+    "accommodationIds": [
+      "acc_pearltree_purulia"
+    ],
+    "sourceIds": [
+      "src_bengali_heritage_press",
+      "src_osm_nominatim"
+    ],
+    "verificationMetadata": {
+      "identityVerified": true,
+      "geographyVerified": true,
+      "accessVerified": true,
+      "ratingsStatus": "unavailable_pending_policy_approval",
+      "lastVerifiedAt": "2026-12-06",
+      "limitations": "Exact hilltop temple pin requires on-site GPS survey; map action links cleanly to Puncha Charan Pahari Kali Mandir query."
+    },
+    "cimsImage": null,
+    "additionalFutureCandidate": false
+  },
+  {
+    "sourceId": "west-bengal-purulia-patloi-dam",
+    "stateSlug": "west-bengal",
+    "districtSlug": "purulia",
+    "name": "Patloi Dam",
+    "bengaliName": "পাটলোই বাঁধ",
+    "alternativeNames": [
+      "Hutmura Dam",
+      "Patloi Irrigation Dam"
+    ],
+    "slug": "patloi-dam",
+    "administrativeBlock": "Purulia II",
+    "nearestTownVillage": "Hutmura / Gengara (Kushtuka)",
+    "location": "Hutmura, Purulia II Block, Purulia (PIN 723148)",
+    "parentPlaceSlug": null,
+    "category": "Dam & Lake",
+    "secondaryCategories": [
+      "Picnic Spot",
+      "Offbeat"
+    ],
+    "badge": "Offbeat Reservoir",
+    "isPopular": false,
+    "isOffbeat": true,
+    "isTopRated": false,
+    "ratingValue": null,
+    "ratingScale": null,
+    "ratingSource": null,
+    "ratingReviewCount": null,
+    "ratingLastChecked": null,
+    "description": "A serene minor irrigation embankment reservoir near Hutmura and Gengara village roughly 15 km east of Purulia town, favored locally for winter picnics and sunset views.",
+    "aboutText": "Situated in Purulia II CD Block near Hutmura along the NH-314 corridor (~15 km from Purulia Town), Patloi Dam impounds local seasonal drainage across earthen embankments framed by open farmland and undulating Manbhum horizons.",
+    "historyText": null,
+    "culturalNaturalSignificance": "Serves local agricultural irrigation around Hutmura and Kushtuka while offering a quiet, non-commercialized countryside waterbody close to Purulia headquarters.",
+    "localLegends": null,
+    "highlights": "Open Reservoir Embankment, Winter Sunset Views, Proximity to Hutmura (~15 km from Purulia Town)",
+    "thingsToDo": [
+      "Walk along the earthen dam embankment for peaceful evening views",
+      "Pair with Futiyari Dam or Surulia & Saheb Bandh in the central Purulia circuit"
+    ],
+    "localFoodCulture": "Limited village tea stalls around Hutmura; full dining & hotels in Purulia Town (~15 km).",
+    "nearbyAttractions": [
+      "saheb-bandh",
+      "futiyari-dam",
+      "surulia-eco-park"
+    ],
+    "bestTimeToVisit": "November to February (winter picnic season)",
+    "latitude": 23.36225,
+    "longitude": 86.38385,
+    "mapQuery": "Patloi Dam, Hutmura, Purulia, West Bengal",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=23.36225,86.38385",
+    "mapVerificationStatus": "verified_pin",
+    "directionsEnabled": true,
+    "physicalAccessibility": "easy",
+    "publicAccessStatus": "open",
+    "travelAdvisoryStatus": "none_identified",
+    "publicationStatus": "publishable",
+    "decisionReason": "Verified Purulia-II minor irrigation reservoir near Hutmura with verified coordinates; added as missing verified Offbeat attraction.",
+    "visitorInfo": {
+      "openingHours": null,
+      "openingHoursConfirmed": false,
+      "entryFeeStatus": "unconfirmed",
+      "entryFeeText": "Entry fee not confirmed.",
+      "parkingFeeText": null,
+      "parkingConfirmed": false,
+      "recommendedDuration": "1 hour"
+    },
+    "transportInfo": {
+      "nearestRailwayStation": "Purulia Junction (PRR) (~15 km)",
+      "byCar": "Accessible east of Purulia Town via NH-314 towards Hutmura."
+    },
+    "accessibilityDetails": {
+      "roadCondition": "Highway approach to Hutmura; short rural link road to dam crest.",
+      "vehicleSuitability": "Cars and two-wheelers",
+      "wheelchairAccessible": "unknown",
+      "familySuitability": "suitable",
+      "seniorSuitability": "unknown"
+    },
+    "safetyNotes": null,
+    "budgetInfo": null,
+    "accommodationIds": [
+      "acc_pearltree_purulia"
+    ],
+    "sourceIds": [
+      "src_osm_nominatim"
+    ],
+    "verificationMetadata": {
+      "identityVerified": true,
+      "geographyVerified": true,
+      "accessVerified": true,
+      "ratingsStatus": "unavailable_pending_policy_approval",
+      "lastVerifiedAt": "2026-12-06",
+      "limitations": "No verified CC Wikimedia photograph found; neutral placeholder stays active until photographed."
+    },
+    "cimsImage": null,
+    "additionalFutureCandidate": false
   }
 ]

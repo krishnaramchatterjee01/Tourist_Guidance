@@ -11,12 +11,59 @@ const DATA_DIR = path.resolve(__dirname, '../database/research/purulia');
 export const PURULIA_DISTRICT_ABOUT =
   'Discover Purulia, a scenic district in western West Bengal, known for its rolling hills, waterfalls, ancient temples, red soil landscapes and traditional Chhau dance. From famous attractions to lesser-known villages and hidden natural wonders, Purulia offers a unique blend of nature, history and culture.';
 
-function loadDatasets(dataDir = DATA_DIR) {
+function loadDatasets(dataDir = DATA_DIR, { scope = 'approved-52' } = {}) {
+  const allSpots = JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-tourist-spots.json'), 'utf8'));
+  const accommodations = JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-accommodations.json'), 'utf8'));
+  const sources = JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-research-sources.json'), 'utf8'));
+  const allCimsMappings = JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-cims-mappings.json'), 'utf8'));
+  const register = JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-70-tracking-register.json'), 'utf8'));
+
+  if (scope === 'approved-52') {
+    const approvedEntries = register.candidates.filter((c) =>
+      ['EXISTING_VERIFIED', 'EXISTING_REQUIRES_CORRECTION', 'MISSING_VERIFIED_READY_TO_ADD'].includes(c.primaryResolutionStatus)
+    );
+    const regBySlug = new Map(approvedEntries.map((e) => [e.slug, e]));
+    const spotBySlug = new Map(allSpots.map((s) => [s.slug, s]));
+    const scopedSpots = approvedEntries
+      .map((entry) => {
+        const s = spotBySlug.get(entry.slug);
+        if (!s) throw new Error(`Approved candidate '${entry.slug}' missing from purulia-tourist-spots.json`);
+        return {
+          ...s,
+          _resolutionStatus: entry.primaryResolutionStatus,
+          _preserveCoreIdentity: entry.primaryResolutionStatus === 'EXISTING_VERIFIED'
+        };
+      });
+    const scopedSourceIds = new Set(scopedSpots.map((s) => s.sourceId));
+    const scopedCims = allCimsMappings.filter((m) => scopedSourceIds.has(m.spotSourceId));
+
+    return {
+      scope,
+      spots: scopedSpots,
+      accommodations,
+      sources,
+      cimsMappings: scopedCims,
+      counts: {
+        totalApprovedSpots: scopedSpots.length,
+        excludedPendingCount: register.candidates.filter((c) => c.primaryResolutionStatus === 'VERIFICATION_PENDING').length,
+        excludedOutsidePuruliaCount: register.candidates.filter((c) => c.primaryResolutionStatus === 'OUTSIDE_PURULIA').length,
+        excludedAdditional12Count: allSpots.filter((s) => s.additionalFutureCandidate).length
+      }
+    };
+  }
+
   return {
-    spots: JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-tourist-spots.json'), 'utf8')),
-    accommodations: JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-accommodations.json'), 'utf8')),
-    sources: JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-research-sources.json'), 'utf8')),
-    cimsMappings: JSON.parse(fs.readFileSync(path.join(dataDir, 'purulia-cims-mappings.json'), 'utf8'))
+    scope: 'full',
+    spots: allSpots,
+    accommodations,
+    sources,
+    cimsMappings: allCimsMappings,
+    counts: {
+      totalApprovedSpots: allSpots.length,
+      excludedPendingCount: 0,
+      excludedOutsidePuruliaCount: 0,
+      excludedAdditional12Count: 0
+    }
   };
 }
 
@@ -30,8 +77,8 @@ async function detectMigration005(conn) {
  * Pure read-only dry-run comparison against any target MySQL connection.
  * Guarantees 0 INSERT/UPDATE/DELETE statements.
  */
-export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
-  const { spots, accommodations, sources, cimsMappings } = loadDatasets(dataDir);
+export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR, { scope = 'approved-52' } = {}) {
+  const { spots, accommodations, sources, cimsMappings, counts } = loadDatasets(dataDir, { scope });
   const [distRows] = await conn.query(
     `SELECT d.id, d.state_id, d.name, d.slug, s.slug AS state_slug
        FROM districts d
@@ -50,6 +97,7 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
   const bySlug = new Map(existingPlaces.map((p) => [p.slug, p]));
 
   const plan = {
+    scope,
     database: null,
     puruliaDistrictFound: Boolean(purulia),
     puruliaDistrictId: purulia?.id || null,
@@ -58,8 +106,11 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
     proposedNewPlaces: [],
     proposedUpdatedPlaces: [],
     unchangedPlaces: [],
-    unpublishedExcludedCount: 0,
-    rejectedAuditCount: 0,
+    excludedPendingCount: counts.excludedPendingCount,
+    excludedOutsidePuruliaCount: counts.excludedOutsidePuruliaCount,
+    excludedAdditional12Count: counts.excludedAdditional12Count,
+    topRatedProposedCount: spots.filter((s) => s.isTopRated).length,
+    offbeatProposedCount: spots.filter((s) => s.isOffbeat).length,
     accommodationsToUpsert: accommodations.length,
     sourcesToRegister: sources.length,
     cimsMappingsToStage: cimsMappings.length
@@ -69,13 +120,8 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
   plan.database = dbInfo?.db || null;
 
   for (const spot of spots) {
-    if (spot.publicationStatus === 'rejected_merged') {
-      plan.rejectedAuditCount += 1;
+    if (spot.publicationStatus === 'rejected_merged' || spot.publicationStatus === 'pending_verification') {
       continue;
-    }
-    if (spot.publicationStatus === 'pending_verification') {
-      plan.unpublishedExcludedCount += 1;
-      // Still tracked as unpublished staging row if Migration 005 applied
     }
     const existing = bySourceId.get(spot.sourceId) || bySlug.get(spot.slug);
     if (!existing) {
@@ -84,8 +130,8 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
         slug: spot.slug,
         name: spot.name,
         publicationStatus: spot.publicationStatus,
-        isPopular: spot.isPopular,
-        isOffbeat: spot.isOffbeat
+        isTopRated: Boolean(spot.isTopRated),
+        isOffbeat: Boolean(spot.isOffbeat)
       });
     } else {
       plan.proposedUpdatedPlaces.push({
@@ -93,7 +139,8 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
         sourceId: spot.sourceId,
         slug: spot.slug,
         existingName: existing.name,
-        newName: spot.name,
+        newName: spot._preserveCoreIdentity ? existing.name : spot.name,
+        resolutionStatus: spot._resolutionStatus || 'EXISTING',
         publicationStatus: spot.publicationStatus
       });
     }
@@ -107,7 +154,7 @@ export async function analyzePuruliaDryRun(conn, dataDir = DATA_DIR) {
  * Enforces explicit safety checks so it cannot accidentally run against live explore_india
  * without explicit user-authorized flag confirmation.
  */
-export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowLiveExploreIndia = false } = {}) {
+export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowLiveExploreIndia = false, scope = 'approved-52' } = {}) {
   const [[dbInfo]] = await conn.query('SELECT DATABASE() AS db');
   const dbName = dbInfo?.db || '';
   if (dbName === 'explore_india' && !allowLiveExploreIndia) {
@@ -119,7 +166,7 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
     throw new Error('Migration 005 must be applied to the target database before importing Purulia pilot data.');
   }
 
-  const { spots, accommodations, sources, cimsMappings } = loadDatasets(dataDir);
+  const { spots, accommodations, sources, cimsMappings } = loadDatasets(dataDir, { scope });
   const srcById = new Map(sources.map((s) => [s.id, s]));
 
   const [distRows] = await conn.query(
@@ -145,9 +192,9 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
         `INSERT INTO accommodations (
           source_id, state_id, district_id, zone_name, name, accommodation_type,
           operator_name, registration_info, address, pincode, phone, email,
-          official_website, booking_url, google_maps_url, tariff_range,
+          official_website, booking_url, google_maps_url, image_url, tariff_range,
           published_facilities_json, safety_evidence_json, verification_status, last_verified_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON DUPLICATE KEY UPDATE
           zone_name = VALUES(zone_name),
           name = VALUES(name),
@@ -161,6 +208,7 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
           official_website = COALESCE(VALUES(official_website), official_website),
           booking_url = COALESCE(VALUES(booking_url), booking_url),
           google_maps_url = COALESCE(VALUES(google_maps_url), google_maps_url),
+          image_url = VALUES(image_url),
           tariff_range = COALESCE(VALUES(tariff_range), tariff_range),
           published_facilities_json = VALUES(published_facilities_json),
           safety_evidence_json = VALUES(safety_evidence_json),
@@ -171,7 +219,7 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
           acc.operatorName || null, acc.registrationInfo || null, acc.address || null,
           acc.pincode || null, acc.phone || null, acc.email || null,
           acc.officialWebsite || null, acc.bookingUrl || null, acc.googleMapsUrl || null,
-          acc.tariffRange || null, JSON.stringify(acc.publishedFacilities || []),
+          acc.imageUrl || null, acc.tariffRange || null, JSON.stringify(acc.publishedFacilities || []),
           JSON.stringify(acc.safetyEvidence || {}), acc.verificationStatus || 'operator_listed',
           acc.lastVerifiedAt || null
         ]
@@ -196,35 +244,36 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
       const existing = existingRows[0];
 
       if (existing) {
+        const preserveCore = Boolean(spot._preserveCoreIdentity);
         await conn.query(
           `UPDATE tourist_places SET
-            name = ?,
+            name = IF(?, name, ?),
             bengali_name = COALESCE(?, bengali_name),
             alternative_names = ?,
             administrative_block = COALESCE(?, administrative_block),
             nearest_town_village = COALESCE(?, nearest_town_village),
             parent_place_slug = COALESCE(?, parent_place_slug),
-            category = ?,
+            category = IF(?, category, ?),
             secondary_categories = ?,
-            location = COALESCE(?, location),
-            description = COALESCE(?, description),
+            location = IF(?, COALESCE(NULLIF(location, ''), ?), COALESCE(?, location)),
+            description = IF(?, COALESCE(NULLIF(description, ''), ?), COALESCE(?, description)),
             about_text = COALESCE(?, about_text),
             history_text = COALESCE(?, history_text),
             cultural_natural_significance = COALESCE(?, cultural_natural_significance),
             local_legends = COALESCE(?, local_legends),
-            highlights = COALESCE(?, highlights),
+            highlights = IF(?, COALESCE(NULLIF(highlights, ''), ?), COALESCE(?, highlights)),
             things_to_do = ?,
             local_food_culture = COALESCE(?, local_food_culture),
             nearby_attractions_json = ?,
             best_time_to_visit = COALESCE(?, best_time_to_visit),
-            badge = COALESCE(?, badge),
+            badge = IF(?, COALESCE(NULLIF(badge, ''), ?), COALESCE(?, badge)),
             is_popular = ?,
             is_offbeat = ?,
             is_top_rated = ?,
             latitude = COALESCE(?, latitude),
             longitude = COALESCE(?, longitude),
-            map_query = COALESCE(?, map_query),
-            map_url = COALESCE(?, map_url),
+            map_query = IF(?, COALESCE(NULLIF(map_query, ''), ?), COALESCE(?, map_query)),
+            map_url = IF(?, COALESCE(NULLIF(map_url, ''), ?), COALESCE(?, map_url)),
             map_verification_status = ?,
             directions_enabled = ?,
             physical_accessibility = ?,
@@ -240,33 +289,33 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
             verification_metadata_json = ?
           WHERE id = ?`,
           [
-            spot.name,
+            preserveCore ? 1 : 0, spot.name,
             spot.bengaliName || null,
             JSON.stringify(spot.alternativeNames || []),
             spot.administrativeBlock || null,
             spot.nearestTownVillage || null,
             spot.parentPlaceSlug || null,
-            spot.category,
+            preserveCore ? 1 : 0, spot.category,
             JSON.stringify(spot.secondaryCategories || []),
-            spot.location || null,
-            spot.description || null,
+            preserveCore ? 1 : 0, spot.location || null, spot.location || null,
+            preserveCore ? 1 : 0, spot.description || null, spot.description || null,
             spot.aboutText || null,
             spot.historyText || null,
             spot.culturalNaturalSignificance || null,
             spot.localLegends || null,
-            spot.highlights || null,
+            preserveCore ? 1 : 0, spot.highlights || null, spot.highlights || null,
             JSON.stringify(spot.thingsToDo || []),
             spot.localFoodCulture || null,
             JSON.stringify(spot.nearbyAttractions || []),
             spot.bestTimeToVisit || null,
-            spot.badge || null,
+            preserveCore ? 1 : 0, spot.badge || null, spot.badge || null,
             spot.isPopular ? 1 : 0,
             spot.isOffbeat ? 1 : 0,
             spot.isTopRated ? 1 : 0,
             spot.latitude ?? null,
             spot.longitude ?? null,
-            spot.mapQuery || null,
-            spot.mapUrl || null,
+            preserveCore ? 1 : 0, spot.mapQuery || null, spot.mapQuery || null,
+            preserveCore ? 1 : 0, spot.mapUrl || null, spot.mapUrl || null,
             spot.mapVerificationStatus,
             spot.directionsEnabled ? 1 : 0,
             spot.physicalAccessibility,
@@ -330,11 +379,17 @@ export async function applyPuruliaIntegration(conn, { dataDir = DATA_DIR, allowL
       for (const accSrcId of spot.accommodationIds || []) {
         const accId = accIdMap.get(accSrcId);
         if (!accId) continue;
+        const isKushalAyodhya =
+          spot.slug === 'ayodhya-hills-ajodhya-hills' && accSrcId === 'acc_kushal_pally';
+        const distKm = isKushalAyodhya ? 3.3 : null;
+        const distNotes = isKushalAyodhya
+          ? '~3.3 km from central plateau pin (Hill Top zone)'
+          : null;
         await conn.query(
           `INSERT INTO tourist_place_accommodations (place_id, accommodation_id, distance_km, distance_notes)
-           VALUES (?, ?, NULL, 'Zone-matched nearby Purulia stay')
-           ON DUPLICATE KEY UPDATE distance_notes = VALUES(distance_notes)`,
-          [placeId, accId]
+           VALUES (?, ?, ?, ?)
+           ON DUPLICATE KEY UPDATE distance_km = VALUES(distance_km), distance_notes = VALUES(distance_notes)`,
+          [placeId, accId, distKm, distNotes]
         );
       }
 

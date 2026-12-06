@@ -81,6 +81,7 @@ CREATE TABLE IF NOT EXISTS accommodations (
   official_website VARCHAR(500) NULL,
   booking_url VARCHAR(500) NULL,
   google_maps_url VARCHAR(500) NULL,
+  image_url VARCHAR(500) NULL,
   latitude DECIMAL(10,7) NULL,
   longitude DECIMAL(10,7) NULL,
   rating_value DECIMAL(3,2) NULL,

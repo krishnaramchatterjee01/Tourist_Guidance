@@ -56,11 +56,14 @@ describe('Purulia Pilot Stage A — Migration 005, Idempotent Import, Search, De
     );
     const [[purRow]] = await isoPool.query("SELECT id FROM districts WHERE slug = 'purulia' AND state_id = ?", [wbState.id]);
 
-    // Seed original core Ayodhya spot so update-idempotency is verified too
+    // Seed all 4 original explore_india Purulia records so preservation & approved corrections are tested identically
     await isoPool.query(
-      `INSERT IGNORE INTO tourist_places (state_id, district_id, source_id, name, slug, category, location, description, badge, display_order)
-       VALUES (?, ?, 'west-bengal-purulia-ayodhya-hills-ajodhya-hills', 'Ayodhya Hills (Ajodhya Hills)', 'ayodhya-hills-ajodhya-hills', 'Scenic Attraction', 'Baghmundi, Purulia', 'Base row before enrichment', 'Attraction', 1)`,
-      [wbState.id, purRow.id]
+      `INSERT IGNORE INTO tourist_places (state_id, district_id, source_id, name, slug, category, location, description, badge, display_order) VALUES
+       (?, ?, 'west-bengal-purulia-ayodhya-hills-ajodhya-hills', 'Ayodhya Hills (Ajodhya Hills)', 'ayodhya-hills-ajodhya-hills', 'Scenic Attraction', 'Baghmundi, Purulia', 'Original preserved Ayodhya Hills summary', 'Attraction', 1),
+       (?, ?, 'west-bengal-purulia-garhpanchkot-ruins-panchet-dam', 'Garhpanchkot Ruins & Panchet Dam', 'garhpanchkot-ruins-panchet-dam', 'Scenic Attraction', 'Neturia, Purulia', 'Original conflated description', 'Attraction', 2),
+       (?, ?, 'west-bengal-purulia-joychandi-pahar', 'Joychandi Pahar', 'joychandi-pahar', 'Scenic Attraction', 'Raghunathpur, Purulia', 'Original preserved Joychandi Pahar summary', 'Attraction', 3),
+       (?, ?, 'west-bengal-purulia-muruguma-dam-lake', 'Muruguma Dam & Lake', 'muruguma-dam-lake', 'Scenic Attraction', 'Baghmundi, Purulia', 'Original mislocated block', 'Attraction', 4)`,
+      [wbState.id, purRow.id, wbState.id, purRow.id, wbState.id, purRow.id, wbState.id, purRow.id]
     );
 
     ddlConn = await mysql.createConnection({
@@ -116,58 +119,71 @@ describe('Purulia Pilot Stage A — Migration 005, Idempotent Import, Search, De
     assert.ok(res.summary.cimsMappings >= 20);
   });
 
-  test('2. Dry-run and idempotent transactional import populate isolated DB safely', async () => {
+  test('2. Dry-run and idempotent transactional import populate isolated DB safely (strict 52+4 scope)', async () => {
     const dryBefore = await analyzePuruliaDryRun(ddlConn);
     assert.equal(dryBefore.database, ISOLATED_DB_NAME);
     assert.equal(dryBefore.migration005Applied, true);
-    assert.ok(dryBefore.proposedNewPlaces.length >= 75);
+    assert.equal(dryBefore.proposedNewPlaces.length, 52);
+    assert.equal(dryBefore.proposedUpdatedPlaces.length, 4);
+    assert.equal(dryBefore.excludedPendingCount, 12);
+    assert.equal(dryBefore.excludedAdditional12Count, 12);
+    assert.equal(dryBefore.excludedOutsidePuruliaCount, 2);
 
     const first = await applyPuruliaIntegration(ddlConn);
     assert.equal(first.database, ISOLATED_DB_NAME);
-    assert.ok(first.addedPlaces >= 75);
-    assert.equal(first.updatedPlaces, 1);
+    assert.equal(first.addedPlaces, 52);
+    assert.equal(first.updatedPlaces, 4);
     assert.ok(first.cimsMappingsAdded >= 20);
 
     // Repeat sync must be strictly idempotent (0 new places, 0 new duplicate CIMS mappings)
     const second = await applyPuruliaIntegration(ddlConn);
     assert.equal(second.addedPlaces, 0);
     assert.equal(second.cimsMappingsAdded, 0);
+
+    // Verify existing record preservation vs approved corrections
+    const [[ayodhyaRow]] = await ddlConn.query("SELECT description FROM tourist_places WHERE slug = 'ayodhya-hills-ajodhya-hills'");
+    assert.equal(ayodhyaRow.description, 'Original preserved Ayodhya Hills summary');
+    const [[garhRow]] = await ddlConn.query("SELECT name FROM tourist_places WHERE slug = 'garhpanchkot-ruins-panchet-dam'");
+    assert.equal(garhRow.name, 'Garh Panchakot Fort & Temples');
+    const [[murgumaRow]] = await ddlConn.query("SELECT administrative_block FROM tourist_places WHERE slug = 'muruguma-dam-lake'");
+    assert.equal(murgumaRow.administrative_block, 'Jhalda II');
   });
 
-  test('3. All, Offbeat, Top Rated, Scoped Alias/Bengali Search, and Unpublished Filtering work via API', async () => {
+  test('3. All (56), Top Rated (19), Offbeat (37), Scoped Search, and Excluded Candidates work via API', async () => {
     const allRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?category=all');
     assert.equal(allRes.status, 200);
-    assert.equal(allRes.body.data.count, 68);
+    assert.equal(allRes.body.data.count, 56);
     assert.ok(allRes.body.data.district.aboutDescription.includes('Purulia'));
-    // Pending & rejected must never leak
+    // Pending, outside-Purulia, and unapproved 12 extras must not appear
     const slugs = new Set(allRes.body.data.places.map((p) => p.slug));
     assert.equal(slugs.has('kurpahar-spring'), false);
-    assert.equal(slugs.has('khandarani-lake-rejected'), false);
+    assert.equal(slugs.has('ganpur-temple'), false);
+    assert.equal(slugs.has('district-science-centre-purulia'), false);
+
+    const topRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?category=top-rated');
+    assert.equal(topRes.status, 200);
+    assert.equal(topRes.body.data.classificationAvailable, true);
+    assert.equal(topRes.body.data.count, 19);
 
     const offRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?category=offbeat');
     assert.equal(offRes.status, 200);
     assert.equal(offRes.body.data.classificationAvailable, true);
-    assert.equal(offRes.body.data.count, 54);
+    assert.equal(offRes.body.data.count, 37);
 
-    const topRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?category=top-rated');
-    assert.equal(topRes.status, 200);
-    assert.equal(topRes.body.data.classificationAvailable, false);
-    assert.equal(topRes.body.data.places.length, 0);
-
-    // Alias & Bengali searches
-    for (const q of ['Garhpanchkot', 'Pakbira', 'Tarpania', 'অযোধ্যা']) {
+    // Alias, Bengali & special spot searches
+    for (const q of ['Garhpanchkot', 'Pakbira', 'Tarpania', 'অযোধ্যা', 'Kashipur Rajbari', 'Charan Pahari', 'Patloi']) {
       const sRes = await request(app).get(`/api/states/west-bengal/districts/purulia/places?search=${encodeURIComponent(q)}`);
       assert.equal(sRes.status, 200);
       assert.ok(sRes.body.data.count >= 1, `Expected search '${q}' to match in Purulia`);
     }
 
     // Pending/rejected search leaks nothing
-    const hiddenRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?search=Khandarani');
+    const hiddenRes = await request(app).get('/api/states/west-bengal/districts/purulia/places?search=Ganpur');
     assert.equal(hiddenRes.status, 200);
     assert.equal(hiddenRes.body.data.count, 0);
   });
 
-  test('4. Individual Tourist Spot Detail endpoint returns full verified metadata, stays, sources & safety gating', async () => {
+  test('4. Individual Tourist Spot Detail endpoint returns full verified metadata, stays, sources & special notes', async () => {
     const bamniRes = await request(app).get('/api/states/west-bengal/districts/purulia/places/bamni-falls');
     assert.equal(bamniRes.status, 200);
     const { place, accommodations, sources } = bamniRes.body.data;
@@ -177,6 +193,14 @@ describe('Purulia Pilot Stage A — Migration 005, Idempotent Import, Search, De
     assert.ok(place.safetyNotes.includes('400'));
     assert.ok(accommodations.length >= 2);
     assert.ok(sources.length >= 3);
+
+    const kashipurRes = await request(app).get('/api/states/west-bengal/districts/purulia/places/kashipur-rajbari');
+    assert.equal(kashipurRes.status, 200);
+    assert.equal(kashipurRes.body.data.place.visitorInfo.openingHours, 'Open to visitors only during Durga Puja.');
+
+    const punchaRes = await request(app).get('/api/states/west-bengal/districts/purulia/places/charan-pahari-puncha');
+    assert.equal(punchaRes.status, 200);
+    assert.equal(punchaRes.body.data.place.name, 'Puncha Charan Pahari');
 
     const telkupiRes = await request(app).get('/api/states/west-bengal/districts/purulia/places/telkupi-temples');
     assert.equal(telkupiRes.status, 200);

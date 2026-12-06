@@ -51,9 +51,10 @@ export function validatePuruliaDatasets(dataDir = DATA_DIR) {
       }
     }
 
-    // Policy checks: no fabricated ratings & no directions on restricted/informational/unpublished
-    if (s.isTopRated && (s.ratingValue == null || s.ratingReviewCount == null)) {
-      errors.push(`Spot ${s.slug} marked isTopRated without verified rating & review count`);
+    // Policy checks: editorial Top Rated allowed without fabricated numerical score;
+    // any populated numerical rating must have verified source & review count.
+    if (s.ratingValue != null && (!s.ratingSource || s.ratingReviewCount == null)) {
+      errors.push(`Spot ${s.slug} sets ratingValue without verified ratingSource & ratingReviewCount`);
     }
     if (
       ['informational_only', 'pending_verification', 'rejected_merged'].includes(s.publicationStatus) &&

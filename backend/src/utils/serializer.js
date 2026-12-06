@@ -289,6 +289,7 @@ export function serializeAccommodation(a) {
     officialWebsite: a.official_website,
     bookingUrl: a.booking_url,
     googleMapsUrl: a.google_maps_url,
+    imageUrl: a.image_url || null,
     tariffRange: a.tariff_range,
     publishedFacilities: safeParseJson(a.published_facilities_json, []),
     safetyEvidence: safeParseJson(a.safety_evidence_json, {}),

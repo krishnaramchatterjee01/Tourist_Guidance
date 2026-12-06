@@ -1,0 +1,1421 @@
+{
+  "reconciliation": {
+    "totalCandidates": 70,
+    "EXISTING_VERIFIED": 2,
+    "EXISTING_REQUIRES_CORRECTION": 2,
+    "MISSING_VERIFIED_READY_TO_ADD": 52,
+    "OUTSIDE_PURULIA": 2,
+    "VERIFICATION_PENDING": 12,
+    "totalAccounted": 70
+  },
+  "candidates": [
+    {
+      "candidateNumber": 1,
+      "originalName": "Ayodhya Hills (Ajodhya Hills)",
+      "verifiedCanonicalName": "Ayodhya Hills (Ajodhya Hills)",
+      "slug": "ayodhya-hills-ajodhya-hills",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "EXISTING_VERIFIED",
+      "existingDbId": 78,
+      "proposedAction": "Preserve core record (#78); enrich metadata in Phase 2",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda II (Plateau Region)",
+      "coordinates": {
+        "lat": 23.19818,
+        "lng": 86.0956,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.19818,86.0956",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://www.mdpi.com/2673-5768/4/2/20",
+        "https://doi.org/10.1016/j.ijgeop.2021.03.001"
+      ],
+      "imageStatus": "Verified (File:Ayodhya Hills - Purulia - I.jpg, CC BY-SA 3.0)",
+      "limitations": "Opening hours & parking unconfirmed; Mahua flower primary photo is active in DB"
+    },
+    {
+      "candidateNumber": 2,
+      "originalName": "Garh Panchakot",
+      "verifiedCanonicalName": "Garh Panchakot Fort & Temples",
+      "slug": "garhpanchkot-ruins-panchet-dam",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "EXISTING_REQUIRES_CORRECTION",
+      "existingDbId": 79,
+      "proposedAction": "Rename existing ID #79 to canonical Garh Panchakot Fort & Temples and decouple Panchet Hill/Dam",
+      "administrativeBlock": "Neturia",
+      "coordinates": {
+        "lat": 23.61396,
+        "lng": 86.75009,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.61396,86.75009",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Verified (File:Pancharatna Temple, Garh Panchakot 02.JPG, CC BY-SA 4.0)",
+      "limitations": "Conflated with Panchet Dam in live DB name; Panchet Dam itself is cross-border Dhanbad"
+    },
+    {
+      "candidateNumber": 3,
+      "originalName": "Baranti Lake (Muradi Dam)",
+      "verifiedCanonicalName": "Baranti Lake (Muradi Dam)",
+      "slug": "baranti-muradi-dam",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated destination with Baranti stays & verified CIMS photo",
+      "administrativeBlock": "Santuri",
+      "coordinates": {
+        "lat": 23.5932,
+        "lng": 86.8094,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.5932,86.8094",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://puruliapolice.wb.gov.in/PlacesofInterest"
+      ],
+      "imageStatus": "Verified (File:Pump house at Baranti, Purulia.jpg, CC BY-SA 4.0)",
+      "limitations": "Entry hours open countryside reservoir (unconfirmed formal hours)"
+    },
+    {
+      "candidateNumber": 4,
+      "originalName": "Joychandi Pahar",
+      "verifiedCanonicalName": "Joychandi Pahar",
+      "slug": "joychandi-pahar",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "EXISTING_VERIFIED",
+      "existingDbId": 80,
+      "proposedAction": "Preserve core record (#80); enrich ~520-step access advisory in Phase 2",
+      "administrativeBlock": "Raghunathpur I",
+      "coordinates": {
+        "lat": 23.51719,
+        "lng": 86.68117,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.51719,86.68117",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://doi.org/10.1016/j.ijgeop.2021.03.001",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Joychandi Pahar (14900550243).jpg, CC BY-SA 2.0)",
+      "limitations": "Hilltop temple gate timings not formally posted online"
+    },
+    {
+      "candidateNumber": 5,
+      "originalName": "Bamni Falls",
+      "verifiedCanonicalName": "Bamni Falls",
+      "slug": "bamni-falls",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated with ~400-step descent & monsoon flash-flood advisory",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.19961,
+        "lng": 86.08531,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.19961,86.08531",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://www.thestatesman.com/",
+        "https://www.mdpi.com/2673-5768/4/2/20",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Bamni falls.jpg, CC BY-SA 4.0)",
+      "limitations": "Subject to seasonal monsoon closure orders"
+    },
+    {
+      "candidateNumber": 6,
+      "originalName": "Turga Falls",
+      "verifiedCanonicalName": "Turga Falls",
+      "slug": "turga-falls",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated with verified OSM pin (23.19993, 86.07546) & monsoon advisory",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.19993,
+        "lng": 86.07546,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.19993,86.07546",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://www.thestatesman.com/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No verified Commons photo yet (neutral placeholder staged)"
+    },
+    {
+      "candidateNumber": 7,
+      "originalName": "Marble Lake (Durga Bera)",
+      "verifiedCanonicalName": "Marble Lake (Durga Bera / Tarpania)",
+      "slug": "marble-lake-durga-bera",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated with 40-ft steep-quarry wall drowning caution",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.21274,
+        "lng": 86.08499,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.21274,86.08499",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://www.mdpi.com/2673-5768/4/2/20",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Marble lake.jpg, CC0)",
+      "limitations": "No verified Commons photo yet"
+    },
+    {
+      "candidateNumber": 8,
+      "originalName": "Murguma Dam",
+      "verifiedCanonicalName": "Muruguma Dam & Lake",
+      "slug": "muruguma-dam-lake",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "EXISTING_REQUIRES_CORRECTION",
+      "existingDbId": 81,
+      "proposedAction": "Correct block on ID #81 from Baghmundi to Jhalda II and normalize Murguma spelling",
+      "administrativeBlock": "Jhalda II",
+      "coordinates": {
+        "lat": 23.31128,
+        "lng": 86.04773,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.31128,86.04773",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Muruguma water reservoir, west bengal.jpg, CC BY-SA 4.0)",
+      "limitations": "Live DB assigns Baghmundi mistakenly; true location is Begunkodar/Jhalda II"
+    },
+    {
+      "candidateNumber": 9,
+      "originalName": "Khairabera Dam",
+      "verifiedCanonicalName": "Khairabera Dam",
+      "slug": "khairabera-dam",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated with verified purulia.gov.in entry & Chemtaburu-Khairabera photo",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Khairabera%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/"
+      ],
+      "imageStatus": "Verified (File:Ajodhya Chemtaburu Hill - Khairabera Dam.jpg, CC BY-SA 4.0)",
+      "limitations": "Remote Baghmundi track condition unconfirmed; uses validated map query"
+    },
+    {
+      "candidateNumber": 10,
+      "originalName": "Pakhi Pahar",
+      "verifiedCanonicalName": "Pakhi Pahar (Murraburu)",
+      "slug": "pakhi-pahar",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated (with offbeat rock-art appeal) & verified CIMS photo",
+      "administrativeBlock": "Baghmundi / Barabazar Border",
+      "coordinates": {
+        "lat": 23.1195,
+        "lng": 86.1041,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.1195,86.1041",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://doi.org/10.1016/j.ijgeop.2021.03.001",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Pakhi Pahar in Purulia.jpg, CC BY-SA 4.0)",
+      "limitations": "Steep rocky scramble trails"
+    },
+    {
+      "candidateNumber": 11,
+      "originalName": "Charida Mask Village",
+      "verifiedCanonicalName": "Charida Chhau Mask Village",
+      "slug": "charida-mask-village",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated GI Chhau craft village with verified CIMS photo",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.2046,
+        "lng": 86.0314,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.2046,86.0314",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:A man making the Chhau mask, Charida, Purulia.jpg, CC BY-SA 4.0)",
+      "limitations": "Artisan workshop visiting hours vary informally"
+    },
+    {
+      "candidateNumber": 12,
+      "originalName": "PPSP Upper Dam",
+      "verifiedCanonicalName": "PPSP Upper Dam (Ajodhya)",
+      "slug": "ppsp-upper-dam",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated with WBSEDCL powerhouse security perimeter advisory",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=PPSP%20Upper%20Dam%20(Ajodhya)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Verified (File:Purulia Pumped storage project.JPG, CC BY 3.0)",
+      "limitations": "Interior plant & switchyard restricted"
+    },
+    {
+      "candidateNumber": 13,
+      "originalName": "PPSP Lower Dam",
+      "verifiedCanonicalName": "PPSP Lower Dam (Loharia Foothills)",
+      "slug": "ppsp-lower-dam",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated separated from PPSP Upper Dam & Loharia/Kestobazar",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=PPSP%20Lower%20Dam%20(Loharia%20Foothills)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "WBSEDCL perimeter & rapid water level rules apply; no dedicated Commons photo"
+    },
+    {
+      "candidateNumber": 14,
+      "originalName": "Mayur Pahar",
+      "verifiedCanonicalName": "Mayur Pahar",
+      "slug": "mayur-pahar",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add as Top Rated sunset plateau viewpoint near Ajodhya Hill Top",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.22108,
+        "lng": 86.12371,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.22108,86.12371",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/",
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No dedicated Commons photo verified"
+    },
+    {
+      "candidateNumber": 15,
+      "originalName": "Panchet Hill",
+      "verifiedCanonicalName": "Panchet Hill",
+      "slug": "panchet-hill",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Purulia-side Panchet Hill massif with Sumit Surai CC photo",
+      "administrativeBlock": "Neturia",
+      "coordinates": {
+        "lat": 23.68101,
+        "lng": 86.74729,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.68101,86.74729",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Panchet Hill and Garh Panchkot.jpg, CC BY-SA 4.0)",
+      "limitations": "Distinct from Dhanbad-side DVC dam gate; steep forest slopes"
+    },
+    {
+      "candidateNumber": 16,
+      "originalName": "Panchet Dam",
+      "verifiedCanonicalName": "Panchet Dam",
+      "slug": null,
+      "proposedCategory": "Outside Purulia (Dhanbad, Jharkhand)",
+      "primaryResolutionStatus": "OUTSIDE_PURULIA",
+      "existingDbId": null,
+      "proposedAction": "Document as interstate border asset anchored in Dhanbad District, Jharkhand (South shore covered under Panchet Hill)",
+      "administrativeBlock": null,
+      "coordinates": null,
+      "googleMapsUrl": null,
+      "supportingSources": [
+        "https://en.wikipedia.org/wiki/Purulia_district"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Official DVC dam structure & powerhouse sit in Dhanbad district, Jharkhand per OSM & Wikipedia; excluded from Purulia primary district ownership per boundary policy"
+    },
+    {
+      "candidateNumber": 17,
+      "originalName": "Deulghata Temples",
+      "verifiedCanonicalName": "Deulghata Ancient Temples",
+      "slug": "deulghata-temples",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Arsha Kangsabati bank Pala-Sena temple complex with verified CIMS photo",
+      "administrativeBlock": "Arsha",
+      "coordinates": {
+        "lat": 23.3796,
+        "lng": 86.1311,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.3796,86.1311",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Deulghata 6.jpg, CC BY-SA 4.0)",
+      "limitations": "Seasonal river approaches during high monsoon"
+    },
+    {
+      "candidateNumber": 18,
+      "originalName": "Saheb Bandh",
+      "verifiedCanonicalName": "Saheb Bandh",
+      "slug": "saheb-bandh",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Purulia town historic winter birding lake with OSM coordinates",
+      "administrativeBlock": "Purulia I (Purulia Municipality)",
+      "coordinates": {
+        "lat": 23.33813,
+        "lng": 86.35971,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.33813,86.35971",
+      "supportingSources": [
+        "https://bitm.gov.in/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Wikimedia photo verified"
+    },
+    {
+      "candidateNumber": 19,
+      "originalName": "Pakbirra Jain Temples",
+      "verifiedCanonicalName": "Pakbirra Jain Temple Complex",
+      "slug": "pakbirra-jain-temple",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Puncha block 9th–11th century Jain archaeological complex & CIMS photo",
+      "administrativeBlock": "Puncha",
+      "coordinates": {
+        "lat": 23.15896,
+        "lng": 86.68001,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.15896,86.68001",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Pakbirra Jain Shrine of Purulia 42.jpg, CC BY-SA 4.0)",
+      "limitations": "Museum/shed keeper timings vary locally"
+    },
+    {
+      "candidateNumber": 20,
+      "originalName": "Sita Kund",
+      "verifiedCanonicalName": "Sita Kund (Bagandi)",
+      "slug": "sita-kund",
+      "proposedCategory": "Top Rated",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Bagandi (Ajodhya GP) purulia.gov.in sacred spring shrine",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sita%20Kund%20(Bagandi)%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Uses validated Bagandi search query; no verified Commons photo"
+    },
+    {
+      "candidateNumber": 21,
+      "originalName": "Kashipur Rajbari",
+      "verifiedCanonicalName": "Kashipur Rajbari (Panchakot Palace)",
+      "slug": "kashipur-rajbari",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Panchakot Raj Kashipur palace with Durga Puja restriction note & Commons photo",
+      "administrativeBlock": "Kashipur",
+      "coordinates": {
+        "lat": 23.43639,
+        "lng": 86.67028,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.43639,86.67028",
+      "supportingSources": [
+        "https://en.wikipedia.org/wiki/Purulia_district",
+        "https://www.abplive.com/"
+      ],
+      "imageStatus": "Verified (File:Kashipur Rajbari 05.jpg, CC BY-SA 4.0)",
+      "limitations": "Open to visitors only during Durga Puja (private royal property rest of year)"
+    },
+    {
+      "candidateNumber": 22,
+      "originalName": "Puncha Charan Pahari",
+      "verifiedCanonicalName": "Puncha Charan Pahari",
+      "slug": "charan-pahari-puncha",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add newly researched Puncha block Kali hill shrine (~160 steps) & communal heritage",
+      "administrativeBlock": "Puncha",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Charan%20Pahari%20Kali%20Mandir%2C%20Puncha%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.abplive.com/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo; hilltop pin uses validated Puncha temple query"
+    },
+    {
+      "candidateNumber": 23,
+      "originalName": "Rakab Forest",
+      "verifiedCanonicalName": "Rakab Forest (Keshargarh)",
+      "slug": "rakab-forest",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Hura block purulia.gov.in forest attraction with wildlife/dusk caution",
+      "administrativeBlock": "Hura",
+      "coordinates": {
+        "lat": 23.32779,
+        "lng": 86.58112,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.32779,86.58112",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo; forest track access varies"
+    },
+    {
+      "candidateNumber": 24,
+      "originalName": "Duarsini",
+      "verifiedCanonicalName": "Duarsini Forest & Satgurung River",
+      "slug": "duarsini",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Bandwan block Satgurung river tribal eco-forest zone",
+      "administrativeBlock": "Bandwan",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Duarsini%20Forest%20%26%20Satgurung%20River%2C%20Bandwan%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No verified Commons photo; avoid confusing with Manbazar SH4 locality node"
+    },
+    {
+      "candidateNumber": 25,
+      "originalName": "Bhalopahar",
+      "verifiedCanonicalName": "Bhalopahar Ecological Project",
+      "slug": "bhalopahar",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Bandwan ecological reforestation & rural craft project",
+      "administrativeBlock": "Bandwan",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bhalopahar%20Ecological%20Project%2C%20Bandwan%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo verified"
+    },
+    {
+      "candidateNumber": 26,
+      "originalName": "Mathaburu Hill",
+      "verifiedCanonicalName": "Mathaburu (Matha Forest & Hills)",
+      "slug": "mathaburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Matha Forest trekking/rock-climbing hill in Baghmundi",
+      "administrativeBlock": "Baghmundi / Arsha fringe",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mathaburu%20(Matha%20Forest%20%26%20Hills)%2C%20Baghmundi%20%2F%20Arsha%20fringe%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://purulia.gov.in/accommodation/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No verified Commons photo; uses Matha Forest validated query"
+    },
+    {
+      "candidateNumber": 27,
+      "originalName": "Chemtaburu Hill",
+      "verifiedCanonicalName": "Chemtaburu Peak",
+      "slug": "chemtaburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add highest Ajodhya peak (699–720m) with Chemtaburu Commons photo",
+      "administrativeBlock": "Baghmundi / Jhalda II",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chemtaburu%20Peak%2C%20Baghmundi%20%2F%20Jhalda%20II%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://doi.org/10.1016/j.ijgeop.2021.03.001",
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Verified (File:Chemtaburu Hill.jpg, CC BY-SA 4.0)",
+      "limitations": "Exact trailhead pin requires field trekking GPS survey"
+    },
+    {
+      "candidateNumber": 28,
+      "originalName": "Gojaburu Hill",
+      "verifiedCanonicalName": "Gojaburu",
+      "slug": "gojaburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending Survey of India disambiguation vs Gorgaburu (677m) and Gajaburu/Ganjaburu climbing peak",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Gojaburu%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Conflicting altitude & synonym claims across Bengali/English trekking guides"
+    },
+    {
+      "candidateNumber": 29,
+      "originalName": "Gorgaburu Hill",
+      "verifiedCanonicalName": "Gorgaburu Peak",
+      "slug": "gorgaburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add verified second-highest Ajodhya peak (677m) with Wikipedia coords (23.143694, 86.128556)",
+      "administrativeBlock": "Baghmundi / Arsha",
+      "coordinates": {
+        "lat": 23.1436944,
+        "lng": 86.1285556,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.1436944,86.1285556",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20",
+        "https://puruliapolice.wb.gov.in/PlacesofInterest"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No dedicated Commons photo verified"
+    },
+    {
+      "candidateNumber": 30,
+      "originalName": "Kuhuburu Hill",
+      "verifiedCanonicalName": "Kuhuburu",
+      "slug": "kuhuburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register; verify distinct peak coords (~468m press mention vs Chemtaburu synonym)",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kuhuburu%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Missing verifiable OSM/Survey peak pin and unambiguous village boundary"
+    },
+    {
+      "candidateNumber": 31,
+      "originalName": "Ganjaburu Hill",
+      "verifiedCanonicalName": "Ganjaburu",
+      "slug": "ganjaburu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register until disambiguated from Gajaburu/Gojaburu rock-climbing ridge",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ganjaburu%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Phonetic spelling conflict & missing exact approach trailhead GPS"
+    },
+    {
+      "candidateNumber": 32,
+      "originalName": "Chandni Pahar",
+      "verifiedCanonicalName": "Chandni Pahar",
+      "slug": "chandni-pahar",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending Ajodhya sub-peak coordinate & visitor suitability survey",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chandni%20Pahar%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Lacks verified summit coordinates and forest access documentation"
+    },
+    {
+      "candidateNumber": 33,
+      "originalName": "Jajahatu",
+      "verifiedCanonicalName": "Jajahatu",
+      "slug": "jajahatu",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register (verified Jhalda-I village Jojohatu; viewpoint & public visitor safety unconfirmed)",
+      "administrativeBlock": "Purulia",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Jajahatu%2C%20Purulia%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Census village existence confirmed, specific tourism attraction/trail unverified"
+    },
+    {
+      "candidateNumber": 34,
+      "originalName": "Machkanda Falls",
+      "verifiedCanonicalName": "Machkanda Falls",
+      "slug": "machkanda-falls",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Baghmundi forest cascade with documented monsoon access ban advisory",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Machkanda%20Falls%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.thestatesman.com/",
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Unmarked forest trail & monsoon closure notices"
+    },
+    {
+      "candidateNumber": 35,
+      "originalName": "Ghageswari Falls",
+      "verifiedCanonicalName": "Ghageswari Falls",
+      "slug": "ghageswari-falls",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add seasonal cascade near Bagada/Sitarampur on Ajodhya slopes",
+      "administrativeBlock": "Baghmundi / Arsha Slope",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ghageswari%20Falls%2C%20Baghmundi%20%2F%20Arsha%20Slope%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Seasonal flow (dries post-winter); no Commons photo"
+    },
+    {
+      "candidateNumber": 36,
+      "originalName": "Dauri Khal",
+      "verifiedCanonicalName": "Dauri Khal (Dahari Khal & Kumirer Haan)",
+      "slug": "dauri-khal",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Balarampur/Kudna gorge with Matha/Kudna Bit monsoon closure advisory",
+      "administrativeBlock": "Balarampur / Baghmundi Border",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dauri%20Khal%20(Dahari%20Khal%20%26%20Kumirer%20Haan)%2C%20Balarampur%20%2F%20Baghmundi%20Border%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.thestatesman.com/",
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Steep rocky gorge with documented monsoon bans"
+    },
+    {
+      "candidateNumber": 37,
+      "originalName": "Pardi Dam",
+      "verifiedCanonicalName": "Pardi Dam & Lake",
+      "slug": "pardi-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Balarampur foothills dam (with Paparkocha Dam alias merged cleanly)",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pardi%20Dam%20%26%20Lake%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/accommodation/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Uses validated map search query; no Commons photo"
+    },
+    {
+      "candidateNumber": 38,
+      "originalName": "Turga Dam",
+      "verifiedCanonicalName": "Turga Dam",
+      "slug": "turga-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Baghmundi reservoir distinct from Turga Falls gorge",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Turga%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No dedicated Commons photo verified"
+    },
+    {
+      "candidateNumber": 39,
+      "originalName": "Norahara Dam",
+      "verifiedCanonicalName": "Norahara Dam & Waterfall",
+      "slug": "norahara-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Jhalda/Begunkodar rural dam near Bagbinda",
+      "administrativeBlock": "Jhalda I / II Belt",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Norahara%20Dam%20%26%20Waterfall%2C%20Jhalda%20I%20%2F%20II%20Belt%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Rural track access; no Commons photo"
+    },
+    {
+      "candidateNumber": 40,
+      "originalName": "Futiyari Dam",
+      "verifiedCanonicalName": "Futiyari Dam & Lake",
+      "slug": "futiyari-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Ludhurka/Kashipur–Purulia wintering waterbird reservoir",
+      "administrativeBlock": "Kashipur / Hura Border",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Futiyari%20Dam%20%26%20Lake%2C%20Kashipur%20%2F%20Hura%20Border%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Removed ambiguous Kashipur HQ coord; uses validated search query"
+    },
+    {
+      "candidateNumber": 41,
+      "originalName": "Patloi Dam",
+      "verifiedCanonicalName": "Patloi Dam",
+      "slug": "patloi-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add newly researched Purulia-II (Hutmura) minor irrigation dam (23.36225, 86.38385)",
+      "administrativeBlock": "Purulia II",
+      "coordinates": {
+        "lat": 23.36225,
+        "lng": 86.38385,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.36225,86.38385",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo verified"
+    },
+    {
+      "candidateNumber": 42,
+      "originalName": "Kumari Dam",
+      "verifiedCanonicalName": "Kumari Dam",
+      "slug": "kumari-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Barabazar block Urma/Kumari river reservoir with OSM coords",
+      "administrativeBlock": "Barabazar / Balarampur Border",
+      "coordinates": {
+        "lat": 23.1575,
+        "lng": 86.288,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.1575,86.288",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No verified Commons photo (filtered out unrelated Bangladesh PDF results)"
+    },
+    {
+      "candidateNumber": 43,
+      "originalName": "Banda Deul",
+      "verifiedCanonicalName": "Banda Deul (ASI Monument)",
+      "slug": "banda-deul",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add ASI Centrally Protected Monument in Raghunathpur II with verified CIMS photo",
+      "administrativeBlock": "Raghunathpur II",
+      "coordinates": {
+        "lat": 23.60758,
+        "lng": 86.55251,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.60758,86.55251",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Deul at Banda, Purulia WLM2016-0207.jpg, CC BY-SA 4.0)",
+      "limitations": "Open stone plinth without museum ticket counter"
+    },
+    {
+      "candidateNumber": 44,
+      "originalName": "Telkupi Temples",
+      "verifiedCanonicalName": "Telkupi Submerged Temple Town",
+      "slug": "telkupi-temples",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add informational_only heritage entry for 1959 Panchet-submerged ruins",
+      "administrativeBlock": "Raghunathpur II",
+      "coordinates": {
+        "lat": 23.66636,
+        "lng": 86.60656,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.66636,86.60656",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Submerged beneath active reservoir; shoreline hazards prevent general excursions"
+    },
+    {
+      "candidateNumber": 45,
+      "originalName": "Cheliama Radha Govinda Temple",
+      "verifiedCanonicalName": "Radha Govinda Temple, Cheliyama",
+      "slug": "cheliyama-radha-govinda",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add 1698 CE State-protected terracotta Radha Vinod/Govinda temple with Commons photo",
+      "administrativeBlock": "Raghunathpur II",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Radha%20Govinda%20Temple%2C%20Cheliyama%2C%20Raghunathpur%20II%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/"
+      ],
+      "imageStatus": "Verified (File:Radha Vinod temple of Cheliama 02.jpg, CC BY-SA 4.0)",
+      "limitations": "Uses validated Cheliama village query"
+    },
+    {
+      "candidateNumber": 46,
+      "originalName": "Para Durga Temple",
+      "verifiedCanonicalName": "Para Ancient Stone & Brick Deuls (Durga Temple)",
+      "slug": "para-durga-temple",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Para CD block State-protected stone & brick deuls with Commons photo",
+      "administrativeBlock": "Para",
+      "coordinates": {
+        "lat": 23.51285,
+        "lng": 86.4804,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.51285,86.4804",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Para Stone Deul Remaining Works (17).jpg, CC BY-SA 3.0)",
+      "limitations": "Ruined structural perimeter cautions apply"
+    },
+    {
+      "candidateNumber": 47,
+      "originalName": "Kroshjuri Shiva Temple",
+      "verifiedCanonicalName": "Kroshjuri Siddheshwar Shiva Temple",
+      "slug": "kroshjuri-shiva-temple",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Kashipur block Siddheshwar temple with verified Commons photo",
+      "administrativeBlock": "Kashipur",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kroshjuri%20Siddheshwar%20Shiva%20Temple%2C%20Kashipur%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/"
+      ],
+      "imageStatus": "Verified (File:Temple of Kroshjuri in Purulia district 02.jpg, CC BY-SA 4.0)",
+      "limitations": "Rural road access; exact temple gate pin unverified"
+    },
+    {
+      "candidateNumber": 48,
+      "originalName": "Budhpur Temple",
+      "verifiedCanonicalName": "Budhpur (Buddheswara) Temple Complex",
+      "slug": "budhpur-temple",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Manbazar I Kangsabati-bank Buddheswara ruins with Commons photo",
+      "administrativeBlock": "Manbazar I",
+      "coordinates": {
+        "lat": 23.05987,
+        "lng": 86.66073,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.05987,86.66073",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Budhpur Siva temple of Purulia 03.jpg, CC BY-SA 4.0)",
+      "limitations": "Surrounding fragmented masonry requires careful footing"
+    },
+    {
+      "candidateNumber": 49,
+      "originalName": "Suissa Archaeological Site",
+      "verifiedCanonicalName": "Suissa Jain & Archaeological Museum",
+      "slug": "suissa-jain-sculptures",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Baghmundi border Jain Tirthankara sculpture site & museum with Commons photo",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": {
+        "lat": 23.19708,
+        "lng": 85.90852,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.19708,85.90852",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Idols of Jain Tirthankars in the State preserved museum at Suissa in Purulia 04.jpg, CC BY-SA 4.0)",
+      "limitations": "Museum caretaker schedule varies locally"
+    },
+    {
+      "candidateNumber": 50,
+      "originalName": "Begunkodar Rashmandir",
+      "verifiedCanonicalName": "Begunkodar Historic Rashmandir",
+      "slug": "begunkodar-rashmandir",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add ~300-year heritage terracotta Rashmancha in Jhalda II with Begunkodar Rasmancha Commons photo",
+      "administrativeBlock": "Jhalda II",
+      "coordinates": {
+        "lat": 23.3477,
+        "lng": 86.05761,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.3477,86.05761",
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/",
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Verified (File:Begunkodar Rasmancha.jpg, CC BY-SA 4.0)",
+      "limitations": "Festival access peaks during Rash Yatra"
+    },
+    {
+      "candidateNumber": 51,
+      "originalName": "Lohoria Shiva Temple",
+      "verifiedCanonicalName": "Loharia Shiva Mandir",
+      "slug": "loharia-shiva-temple",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Baghmundi Loharia foothills temple near PPSP Lower Dam",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Loharia%20Shiva%20Mandir%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://puruliapolice.wb.gov.in/PlacesofInterest"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo verified"
+    },
+    {
+      "candidateNumber": 52,
+      "originalName": "Surulia Deer Park",
+      "verifiedCanonicalName": "Surulia Eco Park & Mini Zoo",
+      "slug": "surulia-eco-park",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Kangsabati bank Surulia Eco Park & Mini Zoo / Deer Park near Purulia Town",
+      "administrativeBlock": "Purulia I / Hura Road",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Surulia%20Eco%20Park%20%26%20Mini%20Zoo%2C%20Purulia%20I%20%2F%20Hura%20Road%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Current WB Forest ticket hours unconfirmed online; no Commons photo"
+    },
+    {
+      "candidateNumber": 53,
+      "originalName": "Bhuigara Spring",
+      "verifiedCanonicalName": "Bhuigara Spring",
+      "slug": "bhuigara-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add MDPI (10.3390/tourhosp4020020) documented natural spring as eco-geotourism informational site",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bhuigara%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Village micro-watershed conservation precautions; lacks GPS pin"
+    },
+    {
+      "candidateNumber": 54,
+      "originalName": "Kurpahar Spring",
+      "verifiedCanonicalName": "Kurpahar Spring",
+      "slug": "kurpahar-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending full MDPI spring-table PDF GPS & village trail access check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kurpahar%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text returned HTTP 403; exact village trailhead coordinates unconfirmed"
+    },
+    {
+      "candidateNumber": 55,
+      "originalName": "Puniasasan Spring",
+      "verifiedCanonicalName": "Puniasasan Spring",
+      "slug": "puniasasan-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Puniasasan village spring-line geosite on Ajodhya plateau",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Puniasasan%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Informational watershed caution; no Commons photo"
+    },
+    {
+      "candidateNumber": 56,
+      "originalName": "Chunkati Spring",
+      "verifiedCanonicalName": "Chunkati Spring",
+      "slug": "chunkati-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Chunkati spring (Chunmatia nala source) corroborated by MDPI/ResearchGate",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chunkati%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Fragile village spring line; no Commons photo"
+    },
+    {
+      "candidateNumber": 57,
+      "originalName": "Shimulghutu Spring",
+      "verifiedCanonicalName": "Shimulghutu Spring",
+      "slug": "shimulghutu-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Shimulghutu confined-aquifer spring documented in MDPI geotourism study",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Shimulghutu%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "No Commons photo verified; guide recommended"
+    },
+    {
+      "candidateNumber": 58,
+      "originalName": "Andhra Spring",
+      "verifiedCanonicalName": "Andhra Spring",
+      "slug": "andhra-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending village GPS & public tourism suitability check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Andhra%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text HTTP 403 blocked per-spring coordinates & trail clearance"
+    },
+    {
+      "candidateNumber": 59,
+      "originalName": "Ranga Spring",
+      "verifiedCanonicalName": "Ranga Spring",
+      "slug": "ranga-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending village GPS & public tourism suitability check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ranga%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text HTTP 403 blocked per-spring coordinates & trail clearance"
+    },
+    {
+      "candidateNumber": 60,
+      "originalName": "Jilingara Spring",
+      "verifiedCanonicalName": "Jilingara Spring",
+      "slug": "jilingara-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending village GPS & public tourism suitability check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Jilingara%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Community water source near Jilingora; requires field GPS & access verification"
+    },
+    {
+      "candidateNumber": 61,
+      "originalName": "Edelbera Spring",
+      "verifiedCanonicalName": "Edelbera Spring",
+      "slug": "edelbera-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Edelbera Baghmundi/Ajodhya spring-line geosite",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Edelbera%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Watershed conservation advisory; no Commons photo"
+    },
+    {
+      "candidateNumber": 62,
+      "originalName": "Saldih Spring",
+      "verifiedCanonicalName": "Saldih Spring",
+      "slug": "saldih-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending village GPS & public tourism suitability check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Saldih%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text HTTP 403 blocked per-spring coordinates & trail clearance"
+    },
+    {
+      "candidateNumber": 63,
+      "originalName": "Bhonsodi Spring",
+      "verifiedCanonicalName": "Bhonsodi Spring",
+      "slug": "bhonsodi-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register pending village GPS & public tourism suitability check",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bhonsodi%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text HTTP 403 blocked per-spring coordinates & trail clearance"
+    },
+    {
+      "candidateNumber": 64,
+      "originalName": "Chatni Spring",
+      "verifiedCanonicalName": "Chatni Spring",
+      "slug": "chatni-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "VERIFICATION_PENDING",
+      "existingDbId": null,
+      "proposedAction": "Retain in pending register (near Chhatni/Ajodhya village; spring pin unconfirmed)",
+      "administrativeBlock": "Baghmundi / Arsha / Jhalda",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Chatni%20Spring%2C%20Baghmundi%20%2F%20Arsha%20%2F%20Jhalda%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "MDPI full text HTTP 403 blocked per-spring coordinates & village source permissions"
+    },
+    {
+      "candidateNumber": 65,
+      "originalName": "Dharkuli Spring",
+      "verifiedCanonicalName": "Dharkuli Spring",
+      "slug": "dharkuli-spring",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Add Dharkuli spring documented in MDPI Ajodhya spring table alongside Sitakunda",
+      "administrativeBlock": "Baghmundi / Ajodhya Hills",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Dharkuli%20Spring%2C%20Baghmundi%20%2F%20Ajodhya%20Hills%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://www.mdpi.com/2673-5768/4/2/20"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Informational watershed advisory; no Commons photo"
+    },
+    {
+      "candidateNumber": 66,
+      "originalName": "Kestobazar Dam",
+      "verifiedCanonicalName": "Kestobazar Dam",
+      "slug": "kestobazar-dam",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Verify in Baghmundi below PPSP Lower Dam; add to Offbeat",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kestobazar%20Dam%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Adjacent to PPSP circuit; uses validated Baghmundi map query"
+    },
+    {
+      "candidateNumber": 67,
+      "originalName": "Ushul Dungri Viewpoint",
+      "verifiedCanonicalName": "Ushul Dungri Viewpoint",
+      "slug": "ushul-dungri",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Verify in SE Ajodhya Hills near Sirkabad/Jilinggora with watchtower; add to Offbeat",
+      "administrativeBlock": "Baghmundi",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Ushul%20Dungri%20Viewpoint%2C%20Baghmundi%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://prdtourism.wb.gov.in/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Steep rural hill track; exact viewpoint GPS unverified"
+    },
+    {
+      "candidateNumber": 68,
+      "originalName": "Bero Pahar",
+      "verifiedCanonicalName": "Bero Hills (Swarga Bati)",
+      "slug": "bero-hills",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Verify in Raghunathpur-I block near Bero rail/SH8 (23.54833, 86.72693); add to Offbeat",
+      "administrativeBlock": "Raghunathpur I",
+      "coordinates": {
+        "lat": 23.54833,
+        "lng": 86.72693,
+        "mapVerificationStatus": "verified_pin"
+      },
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=23.54833,86.72693",
+      "supportingSources": [
+        "https://nominatim.openstreetmap.org/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Unguarded cliff rock ledges require caution"
+    },
+    {
+      "candidateNumber": 69,
+      "originalName": "Moutor Temple",
+      "verifiedCanonicalName": "Moutor Boro Kali Temple",
+      "slug": "moutor-temple",
+      "proposedCategory": "Offbeat",
+      "primaryResolutionStatus": "MISSING_VERIFIED_READY_TO_ADD",
+      "existingDbId": null,
+      "proposedAction": "Verify Raghunathpur-II Ma Boro Kali shrine (Panchamundi tradition, 2011 renovation); add to Offbeat",
+      "administrativeBlock": "Raghunathpur I / II Belt",
+      "coordinates": null,
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Moutor%20Boro%20Kali%20Temple%2C%20Raghunathpur%20I%20%2F%20II%20Belt%2C%20Purulia%2C%20West%20Bengal",
+      "supportingSources": [
+        "https://purulia.gov.in/tourist-places/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Peak crowd caution on Kaushiki Amavasya & Kali Puja"
+    },
+    {
+      "candidateNumber": 70,
+      "originalName": "Ganpur Temple",
+      "verifiedCanonicalName": "Ganpur Heritage Village Temple",
+      "slug": "ganpur-temple",
+      "proposedCategory": "Outside Purulia (Birbhum District, WB)",
+      "primaryResolutionStatus": "OUTSIDE_PURULIA",
+      "existingDbId": null,
+      "proposedAction": "Reject from Purulia district inventory; document in Mohammad Bazar Block, Birbhum District, WB",
+      "administrativeBlock": "Mohammad Bazar (Birbhum District — Outside Purulia)",
+      "coordinates": null,
+      "googleMapsUrl": null,
+      "supportingSources": [
+        "https://purulia.gov.in/archeological-monuments/"
+      ],
+      "imageStatus": "Pending authentic photo (neutral placeholder)",
+      "limitations": "Gonpur terracotta temple complex is verified in Birbhum (not Purulia); Purulia only has unrelated census village Gangpur in Santuri"
+    }
+  ]
+}

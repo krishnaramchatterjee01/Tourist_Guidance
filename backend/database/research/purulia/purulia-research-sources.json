@@ -119,5 +119,27 @@
     "accessedAt": "2026-12-06",
     "lastVerifiedAt": "2026-12-06",
     "limitations": "Established Dec 15, 1982; 3D/Taramandal combo tariffs should be reconfirmed at counter before visit."
+  },
+  {
+    "id": "src_bengali_heritage_press",
+    "title": "Regional Heritage & Puja Reporting (ABP Live, TV9 Bangla, Ei Samay, The Wall)",
+    "url": "https://www.abplive.com/",
+    "publisher": "Bengali Regional News & Documentary Archives",
+    "sourceType": "news_and_advisory",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Corroborates Kashipur Rajbari Durga Puja 4-day public access policy and Puncha Charan Pahari Kali Temple OC G.T. Latif heritage narrative; does not provide metered turnstile timings or GPS pins."
+  },
+  {
+    "id": "src_wb_wikipedia_gis",
+    "title": "Wikipedia & Wikimedia Commons Geotagged Heritage Records (Purulia District)",
+    "url": "https://en.wikipedia.org/wiki/Purulia_district",
+    "publisher": "Wikipedia & Wikimedia Commons Contributors",
+    "sourceType": "gis_open_data",
+    "publicationDate": null,
+    "accessedAt": "2026-12-06",
+    "lastVerifiedAt": "2026-12-06",
+    "limitations": "Provides verified CC-licensed photography and peak/heritage coordinates (e.g. Gorgaburu, Kashipur, Para, Cheliama, Begunkodar); Panchet Dam main gate is cross-referenced to Dhanbad, Jharkhand."
   }
 ]
