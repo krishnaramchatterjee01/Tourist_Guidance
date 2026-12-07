@@ -1,0 +1,52 @@
+[
+  {
+    "sourceId": "west-bengal-darjeeling-pony-road-darjeeling",
+    "slug": "pony-road-darjeeling",
+    "name": "Pony Road (Chowrasta)",
+    "exclusionReason": "merged",
+    "publicationStatus": "rejected_merged",
+    "mergedIntoSlug": "chowrasta-mall-road",
+    "districtConfirmed": "Darjeeling (West Bengal)",
+    "evidenceSummary": "Inspected official subpage on https://darjeeling.gov.in/tourist-places/ which confirms Pony Road describes pony rides originating directly at Chowrasta promenade rather than an independent geographical attraction."
+  },
+  {
+    "sourceId": "west-bengal-darjeeling-bengal-safari-siliguri",
+    "slug": "bengal-safari-siliguri",
+    "name": "Bengal Safari (North Bengal Wild Animals Park)",
+    "exclusionReason": "outside_district",
+    "publicationStatus": "rejected_merged",
+    "mergedIntoSlug": null,
+    "districtConfirmed": "Jalpaiguri (Rajganj / Dabgram Block, 5th Mile Salugara)",
+    "evidenceSummary": "Physical park gates and safari enclosures at 5th Mile Salugara / Dabgram fall in Jalpaiguri district, NOT Darjeeling district, despite carrying a Siliguri postal orientation."
+  },
+  {
+    "sourceId": "west-bengal-darjeeling-iskcon-temple-siliguri",
+    "slug": "iskcon-temple-siliguri",
+    "name": "ISKCON Temple Siliguri",
+    "exclusionReason": "outside_district",
+    "publicationStatus": "rejected_merged",
+    "mergedIntoSlug": null,
+    "districtConfirmed": "Jalpaiguri (SMC Ward 40 / Gitalpara, Dabgram)",
+    "evidenceSummary": "Verified east of the Mahananda/Siliguri district divide in SMC Ward 40 under Jalpaiguri district civil administration."
+  },
+  {
+    "sourceId": "west-bengal-darjeeling-salugara-monastery",
+    "slug": "salugara-monastery",
+    "name": "Salugara Monastery (Tashi Gomang Stupa)",
+    "exclusionReason": "outside_district",
+    "publicationStatus": "rejected_merged",
+    "mergedIntoSlug": null,
+    "districtConfirmed": "Jalpaiguri (Salugara / Dabgram area)",
+    "evidenceSummary": "Verified in Salugara on the eastern side of Siliguri urban corridor in Jalpaiguri district."
+  },
+  {
+    "sourceId": "west-bengal-darjeeling-tumling",
+    "slug": "tumling",
+    "name": "Tumling",
+    "exclusionReason": "outside_district",
+    "publicationStatus": "rejected_merged",
+    "mergedIntoSlug": "tonglu",
+    "districtConfirmed": "Ilam District, Koshi Province, Nepal (international)",
+    "evidenceSummary": "Tumling lies physically in Ilam District, Nepal (frequently visited as an overnight border stop along the Manebhanjan–Sandakphu trek); Indian counterpart Tonglu (27.03372, 88.08055) is included under Darjeeling."
+  }
+]

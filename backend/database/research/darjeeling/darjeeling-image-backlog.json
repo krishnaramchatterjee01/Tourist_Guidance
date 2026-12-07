@@ -1,0 +1,282 @@
+[
+  {
+    "spotSourceId": "west-bengal-darjeeling-tiger-hill",
+    "spotSlug": "tiger-hill",
+    "spotName": "Tiger Hill",
+    "existingPlaceId": 20,
+    "status": "replace_corrupted_cims",
+    "overlapWithCimsMappings": true,
+    "priority": "CRITICAL",
+    "reason": "Live DB img_id 2517 serves Satpura Tiger Reserve image; verified replacement File:View from Tiger Hill.jpg staged in CIMS mappings."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-darjeeling-himalayan-railway-toy-train",
+    "spotSlug": "darjeeling-himalayan-railway-toy-train",
+    "spotName": "Darjeeling Himalayan Railway (Toy Train)",
+    "existingPlaceId": 22,
+    "status": "replace_corrupted_cims",
+    "overlapWithCimsMappings": true,
+    "priority": "CRITICAL",
+    "reason": "Live DB active image serves Kanchenjunga_view_from_Bangladesh.jpg; verified replacement File:Darjeeling Himalayan Railway,toy train (2).jpg staged."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-eagles-crag-kurseong",
+    "spotSlug": "eagles-crag-kurseong",
+    "spotName": "Eagle's Crag (Kurseong)",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Zero verified Wikimedia Commons matches for Kurseong viewpoint."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-netaji-museum-giddapahar",
+    "spotSlug": "netaji-museum-giddapahar",
+    "spotName": "Netaji Subhas Chandra Bose Museum (Giddapahar)",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Zero verified Wikimedia Commons matches for Bose heritage house."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-chatakpur",
+    "spotSlug": "chatakpur",
+    "spotName": "Chatakpur",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero verified Wikimedia Commons hits for Chatakpur eco village."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-dawaipani",
+    "spotSlug": "dawaipani",
+    "spotName": "Dawaipani",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-bara-mangwa",
+    "spotSlug": "bara-mangwa",
+    "spotName": "Bara Mangwa",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Available Commons candidates depict close-up avocado fruits rather than village/terrace landscape."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-chota-mangwa",
+    "spotSlug": "chota-mangwa",
+    "spotName": "Chota Mangwa",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-gorkhey",
+    "spotSlug": "gorkhey",
+    "spotName": "Gorkhey",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Commons results matched butterflies or ambiguously titled Spirited away.jpg; neutral placeholder staged."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-samanden",
+    "spotSlug": "samanden",
+    "spotName": "Samanden",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-chitrey",
+    "spotSlug": "chitrey",
+    "spotName": "Chitrey",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Commons GPS confirms Indian ridge location (26.9903, 88.1120), but files carry mislabeled \"Nepal\" titles; held back from CIMS activation."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-tonglu",
+    "spotSlug": "tonglu",
+    "spotName": "Tonglu",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Only generic leaf water droplet macro found on Commons."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-palmajua",
+    "spotSlug": "palmajua",
+    "spotName": "Palmajua",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "All 4 Commons hits are butterfly macros rather than Palmajua village/forest landscape."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-namthing-pokhri",
+    "spotSlug": "namthing-pokhri",
+    "spotName": "Namthing Pokhri",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Only generic canopy photo without clear lake/salamander wetland identification."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-jogighat",
+    "spotSlug": "jogighat",
+    "spotName": "Jogighat",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-bagora",
+    "spotSlug": "bagora",
+    "spotName": "Bagora",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Only unspecific Virgin forest.jpg returned without Bagora provenance."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-ambotia-shiva-temple",
+    "spotSlug": "ambotia-shiva-temple",
+    "spotName": "Ambotia Shiva Temple",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-thurbo-tea-estate",
+    "spotSlug": "thurbo-tea-estate",
+    "spotName": "Thurbo Tea Estate",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-manjushree-park",
+    "spotSlug": "manjushree-park",
+    "spotName": "Manjushree Park",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-jamuni-tourist-complex",
+    "spotSlug": "jamuni-tourist-complex",
+    "spotName": "Jamuni Tourist Complex",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-ava-art-gallery",
+    "spotSlug": "ava-art-gallery",
+    "spotName": "Ava Art Gallery",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-chataidhura",
+    "spotSlug": "chataidhura",
+    "spotName": "Chataidhura",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Zero Wikimedia Commons results."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-north-bengal-science-centre",
+    "spotSlug": "north-bengal-science-centre",
+    "spotName": "North Bengal Science Centre",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Commons only has 1997 construction photo or Kolkata exhibition bus; neutral placeholder staged."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-savin-kingdom",
+    "spotSlug": "savin-kingdom",
+    "spotName": "Savin Kingdom",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Rejected misleading Commons hits pointing to Saint-Savin France / Savin Hill UK."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-mahananda-wildlife-sanctuary-sukna",
+    "spotSlug": "mahananda-wildlife-sanctuary-sukna",
+    "spotName": "Mahananda Wildlife Sanctuary (Sukna Gate)",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Commons hits show fungus/insects/bird close-up without clear Sukna sanctuary context."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-sevoke-kali-mandir",
+    "spotSlug": "sevoke-kali-mandir",
+    "spotName": "Sevoke Kali Mandir",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "MEDIUM",
+    "reason": "Commons results show Coronation Bridge rather than Sevoke Kali Mandir shrine itself."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-makaibari-tea-estate",
+    "spotSlug": "makaibari-tea-estate",
+    "spotName": "Makaibari Tea Estate",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "HIGH",
+    "reason": "Zero Wikimedia Commons results in query batch."
+  },
+  {
+    "spotSourceId": "west-bengal-darjeeling-tingling-view-point",
+    "spotSlug": "tingling-view-point",
+    "spotName": "Tingling View Point",
+    "existingPlaceId": null,
+    "status": "missing_approved_image",
+    "overlapWithCimsMappings": false,
+    "priority": "LOW",
+    "reason": "Single Commons file EXIF GPS (27.052, 88.271) maps to Darjeeling town rather than Mirik."
+  }
+]

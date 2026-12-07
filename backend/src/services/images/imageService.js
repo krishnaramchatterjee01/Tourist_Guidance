@@ -508,6 +508,12 @@ export class ImageService {
       ORDER BY
         COALESCE(s.name, sf.name, i.state, 'ZZZ') ASC,
         COALESCE(d.name, df.name, i.district, 'ZZZ') ASC,
+        CASE ei.entity_type
+          WHEN 'state' THEN 0
+          WHEN 'district' THEN 1
+          WHEN 'tourist_place' THEN 2
+          ELSE 3
+        END ASC,
         ei.image_role = 'primary' DESC,
         i.id DESC
       LIMIT ? OFFSET ?

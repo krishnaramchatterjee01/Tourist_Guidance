@@ -1,0 +1,42 @@
+[
+  {
+    "spotSlug": "ghum-railway-museum",
+    "spotName": "Ghum Railway Museum",
+    "previousClassification": "Offbeat",
+    "finalClassification": "Top Rated",
+    "evidence": "darjeeling.gov.in / UNESCO Darjeeling Himalayan Railway heritage station museum at India’s highest narrow-gauge station (2,258 m)",
+    "reasonForChange": "Core heritage museum of an internationally recognized UNESCO World Heritage railway visited on nearly every flagship Darjeeling joyride itinerary."
+  },
+  {
+    "spotSlug": "netaji-museum-giddapahar",
+    "spotName": "Netaji Subhas Chandra Bose Museum (Giddapahar)",
+    "previousClassification": "Offbeat",
+    "finalClassification": "Top Rated",
+    "evidence": "Official heritage residence where Netaji Subhas Chandra Bose was interned (1936); Wikipedia & WB Tourism Kurseong flagship circuit",
+    "reasonForChange": "Primary historical monument of Kurseong subdivision with national significance."
+  },
+  {
+    "spotSlug": "bengal-natural-history-museum",
+    "spotName": "Bengal Natural History Museum",
+    "previousClassification": "Offbeat",
+    "finalClassification": "Top Rated",
+    "evidence": "Founded 1903; co-located inside Padmaja Naidu Himalayan Zoological Park campus on shared PNHZP/HMI ticket",
+    "reasonForChange": "Historic eastern Himalayan museum bundled into Darjeeling’s flagship zoo and mountaineering campus."
+  },
+  {
+    "spotSlug": "senchal-lake-wildlife-sanctuary",
+    "spotName": "Senchal Lake & Wildlife Sanctuary",
+    "previousClassification": "Offbeat",
+    "finalClassification": "Top Rated",
+    "evidence": "Featured on darjeeling.gov.in/tourist-places/ and WB Forest Directorate; established 1915 adjacent to Tiger Hill",
+    "reasonForChange": "One of India’s oldest wildlife sanctuaries and Darjeeling’s iconic high-altitude reserve."
+  },
+  {
+    "spotSlug": "sevoke-kali-mandir",
+    "spotName": "Sevoke Kali Mandir",
+    "previousClassification": "Offbeat",
+    "finalClassification": "Top Rated",
+    "evidence": "Major NH 10 Teesta gorge cliffside temple adjacent to historic Coronation Bridge corridor",
+    "reasonForChange": "High-footfall regional pilgrimage and highway landmark anchoring the Terai–Himalayan gateway."
+  }
+]

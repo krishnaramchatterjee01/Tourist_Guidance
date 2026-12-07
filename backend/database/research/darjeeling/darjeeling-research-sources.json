@@ -1,0 +1,200 @@
+[
+  {
+    "id": "src-darjeeling-gov",
+    "title": "Darjeeling District Official Portal & Tourist Places Directory",
+    "url": "https://darjeeling.gov.in/tourist-places/",
+    "publisher": "District Administration, Darjeeling (Govt. of West Bengal)",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Covers 25 municipal/district attractions; Pony Road overlaps Chowrasta."
+  },
+  {
+    "id": "src-gta-tourism",
+    "title": "GTA Darjeeling & Kalimpong Tourism — Attractions & Homestays",
+    "url": "https://darjeelingkalimpongtourism.com/places/category/attractions/",
+    "publisher": "Gorkhaland Territorial Administration (GTA Tourism)",
+    "sourceType": "official_regional_authority",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Covers both Darjeeling and Kalimpong districts; each destination checked against administrative boundaries."
+  },
+  {
+    "id": "src-gta-accomm",
+    "title": "GTA Official Accommodation Directory (Mirik, Jorepokhari & Trekkers Huts)",
+    "url": "https://accommodation.darjeelingkalimpongtourism.com/",
+    "publisher": "GTA Tourism Department",
+    "sourceType": "official_regional_authority",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Peak seasonal occupancy requires advance offline/portal booking confirmation."
+  },
+  {
+    "id": "src-wbtdcl",
+    "title": "West Bengal Tourism Development Corporation — Meghbalika & Roudra Chhaya Properties",
+    "url": "https://www.wbtdcl.com/",
+    "publisher": "WBTDCL (Govt. of West Bengal)",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Official govt lodge tariffs and seasonal availability subject to dynamic online slab."
+  },
+  {
+    "id": "src-wbfdc",
+    "title": "West Bengal Forest Development Corporation — Lepchajagat & Chatakpur Eco-Resorts",
+    "url": "https://wbfdc.com/",
+    "publisher": "WBFDC (Department of Forests, Govt. of West Bengal)",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "90-day booking window; Chatakpur subject to Senchal WLS monsoon closure (Jun 15–Sep 15)."
+  },
+  {
+    "id": "src-wb-forest-wildlife",
+    "title": "West Bengal Wildlife Sanctuaries & Monsoon Closure Advisories (Singalila, Senchal, Mahananda)",
+    "url": "https://wbtourism.gov.in/",
+    "publisher": "Dept. of Tourism & Directorate of Forests, West Bengal",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Direct HTTP fetch from sandboxed Node timed out; corroborated via search_web official releases."
+  },
+  {
+    "id": "src-darjeeling-police-stays",
+    "title": "Darjeeling Police Certified Hotels and Homestays Notice",
+    "url": "https://darjeelingpolice.wb.gov.in/CertifiedHotelsandHomestays",
+    "publisher": "Darjeeling District Police",
+    "sourceType": "official_law_enforcement",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Direct portal unreachable from sandboxed CLI; cross-verified against GTA & established operators."
+  },
+  {
+    "id": "src-dhr-indian-railways",
+    "title": "Darjeeling Himalayan Railway UNESCO Heritage Joyride & Station Schedules",
+    "url": "https://dhr.indianrailways.gov.in/",
+    "publisher": "Northeast Frontier Railway / Ministry of Railways",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Diesel vs Steam fares and landslide-period curtailments vary seasonally on IRCTC."
+  },
+  {
+    "id": "src-pnhzp",
+    "title": "Padmaja Naidu Himalayan Zoological Park & Natural History Museum Official Hours",
+    "url": "https://pnhzp.gov.in/",
+    "publisher": "PNHZP Society, Govt. of West Bengal",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Thursday weekly closure; Bengal Natural History Museum co-located inside zoo campus."
+  },
+  {
+    "id": "src-hmi",
+    "title": "Himalayan Mountaineering Institute — Museum & Campus Information",
+    "url": "https://hmidarjeeling.com/",
+    "publisher": "Himalayan Mountaineering Institute",
+    "sourceType": "official_institution",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Shares Birch Hill gate ticket & Thursday closure with Padmaja Naidu Zoological Park."
+  },
+  {
+    "id": "src-nbsc-ncsm",
+    "title": "North Bengal Science Centre (Matigara, Darjeeling District) Official Timing & Fee Notice",
+    "url": "https://nbscsiliguri.org/",
+    "publisher": "National Council of Science Museums (Ministry of Culture, Govt. of India)",
+    "sourceType": "official_government",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Planetarium and 3D shows carry small add-on tickets beyond ₹25 base fee."
+  },
+  {
+    "id": "src-osm-nominatim",
+    "title": "OpenStreetMap Nominatim & Overpass Spatial POI Index",
+    "url": "https://nominatim.openstreetmap.org/",
+    "publisher": "OpenStreetMap Contributors",
+    "sourceType": "geospatial_open_data",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Community-mapped POIs; unmapped rural viewpoints left strictly map_search_only."
+  },
+  {
+    "id": "src-osrm-routing",
+    "title": "Open Source Routing Machine (OSRM) Hill-Road Distance & Time Matrix",
+    "url": "https://router.project-osrm.org/",
+    "publisher": "Project OSRM / OpenStreetMap Road Graph",
+    "sourceType": "geospatial_routing_engine",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Public demo server lacks pedestrian footpath routing inside Singalila NP; trek-only legs marked unknown rather than extrapolating highway loops."
+  },
+  {
+    "id": "src-wikimedia-commons",
+    "title": "Wikimedia Commons CC-Licensed Media & EXIF GPS Registry",
+    "url": "https://commons.wikimedia.org/",
+    "publisher": "Wikimedia Commons Contributors",
+    "sourceType": "media_repository",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Excluded non-representative macros, wrong-region hits (Savin UK/France), and mislabeled Nepal filenames pending manual review."
+  },
+  {
+    "id": "src-wikipedia-coords",
+    "title": "Wikipedia Verified Monument & Landmark Geographic Coordinates (DHR, Tigar Hill, Makaibari, Netaji Museum)",
+    "url": "https://en.wikipedia.org/wiki/Darjeeling_district",
+    "publisher": "Wikipedia Contributors",
+    "sourceType": "encyclopedic_reference",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Verified cross-reference alongside OSM & District administrative boundaries."
+  },
+  {
+    "id": "src-darjeeling-travel",
+    "title": "Darjeeling Travel Regional Attraction Guide (Corroborating Secondary)",
+    "url": "https://darjeeling.travel/places/",
+    "publisher": "Darjeeling Travel Directory",
+    "sourceType": "secondary_directory",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Secondary directory only; uncorroborated fees/times not treated as authoritative."
+  },
+  {
+    "id": "src-mayfair-official",
+    "title": "MAYFAIR Hill Resort Darjeeling & MAYFAIR Tea Resort Matigara Official Portals",
+    "url": "https://www.mayfairhotels.com/",
+    "publisher": "MAYFAIR Hotels & Resorts",
+    "sourceType": "official_hospitality",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Dynamic seasonal pricing excluded from fixed quotes."
+  },
+  {
+    "id": "src-sinclairs-official",
+    "title": "Sinclairs Darjeeling & Sinclairs Siliguri Official Reservations",
+    "url": "https://www.sinclairshotels.com/",
+    "publisher": "Sinclairs Hotels & Resorts",
+    "sourceType": "official_hospitality",
+    "publicationDate": "2026",
+    "accessedAt": "2026-12-07",
+    "lastVerifiedAt": "2026-12-07",
+    "limitations": "Pradhan Nagar branch exact GPS unconfirmed in OSM."
+  }
+]

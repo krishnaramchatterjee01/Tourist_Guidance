@@ -335,9 +335,18 @@ export default function SpotDetail() {
                   rel="noopener noreferrer"
                   className="sd-gmaps-btn"
                   id="sd-view-maps-btn"
+                  data-map-mode={
+                    spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
+                      ? 'search-only'
+                      : 'verified'
+                  }
                 >
                   <MapPinIcon />
-                  <span>View on Google Maps</span>
+                  <span>
+                    {spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
+                      ? 'Search on Google Maps'
+                      : 'View on Google Maps'}
+                  </span>
                 </a>
               </div>
             )}
