@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { getDistrictPlaces } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import AttractionModal from '../components/AttractionModal';
+import RestrictionBadge from '../components/common/RestrictionBadge';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
 import {
   DISTRICT_CATEGORY_OPTIONS,
@@ -402,16 +403,14 @@ export default function DistrictPlaces() {
                   </div>
 
                   <div className="attraction-card-body attraction-body">
+                    {warning && (
+                      <RestrictionBadge warning={warning} className="dpl-card-restriction-badge" />
+                    )}
                     <h2 className="attraction-name">{spot.name}</h2>
                     {spot.location && <p className="dpl-card-location">{spot.location}</p>}
                     {spot.ratingValue != null && spot.ratingReviewCount != null && (
                       <p className="dpl-card-rating">
                         ★ {spot.ratingValue} / {spot.ratingScale || 5} ({spot.ratingReviewCount} reviews)
-                      </p>
-                    )}
-                    {warning && (
-                      <p className={`dpl-card-warning dpl-warn-${warning.level}`}>
-                        <span aria-hidden="true">{warning.icon}</span> {warning.label}
                       </p>
                     )}
                     <p className="attraction-desc">{spot.description}</p>

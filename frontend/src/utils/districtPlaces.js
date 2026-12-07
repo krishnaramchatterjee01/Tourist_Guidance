@@ -196,7 +196,12 @@ export function buildDistrictSpotDetailUrl(stateSlug, districtSlug, spotSlug) {
 }
 
 const UNCONFIRMED_RESTRICTION_RE = /^(?:current visitor access should be confirmed|not confirmed|not verified|unknown)/i;
-const EXPLICIT_SEASONAL_RESTRICTION_RE = /\b(?:only during|closed|ban|bans|prohibit|restrict|flash-flood|entry restriction)\b/i;
+const EXPLICIT_SEASONAL_RESTRICTION_RE =
+  /\b(?:only during|monsoon\s+closure|wildlife\s+sanctuary\s+monsoon|ban|bans|prohibit(?:ed|s|ion)?|restrict(?:ed|s|ion|ions)?|flash-flood|entry restriction|closed\s+(?:june|jun|july|jul|aug|sep|monsoon|during))\b/i;
+const ROUTINE_OPERATIONAL_ONLY_RE =
+  /^(?:closed\s+(?:sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)(?:\s*(?:&|and)\s*(?:sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?))?|active\s+manufacturing\s+closed)/i;
+const ROUTINE_RESERVATION_ONLY_RE = /\b(?:irctc\s+reservation|ticket\s+booking)\b/i;
+const SPECIAL_PERMIT_WORD_RE = /\b(?:permit|pass|token|clearance|permission|checkpost|entry\s+fee|authority)\b/i;
 
 function pickConciseRestrictionLabel(text, fallbackLabel) {
   if (!text || typeof text !== 'string') return fallbackLabel;
@@ -208,6 +213,16 @@ function pickConciseRestrictionLabel(text, fallbackLabel) {
   return fallbackLabel;
 }
 
+function hasGenuineSeasonalRestriction(text) {
+  if (!text || typeof text !== 'string') return false;
+  const trimmed = text.trim();
+  if (!trimmed || UNCONFIRMED_RESTRICTION_RE.test(trimmed)) return false;
+  if (ROUTINE_OPERATIONAL_ONLY_RE.test(trimmed) && !SPECIAL_PERMIT_WORD_RE.test(trimmed)) {
+    return false;
+  }
+  return EXPLICIT_SEASONAL_RESTRICTION_RE.test(trimmed) || /\bclosed\b/i.test(trimmed) && /\b(?:june|july|aug|sep|monsoon|sanctuary|national park|breeding)\b/i.test(trimmed);
+}
+
 export function formatAccessWarningSummary(spot) {
   if (!spot) return null;
 
@@ -215,6 +230,8 @@ export function formatAccessWarningSummary(spot) {
     if (spot.publicAccessStatus === 'restricted') {
       return {
         level: 'hazard',
+        badgeType: 'restricted',
+        badgeLabel: 'Restricted Access',
         icon: '⛔',
         category: 'Restricted Access (Informational)',
         label: 'Restricted public access',
@@ -226,6 +243,8 @@ export function formatAccessWarningSummary(spot) {
     }
     return {
       level: 'informational',
+      badgeType: 'unconfirmed',
+      badgeLabel: 'Access Unconfirmed',
       icon: 'ℹ️',
       category: 'Informational Only',
       label: 'Informational site — public access unconfirmed',
@@ -238,6 +257,8 @@ export function formatAccessWarningSummary(spot) {
   if (spot.publicAccessStatus === 'temporarily_closed') {
     return {
       level: 'hazard',
+      badgeType: 'closed',
+      badgeLabel: 'Temporarily Closed',
       icon: '⛔',
       category: 'Temporarily Closed',
       label: 'Temporarily Closed',
@@ -248,6 +269,8 @@ export function formatAccessWarningSummary(spot) {
   if (spot.publicAccessStatus === 'restricted') {
     return {
       level: 'hazard',
+      badgeType: 'restricted',
+      badgeLabel: 'Restricted Access',
       icon: '⛔',
       category: 'Restricted Public Access',
       label: 'Restricted public access',
@@ -260,37 +283,52 @@ export function formatAccessWarningSummary(spot) {
 
   if (spot.publicAccessStatus === 'seasonal') {
     const isActualRestriction =
-      (seasonalText && EXPLICIT_SEASONAL_RESTRICTION_RE.test(seasonalText)) ||
-      (permText && EXPLICIT_SEASONAL_RESTRICTION_RE.test(permText)) ||
+      hasGenuineSeasonalRestriction(seasonalText) ||
+      hasGenuineSeasonalRestriction(permText) ||
       spot.travelAdvisoryStatus === 'significant_hazards';
 
     if (!isActualRestriction) {
       return null;
     }
 
+    const isHazard = spot.travelAdvisoryStatus === 'significant_hazards';
     const label = pickConciseRestrictionLabel(
       seasonalText,
-      spot.travelAdvisoryStatus === 'significant_hazards'
-        ? 'Monsoon entry restrictions & flash-flood hazard'
-        : 'Seasonal access restrictions apply'
+      isHazard ? 'Seasonal restrictions & safety advisory' : 'Seasonal access restrictions apply'
     );
 
     return {
-      level: spot.travelAdvisoryStatus === 'significant_hazards' ? 'hazard' : 'caution',
+      level: isHazard ? 'hazard' : 'caution',
+      badgeType: isHazard ? 'safety' : 'restriction',
+      badgeLabel: isHazard ? 'Safety Advisory' : 'Restriction',
       icon: '⚠️',
-      category: spot.travelAdvisoryStatus === 'significant_hazards' ? 'Seasonal Restriction & Significant Hazard' : 'Special Visitor Restriction',
+      category: isHazard ? 'Seasonal Restriction & Significant Hazard' : 'Special Visitor Restriction',
       label,
       detail: seasonalText || spot.safetyNotes || 'Seasonal entry restrictions apply.'
     };
   }
 
   if (spot.publicAccessStatus === 'permission_required') {
+    if (
+      permText &&
+      ROUTINE_RESERVATION_ONLY_RE.test(permText) &&
+      !SPECIAL_PERMIT_WORD_RE.test(permText)
+    ) {
+      return null;
+    }
+
+    const permitHeadline = permText && /plant|dam/i.test(permText)
+      ? 'Restricted plant zones — prior permit required'
+      : 'Permit or prior permission required';
+
     return {
       level: 'caution',
+      badgeType: 'permit',
+      badgeLabel: 'Permit Required',
       icon: '⚠️',
       category: 'Permit / Security Restriction',
-      label: 'Restricted plant zones — prior permit required',
-      detail: permText || spot.safetyNotes || 'Prior written authority clearance required for operational dam zones.'
+      label: permitHeadline,
+      detail: permText || spot.safetyNotes || 'Prior permit or authority clearance required for entry.'
     };
   }
 
@@ -300,6 +338,8 @@ export function formatAccessWarningSummary(spot) {
       /swimming.*(?:dangerous|prohibited|discouraged)|deep quarry/i.test(spot.safetyNotes || '');
     return {
       level: 'hazard',
+      badgeType: 'safety',
+      badgeLabel: 'Safety Advisory',
       icon: '⚠️',
       category: 'Significant Safety Hazard',
       label: cliffNoSwim

@@ -192,12 +192,113 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(kashipurWarn.level, 'caution');
     assert.equal(kashipurWarn.label, 'Open to visitors only during Durga Puja.');
 
-    // Operational permit restriction retains clear permit warning
+    // Operational permit restriction retains clear permit warning & compact badge
     const permitWarn = formatAccessWarningSummary({
       publicationStatus: 'publishable_with_advisory',
       publicAccessStatus: 'permission_required',
-      travelAdvisoryStatus: 'precautions_required'
+      travelAdvisoryStatus: 'precautions_required',
+      visitorInfo: { requiredPermissions: 'Prior permit required for restricted plant zones.' }
     });
     assert.ok(permitWarn.label.includes('permit required'));
+    assert.equal(permitWarn.badgeLabel, 'Permit Required');
+  });
+
+  test('Global restriction badge system distinguishes genuine restrictions from routine hours/reservations and handles null metadata safely', () => {
+    // 1. Darjeeling Tiger Hill pre-dawn vehicle pass -> compact Permit Required (never Purulia plant text)
+    const tigerHill = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'permission_required',
+      travelAdvisoryStatus: 'precautions_required',
+      visitorInfo: {
+        requiredPermissions: 'Darjeeling Sadar Traffic Police pre-dawn vehicle pass/token regulated during peak season.'
+      }
+    });
+    assert.equal(tigerHill.badgeLabel, 'Permit Required');
+    assert.equal(tigerHill.level, 'caution');
+    assert.ok(!/plant\s+zones/i.test(tigerHill.label));
+
+    // 2. Singalila / Sandakphu seasonal + significant hazards -> compact Safety Advisory + full detail preserved
+    const sandakphu = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'significant_hazards',
+      visitorInfo: {
+        seasonalRestrictions: 'Closed June 16 to September 15 annually (Singalila National Park monsoon closure).'
+      },
+      safetyNotes: 'Mandatory Singalila NP forest permit, ID proof, registered guide, and Association 4x4.'
+    });
+    assert.equal(sandakphu.badgeLabel, 'Safety Advisory');
+    assert.equal(sandakphu.level, 'hazard');
+    assert.ok(sandakphu.detail.includes('June 16'));
+
+    // 3. Senchal / Chatakpur / Mahananda WLS monsoon closure -> compact Restriction
+    const chatakpur = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'precautions_required',
+      visitorInfo: {
+        seasonalRestrictions: 'Closed June 15 to September 15 annually (Wildlife Sanctuary monsoon closure).'
+      }
+    });
+    assert.equal(chatakpur.badgeLabel, 'Restriction');
+    assert.equal(chatakpur.level, 'caution');
+
+    // 4. Telkupi submerged temple (informational_only + restricted) -> Restricted Access
+    const telkupi = formatAccessWarningSummary({
+      publicationStatus: 'informational_only',
+      publicAccessStatus: 'restricted',
+      travelAdvisoryStatus: 'significant_hazards'
+    });
+    assert.equal(telkupi.badgeLabel, 'Restricted Access');
+    assert.equal(telkupi.level, 'hazard');
+
+    // 5. Informational site with unconfirmed access -> Access Unconfirmed
+    const spring = formatAccessWarningSummary({
+      publicationStatus: 'informational_only',
+      publicAccessStatus: 'unconfirmed',
+      travelAdvisoryStatus: 'insufficient_info'
+    });
+    assert.equal(spring.badgeLabel, 'Access Unconfirmed');
+    assert.equal(spring.level, 'informational');
+
+    // 6. Marble Lake open + significant hazard -> Safety Advisory
+    const marble = formatAccessWarningSummary({
+      publicationStatus: 'publishable_with_advisory',
+      publicAccessStatus: 'open',
+      travelAdvisoryStatus: 'significant_hazards',
+      safetyNotes: 'Deep quarry water; swimming dangerous.'
+    });
+    assert.equal(marble.badgeLabel, 'Safety Advisory');
+
+    // 7. Exclusions: routine weekly holidays, tea manufacturing dormancy, ordinary train booking, null/missing fields
+    assert.equal(
+      formatAccessWarningSummary({
+        publicationStatus: 'publishable',
+        publicAccessStatus: 'seasonal',
+        travelAdvisoryStatus: 'none_identified',
+        visitorInfo: { seasonalRestrictions: 'Closed Sundays & Mondays; active processing occurs mainly March–October.' }
+      }),
+      null
+    );
+    assert.equal(
+      formatAccessWarningSummary({
+        publicationStatus: 'publishable',
+        publicAccessStatus: 'seasonal',
+        travelAdvisoryStatus: 'none_identified',
+        visitorInfo: { seasonalRestrictions: 'Active manufacturing closed roughly Nov–Feb; reserve factory tours ahead.' }
+      }),
+      null
+    );
+    assert.equal(
+      formatAccessWarningSummary({
+        publicationStatus: 'publishable',
+        publicAccessStatus: 'permission_required',
+        travelAdvisoryStatus: 'none_identified',
+        visitorInfo: { requiredPermissions: 'Advance IRCTC reservation recommended up to 60 days ahead.' }
+      }),
+      null
+    );
+    assert.equal(formatAccessWarningSummary(null), null);
+    assert.equal(formatAccessWarningSummary({}), null);
   });
 });

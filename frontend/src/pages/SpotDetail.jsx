@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { getDistrictPlaceDetail, getPlaceById } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
+import RestrictionBadge from '../components/common/RestrictionBadge';
 import {
   buildDistrictLandingPath,
   buildDistrictPlacesUrl,
@@ -603,11 +604,7 @@ export default function SpotDetail() {
                     <div className="sd-nearby-copy">
                       <strong>{nb.name}</strong>
                       {nb.category && <span>{nb.category}</span>}
-                      {nbWarn && (
-                        <span className={`dpl-card-warning dpl-warn-${nbWarn.level} sd-nearby-warn`}>
-                          <span aria-hidden="true">{nbWarn.icon}</span> {nbWarn.label}
-                        </span>
-                      )}
+                      {nbWarn && <RestrictionBadge warning={nbWarn} compact className="sd-nearby-restriction-badge" />}
                     </div>
                   </Link>
                 );
