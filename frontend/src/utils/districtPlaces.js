@@ -235,6 +235,7 @@ export function formatAccessWarningSummary(spot) {
         icon: '⛔',
         category: 'Restricted Access (Informational)',
         label: 'Restricted public access',
+        detailNote: 'Note: Public access is restricted.',
         detail:
           spot.safetyNotes ||
           spot.decisionReason ||
@@ -248,6 +249,7 @@ export function formatAccessWarningSummary(spot) {
       icon: 'ℹ️',
       category: 'Informational Only',
       label: 'Informational site — public access unconfirmed',
+      detailNote: 'Note: Public access has not been confirmed.',
       detail:
         spot.decisionReason ||
         'Listed for heritage/educational awareness. Physical travel or navigation is not encouraged unless official access is confirmed.'
@@ -262,6 +264,7 @@ export function formatAccessWarningSummary(spot) {
       icon: '⛔',
       category: 'Temporarily Closed',
       label: 'Temporarily Closed',
+      detailNote: 'Note: Destination is currently reported temporarily closed.',
       detail: 'Public entry is currently reported closed. Confirm local administrative notices before travelling.'
     };
   }
@@ -274,6 +277,7 @@ export function formatAccessWarningSummary(spot) {
       icon: '⛔',
       category: 'Restricted Public Access',
       label: 'Restricted public access',
+      detailNote: 'Note: Public access is restricted.',
       detail: spot.safetyNotes || 'Public entry is restricted. Prior authority clearance or external viewing only applies.'
     };
   }
@@ -297,6 +301,21 @@ export function formatAccessWarningSummary(spot) {
       isHazard ? 'Seasonal restrictions & safety advisory' : 'Seasonal access restrictions apply'
     );
 
+    const combined = `${seasonalText || ''} ${permText || ''} ${spot.safetyNotes || ''}`;
+    let detailNote;
+    if (seasonalText && seasonalText.trim().length <= 56 && /\bonly during\b/i.test(seasonalText)) {
+      const cleanSeasonal = seasonalText.trim().replace(/\.+$/, '');
+      detailNote = `Note: ${cleanSeasonal}.`;
+    } else if (/\b(?:forest\s+permit|singalila\s+np|checkpost\s+permit|sanctuary\s+closure|wildlife\s+sanctuary\s+monsoon)\b/i.test(combined)) {
+      detailNote = 'Note: Forest permit required. Seasonal closure applies.';
+    } else if (/\b(?:salamander|wading|amphibian)\b/i.test(combined)) {
+      detailNote = 'Note: Protected wildlife habitat. Entry restrictions apply.';
+    } else if (isHazard) {
+      detailNote = 'Note: Seasonal safety restrictions apply.';
+    } else {
+      detailNote = 'Note: Seasonal access restrictions apply.';
+    }
+
     return {
       level: isHazard ? 'hazard' : 'caution',
       badgeType: isHazard ? 'safety' : 'restriction',
@@ -304,6 +323,7 @@ export function formatAccessWarningSummary(spot) {
       icon: '⚠️',
       category: isHazard ? 'Seasonal Restriction & Significant Hazard' : 'Special Visitor Restriction',
       label,
+      detailNote,
       detail: seasonalText || spot.safetyNotes || 'Seasonal entry restrictions apply.'
     };
   }
@@ -321,6 +341,11 @@ export function formatAccessWarningSummary(spot) {
       ? 'Restricted plant zones — prior permit required'
       : 'Permit or prior permission required';
 
+    const detailNote =
+      permText && /\bvehicle\s+pass|token\b/i.test(permText)
+        ? 'Note: Vehicle pass required for regulated access.'
+        : 'Note: Prior permission required.';
+
     return {
       level: 'caution',
       badgeType: 'permit',
@@ -328,6 +353,7 @@ export function formatAccessWarningSummary(spot) {
       icon: '⚠️',
       category: 'Permit / Security Restriction',
       label: permitHeadline,
+      detailNote,
       detail: permText || spot.safetyNotes || 'Prior permit or authority clearance required for entry.'
     };
   }
@@ -345,6 +371,9 @@ export function formatAccessWarningSummary(spot) {
       label: cliffNoSwim
         ? 'Deep unguarded cliff/water — swimming unsafe'
         : 'Significant hazards — read safety advisories',
+      detailNote: cliffNoSwim
+        ? 'Note: Deep water and cliff hazards — swimming unsafe.'
+        : 'Note: Terrain and safety hazards apply.',
       detail: spot.safetyNotes || 'Significant terrain, wildlife, or other hazards documented. Read advisories carefully.'
     };
   }

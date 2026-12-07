@@ -205,11 +205,6 @@ export default function SpotDetail() {
   }
 
   const warning = formatAccessWarningSummary(spot);
-  const showCriticalAlert =
-    Boolean(warning) &&
-    (warning.level === 'hazard' ||
-      warning.level === 'informational' ||
-      spot.publicAccessStatus === 'seasonal');
 
   const visitorItems = extractVisitorInfoItems(spot);
   const googleMapsUrl = buildGoogleMapsDestinationUrl(spot, resolvedDistrictName, resolvedStateName);
@@ -273,16 +268,6 @@ export default function SpotDetail() {
           </nav>
         </div>
 
-        {showCriticalAlert && (
-          <div className={`sd-alert sd-alert-${warning.level}`} id="sd-top-advisory" role="alert">
-            <span className="sd-alert-icon" aria-hidden="true">{warning.icon}</span>
-            <div>
-              <strong>{warning.label}</strong>
-              <p>{warning.detail}</p>
-            </div>
-          </div>
-        )}
-
         {/* HERO */}
         <header className="sd-hero" id="sd-hero">
           <div className="sd-hero-media">
@@ -327,6 +312,8 @@ export default function SpotDetail() {
             {spot.description && (
               <p className="sd-short-summary">{spot.description}</p>
             )}
+
+            {warning && <RestrictionBadge warning={warning} id="sd-restriction-note" />}
 
             {googleMapsUrl && (
               <div className="sd-hero-actions">
@@ -577,38 +564,34 @@ export default function SpotDetail() {
           <section className="sd-card" id="sd-nearby">
             <h2>Nearby Attractions in {resolvedDistrictName}</h2>
             <div className="sd-nearby-grid">
-              {nearbyCards.map((nb) => {
-                const nbWarn = formatAccessWarningSummary(nb);
-                return (
-                  <Link
-                    key={nb.id || nb.slug}
-                    to={buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, nb.slug)}
-                    className="sd-nearby-item"
-                  >
-                    <div className="sd-nearby-thumb">
-                      <SmartImage
-                        src={nb.image}
-                        alt={nb.name}
-                        loading="lazy"
-                        onlineImageId={nb.onlineImageId}
-                        provider={nb.provider}
-                        photographer={nb.photographer}
-                        license={nb.license}
-                        attribution={nb.attribution}
-                        sourcePageUrl={nb.sourcePageUrl}
-                        backupImage={nb.backupImage}
-                        backupOnlineImageId={nb.backupOnlineImageId}
-                        backupImageMeta={nb.backupImageMeta}
-                      />
-                    </div>
-                    <div className="sd-nearby-copy">
-                      <strong>{nb.name}</strong>
-                      {nb.category && <span>{nb.category}</span>}
-                      {nbWarn && <RestrictionBadge warning={nbWarn} compact className="sd-nearby-restriction-badge" />}
-                    </div>
-                  </Link>
-                );
-              })}
+              {nearbyCards.map((nb) => (
+                <Link
+                  key={nb.id || nb.slug}
+                  to={buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, nb.slug)}
+                  className="sd-nearby-item"
+                >
+                  <div className="sd-nearby-thumb">
+                    <SmartImage
+                      src={nb.image}
+                      alt={nb.name}
+                      loading="lazy"
+                      onlineImageId={nb.onlineImageId}
+                      provider={nb.provider}
+                      photographer={nb.photographer}
+                      license={nb.license}
+                      attribution={nb.attribution}
+                      sourcePageUrl={nb.sourcePageUrl}
+                      backupImage={nb.backupImage}
+                      backupOnlineImageId={nb.backupOnlineImageId}
+                      backupImageMeta={nb.backupImageMeta}
+                    />
+                  </div>
+                  <div className="sd-nearby-copy">
+                    <strong>{nb.name}</strong>
+                    {nb.category && <span>{nb.category}</span>}
+                  </div>
+                </Link>
+              ))}
             </div>
           </section>
         )}

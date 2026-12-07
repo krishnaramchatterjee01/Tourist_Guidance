@@ -1860,76 +1860,66 @@
   margin: 0 0 8px;
 }
 
-.restriction-badge {
+.sd-restriction-note {
   display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  align-items: flex-start;
+  gap: 7px;
   width: fit-content;
   max-width: 100%;
-  padding: 3px 8px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-  align-self: flex-start;
-  user-select: none;
+  margin: 12px 0 2px;
+  padding: 6px 11px;
+  border-radius: var(--radius-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  overflow-wrap: break-word;
 }
 
-.restriction-badge-compact {
-  font-size: 10.5px;
-  padding: 2px 7px;
-}
-
-.restriction-badge-icon {
-  width: 12px;
-  height: 12px;
+.sd-restriction-note-icon {
+  width: 14px;
+  height: 14px;
+  margin-top: 2px;
   flex-shrink: 0;
 }
 
-.dpl-card-restriction-badge {
-  margin: 0 0 8px;
+.sd-restriction-note-text {
+  min-width: 0;
 }
 
-.sd-nearby-restriction-badge {
-  margin-top: 4px;
-}
-
-.restriction-badge-caution {
-  background: rgba(245, 158, 11, 0.14);
+.sd-restriction-note-caution {
+  background: rgba(245, 158, 11, 0.1);
   color: #92400e;
-  border: 1px solid rgba(245, 158, 11, 0.35);
+  border: 1px solid rgba(245, 158, 11, 0.28);
 }
 
-.restriction-badge-hazard {
-  background: rgba(239, 68, 68, 0.12);
+.sd-restriction-note-hazard {
+  background: rgba(239, 68, 68, 0.09);
   color: #991b1b;
-  border: 1px solid rgba(239, 68, 68, 0.32);
+  border: 1px solid rgba(239, 68, 68, 0.26);
 }
 
-.restriction-badge-informational {
-  background: rgba(59, 130, 246, 0.12);
+.sd-restriction-note-informational {
+  background: rgba(59, 130, 246, 0.09);
   color: #1e40af;
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  border: 1px solid rgba(59, 130, 246, 0.26);
 }
 
-[data-theme="dark"] .restriction-badge-caution {
-  background: rgba(245, 158, 11, 0.18);
+[data-theme="dark"] .sd-restriction-note-caution {
+  background: rgba(245, 158, 11, 0.14);
   color: #fcd34d;
-  border-color: rgba(252, 211, 77, 0.32);
+  border-color: rgba(252, 211, 77, 0.28);
 }
 
-[data-theme="dark"] .restriction-badge-hazard {
-  background: rgba(239, 68, 68, 0.2);
+[data-theme="dark"] .sd-restriction-note-hazard {
+  background: rgba(239, 68, 68, 0.15);
   color: #fca5a5;
-  border-color: rgba(252, 165, 165, 0.34);
+  border-color: rgba(252, 165, 165, 0.3);
 }
 
-[data-theme="dark"] .restriction-badge-informational {
-  background: rgba(59, 130, 246, 0.2);
+[data-theme="dark"] .sd-restriction-note-informational {
+  background: rgba(59, 130, 246, 0.15);
   color: #93c5fd;
-  border-color: rgba(147, 197, 253, 0.32);
+  border-color: rgba(147, 197, 253, 0.28);
 }
 
 .sd-page {
@@ -2508,7 +2498,7 @@
   color: var(--text-primary);
 }
 
-.sd-nearby-copy > span:not(.restriction-badge) {
+.sd-nearby-copy > span {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--accent);

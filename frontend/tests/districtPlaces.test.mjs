@@ -301,4 +301,84 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(formatAccessWarningSummary(null), null);
     assert.equal(formatAccessWarningSummary({}), null);
   });
+
+  test('Detail-page restriction notes produce concise Note copy while external cards remain 100% badge-free', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const { fileURLToPath } = await import('node:url');
+    const testsDir = path.dirname(fileURLToPath(import.meta.url));
+    const srcDir = path.resolve(testsDir, '..', 'src');
+
+    const tigerNote = formatAccessWarningSummary({
+      publicAccessStatus: 'permission_required',
+      visitorInfo: {
+        requiredPermissions: 'Mandatory GTA online vehicle pass/token required for sunrise entry.'
+      }
+    });
+    assert.equal(tigerNote.detailNote, 'Note: Vehicle pass required for regulated access.');
+
+    const singalilaNote = formatAccessWarningSummary({
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'significant_hazards',
+      visitorInfo: {
+        seasonalRestrictions: 'Closed during monsoon (Jun 16 - Sep 15).',
+        requiredPermissions: 'Mandatory Singalila NP forest checkpost permit.'
+      }
+    });
+    assert.equal(singalilaNote.detailNote, 'Note: Forest permit required. Seasonal closure applies.');
+
+    const pujaOnlyNote = formatAccessWarningSummary({
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'standard_caution',
+      visitorInfo: {
+        seasonalRestrictions: 'Open to visitors only during Durga Puja'
+      }
+    });
+    assert.equal(pujaOnlyNote.detailNote, 'Note: Open to visitors only during Durga Puja.');
+
+    const ppspNote = formatAccessWarningSummary({
+      publicAccessStatus: 'permission_required',
+      visitorInfo: {
+        requiredPermissions: 'Prior permit required for restricted dam and plant zones.'
+      }
+    });
+    assert.equal(ppspNote.detailNote, 'Note: Prior permission required.');
+
+    const seasonalHazardNote = formatAccessWarningSummary({
+      publicAccessStatus: 'seasonal',
+      travelAdvisoryStatus: 'significant_hazards',
+      visitorInfo: {
+        seasonalRestrictions: 'Monsoon high current risk.'
+      }
+    });
+    assert.equal(seasonalHazardNote.detailNote, 'Note: Seasonal safety restrictions apply.');
+
+    const unconfirmedNote = formatAccessWarningSummary({
+      publicationStatus: 'informational_only',
+      publicAccessStatus: 'unconfirmed'
+    });
+    assert.equal(unconfirmedNote.detailNote, 'Note: Public access has not been confirmed.');
+
+    const restrictedNote = formatAccessWarningSummary({
+      publicAccessStatus: 'restricted'
+    });
+    assert.equal(restrictedNote.detailNote, 'Note: Public access is restricted.');
+
+    const districtPlacesSrc = fs.readFileSync(path.join(srcDir, 'pages', 'DistrictPlaces.jsx'), 'utf8');
+    const districtDetailSrc = fs.readFileSync(path.join(srcDir, 'pages', 'DistrictDetail.jsx'), 'utf8');
+    const spotDetailSrc = fs.readFileSync(path.join(srcDir, 'pages', 'SpotDetail.jsx'), 'utf8');
+    const noteComponentSrc = fs.readFileSync(
+      path.join(srcDir, 'components', 'common', 'RestrictionBadge.jsx'),
+      'utf8'
+    );
+
+    assert.equal(/RestrictionBadge|formatAccessWarningSummary|restriction-badge/.test(districtPlacesSrc), false);
+    assert.equal(/RestrictionBadge|formatAccessWarningSummary|restriction-badge/.test(districtDetailSrc), false);
+    assert.equal(/id="sd-top-advisory"|sd-alert/.test(spotDetailSrc), false);
+    assert.equal(/id="sd-restriction-note"/.test(spotDetailSrc), true);
+    assert.equal(spotDetailSrc.includes('className="sd-nearby-item"'), true);
+    const nearbySlice = spotDetailSrc.slice(spotDetailSrc.indexOf('id="sd-nearby"'));
+    assert.equal(/RestrictionBadge|formatAccessWarningSummary/.test(nearbySlice), false);
+    assert.equal(noteComponentSrc.includes('sd-restriction-note'), true);
+  });
 });

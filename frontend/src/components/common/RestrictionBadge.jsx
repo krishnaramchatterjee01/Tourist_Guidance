@@ -1,10 +1,10 @@
 import React from 'react';
 
-function BadgeGlyph({ level, icon }) {
+function NoteGlyph({ level, icon }) {
   if (level === 'informational') {
     return (
       <svg
-        className="restriction-badge-icon"
+        className="sd-restriction-note-icon"
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"
@@ -21,7 +21,7 @@ function BadgeGlyph({ level, icon }) {
   if (icon === '⛔') {
     return (
       <svg
-        className="restriction-badge-icon"
+        className="sd-restriction-note-icon"
         viewBox="0 0 16 16"
         fill="none"
         stroke="currentColor"
@@ -36,7 +36,7 @@ function BadgeGlyph({ level, icon }) {
 
   return (
     <svg
-      className="restriction-badge-icon"
+      className="sd-restriction-note-icon"
       viewBox="0 0 16 16"
       fill="none"
       stroke="currentColor"
@@ -51,31 +51,27 @@ function BadgeGlyph({ level, icon }) {
 }
 
 /**
- * Compact internal restriction badge rendered conditionally inside destination cards.
- * Returns null without wrapper markup when no verified restriction qualifies.
+ * Compact inline restriction note rendered strictly inside individual destination
+ * detail pages when verified access conditions, permits, or hazards apply.
  */
-export default function RestrictionBadge({ warning, compact = false, className = '' }) {
-  if (!warning || !warning.badgeLabel) return null;
+export default function RestrictionBadge({ warning, id = 'sd-restriction-note', className = '' }) {
+  const noteText = warning?.detailNote || warning?.label;
+  if (!warning || !noteText) return null;
 
   const level = warning.level || 'caution';
-  const classes = [
-    'restriction-badge',
-    `restriction-badge-${level}`,
-    compact ? 'restriction-badge-compact' : '',
-    className
-  ]
+  const classes = ['sd-restriction-note', `sd-restriction-note-${level}`, className]
     .filter(Boolean)
     .join(' ');
 
   return (
-    <span
+    <p
+      id={id}
       className={classes}
-      title={warning.detail || warning.label || warning.badgeLabel}
-      aria-label={warning.label || warning.badgeLabel}
+      role="note"
       data-restriction-type={warning.badgeType || level}
     >
-      <BadgeGlyph level={level} icon={warning.icon} />
-      <span className="restriction-badge-text">{warning.badgeLabel}</span>
-    </span>
+      <NoteGlyph level={level} icon={warning.icon} />
+      <span className="sd-restriction-note-text">{noteText}</span>
+    </p>
   );
 }

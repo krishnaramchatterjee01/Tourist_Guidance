@@ -3,7 +3,6 @@ import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { getDistrictPlaces } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import AttractionModal from '../components/AttractionModal';
-import RestrictionBadge from '../components/common/RestrictionBadge';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
 import {
   DISTRICT_CATEGORY_OPTIONS,
@@ -12,7 +11,6 @@ import {
   buildDistrictLandingPath,
   buildDistrictPlacesUrl,
   buildDistrictSpotDetailUrl,
-  formatAccessWarningSummary,
   getDistrictListingHeading
 } from '../utils/districtPlaces';
 
@@ -373,7 +371,6 @@ export default function DistrictPlaces() {
                 `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                   spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
                 )}`;
-              const warning = formatAccessWarningSummary(spot);
               const spotDetailUrl = spot.slug
                 ? buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, spot.slug)
                 : null;
@@ -403,9 +400,6 @@ export default function DistrictPlaces() {
                   </div>
 
                   <div className="attraction-card-body attraction-body">
-                    {warning && (
-                      <RestrictionBadge warning={warning} className="dpl-card-restriction-badge" />
-                    )}
                     <h2 className="attraction-name">{spot.name}</h2>
                     {spot.location && <p className="dpl-card-location">{spot.location}</p>}
                     {spot.ratingValue != null && spot.ratingReviewCount != null && (

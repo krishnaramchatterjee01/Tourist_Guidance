@@ -3,8 +3,6 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { getDistrictDetails, getStateBySlug } from '../services/api';
 import AttractionModal from '../components/AttractionModal';
 import SmartImage from '../components/common/SmartImage';
-import RestrictionBadge from '../components/common/RestrictionBadge';
-import { formatAccessWarningSummary } from '../utils/districtPlaces';
 import { useBackgroundImage } from '../hooks/useBackgroundImage';
 
 export default function DistrictDetail() {
@@ -253,7 +251,6 @@ export default function DistrictDetail() {
               const googleMapsUrl = spot.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                 spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
               )}`;
-              const warning = formatAccessWarningSummary(spot);
 
               return (
                 <div key={`${spot.name}-${idx}`} className="attraction-card">
@@ -274,9 +271,6 @@ export default function DistrictDetail() {
                     <span className="attraction-category">{spot.category}</span>
                   </div>
                   <div className="attraction-body">
-                    {warning && (
-                      <RestrictionBadge warning={warning} className="dpl-card-restriction-badge" />
-                    )}
                     <h3 className="attraction-name">{spot.name}</h3>
                     <p className="attraction-desc">{spot.description}</p>
                     <div className="attraction-actions">
