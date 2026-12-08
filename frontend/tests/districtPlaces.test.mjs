@@ -381,4 +381,54 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(/RestrictionBadge|formatAccessWarningSummary/.test(nearbySlice), false);
     assert.equal(noteComponentSrc.includes('sd-restriction-note'), true);
   });
+
+  test('Global responsive destination grid (5/4/3/2/2) and non-overlapping .dpl-media-badges contract are intact', async () => {
+    const fs = await import('node:fs');
+    const path = await import('node:path');
+    const { fileURLToPath } = await import('node:url');
+    const testsDir = path.dirname(fileURLToPath(import.meta.url));
+    const frontendDir = path.resolve(testsDir, '..');
+    const districtPlacesSrc = fs.readFileSync(
+      path.join(frontendDir, 'src', 'pages', 'DistrictPlaces.jsx'),
+      'utf8'
+    );
+    const districtsCss = fs.readFileSync(path.join(frontendDir, 'districts.css'), 'utf8');
+
+    // Shared listing component wraps media overlay badges in flex-wrap .dpl-media-badges without spot hardcoding
+    assert.equal(districtPlacesSrc.includes('className="attractions-grid dpl-spots-grid"'), true);
+    assert.equal(districtPlacesSrc.includes('className="attraction-card dpl-spot-card"'), true);
+    assert.equal(districtPlacesSrc.includes('className="attraction-media dpl-spot-media"'), true);
+    assert.equal(districtPlacesSrc.includes('className="dpl-media-badges"'), true);
+    assert.equal(/chatakpur/i.test(districtPlacesSrc), false);
+    assert.equal(/chatakpur/i.test(districtsCss), false);
+
+    // Media overlay badge container prevents absolute collision on narrow & 2-col cards
+    assert.match(districtsCss, /\.dpl-media-badges\s*\{[\s\S]*?display:\s*flex;[\s\S]*?flex-wrap:\s*wrap;/);
+    assert.match(
+      districtsCss,
+      /\.dpl-media-badges\s+\.attraction-category-badge,\s*\.dpl-media-badges\s+\.dpl-offbeat-badge\s*\{[\s\S]*?position:\s*static;/
+    );
+
+    // Mandatory breakpoints: 2 cols (<992px), 3 cols (992px), 4 cols (1200px), 5 cols (1440px+)
+    assert.match(
+      districtsCss,
+      /\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /@media\s*\(min-width:\s*576px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /@media\s*\(min-width:\s*992px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /@media\s*\(min-width:\s*1200px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /@media\s*\(min-width:\s*1440px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/
+    );
+  });
 });

@@ -362,9 +362,9 @@ export default function DistrictPlaces() {
             </div>
           )}
 
-        {/* Tourist Spot Cards Grid (Reusing existing .attractions-grid & .attraction-card styles) */}
+        {/* Tourist Spot Cards Grid (Reusing shared .attractions-grid & .dpl-spots-grid styles) */}
         {categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && places.length > 0 && (
-          <div className="attractions-grid" id="dpl-spots-grid">
+          <div className="attractions-grid dpl-spots-grid" id="dpl-spots-grid">
             {places.map((spot, idx) => {
               const googleMapsUrl =
                 spot.mapUrl ||
@@ -376,8 +376,8 @@ export default function DistrictPlaces() {
                 : null;
 
               return (
-                <article key={spot.id || `${spot.slug || spot.name}-${idx}`} className="attraction-card">
-                  <div className="attraction-media">
+                <article key={spot.id || `${spot.slug || spot.name}-${idx}`} className="attraction-card dpl-spot-card">
+                  <div className="attraction-media dpl-spot-media">
                     <SmartImage
                       src={spot.image}
                       alt={spot.name}
@@ -393,13 +393,15 @@ export default function DistrictPlaces() {
                       backupOnlineImageId={spot.backupOnlineImageId}
                       backupImageMeta={spot.backupImageMeta}
                     />
-                    <span className="attraction-category-badge">{spot.category || spot.badge || 'Attraction'}</span>
-                    {spot.isOffbeat && (
-                      <span className="dpl-offbeat-badge">Offbeat</span>
-                    )}
+                    <div className="dpl-media-badges">
+                      <span className="attraction-category-badge">{spot.category || spot.badge || 'Attraction'}</span>
+                      {spot.isOffbeat && (
+                        <span className="dpl-offbeat-badge">Offbeat</span>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="attraction-card-body attraction-body">
+                  <div className="attraction-card-body attraction-body dpl-spot-body">
                     <h2 className="attraction-name">{spot.name}</h2>
                     {spot.location && <p className="dpl-card-location">{spot.location}</p>}
                     {spot.ratingValue != null && spot.ratingReviewCount != null && (

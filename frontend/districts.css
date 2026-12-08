@@ -1548,7 +1548,7 @@
    ============================================================ */
 .dpl-page {
   min-height: 100vh;
-  padding: 112px 24px 80px;
+  padding: 88px 10px 52px;
   background: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: clip;
@@ -1561,14 +1561,16 @@
 }
 
 .dpl-header {
-  max-width: 1200px;
-  margin: 0 auto 36px;
+  max-width: 1280px;
+  margin: 0 auto 28px;
 }
 
 .dpl-header-inner {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dpl-top-nav {
@@ -1576,11 +1578,17 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px 12px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dpl-top-nav .breadcrumbs {
   margin-bottom: 0;
+  flex-wrap: wrap;
+  max-width: 100%;
+  row-gap: 4px;
+  padding: 7px 14px;
 }
 
 .dpl-back-btn {
@@ -1618,22 +1626,27 @@
   align-items: flex-end;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 14px;
+  min-width: 0;
 }
 
 .dpl-title {
-  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+  font-size: clamp(1.55rem, 3.4vw, 2.55rem);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--text-primary);
   margin: 0 0 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
 }
 
 .dpl-subtitle {
-  font-size: 1rem;
+  font-size: 0.96rem;
   color: var(--text-secondary);
   margin: 0;
+  overflow-wrap: break-word;
 }
 
 .dpl-controls-bar {
@@ -1641,14 +1654,16 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
-  padding: 14px 18px;
+  gap: 12px 16px;
+  padding: 12px 14px;
   border-radius: var(--radius-xl);
   background: var(--bg-glass);
   backdrop-filter: blur(var(--glass-blur));
   -webkit-backdrop-filter: blur(var(--glass-blur));
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .dpl-category-pills {
@@ -1690,13 +1705,16 @@
 .dpl-search-form {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex: 1 1 280px;
+  gap: 6px;
+  flex: 1 1 240px;
+  min-width: 0;
+  width: 100%;
   max-width: 420px;
   background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-full);
-  padding: 4px 6px 4px 16px;
+  padding: 4px 6px 4px 14px;
+  box-sizing: border-box;
 }
 
 .dpl-search-form:focus-within {
@@ -1705,17 +1723,19 @@
 }
 
 .dpl-search-input {
-  flex: 1;
+  flex: 1 1 0%;
   min-width: 0;
+  width: 0;
   border: none;
   background: transparent;
   outline: none;
   color: var(--text-primary);
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   min-height: 36px;
 }
 
 .dpl-search-clear {
+  flex-shrink: 0;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -1728,8 +1748,9 @@
 }
 
 .dpl-search-btn {
+  flex-shrink: 0;
   min-height: 34px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   border-radius: var(--radius-full);
   border: none;
   background: var(--accent);
@@ -1744,7 +1765,7 @@
 }
 
 .dpl-results-section {
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
 }
 
@@ -1754,17 +1775,311 @@
 }
 
 .dpl-card-location {
-  font-size: 0.84rem;
+  font-size: 0.74rem;
+  line-height: 1.32;
   font-weight: 600;
   color: var(--accent);
-  margin: 0 0 8px;
+  margin: 0 0 5px;
+  overflow-wrap: break-word;
 }
 
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .dpl-results-section .attractions-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+/* ============================================================
+   9A. GLOBAL RESPONSIVE TOURIST DESTINATION GRID & COMPACT CARDS
+   ============================================================
+   Mandatory Breakpoints:
+     320px  - 575px  : 2 columns
+     576px  - 991px  : 2 columns
+     992px  - 1199px : 3 columns
+     1200px - 1439px : 4 columns
+     1440px+         : 5 columns
+   ============================================================ */
+.dpl-results-section .attractions-grid.dpl-spots-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.dpl-spots-grid .dpl-spot-card {
+  min-width: 0;
+  border-radius: 16px;
+}
+
+.dpl-spots-grid .dpl-spot-media {
+  aspect-ratio: 4 / 3;
+}
+
+.dpl-media-badges {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  right: 7px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 6px;
+  pointer-events: none;
+}
+
+.dpl-media-badges .attraction-category-badge,
+.dpl-media-badges .dpl-offbeat-badge {
+  position: static;
+  top: auto;
+  right: auto;
+  bottom: auto;
+  left: auto;
+  margin: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+.dpl-media-badges .attraction-category-badge {
+  flex: 0 1 auto;
+  padding: 3px 8px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.dpl-media-badges .dpl-offbeat-badge {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: rgba(4, 120, 87, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.dpl-spots-grid .dpl-spot-body {
+  padding: 10px 10px 11px;
+  min-width: 0;
+}
+
+.dpl-spots-grid .dpl-spot-body .attraction-name {
+  font-size: 0.92rem;
+  line-height: 1.28;
+  margin-bottom: 4px;
+  overflow-wrap: break-word;
+}
+
+.dpl-spots-grid .dpl-card-rating {
+  font-size: 0.72rem;
+  line-height: 1.3;
+  margin: 0 0 5px;
+}
+
+.dpl-spots-grid .dpl-spot-body .attraction-desc {
+  font-size: 0.78rem;
+  line-height: 1.42;
+  margin-bottom: 10px;
+  flex: 0 0 auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.dpl-spots-grid .dpl-spot-body .attraction-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 2px;
+}
+
+.dpl-spots-grid .dpl-spot-body .btn-maps,
+.dpl-spots-grid .dpl-spot-body .btn-detail {
+  width: 100%;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.dpl-spots-grid .dpl-spot-body .btn-maps {
+  min-height: 38px;
+}
+
+.dpl-spots-grid .dpl-spot-body .btn-detail {
+  min-height: 44px;
+}
+
+.dpl-spots-grid .dpl-spot-body .btn-maps:focus-visible,
+.dpl-spots-grid .dpl-spot-body .btn-detail:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (min-width: 360px) {
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    gap: 10px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body {
+    padding: 11px 11px 12px;
+  }
+}
+
+@media (min-width: 390px) {
+  .dpl-page {
+    padding: 92px 12px 56px;
+  }
+}
+
+@media (min-width: 576px) {
+  .dpl-page {
+    padding: 100px 20px 64px;
+  }
+
+  .dpl-controls-bar {
+    padding: 14px 18px;
+  }
+
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dpl-spots-grid .dpl-spot-card {
+    border-radius: var(--radius-xl);
+  }
+
+  .dpl-spots-grid .dpl-spot-media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .dpl-media-badges {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 5px 6px;
+  }
+
+  .dpl-media-badges .attraction-category-badge {
+    padding: 4px 10px;
+    font-size: 0.72rem;
+  }
+
+  .dpl-media-badges .dpl-offbeat-badge {
+    padding: 4px 9px;
+    font-size: 0.7rem;
+  }
+
+  .dpl-spots-grid .dpl-spot-body {
+    padding: 14px 15px 15px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-name {
+    font-size: 1.06rem;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .dpl-spots-grid .dpl-card-location {
+    font-size: 0.78rem;
+    margin-bottom: 5px;
+  }
+
+  .dpl-spots-grid .dpl-card-rating {
+    font-size: 0.76rem;
+    margin-bottom: 6px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-desc {
+    font-size: 0.84rem;
+    line-height: 1.46;
+    margin-bottom: 12px;
+    -webkit-line-clamp: 3;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-actions {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .btn-maps,
+  .dpl-spots-grid .dpl-spot-body .btn-detail {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 0.79rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .dpl-page {
+    padding: 104px 24px 72px;
+  }
+
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .dpl-header,
+  .dpl-results-section {
+    max-width: 1320px;
+  }
+
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body {
+    padding: 14px 14px 15px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-name {
+    font-size: 1.04rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .dpl-page {
+    padding: 108px 28px 76px;
+  }
+
+  .dpl-header,
+  .dpl-results-section {
+    max-width: 1580px;
+  }
+
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body {
+    padding: 13px 14px 14px;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-name {
+    font-size: 1.02rem;
+  }
+
+  .dpl-spots-grid .dpl-spot-body .attraction-desc {
+    font-size: 0.83rem;
+  }
+}
+
+@media (min-width: 1680px) {
+  .dpl-results-section .attractions-grid.dpl-spots-grid {
+    gap: 18px;
   }
 }
 
@@ -1792,22 +2107,14 @@
     font-size: 0.92rem;
   }
 
-  .dpl-page {
-    padding: 96px 16px 56px;
-  }
-
-  .dpl-controls-bar {
-    padding: 12px 14px;
-  }
-
   .dpl-search-form {
+    flex: 1 1 100%;
     max-width: 100%;
     width: 100%;
   }
 
-  .dpl-results-section .attractions-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .dpl-search-btn {
+    padding: 6px 12px;
   }
 }
 
