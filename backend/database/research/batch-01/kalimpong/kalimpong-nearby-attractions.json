@@ -1,0 +1,482 @@
+{
+  "districtSlug": "kalimpong",
+  "relationships": [
+    {
+      "slug": "deolo-hill",
+      "name": "Deolo Hill",
+      "nearbySlugs": [
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house",
+        "mangal-dham"
+      ]
+    },
+    {
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "nearbySlugs": [
+        "deolo-hill",
+        "morgan-house",
+        "mangal-dham"
+      ]
+    },
+    {
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "mangal-dham"
+      ]
+    },
+    {
+      "slug": "mangal-dham",
+      "name": "Mangal Dham",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "pine-view-cactus-nursery",
+      "name": "Pine View Cactus Nursery",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "dr-grahams-homes",
+      "name": "Dr. Graham's Homes",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "kalimpong-science-centre",
+      "name": "Kalimpong Science Centre",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "macfarlane-memorial-church",
+      "name": "MacFarlane Memorial Church",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "lava",
+      "name": "Lava",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "lava-monastery",
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "loleygaon",
+      "name": "Loleygaon (Kaffer)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "rishop",
+      "name": "Rishop (Rishyap)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "neora-valley-national-park",
+      "name": "Neora Valley National Park",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "changey-waterfall",
+      "name": "Changey Waterfall",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "jhalong",
+      "name": "Jhalong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "bindu",
+      "name": "Bindu",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "thongsa-gumba",
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "tharpa-choling-monastery",
+      "name": "Tharpa Choling Monastery",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "hanuman-mandir-kalimpong",
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "lepcha-museum",
+      "name": "Lepcha Museum",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "dipankara-shanti-stupa",
+      "name": "Dipankara Shanti Stupa",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "pedong",
+      "name": "Pedong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "sangchen-dorjee-monastery",
+      "name": "Sangchen Dorjee Monastery",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "cross-hill-pedong",
+      "name": "Cross Hill, Pedong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "st-theresa-church-pedong",
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "damsang-fort",
+      "name": "Damsang Fort",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "sillery-gaon",
+      "name": "Sillery Gaon",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "icchey-gaon",
+      "name": "Icchey Gaon (Icche Gaon)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "ramdhura",
+      "name": "Ramdhura",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "kolakham",
+      "name": "Kolakham",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "charkhole",
+      "name": "Charkhole",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "jhandi",
+      "name": "Jhandi",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "rikkisum",
+      "name": "Rikkisum",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "nimbong",
+      "name": "Nimbong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "relli-valley",
+      "name": "Relli River & Valley",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "tiffin-dara-viewpoint",
+      "name": "Tiffin Dara Viewpoint",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "munsong",
+      "name": "Munsong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "yelbong",
+      "name": "Yelbong (Yelbong Canyon)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "chuikhim",
+      "name": "Chuikhim",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "dalim-fort",
+      "name": "Dalim Fort (Gorubathan)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "gorubathan",
+      "name": "Gorubathan",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "paren",
+      "name": "Paren",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "panbu-viewpoint",
+      "name": "Panbu Dara Viewpoint",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "dalgaon",
+      "name": "Dalgaon",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "chisang",
+      "name": "Chisang",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "mongpong",
+      "name": "Mongpong",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "rishikhola",
+      "name": "Rishikhola (Reshi Khola)",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "samthar-plateau",
+      "name": "Samthar Plateau",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "mouchuki",
+      "name": "Mouchuki",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "kumai",
+      "name": "Kumai",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "rocky-island",
+      "name": "Rocky Island",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "suntalekhola",
+      "name": "Suntalekhola",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    },
+    {
+      "slug": "todey-tangta",
+      "name": "Todey & Tangta",
+      "nearbySlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ]
+    }
+  ]
+}

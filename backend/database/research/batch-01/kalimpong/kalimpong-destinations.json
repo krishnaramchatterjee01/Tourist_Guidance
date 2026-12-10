@@ -1,0 +1,4604 @@
+{
+  "districtSlug": "kalimpong",
+  "totalApproved": 53,
+  "topRatedCount": 15,
+  "offbeatCount": 38,
+  "destinations": [
+    {
+      "sourceId": "west-bengal-kalimpong-deolo-hill",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": 41,
+      "name": "Deolo Hill",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "deolo-hill",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Hilltop Park & Viewpoint",
+      "secondaryCategories": [],
+      "location": "Kalimpong Town North-East Ridge",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Highest summit of Kalimpong town at 1,704 m offering sweeping views of Kanchenjunga, Teesta valley, and landscaped hilltop gardens.",
+      "aboutText": "Situated north-east of Kalimpong town above 1,704 metres elevation, Deolo Hill features the town drinking water reservoirs, landscaped park lawns, panoramic mountain viewpoints, and regulated paragliding take-off zones.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Principal urban hill crest and panoramic lookout of Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "Kanchenjunga sunrise views",
+        "Landscaped Deolo Park lawns",
+        "Regulated paragliding take-off point"
+      ],
+      "thingsToDo": [
+        "Sightseeing",
+        "Sunrise photography",
+        "Paragliding (weather permitting)"
+      ],
+      "bestTimeToVisit": "October to May (clear Himalayan visibility; avoid dense monsoon fog July–August)",
+      "latitude": 27.08876,
+      "longitude": 88.502641,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Deolo Hill, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.08876,88.502641",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "8 km northeast of Kalimpong Motor Stand via Relli/Dr. Graham Road; local taxis available.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Paragliding should only be booked through licensed Kalimpong operators under clear wind conditions.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Premier established Kalimpong landmark listed on official district portal and already seeded in database.",
+      "accommodationIds": [
+        "acc-kal-deolo-lodge",
+        "acc-kal-morgan-house",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house",
+        "mangal-dham"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": 43,
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Durpin Dara Viewpoint",
+        "Durpin Monastery"
+      ],
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Buddhist Monastery & Viewpoint",
+      "secondaryCategories": [],
+      "location": "Durpin Hill Summit, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Hilltop monastery built atop Durpin Dara (1,372 m) with sacred Kangyur texts and sweeping vistas of the Teesta and Sikkim ranges.",
+      "aboutText": "Consecrated in 1976 by the Dalai Lama on Durpin Hill south-west of Kalimpong town, Zang Dhok Palri Phodang anchors the Durpin Dara viewpoint ridge overlooking the Teesta confluence, golf course, and Jelep La hills.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major Gelugpa Buddhist heritage centre merged with its summit viewpoint Durpin Dara.",
+      "localLegends": null,
+      "highlights": [
+        "Durpin Dara panoramic terrace",
+        "Intricate monastic murals & mandala",
+        "Views over Teesta-Rangeet valleys"
+      ],
+      "thingsToDo": [
+        "Monastery visit",
+        "Quiet contemplation",
+        "Mountain panorama viewing"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.038139,
+      "longitude": 88.460778,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Zang Dhok Palri Phodang & Durpin Dara, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.038139,88.460778",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "5 km southwest of Kalimpong Bazaar via Durpin Hill Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Maintain respectful silence inside the main prayer hall; remove footwear outside sanctum.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Consolidated official landmark (merges Durpin Dara Viewpoint candidate #2 & existing DB spot ID 43).",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-deolo-lodge",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "morgan-house",
+        "mangal-dham"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Zang Dhok Palri Phodang)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": 42,
+      "name": "Morgan House",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "morgan-house",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Colonial Heritage Mansion",
+      "secondaryCategories": [],
+      "location": "Durpin Hill Slope, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "1930s Scottish-style stone colonial estate on Singtam/Durpin ridge surrounded by pines, operated as a WBTDCL heritage tourism property.",
+      "aboutText": "Built in the 1930s by jute industrialist George Morgan on a ridge near Durpin Hill, this ivy-draped stone mansion showcases colonial stonework and mountain views toward Kanchenjunga.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Rare intact British-era stone bungalow architectural heritage in the Eastern Himalayas.",
+      "localLegends": null,
+      "highlights": [
+        "Gothic-influenced stone masonry",
+        "Manicured heritage lawns",
+        "Distant Kanchenjunga views"
+      ],
+      "thingsToDo": [
+        "Heritage architecture viewing",
+        "Lawn sightseeing (if open to day visitors)"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.04538,
+      "longitude": 88.460942,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Morgan House, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.04538,88.460942",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "restricted_hours_or_permission",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": "Interior rooms reserved for registered WBTDCL guests; verify day-visitor lawn entry permit at the property gate."
+      },
+      "transportInfo": "4.5 km from Kalimpong town centre along Durpin Hill Golf Course Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect guest privacy inside this functioning WBTDCL heritage lodge.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Flagship colonial heritage landmark in Kalimpong listed on WBTDCL & already seeded (ID 42).",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-deolo-lodge",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "mangal-dham"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Morgan House, Kalimpong)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-mangal-dham",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Mangal Dham",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "mangal-dham",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Spiritual Temple Complex",
+      "secondaryCategories": [],
+      "location": "R.C. Mintri Road, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Expansive multi-shrine Krishna Pranami temple complex dedicated to Guru Mangaldasji Maharaj in the heart of Kalimpong.",
+      "aboutText": "Constructed in 1993 in memory of Guru Sri 108 Mangaldasji Maharaj across two landscaped acres, Mangal Dham houses ornate upper prayer halls, Radhakrishna sanctums, and illustrated Pranami Sampradaya panels.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major Hindu pilgrimage & architectural landmark in central Kalimpong town.",
+      "localLegends": null,
+      "highlights": [
+        "Upper Raj Shyamaji prayer hall",
+        "Samadhi shrine of Guru Mangaldasji",
+        "Well-kept temple gardens"
+      ],
+      "thingsToDo": [
+        "Morning/evening aarti attendance",
+        "Cultural appreciation",
+        "Garden walk"
+      ],
+      "bestTimeToVisit": "Year-round (festive crowds during Janmashtami & Sharad Purnima)",
+      "latitude": 27.072389,
+      "longitude": 88.476747,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Mangal Dham, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.072389,88.476747",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Located within 1.5 km walking/taxi distance from Kalimpong Damber Chowk.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Widely visited cultural & religious landmark of Kalimpong town.",
+      "accommodationIds": [
+        "acc-kal-deolo-lodge",
+        "acc-kal-morgan-house",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": 44,
+      "name": "Pine View Cactus Nursery",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "pine-view-cactus-nursery",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Botanical Nursery",
+      "secondaryCategories": [],
+      "location": "Atisha Road, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Renowned botanical conservatory exhibiting over a thousand rare cactus and succulent varieties cultivated in Kalimpong hills.",
+      "aboutText": "Established by Mohan Pradhan, Pine View Nursery maintains extensive greenhouse collections of ornamental cacti alongside Himalayan valley overlooks on the edge of Kalimpong town.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Signature horticultural attraction highlighting Kalimpong global nursery heritage.",
+      "localLegends": null,
+      "highlights": [
+        "Rare multi-climate cactus greenhouses",
+        "Ornamental succulent collections",
+        "Valley edge views"
+      ],
+      "thingsToDo": [
+        "Botanical tour",
+        "Plant photography"
+      ],
+      "bestTimeToVisit": "March to June & September to December",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Pine View Cactus Nursery, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pine%20View%20Cactus%20Nursery%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 2.5 km from Kalimpong main market via Atisha Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Do not touch thorny cactus specimens inside narrow greenhouse aisles.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Signature horticultural attraction already seeded in Kalimpong (DB ID 44).",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Dr. Graham's Homes",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "dr-grahams-homes",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Historic Heritage Campus",
+      "secondaryCategories": [],
+      "location": "Deolo Lower Slopes, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Historic 1900 missionary school campus founded by Rev. John Anderson Graham with stone cottages and the landmark Katherine Graham Chapel.",
+      "aboutText": "Founded in 1900 on 500 acres of lower Deolo slopes, Dr. Graham Homes preserves early twentieth-century educational architecture, stone-built cottages, and the 1925 Katherine Graham Memorial Chapel.",
+      "historyText": null,
+      "culturalNaturalSignificance": "National-level educational heritage site featured on kalimpong.gov.in.",
+      "localLegends": null,
+      "highlights": [
+        "Katherine Graham Memorial Chapel",
+        "1900s Scottish missionary cottages",
+        "Expansive hillside lawns"
+      ],
+      "thingsToDo": [
+        "Heritage campus walk (designated hours)",
+        "Architectural photography"
+      ],
+      "bestTimeToVisit": "March to May & October to December",
+      "latitude": 27.0841,
+      "longitude": 88.4922,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Dr. Graham's Homes, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.0841,88.4922",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "restricted_hours_or_permission",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": "Active residential boarding school; visitor access strictly limited to permitted visiting hours with campus gate clearance."
+      },
+      "transportInfo": "3 km northeast of Kalimpong town on the approach to Deolo Hill.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect academic schedules and student residential privacy; verify visitor pass before entering.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official heritage landmark highlighted on kalimpong.gov.in.",
+      "accommodationIds": [
+        "acc-kal-deolo-lodge",
+        "acc-kal-morgan-house",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Dr. Graham's Homes)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-kalimpong-science-centre",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Kalimpong Science Centre",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "kalimpong-science-centre",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Science Museum & Observatory",
+      "secondaryCategories": [],
+      "location": "Deolo Hill Road, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Interactive hillside science museum, botanical garden, and outdoor dinosaur model park situated near Deolo Hill.",
+      "aboutText": "Developed on the road ascending to Deolo Hill by the National Council of Science Museums, the centre combines hands-on physics galleries, a 3D theatre, and terraced outdoor exhibits.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Popular family & student attraction along the Deolo tourist corridor.",
+      "localLegends": null,
+      "highlights": [
+        "Interactive science galleries",
+        "Outdoor model park",
+        "Terraced hill vistas"
+      ],
+      "thingsToDo": [
+        "Museum tour",
+        "Family educational visit"
+      ],
+      "bestTimeToVisit": "Year-round (closed weekly Monday)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Kalimpong Science Centre, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kalimpong%20Science%20Centre%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 6.5 km northeast of Kalimpong town en route to Deolo Hill.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major established family tourism attraction on the Deolo circuit.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-macfarlane-memorial-church",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "MacFarlane Memorial Church",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "macfarlane-memorial-church",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Heritage Church",
+      "secondaryCategories": [],
+      "location": "Kalimpong Town Ridge",
+      "nearestTownVillage": "Kalimpong",
+      "description": "1891 Gothic-revival stone church constructed in honour of Scottish pioneer missionary Rev. William MacFarlane.",
+      "aboutText": "Completed in 1891 overlooking Kalimpong bazaar, this Scottish Presbyterian heritage church features stained-glass lancets, dressed stone buttresses, and a prominent clock tower.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Oldest flagship colonial stone church in Kalimpong town.",
+      "localLegends": null,
+      "highlights": [
+        "1891 stone gothic architecture",
+        "Stained glass sanctuary",
+        "Townscape ridge setting"
+      ],
+      "thingsToDo": [
+        "Heritage church visit",
+        "Quiet prayer & photography"
+      ],
+      "bestTimeToVisit": "Year-round (Sunday service & Christmas celebrations)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "MacFarlane Memorial Church, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MacFarlane%20Memorial%20Church%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "1 km north of Damber Chowk along Main Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Observe Sunday worship times quietly if visiting during services.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic Kalimpong town landmark recognized in official heritage literature.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-lava",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Lava",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "lava",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava",
+      "category": "High-Altitude Forest Town",
+      "secondaryCategories": [],
+      "location": "Neora Valley Gateway, Kalimpong",
+      "nearestTownVillage": "Lava",
+      "description": "Misty conifer & cloud-forest hamlet at 2,138 m serving as the primary gateway and permit base for Neora Valley National Park.",
+      "aboutText": "Sitting amid pine, birch, and rhododendron forests at 2,138 metres along the old Bhutan trade route, Lava experiences dramatic mist, crisp Himalayan air, and serves as the Nature Interpretation Centre hub for Neora Valley.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Principal eastern Kalimpong hill station & biodiversity basecamp.",
+      "localLegends": null,
+      "highlights": [
+        "Pine & cloud forests",
+        "Neora Valley Nature Interpretation Centre",
+        "Old trade route mountain ambiance"
+      ],
+      "thingsToDo": [
+        "Forest walks",
+        "Birdwatching",
+        "Excursion base for Rishop, Changey & Neora Valley"
+      ],
+      "bestTimeToVisit": "March to May & October to December (light winter snowfall occasionally in Jan–Feb)",
+      "latitude": 27.086111,
+      "longitude": 88.660556,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Lava, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.086111,88.660556",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "32 km east of Kalimpong town via Algarah (~1.5 hours mountain drive).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Carry warm woollens year-round evenings; foggy hill curves require cautious daytime driving.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major established Kalimpong hill station & primary forest circuit hub.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-deolo-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Lava, West Bengal)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-lava-monastery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "lava-monastery",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava",
+      "category": "Buddhist Monastery",
+      "secondaryCategories": [],
+      "location": "Lava Upper Ridge",
+      "nearestTownVillage": "Lava",
+      "description": "Vibrant Kagyu sect Tibetan Buddhist monastery perched above Lava bazaar surrounded by mist-draped firs.",
+      "aboutText": "Founded in the late 20th century by the 3rd Jamgon Kongtrul Rinpoche, this striking monastery above Lava town serves both as a monastic academy and serene mountain retreat.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Prominent Karma Kagyu Buddhist monastery in eastern Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Ornate Tibetan courtyard & murals",
+        "Scenic backdrop of forested slopes",
+        "Peaceful prayer wheel walkway"
+      ],
+      "thingsToDo": [
+        "Monastery tour",
+        "Meditation & hill photography"
+      ],
+      "bestTimeToVisit": "March to May & October to December",
+      "latitude": 27.086,
+      "longitude": 88.6638,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Kagyu Thekchen Ling Monastery (Lava Monastery), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.086,88.6638",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Walkable 1.5 km uphill from Lava main bazaar.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Top visitor landmark of Lava town attracting steady monastic & eco-tourism footfall.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-deolo-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Lava Monastery)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-loleygaon",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Loleygaon (Kaffer)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Loleygaon Canopy Walk",
+        "Kaffer"
+      ],
+      "slug": "loleygaon",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan / Lava Corridor",
+      "category": "Eco-Tourism Ridge & Heritage Forest",
+      "secondaryCategories": [],
+      "location": "Loleygaon Ridge, Kalimpong",
+      "nearestTownVillage": "Loleygaon",
+      "description": "Serene Lepcha ridge village at 1,675 m famed for Jhandi Dara Kanchenjunga sunrise and the Heritage Forest wooden canopy walkway.",
+      "aboutText": "Listed prominently on kalimpong.gov.in as Lolaygaon, this mountain ridge combines dramatic sunrise views across the eastern Kanchenjunga massif with an elevated 180-metre hanging wooden canopy walk through mossy oak and cypress.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Flagship Kalimpong District official eco-tourism ridge (merges Canopy Walk & Kaffer alias).",
+      "localLegends": null,
+      "highlights": [
+        "Heritage Forest Canopy Walk",
+        "Jhandi Dara sunrise over Kanchenjunga",
+        "Cypress & oak cloud forest"
+      ],
+      "thingsToDo": [
+        "Canopy bridge walk",
+        "Sunrise viewing",
+        "Village nature trails"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.02071,
+      "longitude": 88.565018,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Loleygaon (Kaffer), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.02071,88.565018",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "24 km from Lava via Kafer road; shared jeeps and private taxis from Kalimpong (~50 km).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Slippery forest mosses during rain; adhere strictly to visitor capacity limits on the hanging canopy bridge.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official top-tier kalimpong.gov.in destination merging Canopy Walk & Kaffer locality.",
+      "accommodationIds": [
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-deolo-lodge",
+        "acc-kal-morgan-house"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Loleygaon)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rishop",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Rishop (Rishyap)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Rishyap"
+      ],
+      "slug": "rishop",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava",
+      "category": "Himalayan Panorama Village",
+      "secondaryCategories": [],
+      "location": "Rishop Ridge near Lava",
+      "nearestTownVillage": "Lava / Rishop",
+      "description": "High-altitude Lepcha mountain hamlet at ~2,591 m facing an unbroken amphitheatre of Kanchenjunga, Nathula, and Kabru peaks.",
+      "aboutText": "Sitting just above Lava along a steep forest spur opposite Neora Valley, Rishop offers 360-degree views of Eastern Himalayan snow peaks including Kanchenjunga, Pandim, Sinolchu, and Bhutan-Sikkim ridges.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Celebrated high-altitude viewpoint destination of Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "Tiffin Dara sunrise trail",
+        "180-degree Kanchenjunga snow range",
+        "Dense rhododendron & pine belt"
+      ],
+      "thingsToDo": [
+        "Sunrise photography",
+        "Walk up to Tiffin Dara",
+        "Stargazing"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.112111,
+      "longitude": 88.649666,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Rishop (Rishyap), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.112111,88.649666",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "10 km by rough hill track or 4 km forest walk from Lava bazaar.",
+      "accessibilityDetails": {
+        "roadAccess": "Steep rocky mountain track from Lava (4x4 / high-ground-clearance local cabs advised).",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep last-mile ascent is unsuitable for low-clearance sedans during wet weather.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major established Himalayan viewpoint village paired with Lava on standard Kalimpong itineraries.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-deolo-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Rishop)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Neora Valley National Park",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "neora-valley-national-park",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan / Lava",
+      "category": "National Park & Cloud Forest",
+      "secondaryCategories": [],
+      "location": "Eastern Kalimpong Himalayas",
+      "nearestTownVillage": "Lava / Kolakham",
+      "description": "88 sq km pristine Eastern Himalayan wilderness famed for red pandas, rich avifauna, and untouched temperate-to-alpine valleys.",
+      "aboutText": "Established in 1986 across elevations from 183 m to 3,200 m at Rachela Danda (tri-junction of West Bengal, Sikkim, and Bhutan), Neora Valley protects primary oak, bamboo, rhododendron, and cloud-forest habitats.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Flagship national park of Kalimpong district & major biodiversity hotspot of India.",
+      "localLegends": null,
+      "highlights": [
+        "Red panda & clouded leopard habitat",
+        "Choudapheri & zero-point forest drives",
+        "Rare Himalayan birdlife"
+      ],
+      "thingsToDo": [
+        "Regulated forest vehicle excursion",
+        "Birdwatching",
+        "Guided biodiversity trails"
+      ],
+      "bestTimeToVisit": "March to May & October to December",
+      "latitude": 27.054769,
+      "longitude": 88.771342,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Neora Valley National Park, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.054769,88.771342",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed annually during monsoon breeding season (June 16 to September 15); verify WBFDC/Forest dates before travel.",
+        "requiredPermissions": "Mandatory Forest Entry Permit issued via Lava Nature Interpretation Centre with registered local guide."
+      },
+      "transportInfo": "Permit office at Lava bazaar; entry points via Lava or Kolakham / Samsing-Mouchuki edge.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": "Only high-ground-clearance 4WD vehicles permitted on rough forest tracks beyond Zero Point.",
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Wild animals & severe mountain weather; strictly accompanied by licensed forest guide; no independent off-trail hiking.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "National park of national ecological stature.",
+      "accommodationIds": [
+        "acc-kal-jhalong-wbfdc",
+        "acc-kal-paren-wbfdc",
+        "acc-kal-lava-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-changey-waterfall",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Changey Waterfall",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "changey-waterfall",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava / Kolakham",
+      "category": "Mountain Waterfall",
+      "secondaryCategories": [],
+      "location": "Near Kolakham, Kalimpong",
+      "nearestTownVillage": "Kolakham / Lava",
+      "description": "150-foot multi-tier Himalayan cascade plunging down lush forested cliffs near Kolakham on the rim of Neora Valley.",
+      "aboutText": "Fed by clear Neora Valley forest streams near Kolakham, Changey Falls drops dramatically into a mossy gorge reached via a stone staircase trail lined with viewpoints.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Tallest easily reachable mountain waterfall attraction in Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "150 ft mountain cascade",
+        "Forest walk & stone steps",
+        "Birds such as Verditer Flycatcher & Yuhinas"
+      ],
+      "thingsToDo": [
+        "Waterfall sightseeing",
+        "Short forest stair walk",
+        "Nature photography"
+      ],
+      "bestTimeToVisit": "October to May (high mist/slippery rocks during peak monsoon)",
+      "latitude": 27.11298,
+      "longitude": 88.67867,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Changey Waterfall, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.11298,88.67867",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "14 km from Lava via Kolakham road (high-clearance taxi recommended).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "Approx. 900 m steep stone-stepped forest descent from vehicle drop point near Kolakham.",
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep wet steps require sturdy grip shoes; do not climb slippery gorge boulders at base.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Top-visited natural waterfall attraction of the Lava-Kolakham circuit.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-deolo-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Changey Waterfall)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-jhalong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Jhalong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jhalong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "River Valley & Hydel Point",
+      "secondaryCategories": [],
+      "location": "Jaldhaka River Valley near Bhutan Border",
+      "nearestTownVillage": "Jhalong",
+      "description": "Scenic foothills riverside settlement beside the Jaldhaka River & hydroelectric barrage straddling the Kalimpong–Bhutan valley.",
+      "aboutText": "Sitting in Gorubathan block of Kalimpong district beside the Jaldhaka Hydro Electric Project on the road toward Bindu, Jhalong attracts winter migratory waterbirds, eco-campers, and Dooars-to-hills travellers.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major Jaldhaka valley tourism hub confirmed under Kalimpong district administration.",
+      "localLegends": null,
+      "highlights": [
+        "Jaldhaka River Bridge & barrage",
+        "Winter migratory birdwatching",
+        "Forest riverside camp views"
+      ],
+      "thingsToDo": [
+        "Riverbank walks",
+        "Birdwatching",
+        "Day drive to Bindu & Paren"
+      ],
+      "bestTimeToVisit": "October to April (winter migratory birds Nov–Feb)",
+      "latitude": 27.04,
+      "longitude": 88.871944,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Jhalong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.04,88.871944",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 95 km east of Siliguri via Chalsa and Khumani forest road (~3 hrs).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Located close to the India–Bhutan border; barrage core zone photography restrictions apply."
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major established Dooars–Kalimpong valley landmark reassigned from Jalpaiguri overlap after admin verification.",
+      "accommodationIds": [
+        "acc-kal-jhalong-wbfdc",
+        "acc-kal-paren-wbfdc",
+        "acc-kal-lava-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Jhalong)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-bindu",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Bindu",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bindu",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Border River & Dam Village",
+      "secondaryCategories": [],
+      "location": "Indo-Bhutan Border, Jaldhaka Valley",
+      "nearestTownVillage": "Jhalong",
+      "description": "Last Indian settlement in the Jaldhaka valley overlooking the confluence of Bindu Khola, Dudh Khola, and Jaldhaka beside Bhutan hills.",
+      "aboutText": "Tucked in Gorubathan block along the international border with Bhutan, Bindu features the 1960s Jaldhaka dam crossing, terraced cardamom farms, and scenic foothill vistas.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Historic border river settlement & terminus of the Jhalong–Bindu valley circuit.",
+      "localLegends": null,
+      "highlights": [
+        "Jaldhaka Dam crossing",
+        "Indo-Bhutan foothill confluence",
+        "Cardamom groves & hanging bridges"
+      ],
+      "thingsToDo": [
+        "Border riverside sightseeing",
+        "Day excursion from Jhalong/Paren"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bindu, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bindu%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "12 km north of Jhalong by winding valley road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "International India–Bhutan border zone; carry government photo ID and respect SSB checkpoints & barrage photography bans."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Border-valley offbeat hamlet verified under Kalimpong district (Gorubathan block).",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-thongsa-gumba",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "thongsa-gumba",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Historic Monastery",
+      "secondaryCategories": [],
+      "location": "Thongsa Road, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Oldest monastery in Kalimpong (1692), originally established by Bhutanese rulers prior to British annexation.",
+      "aboutText": "Perched just below Kalimpong town above the Relli road, Thongsa Monastery (built around 1692 in traditional Bhutanese architecture) preserves centuries-old murals, masks, and monastic relics.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Oldest documented heritage monastery in Kalimpong predating colonial rule.",
+      "localLegends": null,
+      "highlights": [
+        "17th-century Bhutanese-style architecture",
+        "Antique monastic murals & masks",
+        "Quiet ridge atmosphere"
+      ],
+      "thingsToDo": [
+        "Monastic heritage visit",
+        "Quiet contemplation"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Thongsa Gumba (Bhutanese Monastery), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thongsa%20Gumba%20(Bhutanese%20Monastery)%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "1.5 km from Kalimpong market on Thongsa/Relli Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic 1692 monastery tucked away from mainstream tourist routes.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-tharpa-choling-monastery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Tharpa Choling Monastery",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "tharpa-choling-monastery",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Buddhist Monastery",
+      "secondaryCategories": [],
+      "location": "Tirpai Hill, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "1912 Yellow-Hat (Gelugpa) Tibetan monastery nestled on peaceful Tirpai Hill overlooking Kalimpong town.",
+      "aboutText": "Founded in 1912 by Domo Geshe Rinpoche Ngawang Kalsang, Geden Tharpa Choling houses rare Tibetan manuscripts, thangkas, and a traditional butter-lamp sanctuary on Tirpai Hill.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Important early 20th-century Gelugpa seat in Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "1912 prayer hall & ancient manuscripts",
+        "Peaceful Tirpai Hill pines",
+        "Town panoramas"
+      ],
+      "thingsToDo": [
+        "Monastery visit",
+        "Heritage photography"
+      ],
+      "bestTimeToVisit": "Year-round",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Tharpa Choling Monastery, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tharpa%20Choling%20Monastery%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "2 km uphill from Kalimpong Bazaar toward Tirpai Hill.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Authentic heritage monastery largely missed by mainstream rush crowds.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-hanuman-mandir-kalimpong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "hanuman-mandir-kalimpong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Hilltop Temple & Viewpoint",
+      "secondaryCategories": [],
+      "location": "Durpin / Deolo Ridge Trail, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Towering hilltop statue shrine and quiet ridge lookout near Durpin/Deolo visited by devotees and valley trekkers.",
+      "aboutText": "Reached by a steep uphill stairway along Kalimpong hilltop trail, Hanuman Tok pairs devotional worship with quiet forest surroundings and town views.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Local hillside shrine adding cultural texture to Kalimpong ridge walks.",
+      "localLegends": null,
+      "highlights": [
+        "Prominent hilltop Hanuman idol",
+        "Panoramic lookout"
+      ],
+      "thingsToDo": [
+        "Morning shrine walk",
+        "Viewpoint pause"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Hanuman Mandir (Hanuman Tok, Deolo), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanuman%20Mandir%20(Hanuman%20Tok%2C%20Deolo)%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Short climb off the Kalimpong hilltop circuit road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet local shrine off the main commercial circuit.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-lepcha-museum",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Lepcha Museum",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "lepcha-museum",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Ethnographic Cultural Museum",
+      "secondaryCategories": [],
+      "location": "Upper Bong Busty, Kalimpong",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Community museum dedicated to the indigenous Lepcha heritage of the Himalayas, preserving traditional musical instruments, attire, and manuscripts.",
+      "aboutText": "Curated by the Indigenous Lepcha Tribal Association in Upper Bong Busty, the museum displays bamboo flutes, traditional weave looms, archival photographs, and Rong script heritage.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Rare ethnographic repository of Kalimpong original indigenous community.",
+      "localLegends": null,
+      "highlights": [
+        "Lepcha musical instruments",
+        "Rong script & woven textiles",
+        "Indigenous cultural displays"
+      ],
+      "thingsToDo": [
+        "Museum tour",
+        "Cultural learning"
+      ],
+      "bestTimeToVisit": "Year-round (verify daytime opening hours)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Lepcha Museum, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lepcha%20Museum%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 2.5 km from Kalimpong town in Bong Busty.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Specialized ethnographic museum outside mass-market tour buses.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-dipankara-shanti-stupa",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Dipankara Shanti Stupa",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "dipankara-shanti-stupa",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Buddhist Stupa & Peace Shrine",
+      "secondaryCategories": [],
+      "location": "Kalimpong Hills",
+      "nearestTownVillage": "Kalimpong",
+      "description": "Serene hillside Buddhist stupa and contemplative peace monument offering quiet mountain views away from the main town.",
+      "aboutText": "Set on a tranquil hillside outside Kalimpong town centre, Dipankara Shanti Stupa invites quiet meditation beneath fluttering prayer flags.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Quiet spiritual landmark complementing Kalimpong monastic trail.",
+      "localLegends": null,
+      "highlights": [
+        "Peaceful stupa precincts",
+        "Quiet mountain vistas"
+      ],
+      "thingsToDo": [
+        "Quiet walk",
+        "Contemplation"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Dipankara Shanti Stupa, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dipankara%20Shanti%20Stupa%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Short local taxi ride from Kalimpong Bazaar.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet contemplative stupa with modest visitor traffic.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-pedong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Pedong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "pedong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Silk Route Heritage Village",
+      "secondaryCategories": [],
+      "location": "Old Silk Route Corridor, Eastern Kalimpong",
+      "nearestTownVillage": "Pedong",
+      "description": "Historic borderland hill town at 1,240 m along the ancient Jelep La Silk Route, anchoring heritage monasteries, churches, and Damsang ruins.",
+      "aboutText": "Situated 21 km east of Kalimpong town along the historic Lhasa–Kalimpong mule caravan trade trail, Pedong offers serene homestays, Tibetan-Buddhist and 19th-century Christian monuments, and views of the Sikkim hills.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Historic Silk Route staging post & key offbeat basecamp in eastern Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Ancient Silk Route heritage",
+        "Gateway to Damsang Fort, Sillery & Rishikhola",
+        "Quiet mountain ridge"
+      ],
+      "thingsToDo": [
+        "Heritage circuit",
+        "Birdwatching",
+        "Village walks"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.155833,
+      "longitude": 88.613056,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Pedong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.155833,88.613056",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "21 km east of Kalimpong via Algarah (~1 hr drive).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Offbeat historical village hub outside commercial hill-station congestion.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-deolo-lodge",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Pedong)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-sangchen-dorjee-monastery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Sangchen Dorjee Monastery",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "sangchen-dorjee-monastery",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Heritage Bhutanese Monastery",
+      "secondaryCategories": [],
+      "location": "Pedong Ridge",
+      "nearestTownVillage": "Pedong",
+      "description": "1706 Nyingmapa-Bhutanese monastery in Pedong housing rare centuries-old tantric frescoes and monastic heritage.",
+      "aboutText": "Founded around 1706 during Bhutanese administration of the Kalimpong–Pedong tract, Sangchen Dorjee Monastery stands peacefully on a Pedong ridge overlooking distant valleys.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Over 300-year-old Bhutanese monastic monument along the Pedong Silk Route.",
+      "localLegends": null,
+      "highlights": [
+        "Early 1700s timber-stone sanctum",
+        "Ancient religious wall murals",
+        "Cham mask dance heritage"
+      ],
+      "thingsToDo": [
+        "Monastic visit",
+        "Cultural exploration"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Sangchen Dorjee Monastery, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sangchen%20Dorjee%20Monastery%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 1 km uphill walk/drive from Pedong market.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Centuries-old offbeat monastery in Pedong.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-cross-hill-pedong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Cross Hill, Pedong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "cross-hill-pedong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Historic Viewpoint Monument",
+      "secondaryCategories": [],
+      "location": "Above Pedong Bazaar",
+      "nearestTownVillage": "Pedong",
+      "description": "1882 hillside white cross erected by French Father Auguste Desgodins overlooking the Jelep La corridor toward Tibet.",
+      "aboutText": "Placed in 1882 by French missionary Father Auguste Desgodins as a beacon of hope toward Tibet, Cross Hill sits on a wind-swept knoll above Pedong offering commanding views across the Nathula and Jelepla ranges.",
+      "historyText": null,
+      "culturalNaturalSignificance": "19th-century Indo-Tibet missionary heritage marker & sunset ridge.",
+      "localLegends": null,
+      "highlights": [
+        "1882 historical summit cross",
+        "Tibet/Sikkim horizon panorama",
+        "Short hillside walk"
+      ],
+      "thingsToDo": [
+        "Sunset viewpoint hike",
+        "Heritage sightseeing"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Cross Hill, Pedong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cross%20Hill%2C%20Pedong%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 1 km uphill path from Pedong bazaar.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic offbeat landmark in Pedong.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-st-theresa-church-pedong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "st-theresa-church-pedong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Heritage Church",
+      "secondaryCategories": [],
+      "location": "Pedong Bazaar Ridge",
+      "nearestTownVillage": "Pedong",
+      "description": "Historic 19th-century stone church built in Pedong under the Tibetan Mission, showcasing Tibetanized timber carvings alongside stained glass.",
+      "aboutText": "Newly highlighted offbeat heritage gem in Pedong built under Father Desgodins’ Tibetan mission; the sanctuary blends Catholic altar iconography with Himalayan wooden motifs.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Rare synthesis of 19th-century European mission and Tibetan decorative art.",
+      "localLegends": null,
+      "highlights": [
+        "Indo-Tibetan church interior carvings",
+        "Pedong historic parish"
+      ],
+      "thingsToDo": [
+        "Heritage architecture visit"
+      ],
+      "bestTimeToVisit": "Year-round",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "St. Theresa's Catholic Church, Pedong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=St.%20Theresa's%20Catholic%20Church%2C%20Pedong%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Located within Pedong town area.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Genuine discovered architectural heritage attraction in Pedong.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-damsang-fort",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Damsang Fort",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "damsang-fort",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Historic Ruined Fort & Forest Trail",
+      "secondaryCategories": [],
+      "location": "Forest Ridge above Pedong / Sillery Gaon",
+      "nearestTownVillage": "Sillery Gaon / Pedong",
+      "description": "Overgrown stone ruins of the 1690 Lepcha stronghold of King Gyabo Achyok tucked inside tranquil cloud forests near Pedong.",
+      "aboutText": "Built around 1690 as the final fortified stronghold of the Lepcha rulers before the 1864 Anglo-Bhutan War, only mossy stone walls and an atmospheric forest ridge remain today.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Key surviving archaeological remnant of indigenous Lepcha sovereignty in Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Moss-draped 1690 stone walls",
+        "Dense rhododendron & oak trek",
+        "Historical Lepcha King legacy"
+      ],
+      "thingsToDo": [
+        "Forest heritage trek from Sillery Gaon or Pedong"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Damsang Fort, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Damsang%20Fort%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "accessibilityDetails": {
+        "roadAccess": "No direct motor road to ruins; footpath trail from Sillery Gaon (~2–3 km uphill) or Pedong.",
+        "lastMileAccess": "Forest foot trail only; sturdy footwear required.",
+        "trekDistanceKm": 2.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Guided walk recommended in dense mist; watch for leeches during post-rain months.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic forest ruin accessible exclusively via hillside trek.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-sillery-gaon",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Sillery Gaon",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "sillery-gaon",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Offbeat Mountain Village",
+      "secondaryCategories": [],
+      "location": "Pedong Forest Belt, Kalimpong",
+      "nearestTownVillage": "Pedong",
+      "description": "Tranquil pine-ringed village at 1,830 m listed on kalimpong.gov.in offering Kanchenjunga sunrises and forest treks to Damsang Fort.",
+      "aboutText": "Featured on the official Kalimpong district website as Silleri Gaon, this remote eco-tourism settlement sits surrounded by tall cinchona and pine plantations overlooking Sikkim ranges.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official kalimpong.gov.in offbeat eco-village & Damsang Fort base.",
+      "localLegends": null,
+      "highlights": [
+        "Ramitey Viewpoint over Teesta bends",
+        "Tinchuley Hill sunrise trek",
+        "Gateway to Damsang Fort"
+      ],
+      "thingsToDo": [
+        "Homestay living",
+        "Forest hiking",
+        "Viewpoint walks"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 27.139728,
+      "longitude": 88.580361,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Sillery Gaon, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.139728,88.580361",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "6 km north of Pedong (~25 min taxi ride).",
+      "accessibilityDetails": {
+        "roadAccess": "Steep unmetalled mountain lane off Pedong road (~4 km); high-clearance taxis advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Signature Silk-Route eco-village highlighted by Kalimpong district admin.",
+      "accommodationIds": [
+        "acc-kal-deolo-lodge",
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (node/9313388764)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-icchey-gaon",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Icchey Gaon (Icche Gaon)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "icchey-gaon",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong II / Pedong",
+      "category": "Offbeat Ridge Village",
+      "secondaryCategories": [],
+      "location": "Between Kalimpong & Sillery Gaon",
+      "nearestTownVillage": "Algarah / Pedong",
+      "description": "Terraced eco-tourism hamlet at ~1,770 m on kalimpong.gov.in known for quiet homestays and clear views of Kanchenjunga.",
+      "aboutText": "Recognized officially on kalimpong.gov.in as Icchye Gaon, this compact hillside farming village welcomes visitors with traditional organic mountain hospitality away from urban crowds.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Authentic official offbeat homestay village of Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "Sunrise over Kanchenjunga",
+        "Organic terrace walks",
+        "Quiet homestay experience"
+      ],
+      "thingsToDo": [
+        "Village walks",
+        "Sunrise viewing",
+        "Birdwatching"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Icchey Gaon (Icche Gaon), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Icchey%20Gaon%20(Icche%20Gaon)%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "16 km northeast of Kalimpong via Algarah and Sangsay.",
+      "accessibilityDetails": {
+        "roadAccess": "Last few kilometres narrow rural hill track; high-ground-clearance cabs advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official offbeat homestay village featured on kalimpong.gov.in.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-ramdhura",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Ramdhura",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "ramdhura",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Algarah",
+      "category": "Offbeat Pine Hamlet",
+      "secondaryCategories": [],
+      "location": "Near Icchey Gaon & Deolo",
+      "nearestTownVillage": "Algarah",
+      "description": "Peaceful mountain hamlet perched above the Teesta bend surrounded by pine trees, cinchona forests, and Jalsa Bungalow ridge.",
+      "aboutText": "Lying a few kilometres from Deolo and Icchey Gaon, Ramdhura provides restful views of the Teesta meandering far below alongside historic colonial forest bungalows.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Quiet offbeat ridge retreat between Kalimpong and Pedong.",
+      "localLegends": null,
+      "highlights": [
+        "Teesta river curve views",
+        "1930s Jalsa Bungalow views",
+        "Pine forest trails"
+      ],
+      "thingsToDo": [
+        "Slow mountain stay",
+        "Nature strolls"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Ramdhura, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ramdhura%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "15 km east of Kalimpong town via Algarah detour.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet homestay ridge off mainstream Kalimpong sightseeing buses.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-kolakham",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Kolakham",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "kolakham",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava",
+      "category": "Neora Valley Eco Village",
+      "secondaryCategories": [],
+      "location": "Eastern Rim of Neora Valley",
+      "nearestTownVillage": "Lava",
+      "description": "Forested Rai village at 1,868 m clinging directly to the boundary of Neora Valley National Park near Changey Falls.",
+      "aboutText": "Approached by a rugged mountain track descending and climbing through forest from Lava, Kolakham serves as the prime eco-lodge hub for visiting Changey Falls and the Neora forest canopy.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Remote biodiversity-border village adjoining Neora Valley National Park.",
+      "localLegends": null,
+      "highlights": [
+        "Neora forest edge birding",
+        "Access to Changey Falls",
+        "Panoramic Kanchenjunga vistas"
+      ],
+      "thingsToDo": [
+        "Birdwatching",
+        "Walk to Changey Waterfall",
+        "Forest camping"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Kolakham, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kolakham%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "8 km rugged hill drive southeast of Lava.",
+      "accessibilityDetails": {
+        "roadAccess": "Steep boulder-paved forest road from Lava requiring local 4WD / Bolero-class vehicles.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Avoid travelling after dark; steep stony bends become treacherous in heavy monsoon rains.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote forest-border village accessible only via rugged hill transport.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-charkhole",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Charkhole",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "charkhole",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan / Loleygaon",
+      "category": "Offbeat Forest Hamlet",
+      "secondaryCategories": [],
+      "location": "Loleygaon–Kaffer Corridor",
+      "nearestTownVillage": "Loleygaon / Gorubathan",
+      "description": "Tiny cloud-ringed pine and cypress ridge settlement near Loleygaon famous for solitude, fireflies in season, and wide Himalayan views.",
+      "aboutText": "Perched near 1,680 m a short forest drive from Loleygaon, Charkhole offers a handful of hillside cottages surrounded by towering conifers and deep valley silence.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Secluded offbeat alternative to crowded Loleygaon bazaar.",
+      "localLegends": null,
+      "highlights": [
+        "Solitude in mixed pine-sal forests",
+        "Himalayan sunrise",
+        "Quiet nature walks"
+      ],
+      "thingsToDo": [
+        "Nature retreat",
+        "Birdwatching",
+        "Short ridge walks"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Charkhole, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Charkhole%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "15 km from Loleygaon (~45 min cab drive).",
+      "accessibilityDetails": {
+        "roadAccess": "Steep narrow forest road connecting from Loleygaon or Samthar/Pabong side.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Small secluded ridge hamlet with minimal commercial footprint.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-jhandi",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Jhandi",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jhandi",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Mountain Viewpoint Hamlet",
+      "secondaryCategories": [],
+      "location": "Lava–Gorubathan Foothill Ridge",
+      "nearestTownVillage": "Gorubathan / Lava",
+      "description": "High hillside viewpoint village featured on kalimpong.gov.in commanding twin views of snowy Kanchenjunga and Mahananda-Dooars rivers.",
+      "aboutText": "Listed among Kalimpong district official places of interest, Jhandi sits along the southern forested slope overlooking Dooars tea plains on one side and lofty snow peaks to the north.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official kalimpong.gov.in offbeat viewpoint destination.",
+      "localLegends": null,
+      "highlights": [
+        "Dual snow-peak & Dooars plains vista",
+        "Sal and pine forests",
+        "Quiet eco-stays"
+      ],
+      "thingsToDo": [
+        "Sunrise photography",
+        "Ridge walks",
+        "Relaxation"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Jhandi, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jhandi%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 9 km from Loleygaon or ascended via Gorubathan (~20 km).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official offbeat ridge hamlet verified on kalimpong.gov.in.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rikkisum",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Rikkisum",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "rikkisum",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Algarah / Pedong",
+      "category": "Historic Ridge Ruin & Viewpoint",
+      "secondaryCategories": [],
+      "location": "Between Algarah and Pedong",
+      "nearestTownVillage": "Pedong / Algarah",
+      "description": "Atmospheric hill spur listed on kalimpong.gov.in with a ruined 1902 British forest bungalow and 360-degree Kanchenjunga panoramas.",
+      "aboutText": "Situated 19 km from Kalimpong town along the Pedong route, Rikkisum preserves stone fragments of a 1902 British Raj dak bungalow set against dramatic Himalayan skylines.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official kalimpong.gov.in heritage viewpoint.",
+      "localLegends": null,
+      "highlights": [
+        "1902 British bungalow ruins",
+        "360-degree Kanchenjunga vista",
+        "Quiet Algarah–Pedong forest belt"
+      ],
+      "thingsToDo": [
+        "Sunrise viewing",
+        "Heritage ruin walk"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Rikkisum, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rikkisum%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "19 km east of Kalimpong via Algarah along the Pedong road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official lesser-visited viewpoint documented on kalimpong.gov.in.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-nimbong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Nimbong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "nimbong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Offbeat Lepcha Ridge Village",
+      "secondaryCategories": [],
+      "location": "Southern Kalimpong–Bagora Ridge",
+      "nearestTownVillage": "Kalimpong / Bagrakote",
+      "description": "Historic terraced Lepcha agricultural village highlighted on kalimpong.gov.in with orange orchards, quiet valley overlooks, and Ramdhenu peaks.",
+      "aboutText": "Featured on kalimpong.gov.in as a peaceful offbeat destination south of Kalimpong town, Nimbong showcases hillside paddy terraces, cardamom plots, and sweeping views across the Bagrakote Dooars.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official kalimpong.gov.in rural eco-tourism destination.",
+      "localLegends": null,
+      "highlights": [
+        "Orange orchards (winter)",
+        "Terraced hillside valleys",
+        "Authentic rural homestays"
+      ],
+      "thingsToDo": [
+        "Village farming walks",
+        "Orange picking in season",
+        "Birding"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": 26.966192,
+      "longitude": 88.557607,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Nimbong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.966192,88.557607",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 28 km southeast of Kalimpong town.",
+      "accessibilityDetails": {
+        "roadAccess": "Remote mountain hill road via Loop Pull / Pabong; local cabs preferred.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official offbeat rural village listed on kalimpong.gov.in.",
+      "accommodationIds": [
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-mongpong-wbfdc",
+        "acc-kal-morgan-house"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-relli-valley",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Relli River & Valley",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "relli-valley",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Mountain River Valley",
+      "secondaryCategories": [],
+      "location": "Relli River Basin below Kalimpong",
+      "nearestTownVillage": "Kalimpong / Relli",
+      "description": "Clear boulder-strewn Himalayan stream flowing beneath steep green ridges south of Kalimpong, favoured for peaceful riverside picnics and angling.",
+      "aboutText": "A major tributary of the Teesta River, the Relli meanders past bamboo groves, suspension bridges, and quiet gravel banks roughly 14 km below Kalimpong town.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Scenic clean-water mountain river valley below Kalimpong town.",
+      "localLegends": null,
+      "highlights": [
+        "Clear Himalayan riverbanks",
+        "Quiet valley suspension bridge",
+        "Riverside birding"
+      ],
+      "thingsToDo": [
+        "Riverside nature walks",
+        "Winter picnics (keep clean)"
+      ],
+      "bestTimeToVisit": "October to April (flash-flood hazard in monsoon Jun–Sep)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Relli River & Valley, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Relli%20River%20%26%20Valley%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Riverbanks unsafe during monsoon (June–September) due to sudden flash floods.",
+        "requiredPermissions": null
+      },
+      "transportInfo": "14 km southeast descending from Kalimpong town via Pala road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Do not enter deep rapid currents or camp on low gravel bars during rainy weather.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Peaceful natural river basin below Kalimpong town.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-tiffin-dara-viewpoint",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Tiffin Dara Viewpoint",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "tiffin-dara-viewpoint",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Lava",
+      "category": "Forest Ridge Viewpoint",
+      "secondaryCategories": [],
+      "location": "Summit Ridge above Rishop",
+      "nearestTownVillage": "Rishop / Lava",
+      "description": "Forested 2,700 m crest reachable by uphill trail from Rishop offering unobstructed dawn views across the Kanchenjunga range.",
+      "aboutText": "Rising steeply behind Rishop village along a rhododendron-lined footpath, Tiffin Dara rewards early-morning trekkers with golden sunrise alpenglow across four countries borders.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Iconic sunrise footpath viewpoint above Rishop.",
+      "localLegends": null,
+      "highlights": [
+        "Alpenglow on Kanchenjunga",
+        "Mossy rhododendron trek"
+      ],
+      "thingsToDo": [
+        "Early morning sunrise trek"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Tiffin Dara Viewpoint, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tiffin%20Dara%20Viewpoint%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "accessibilityDetails": {
+        "roadAccess": "Footpath trek only (~1.5 km steep climb up from Rishop village).",
+        "lastMileAccess": "Steep dirt forest path; bring torch & warm layers before dawn.",
+        "trekDistanceKm": 1.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Start before dawn with warm clothes and reliable headlamp.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Trek-only sunrise lookout above Rishop.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-munsong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Munsong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "munsong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong / Kalimpong II",
+      "category": "Cinchona Plantation Village",
+      "secondaryCategories": [],
+      "location": "Northern Kalimpong–Sikkim Foothills",
+      "nearestTownVillage": "Algarah / Kalimpong",
+      "description": "Historic British-era cinchona plantation estate nestled on sun-drenched hill slopes above Rangpo and Teesta valleys.",
+      "aboutText": "Part of West Bengal Directorate of Cinchona and Other Medicinal Plants established in the early 1900s, Munsong combines heritage plantation bungalows, undulating hillside paths, and broad Teesta vistas.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Over century-old medicinal cinchona plantation heritage.",
+      "localLegends": null,
+      "highlights": [
+        "1901 Cinchona plantation slopes",
+        "Heritage colonial dak bungalow views",
+        "Jaldhara & Burma Nala viewpoints"
+      ],
+      "thingsToDo": [
+        "Plantation drives",
+        "Slow village retreat"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Munsong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Munsong%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "22 km north of Kalimpong town via 17th Mile / Algarah.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Processing/nursery enclosures remain government-restricted; scenic roads and viewpoints are accessible."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Little-visited heritage plantation settlement overlooking Sikkim border.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-yelbong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Yelbong (Yelbong Canyon)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "yelbong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I / Gorubathan Fringe",
+      "category": "River Canyon & Adventure Gorge",
+      "secondaryCategories": [],
+      "location": "Rungpo/Chhu Valley near Bagrakote–Nimbong",
+      "nearestTownVillage": "Bagrakote / Yelbong",
+      "description": "Dramatic hidden limestone-shale river gorge known for guided emerald-pool river trekking and rainbow waterfall inside the canyon.",
+      "aboutText": "Tucked in a steep wooded valley above the Dooars foothills in Kalimpong district, Yelbong draws adventure trekkers during the dry season for wet river-bed hikes through high vertical canyon walls.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Distinctive offbeat canyon adventure destination in Kalimpong hills.",
+      "localLegends": null,
+      "highlights": [
+        "Emerald canyon pools",
+        "Rainbow waterfall gorge",
+        "Guided homestay adventure base"
+      ],
+      "thingsToDo": [
+        "Dry-season guided canyon trek",
+        "Nature camping"
+      ],
+      "bestTimeToVisit": "November to April only (dry winter months)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Yelbong (Yelbong Canyon), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yelbong%20(Yelbong%20Canyon)%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Canyon gorge CLOSED & strictly unsafe during monsoon (May–October) due to violent flash flooding.",
+        "requiredPermissions": "Mandatory local community guide & life-jacket protocol for canyon gorge descent."
+      },
+      "transportInfo": "Approx. 17 km uphill rural road from Bagrakote/NH-17.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "High flash-flood & slippery rock hazard; enter gorge ONLY in dry weather with trained local village guide.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Adventure offbeat gorge requiring seasonal dry-window & guide protocol.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-chuikhim",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Chuikhim",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "chuikhim",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Offbeat Eco Village",
+      "secondaryCategories": [],
+      "location": "Southern Foothill Ridges above Bagrakote",
+      "nearestTownVillage": "Bagrakote",
+      "description": "Remote sun-dappled hillside farming hamlet tucked along winding forest roads above the Bagrakote–Gorubathan plains.",
+      "aboutText": "Sitting quietly along steep forested bends on the southern flank of Kalimpong district above Bagrakote, Chuikhim offers sweeping Dooars plain views and calm village homestays.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Authentic off-grid eco-homestay hamlet above the western Dooars.",
+      "localLegends": null,
+      "highlights": [
+        "Views of Leesh River valley",
+        "Zero crowds",
+        "Forest-ridge trails"
+      ],
+      "thingsToDo": [
+        "Homestay retreat",
+        "Morning birding walks"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Chuikhim, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chuikhim%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "22 km uphill from Bagrakote (NH-17).",
+      "accessibilityDetails": {
+        "roadAccess": "Steep rural hill climb from Bagrakote / Washabari road; high-clearance vehicles advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote off-the-beaten-path foothill hamlet.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-dalim-fort",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Dalim Fort (Gorubathan)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "dalim-fort",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Historic Fort Ruins",
+      "secondaryCategories": [],
+      "location": "Dalimtar Hill above Gorubathan",
+      "nearestTownVillage": "Gorubathan",
+      "description": "17th-century Lepcha-Bhutanese stone fortress ruins perched above Gorubathan with commanding views over the Chel River and Dooars plains.",
+      "aboutText": "Also recorded historically as Daling Fort, this hilltop citadel captured by British forces during the 1864 Anglo-Bhutan War retains mossy ramparts overlooking Gorubathan valley.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Important medieval hill fortress ruin of southern Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Ruined ramparts & cisterns",
+        "Chel River & Dooars lookout",
+        "Forested hill climb"
+      ],
+      "thingsToDo": [
+        "Heritage fort trek",
+        "History photography"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": 27.018611,
+      "longitude": 88.70884,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Dalim Fort (Gorubathan), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.018611,88.70884",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 5 km from Gorubathan town plus short steep walk.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "Final footpath climb up Dalim hill from nearest motorable village road near Gorubathan.",
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Overgrown ruins with uneven stones; wear sturdy shoes and visit in daylight.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historical offbeat fort ruin verified at 27.0186, 88.7088 via OSM.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-jhalong-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (node/8974993790)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-gorubathan",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Gorubathan",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "gorubathan",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "River Valley Town & Gateway",
+      "secondaryCategories": [],
+      "location": "Chel River Foothills, Kalimpong District",
+      "nearestTownVillage": "Gorubathan",
+      "description": "Foothill subdivision hub on the banks of the Chel River anchoring Dalim Fort, Fagu Tea Garden, and pathways into eastern Kalimpong.",
+      "aboutText": "Standing along the Chel River at the edge where the Eastern Himalayas rise sharply above the Dooars tea belts, Gorubathan anchors river-valley recreation, heritage tea estates, and rural Kalimpong culture.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official administrative block centre connecting Kalimpong hills with eastern Dooars.",
+      "localLegends": null,
+      "highlights": [
+        "Chel River picnic valley",
+        "Fagu Tea Estate foothills",
+        "Base for Dalim Fort & Lava"
+      ],
+      "thingsToDo": [
+        "Riverside nature walks",
+        "Base for Dalim Fort & Ambiok"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": 26.97,
+      "longitude": 88.7,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Gorubathan, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.97,88.7",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "52 km northeast of Siliguri via Damdim / NH-17.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet sub-Himalayan valley hub away from mainstream hill circuits.",
+      "accommodationIds": [
+        "acc-kal-lava-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-jhalong-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Gorubathan)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-paren",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Paren",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "paren",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Eco-Tourism Riverside Ridge",
+      "secondaryCategories": [],
+      "location": "Between Jhalong & Bindu, Kalimpong",
+      "nearestTownVillage": "Jhalong",
+      "description": "Serene hillside forest enclave curated by WBFDC between Jhalong and Bindu, known for cardamom woods and quiet Himalayan evenings.",
+      "aboutText": "Perched on forested slopes above the Jaldhaka river valley near Bindu, Paren pairs tranquil WBFDC forest cottages with village footpaths and Himalayan pied-forest birding.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official WBFDC eco-tourism camp zone between Jhalong and Bindu.",
+      "localLegends": null,
+      "highlights": [
+        "Forested hills & cardamom groves",
+        "Peaceful village trails",
+        "WBFDC Nature Resort corridor"
+      ],
+      "thingsToDo": [
+        "Forest walks",
+        "Birding",
+        "Quiet eco-stay"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": 27.063674,
+      "longitude": 88.873408,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Paren, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.063674,88.873408",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "6 km uphill off the Jhalong–Bindu valley road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet WBFDC forest hamlet verified via OSM Nominatim at 27.0637, 88.8734.",
+      "accommodationIds": [
+        "acc-kal-paren-wbfdc",
+        "acc-kal-jhalong-wbfdc",
+        "acc-kal-lava-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (node/6535361116)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-panbu-viewpoint",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Panbu Dara Viewpoint",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "panbu-viewpoint",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Sunrise & Valley Viewpoint",
+      "secondaryCategories": [],
+      "location": "Panbu Village, Southern Kalimpong",
+      "nearestTownVillage": "Sevoke / Kalijhora",
+      "description": "Elevated ridge viewpoint overlooking the winding Teesta River emerging into the plains at Coronation Bridge alongside snow peaks.",
+      "aboutText": "Rising sharply behind Kalijhora and Birik Dara in southern Kalimpong, Panbu offers uninterrupted vistas of the turquoise Teesta river snaking between wooded spurs toward Sevoke.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Rising offbeat sunrise & Teesta panorama ridge in southern Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Teesta river bend views",
+        "Clouds rolling over foothills",
+        "Calm rural village"
+      ],
+      "thingsToDo": [
+        "Sunrise photography",
+        "Slow homestay retreat"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Panbu Dara Viewpoint, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Panbu%20Dara%20Viewpoint%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "22 km uphill from Kalijhora on NH-10.",
+      "accessibilityDetails": {
+        "roadAccess": "Steep winding mountain road ascending from Kalijhora/Chitre.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Dramatic less-commercialized viewpoint documented with Wikimedia photo.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-dalgaon",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Dalgaon",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "dalgaon",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Cinchona & Pine Hilltop Village",
+      "secondaryCategories": [],
+      "location": "Near Jaldhaka / Paren Belt",
+      "nearestTownVillage": "Jhalong / Rongo",
+      "description": "Quiet hilltop medicinal-plant village overlooking the Jaldhaka river plains across Bhutan foothills and Todey.",
+      "aboutText": "Set within the eastern cinchona belt near Rongo and Jaldhaka in Kalimpong district, Dalgaon viewpoint offers serene views across the Indo-Bhutan valley.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Eastern Kalimpong offbeat hilltop overlooking Jaldhaka valley.",
+      "localLegends": null,
+      "highlights": [
+        "Dalgaon Viewpoint",
+        "Cinchona & medicinal gardens"
+      ],
+      "thingsToDo": [
+        "Sightseeing",
+        "Village walks"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Dalgaon, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dalgaon%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Connected via Rongo road from Jhalong / Gairibas.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Offbeat cinchona ridge in eastern Kalimpong.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-chisang",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Chisang",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "chisang",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Border Foothill Village",
+      "secondaryCategories": [],
+      "location": "Rongo–Todey Border Ridge, Kalimpong",
+      "nearestTownVillage": "Jhalong / Rongo",
+      "description": "Secluded Himalayan hamlet near the Bhutan border celebrated for organic cardamom terraces and quiet forest trails.",
+      "aboutText": "Tucked in the easternmost foothills near Rongo and Todey–Tangta, Chisang provides an authentic, unhurried border-mountain stay amid cardamom plantations.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Far-eastern offbeat rural tourism outpost in Kalimpong.",
+      "localLegends": null,
+      "highlights": [
+        "Borderland quietude",
+        "Cardamom & forest trails"
+      ],
+      "thingsToDo": [
+        "Nature walks",
+        "Birding"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Chisang, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chisang%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approached via Jhalong and Rongo mountain road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Near international Bhutan boundary; carry photo ID."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote eastern borderland homestay village.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-mongpong",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Mongpong",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "mongpong",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Foothill River & Forest Camp",
+      "secondaryCategories": [],
+      "location": "Teesta East Bank near Sevoke",
+      "nearestTownVillage": "Sevoke / Siliguri",
+      "description": "Lush sal-forest ridge perched on the eastern bank of the Teesta River overlooking the Mahananda Wildlife Sanctuary and Coronation Bridge.",
+      "aboutText": "Confirmed administratively inside Kalimpong district just north-east of the Coronation Bridge on NH-17, Mongpong offers dramatic river-gorge views and a WBFDC Nature Resort.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Eastern gateway to the Dooars & Teesta valley inside Kalimpong jurisdiction.",
+      "localLegends": null,
+      "highlights": [
+        "Teesta River gorge vista",
+        "Forest resort & winter waterbirding",
+        "Proximity to Coronation Bridge"
+      ],
+      "thingsToDo": [
+        "Riverbank viewing",
+        "Winter migratory birding",
+        "Forest camp stay"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": 26.8776,
+      "longitude": 88.5022,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Mongpong, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.8776,88.5022",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "32 km northeast of Siliguri just across Coronation Bridge on NH-17.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Scenic foothill camp confirmed in Kalimpong district (reconciled from Jalpaiguri overlap).",
+      "accommodationIds": [
+        "acc-kal-mongpong-wbfdc",
+        "acc-kal-loleygaon-wbfdc",
+        "acc-kal-morgan-house"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Mongpong)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rishikhola",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Rishikhola (Reshi Khola)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "rishikhola",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Pedong",
+      "category": "Border Riverside Valley",
+      "secondaryCategories": [],
+      "location": "Reshi River Bank (Kalimpong–Sikkim Border)",
+      "nearestTownVillage": "Pedong",
+      "description": "Picturesque boulder-filled mountain river valley along the Reshi Khola marking the boundary between Kalimpong (WB) and Pakyong (Sikkim).",
+      "aboutText": "Descending steeply past Pedong and Aritar, the West Bengal side of Reshi Khola in Kalimpong district hosts tranquil riverside bamboo camps beside crystal mountain rapids.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Borderland river-camp valley on the old Pedong–Sikkim Silk Route.",
+      "localLegends": null,
+      "highlights": [
+        "Crystal riverbanks",
+        "Bamboo forest cottages",
+        "Old Silk Route stopover"
+      ],
+      "thingsToDo": [
+        "Riverside nature stay",
+        "Birding"
+      ],
+      "bestTimeToVisit": "October to May (avoid river edge in monsoon floods)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Rishikhola (Reshi Khola), kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rishikhola%20(Reshi%20Khola)%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "River edge dangerous during monsoon flash-flooding (Jun–Sep).",
+        "requiredPermissions": null
+      },
+      "transportInfo": "16 km steep winding road north from Pedong.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "State boundary checkpost near Reshi Bridge (WB/Sikkim); keep valid ID."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet riverside offbeat retreat carefully demarcated on the Kalimpong bank.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-samthar-plateau",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Samthar Plateau",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "samthar-plateau",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Kalimpong I",
+      "category": "Highland Forest Plateau",
+      "secondaryCategories": [],
+      "location": "Samthar Valley between Kalimpong & Bagrakote",
+      "nearestTownVillage": "Kalimpong / Bagrakote",
+      "description": "Isolated amphitheatre plateau ringed by lush emerald ridges, known for birdwatching, village trails, and off-grid mountain calm.",
+      "aboutText": "Nested deep inside the forested valley south-east of Kalimpong town above the Suruk–Samthar belt, this wide emerald bowl remains blissfully untouched by crowded mass tourism.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Hidden pastoral highland bowl in Kalimpong mountains.",
+      "localLegends": null,
+      "highlights": [
+        "Emerald terraced plateau",
+        "Himalayan birdlife",
+        "Remote mountain heritage stay"
+      ],
+      "thingsToDo": [
+        "Hiking",
+        "Birdwatching",
+        "Village immersion"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Samthar Plateau, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Samthar%20Plateau%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 45 km southwest of Kalimpong via Sinji/Suruk.",
+      "accessibilityDetails": {
+        "roadAccess": "Long rough hill road from Kalimpong or Bagrakote via Suruk; high-clearance cab needed.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Classic off-grid plateau retreat in Kalimpong hills.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-mouchuki",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Mouchuki",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "mouchuki",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Remote Neora Edge Forest Spot",
+      "secondaryCategories": [],
+      "location": "Upper Murti / Neora Foothills, Kalimpong",
+      "nearestTownVillage": "Samsing / Gorubathan",
+      "description": "Wild forest clearing and trekking fringe perched above Suntalekhola inside the southern boundary zone of Neora Valley.",
+      "aboutText": "Reached by a steep uphill forest trail climbing above Suntalekhola toward Neora Valley in Gorubathan block, Mouchuki draws serious nature enthusiasts and birders seeking primary foothills forest.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Remote Neora foothills biodiversity outpost confirmed under Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "Old-growth foothill forest",
+        "Secluded nature trails",
+        "Rich avian diversity"
+      ],
+      "thingsToDo": [
+        "Guided nature walk",
+        "Birding"
+      ],
+      "bestTimeToVisit": "October to April (monsoon closed)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Mouchuki, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mouchuki%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Monsoon forest closure June 16 to September 15.",
+        "requiredPermissions": "Forest entry formalities & guide check at Suntalekhola/Neora edge."
+      },
+      "transportInfo": "Short rough mountain track / hike above Suntalekhola & Samsing.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote forest edge reassigned exclusively to Kalimpong from Jalpaiguri overlap.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-kumai",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Kumai",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "kumai",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Foothill Tea & River Ridge",
+      "secondaryCategories": [],
+      "location": "Between Samsing & Jhalong, Gorubathan",
+      "nearestTownVillage": "Chalsa / Samsing",
+      "description": "Breezy terraced tea estate slope perched between Samsing and Jhalong offering tranquil vistas over the Mo River valley.",
+      "aboutText": "Part of the eastern Dooars tea hill spur inside Gorubathan block, Kumai overlooks rolling tea gardens, bamboo groves, and distant river courses.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Calm offbeat tea-ridge detour on the Samsing–Jhalong connector.",
+      "localLegends": null,
+      "highlights": [
+        "Rolling tea slopes",
+        "Calm hillside scenery",
+        "Low-crowd village charm"
+      ],
+      "thingsToDo": [
+        "Tea-estate views (public roads)",
+        "Quiet drives"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Kumai, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kumai%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 18 km from Chalsa via Matiali–Gorubathan connector.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Private tea factory interiors require management permission; public mountain roads & ridges remain open."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Scenic low-crowd tea slope in Gorubathan block.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rocky-island",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Rocky Island",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "rocky-island",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "River Boulder Gorge",
+      "secondaryCategories": [],
+      "location": "Murti River Bank near Samsing",
+      "nearestTownVillage": "Samsing",
+      "description": "Dramatic boulder-strewn Murti River gorge just upstream of Samsing framed by steep wooded Himalayan foothills.",
+      "aboutText": "Confirmed within Kalimpong district (27.0083, 88.8010) just two kilometres upstream from Samsing tea gardens, Rocky Island features giant granite river boulders, crystal mountain rapids, and eco-tents.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Authentic river-gorge adventure and nature spot confirmed in Kalimpong Gorubathan block.",
+      "localLegends": null,
+      "highlights": [
+        "Granite river boulders",
+        "Murti rapids & hanging bridge",
+        "Birding along foothill forest"
+      ],
+      "thingsToDo": [
+        "Riverbank walk",
+        "Photography",
+        "Trek staging to Suntalekhola"
+      ],
+      "bestTimeToVisit": "October to April (unsafe river rapids during peak monsoon)",
+      "latitude": 27.008269,
+      "longitude": 88.801022,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Rocky Island, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=27.008269,88.801022",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Boulders slippery & flash-flood prone in monsoon (Jun–Sep).",
+        "requiredPermissions": null
+      },
+      "transportInfo": "2 km upstream from Samsing bazaar via narrow foothill lane.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Confirmed administratively inside Kalimpong via OSM Nominatim.",
+      "accommodationIds": [
+        "acc-kal-jhalong-wbfdc",
+        "acc-kal-paren-wbfdc",
+        "acc-kal-lava-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-suntalekhola",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Suntalekhola",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "suntalekhola",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Foothill Eco-Tourism Village",
+      "secondaryCategories": [],
+      "location": "Neora Valley Southern Edge, Gorubathan",
+      "nearestTownVillage": "Samsing",
+      "description": "Misty orange-grove and hanging-bridge stream settlement at the southern forest gateway of Neora Valley above Samsing.",
+      "aboutText": "Named after a small orange-lined mountain stream (Suntale Khola), this serene hamlet 4 km above Samsing hosts WBFDC forest cottages across a iconic green suspension footbridge.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Beloved southern eco-camp gateway to Neora Valley inside Kalimpong Gorubathan block.",
+      "localLegends": null,
+      "highlights": [
+        "Green hanging suspension bridge",
+        "Orange-lined mountain stream",
+        "Neora forest butterfly trails"
+      ],
+      "thingsToDo": [
+        "Crossing suspension bridge",
+        "Bird & butterfly photography",
+        "Nature walks"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Suntalekhola, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Suntalekhola%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "4 km uphill from Samsing bazaar / 22 km north of Chalsa.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Vehicle entry stops near parking before suspension footbridge; forest trails beyond WBFDC require permit."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Iconic foothill stream hamlet administratively in Kalimpong Gorubathan (reconciled vs Jalpaiguri overlap).",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-todey-tangta",
+      "stateSlug": "west-bengal",
+      "districtSlug": "kalimpong",
+      "existingDbPlaceId": null,
+      "name": "Todey & Tangta",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "todey-tangta",
+      "subdivision": "Kalimpong Sadar",
+      "administrativeBlock": "Gorubathan",
+      "category": "Remote Border Mountain Hamlets",
+      "secondaryCategories": [],
+      "location": "Eastern Bhutan Frontier above Jhalong",
+      "nearestTownVillage": "Jhalong",
+      "description": "Twin quiet border hamlets perched along dense cloud-shrouded hills beyond Dalgaon and Rongo along the India–Bhutan boundary.",
+      "aboutText": "Todey and neighbouring Tangta represent the easternmost inhabited hill settlements of Kalimpong district, overlooking cardamom ridges and forested valleys.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Far-eastern border homestay circuit documented in Kalimpong district.",
+      "localLegends": null,
+      "highlights": [
+        "Cardamom hills",
+        "Remote frontier views",
+        "Unspoilt rural silence"
+      ],
+      "thingsToDo": [
+        "Homestay stay",
+        "Borderland walks"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Todey & Tangta, kalimpong, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Todey%20%26%20Tangta%2C%20Kalimpong%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 20 km uphill from Jhalong via Rongo & Dalgaon.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "International India–Bhutan border sector; valid government photo ID required at security posts."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote offbeat frontier hamlets in Gorubathan block.",
+      "accommodationIds": [
+        "acc-kal-morgan-house",
+        "acc-kal-tashiding"
+      ],
+      "nearbyAttractionSlugs": [
+        "deolo-hill",
+        "zang-dhok-palri-phodang-durpin-monastery",
+        "morgan-house"
+      ],
+      "sourceIds": [
+        "src_kal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    }
+  ]
+}

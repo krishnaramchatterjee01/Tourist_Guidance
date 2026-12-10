@@ -1,0 +1,1403 @@
+{
+  "districtSlug": "jalpaiguri",
+  "totalPairs": 61,
+  "distances": [
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "destinationSlug": "gorumara-national-park",
+      "destinationName": "Gorumara National Park",
+      "accommodationSourceId": "acc-jal-kalipur-wbfdc",
+      "accommodationName": "WBFDC Kalipur Eco Village, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.747488,
+      "destLon": 88.814586,
+      "roadDistanceKm": 7.02,
+      "trekDistanceKm": null,
+      "straightLineKm": 4.66,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 30,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.830142,
+          26.745366
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "destinationSlug": "gorumara-national-park",
+      "destinationName": "Gorumara National Park",
+      "accommodationSourceId": "acc-jal-rhino-camp-ramsai",
+      "accommodationName": "WBFDC Rhino Camp, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.747488,
+      "destLon": 88.814586,
+      "roadDistanceKm": 7.02,
+      "trekDistanceKm": null,
+      "straightLineKm": 4.66,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 30,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.830142,
+          26.745366
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "destinationSlug": "gorumara-national-park",
+      "destinationName": "Gorumara National Park",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.747488,
+      "destLon": 88.814586,
+      "roadDistanceKm": 10.36,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.42,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 39,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.830142,
+          26.745366
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "destinationSlug": "chapramari-wildlife-sanctuary",
+      "destinationName": "Chapramari Wildlife Sanctuary",
+      "accommodationSourceId": "acc-jal-sinclairs-chalsa",
+      "accommodationName": "Sinclairs Retreat Dooars, Chalsa",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.886758,
+      "originLon": 88.802329,
+      "destLat": 26.899305,
+      "destLon": 88.842861,
+      "roadDistanceKm": 13.24,
+      "trekDistanceKm": null,
+      "straightLineKm": 4.25,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 15,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.802653,
+          26.886751
+        ],
+        "destSnapped": [
+          88.851449,
+          26.896447
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "destinationSlug": "chapramari-wildlife-sanctuary",
+      "destinationName": "Chapramari Wildlife Sanctuary",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.882151,
+      "originLon": 88.79825,
+      "destLat": 26.899305,
+      "destLon": 88.842861,
+      "roadDistanceKm": 12.64,
+      "trekDistanceKm": null,
+      "straightLineKm": 4.82,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 15,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.798213,
+          26.882411
+        ],
+        "destSnapped": [
+          88.851449,
+          26.896447
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "destinationSlug": "chapramari-wildlife-sanctuary",
+      "destinationName": "Chapramari Wildlife Sanctuary",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8425,
+      "originLon": 88.8254,
+      "destLat": 26.899305,
+      "destLon": 88.842861,
+      "roadDistanceKm": 10.77,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.55,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 18,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.825423,
+          26.842471
+        ],
+        "destSnapped": [
+          88.851449,
+          26.896447
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-lataguri",
+      "destinationSlug": "lataguri",
+      "destinationName": "Lataguri",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.706542,
+      "destLon": 88.768984,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-lataguri",
+      "destinationSlug": "lataguri",
+      "destinationName": "Lataguri",
+      "accommodationSourceId": "acc-jal-kalipur-wbfdc",
+      "accommodationName": "WBFDC Kalipur Eco Village, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.706542,
+      "destLon": 88.768984,
+      "roadDistanceKm": 9.33,
+      "trekDistanceKm": null,
+      "straightLineKm": 8.19,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.768568,
+          26.706505
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-lataguri",
+      "destinationSlug": "lataguri",
+      "destinationName": "Lataguri",
+      "accommodationSourceId": "acc-jal-rhino-camp-ramsai",
+      "accommodationName": "WBFDC Rhino Camp, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.706542,
+      "destLon": 88.768984,
+      "roadDistanceKm": 9.33,
+      "trekDistanceKm": null,
+      "straightLineKm": 8.19,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.768568,
+          26.706505
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-murti-river",
+      "destinationSlug": "murti-river",
+      "destinationName": "Murti River",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8425,
+      "originLon": 88.8254,
+      "destLat": 26.8425,
+      "destLon": 88.8254,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-murti-river",
+      "destinationSlug": "murti-river",
+      "destinationName": "Murti River",
+      "accommodationSourceId": "acc-jal-dhupjhora-wbfdc",
+      "accommodationName": "WBFDC Gachhbari / Dhupjhora Elephant Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.836702,
+      "originLon": 88.811987,
+      "destLat": 26.8425,
+      "destLon": 88.8254,
+      "roadDistanceKm": 2.05,
+      "trekDistanceKm": null,
+      "straightLineKm": 1.48,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 4,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.811963,
+          26.836375
+        ],
+        "destSnapped": [
+          88.825423,
+          26.842471
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-murti-river",
+      "destinationSlug": "murti-river",
+      "destinationName": "Murti River",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.882151,
+      "originLon": 88.79825,
+      "destLat": 26.8425,
+      "destLon": 88.8254,
+      "roadDistanceKm": 7.39,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.17,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 17,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.798213,
+          26.882411
+        ],
+        "destSnapped": [
+          88.825423,
+          26.842471
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gajoldoba",
+      "destinationSlug": "gajoldoba",
+      "destinationName": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "accommodationSourceId": "acc-jal-bhorer-alo",
+      "accommodationName": "Bhorer Alo Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7515,
+      "originLon": 88.5856,
+      "destLat": 26.7515,
+      "destLon": 88.5856,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gajoldoba",
+      "destinationSlug": "gajoldoba",
+      "destinationName": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.7515,
+      "destLon": 88.5856,
+      "roadDistanceKm": 24.92,
+      "trekDistanceKm": null,
+      "straightLineKm": 18.89,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 28,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.585709,
+          26.751598
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-gajoldoba",
+      "destinationSlug": "gajoldoba",
+      "destinationName": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "accommodationSourceId": "acc-jal-dhupjhora-wbfdc",
+      "accommodationName": "WBFDC Gachhbari / Dhupjhora Elephant Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.836702,
+      "originLon": 88.811987,
+      "destLat": 26.7515,
+      "destLon": 88.5856,
+      "roadDistanceKm": 42.13,
+      "trekDistanceKm": null,
+      "straightLineKm": 24.39,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 43,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.811963,
+          26.836375
+        ],
+        "destSnapped": [
+          88.585709,
+          26.751598
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (42.13 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "destinationSlug": "bengal-safari-park",
+      "destinationName": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "destinationSlug": "bengal-safari-park",
+      "destinationName": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-salugara-monastery",
+      "destinationSlug": "salugara-monastery",
+      "destinationName": "Salugara Monastery (Tashi Gomang Stupa)",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-salugara-monastery",
+      "destinationSlug": "salugara-monastery",
+      "destinationName": "Salugara Monastery (Tashi Gomang Stupa)",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-iskcon-temple-siliguri",
+      "destinationSlug": "iskcon-temple-siliguri",
+      "destinationName": "ISKCON Temple, Siliguri",
+      "accommodationSourceId": "acc-jal-bhorer-alo",
+      "accommodationName": "Bhorer Alo Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7515,
+      "originLon": 88.5856,
+      "destLat": 26.729049,
+      "destLon": 88.443404,
+      "roadDistanceKm": 29.26,
+      "trekDistanceKm": null,
+      "straightLineKm": 14.34,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 31,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.585709,
+          26.751598
+        ],
+        "destSnapped": [
+          88.443962,
+          26.728989
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (29.26 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-iskcon-temple-siliguri",
+      "destinationSlug": "iskcon-temple-siliguri",
+      "destinationName": "ISKCON Temple, Siliguri",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.729049,
+      "destLon": 88.443404,
+      "roadDistanceKm": 54.1,
+      "trekDistanceKm": null,
+      "straightLineKm": 32.43,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 59,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.443962,
+          26.728989
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (54.1 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "destinationSlug": "jalpesh-temple",
+      "destinationName": "Jalpesh Temple",
+      "accommodationSourceId": "acc-jal-kalipur-wbfdc",
+      "accommodationName": "WBFDC Kalipur Eco Village, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.52565,
+      "destLon": 88.86684,
+      "roadDistanceKm": 27.61,
+      "trekDistanceKm": null,
+      "straightLineKm": 21.68,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 39,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.867064,
+          26.525131
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (27.61 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "destinationSlug": "jalpesh-temple",
+      "destinationName": "Jalpesh Temple",
+      "accommodationSourceId": "acc-jal-rhino-camp-ramsai",
+      "accommodationName": "WBFDC Rhino Camp, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.52565,
+      "destLon": 88.86684,
+      "roadDistanceKm": 27.61,
+      "trekDistanceKm": null,
+      "straightLineKm": 21.68,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 39,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.849699,
+          26.720015
+        ],
+        "destSnapped": [
+          88.867064,
+          26.525131
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (27.61 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "destinationSlug": "jalpesh-temple",
+      "destinationName": "Jalpesh Temple",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.52565,
+      "destLon": 88.86684,
+      "roadDistanceKm": 25.52,
+      "trekDistanceKm": null,
+      "straightLineKm": 22.34,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 41,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.867064,
+          26.525131
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (25.52 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-samsing",
+      "destinationSlug": "samsing",
+      "destinationName": "Samsing",
+      "accommodationSourceId": "acc-jal-sinclairs-chalsa",
+      "accommodationName": "Sinclairs Retreat Dooars, Chalsa",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.886758,
+      "originLon": 88.802329,
+      "destLat": 26.9901,
+      "destLon": 88.8117,
+      "roadDistanceKm": 13.94,
+      "trekDistanceKm": null,
+      "straightLineKm": 11.53,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.802653,
+          26.886751
+        ],
+        "destSnapped": [
+          88.81204,
+          26.989539
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-samsing",
+      "destinationSlug": "samsing",
+      "destinationName": "Samsing",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.882151,
+      "originLon": 88.79825,
+      "destLat": 26.9901,
+      "destLon": 88.8117,
+      "roadDistanceKm": 15.01,
+      "trekDistanceKm": null,
+      "straightLineKm": 12.08,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 24,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.798213,
+          26.882411
+        ],
+        "destSnapped": [
+          88.81204,
+          26.989539
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-samsing",
+      "destinationSlug": "samsing",
+      "destinationName": "Samsing",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8425,
+      "originLon": 88.8254,
+      "destLat": 26.9901,
+      "destLon": 88.8117,
+      "roadDistanceKm": 26.99,
+      "trekDistanceKm": null,
+      "straightLineKm": 16.47,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 38,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.825423,
+          26.842471
+        ],
+        "destSnapped": [
+          88.81204,
+          26.989539
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (26.99 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "destinationSlug": "dhupjhora",
+      "destinationName": "Dhupjhora Elephant Camp & Riverside",
+      "accommodationSourceId": "acc-jal-dhupjhora-wbfdc",
+      "accommodationName": "WBFDC Gachhbari / Dhupjhora Elephant Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.836702,
+      "originLon": 88.811987,
+      "destLat": 26.836702,
+      "destLon": 88.811987,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "destinationSlug": "dhupjhora",
+      "destinationName": "Dhupjhora Elephant Camp & Riverside",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8425,
+      "originLon": 88.8254,
+      "destLat": 26.836702,
+      "destLon": 88.811987,
+      "roadDistanceKm": 2.05,
+      "trekDistanceKm": null,
+      "straightLineKm": 1.48,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 4,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.825423,
+          26.842471
+        ],
+        "destSnapped": [
+          88.811963,
+          26.836375
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "destinationSlug": "dhupjhora",
+      "destinationName": "Dhupjhora Elephant Camp & Riverside",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.882151,
+      "originLon": 88.79825,
+      "destLat": 26.836702,
+      "destLon": 88.811987,
+      "roadDistanceKm": 7.29,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.23,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 14,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.798213,
+          26.882411
+        ],
+        "destSnapped": [
+          88.811963,
+          26.836375
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-ramsai",
+      "destinationSlug": "ramsai",
+      "destinationName": "Ramsai (Kalipur Eco Village)",
+      "accommodationSourceId": "acc-jal-kalipur-wbfdc",
+      "accommodationName": "WBFDC Kalipur Eco Village, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.72,
+      "destLon": 88.85,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-ramsai",
+      "destinationSlug": "ramsai",
+      "destinationName": "Ramsai (Kalipur Eco Village)",
+      "accommodationSourceId": "acc-jal-rhino-camp-ramsai",
+      "accommodationName": "WBFDC Rhino Camp, Ramsai",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.72,
+      "originLon": 88.85,
+      "destLat": 26.72,
+      "destLon": 88.85,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-ramsai",
+      "destinationSlug": "ramsai",
+      "destinationName": "Ramsai (Kalipur Eco Village)",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.72,
+      "destLon": 88.85,
+      "roadDistanceKm": 9.33,
+      "trekDistanceKm": null,
+      "straightLineKm": 8.19,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.849699,
+          26.720015
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "destinationSlug": "khuttimari-forest",
+      "destinationName": "Khuttimari Forest",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "destinationSlug": "khuttimari-forest",
+      "destinationName": "Khuttimari Forest",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bodaganj-bhramari-devi",
+      "destinationSlug": "bodaganj-bhramari-devi",
+      "destinationName": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bodaganj-bhramari-devi",
+      "destinationSlug": "bodaganj-bhramari-devi",
+      "destinationName": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "destinationSlug": "baikunthapur-forest",
+      "destinationName": "Baikunthapur Forest",
+      "accommodationSourceId": "acc-jal-bhorer-alo",
+      "accommodationName": "Bhorer Alo Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7515,
+      "originLon": 88.5856,
+      "destLat": 26.78,
+      "destLon": 88.515,
+      "roadDistanceKm": 9.38,
+      "trekDistanceKm": null,
+      "straightLineKm": 7.69,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 23,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.585709,
+          26.751598
+        ],
+        "destSnapped": [
+          88.514666,
+          26.766861
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "destinationSlug": "baikunthapur-forest",
+      "destinationName": "Baikunthapur Forest",
+      "accommodationSourceId": "acc-jal-hornbill-lataguri",
+      "accommodationName": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.706542,
+      "originLon": 88.768984,
+      "destLat": 26.78,
+      "destLon": 88.515,
+      "roadDistanceKm": 34.3,
+      "trekDistanceKm": null,
+      "straightLineKm": 26.51,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 50,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.768568,
+          26.706505
+        ],
+        "destSnapped": [
+          88.514666,
+          26.766861
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (34.3 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "destinationSlug": "baikunthapur-forest",
+      "destinationName": "Baikunthapur Forest",
+      "accommodationSourceId": "acc-jal-dhupjhora-wbfdc",
+      "accommodationName": "WBFDC Gachhbari / Dhupjhora Elephant Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.836702,
+      "originLon": 88.811987,
+      "destLat": 26.78,
+      "destLon": 88.515,
+      "roadDistanceKm": 51.52,
+      "trekDistanceKm": null,
+      "straightLineKm": 30.14,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 66,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.811963,
+          26.836375
+        ],
+        "destSnapped": [
+          88.514666,
+          26.766861
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (51.52 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "destinationSlug": "pakhibitan-wildlife-sanctuary",
+      "destinationName": "Pakhibitan Wildlife Sanctuary",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "destinationSlug": "pakhibitan-wildlife-sanctuary",
+      "destinationName": "Pakhibitan Wildlife Sanctuary",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jalpaiguri-rajbari",
+      "destinationSlug": "jalpaiguri-rajbari",
+      "destinationName": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jalpaiguri-rajbari",
+      "destinationSlug": "jalpaiguri-rajbari",
+      "destinationName": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jatileshwar-temple",
+      "destinationSlug": "jatileshwar-temple",
+      "destinationName": "Jatileshwar Temple",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jatileshwar-temple",
+      "destinationSlug": "jatileshwar-temple",
+      "destinationName": "Jatileshwar Temple",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-devi-chaudhurani-temple",
+      "destinationSlug": "devi-chaudhurani-temple",
+      "destinationName": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-devi-chaudhurani-temple",
+      "destinationSlug": "devi-chaudhurani-temple",
+      "destinationName": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jubilee-park-jalpaiguri",
+      "destinationSlug": "jubilee-park-jalpaiguri",
+      "destinationName": "Jubilee Park, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jubilee-park-jalpaiguri",
+      "destinationSlug": "jubilee-park-jalpaiguri",
+      "destinationName": "Jubilee Park, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chalsa",
+      "destinationSlug": "chalsa",
+      "destinationName": "Chalsa",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.882151,
+      "originLon": 88.79825,
+      "destLat": 26.882151,
+      "destLon": 88.79825,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chalsa",
+      "destinationSlug": "chalsa",
+      "destinationName": "Chalsa",
+      "accommodationSourceId": "acc-jal-sinclairs-chalsa",
+      "accommodationName": "Sinclairs Retreat Dooars, Chalsa",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.886758,
+      "originLon": 88.802329,
+      "destLat": 26.882151,
+      "destLon": 88.79825,
+      "roadDistanceKm": 1.07,
+      "trekDistanceKm": null,
+      "straightLineKm": 0.65,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 2,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.802653,
+          26.886751
+        ],
+        "destSnapped": [
+          88.798213,
+          26.882411
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-chalsa",
+      "destinationSlug": "chalsa",
+      "destinationName": "Chalsa",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8425,
+      "originLon": 88.8254,
+      "destLat": 26.882151,
+      "destLon": 88.79825,
+      "roadDistanceKm": 7.39,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.17,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 17,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.825423,
+          26.842471
+        ],
+        "destSnapped": [
+          88.798213,
+          26.882411
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bagrakote",
+      "destinationSlug": "bagrakote",
+      "destinationName": "Bagrakote",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bagrakote",
+      "destinationSlug": "bagrakote",
+      "destinationName": "Bagrakote",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-teesta-udyan-jalpaiguri",
+      "destinationSlug": "teesta-udyan-jalpaiguri",
+      "destinationName": "Teesta Udyan, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-teesta-udyan-jalpaiguri",
+      "destinationSlug": "teesta-udyan-jalpaiguri",
+      "destinationName": "Teesta Udyan, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jogomaya-kalibari-jalpaiguri",
+      "destinationSlug": "jogomaya-kalibari-jalpaiguri",
+      "destinationName": "Jogomaya Kalibari, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jogomaya-kalibari-jalpaiguri",
+      "destinationSlug": "jogomaya-kalibari-jalpaiguri",
+      "destinationName": "Jogomaya Kalibari, Jalpaiguri",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "destinationSlug": "shikarpur-tea-garden",
+      "destinationName": "Shikarpur Tea Estate Heritage",
+      "accommodationSourceId": "acc-jal-banani-murti",
+      "accommodationName": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "destinationSlug": "shikarpur-tea-garden",
+      "destinationName": "Shikarpur Tea Estate Heritage",
+      "accommodationSourceId": "acc-jal-tilabari",
+      "accommodationName": "Tilabari Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    }
+  ],
+  "summary": {
+    "totalPairs": 61,
+    "verifiedRoadDriving": 35,
+    "trekOnlyFinalSegment": 0,
+    "unknownCoordinates": 26,
+    "failedOsrm": 0
+  }
+}

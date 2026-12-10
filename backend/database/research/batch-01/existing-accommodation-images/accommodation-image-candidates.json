@@ -1,0 +1,389 @@
+{
+  "generatedAt": "2026-12-09T03:57:37.051Z",
+  "verifiedOpenLicensedCandidates": [
+    {
+      "accommodationId": 43,
+      "sourceId": "acc-darjeeling-meghbalika-lodge",
+      "name": "Meghbalika Tourism Property (Darjeeling Tourist Lodge)",
+      "districtSlug": "darjeeling",
+      "title": "File:Meghbalika Tourism Property, Darjeeling.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Aian Bhattacharya",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Meghbalika_Tourism_Property,_Darjeeling.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Meghbalika_Tourism_Property%2C_Darjeeling.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 277355,
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 1280,
+      "height": 1280,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Meghbalika_Tourism_Property%2C_Darjeeling.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 44,
+      "sourceId": "acc-darjeeling-cedar-inn",
+      "name": "Cedar Inn",
+      "districtSlug": "darjeeling",
+      "title": "File:Cedar Inn.jpg",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cedar_Inn.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cedar_Inn.jpg/1280px-Cedar_Inn.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 516480,
+      "artist": "Cedar Inn",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 1920,
+      "height": 1282,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Cedar_Inn.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 45,
+      "sourceId": "acc-darjeeling-mayfair-hill-resort",
+      "name": "MAYFAIR Hill Resort Darjeeling",
+      "districtSlug": "darjeeling",
+      "title": "File:Mayfair Hotel, Darjeeling, West Bengal, India.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Mr. Debapriya Hore",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mayfair_Hotel,_Darjeeling,_West_Bengal,_India.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mayfair_Hotel%2C_Darjeeling%2C_West_Bengal%2C_India.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 185721,
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 912,
+      "height": 684,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mayfair_Hotel%2C_Darjeeling%2C_West_Bengal%2C_India.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 47,
+      "sourceId": "acc-darjeeling-windamere-hotel",
+      "name": "Windamere Hotel",
+      "districtSlug": "darjeeling",
+      "title": "File:Darjeeling Windermere Hotel.jpg",
+      "license": "CC BY-SA 3.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling_Windermere_Hotel.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Darjeeling_Windermere_Hotel.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 163752,
+      "artist": "The original uploader was P.K.Niyogi at English Wikipedia .",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "width": 640,
+      "height": 480,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Darjeeling_Windermere_Hotel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 48,
+      "sourceId": "acc-darjeeling-elgin",
+      "name": "The Elgin, Darjeeling",
+      "districtSlug": "darjeeling",
+      "title": "File:Colonial-Era Hotel Elgin - Darjeeling - West Bengal - India (12406988513).jpg",
+      "license": "CC BY-SA 2.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_(12406988513).jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg/1280px-Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 501364,
+      "artist": "Adam Jones from Kelowna, BC, Canada",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "width": 3648,
+      "height": 2736,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 51,
+      "sourceId": "acc-takdah-heritage-bungalow-12",
+      "name": "Heritage Bungalow No. 12, Takdah",
+      "districtSlug": "darjeeling",
+      "title": "File:Heritage Bungalow no 12 at Takdah or Tukdah cantonment in Darjeeling district 12.jpg",
+      "license": "CC BY 4.0",
+      "artist": "Amitabha Gupta",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg/1280px-Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 457741,
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "width": 6000,
+      "height": 4000,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 59,
+      "sourceId": "acc-kurseong-roudrachhaya-lodge",
+      "name": "Roudra Chhaya Tourism Property (Kurseong Tourist Lodge)",
+      "districtSlug": "darjeeling",
+      "title": "File:WB Lodge.jpg",
+      "license": "CC BY-SA 4.0",
+      "artist": "Rangan Datta Wiki",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:WB_Lodge.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/WB_Lodge.jpg",
+      "httpStatus": 429,
+      "contentType": "text/html; charset=utf-8",
+      "bytes": 3223,
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 900,
+      "height": 596,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/WB_Lodge.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 60,
+      "sourceId": "acc-kurseong-cochrane-place",
+      "name": "Cochrane Place, Kurseong",
+      "districtSlug": "darjeeling",
+      "title": "File:Cochrane Place Hotel, Kurseong.jpg",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cochrane_Place_Hotel,_Kurseong.jpg",
+      "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cochrane_Place_Hotel%2C_Kurseong.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 590731,
+      "artist": "Rangan Datta Wiki",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 929,
+      "height": 622,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cochrane_Place_Hotel%2C_Kurseong.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    },
+    {
+      "accommodationId": 72,
+      "sourceId": "acc-siliguri-courtyard-marriott",
+      "name": "Courtyard by Marriott Siliguri",
+      "districtSlug": "darjeeling",
+      "title": "File:Courtyard by Marriott, Siliguri, West Bengal.jpg",
+      "license": "CC BY-SA 4.0",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_by_Marriott,_Siliguri,_West_Bengal.jpg",
+      "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg/1280px-Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg",
+      "httpStatus": 200,
+      "contentType": "image/jpeg",
+      "bytes": 226139,
+      "artist": "Mr. Debapriya Hore",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "width": 3378,
+      "height": 2038,
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/4/44/Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+    }
+  ],
+  "preservedExistingPuruliaUrls": [
+    {
+      "accommodationId": 1,
+      "name": "WBCADC Ajodhya Hills Guest House (Niharika / Malabika / Bivabari)",
+      "districtSlug": "purulia",
+      "existingDbImageUrl": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg",
+      "httpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 79189,
+        "finalUrl": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg",
+        "error": null
+      }
+    },
+    {
+      "accommodationId": 4,
+      "name": "Kushal Pally Resort (PearlTree Hotels & Resorts)",
+      "districtSlug": "purulia",
+      "existingDbImageUrl": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp",
+      "httpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/webp",
+        "bytes": 210826,
+        "finalUrl": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp",
+        "error": null
+      }
+    },
+    {
+      "accommodationId": 19,
+      "name": "Ajodhya Flame Tree",
+      "districtSlug": "purulia",
+      "existingDbImageUrl": "https://ajodhyaflametree.com/assets/img/cottages-row.webp",
+      "httpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/webp",
+        "bytes": 93248,
+        "finalUrl": "https://ajodhyaflametree.com/assets/img/cottages-row.webp",
+        "error": null
+      }
+    }
+  ],
+  "rejectedCopyrightedOfficialSiteLeads": [
+    {
+      "accommodationId": 3,
+      "name": "WBFDC Garhpanchkot Prakriti Bhraman Kendra",
+      "district": "purulia",
+      "officialUrl": "https://www.wbfdc.com/",
+      "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 4,
+      "name": "Kushal Pally Resort (PearlTree Hotels & Resorts)",
+      "district": "purulia",
+      "officialUrl": "https://www.kushalpalli.in/",
+      "copyrightText": "copyright border-top py-2\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 5,
+      "name": "GP Resort & Spa (Garh Panchkot Eco Tourism)",
+      "district": "purulia",
+      "officialUrl": "https://gpecotourism.com/",
+      "copyrightText": "copyright\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 6,
+      "name": "Baranti Village Resort",
+      "district": "purulia",
+      "officialUrl": "https://barantivillageresort.in/",
+      "copyrightText": "copyright-area\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 7,
+      "name": "Baranti Banalata Resort",
+      "district": "purulia",
+      "officialUrl": "https://barantibanalataresort.in/",
+      "copyrightText": "© Copyright BARANTI BANALATA RESORT. All rights reserved.",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 8,
+      "name": "Murguma Palash Bitan Nature Resort",
+      "district": "purulia",
+      "officialUrl": "https://www.palashbitan.com/",
+      "copyrightText": "copyright laws.",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 9,
+      "name": "Murguma Eco Hut",
+      "district": "purulia",
+      "officialUrl": "https://liveinnholidays.com/",
+      "copyrightText": "copyright\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 10,
+      "name": "PearlTree Hotels & Resorts (Purulia Town)",
+      "district": "purulia",
+      "officialUrl": "https://www.pearltreehotels.com/",
+      "copyrightText": "copyright-area\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 19,
+      "name": "Ajodhya Flame Tree",
+      "district": "purulia",
+      "officialUrl": "https://ajodhyaflametree.com/",
+      "copyrightText": "© 2026 Ajodhya Flame Tree. All rights reserved.",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 20,
+      "name": "Akash Hilltop Resort",
+      "district": "purulia",
+      "officialUrl": "https://akashhilltop.in/",
+      "copyrightText": null,
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 43,
+      "name": "Meghbalika Tourism Property (Darjeeling Tourist Lodge)",
+      "district": "darjeeling",
+      "officialUrl": "https://www.wbtdcl.com/",
+      "copyrightText": null,
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 45,
+      "name": "MAYFAIR Hill Resort Darjeeling",
+      "district": "darjeeling",
+      "officialUrl": "https://www.mayfairhotels.com/mayfair-darjeeling/",
+      "copyrightText": null,
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 46,
+      "name": "Sinclairs Darjeeling",
+      "district": "darjeeling",
+      "officialUrl": "https://www.sinclairshotels.com/darjeeling",
+      "copyrightText": "©",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 47,
+      "name": "Windamere Hotel",
+      "district": "darjeeling",
+      "officialUrl": "https://www.windamerehotel.com/",
+      "copyrightText": "copyright protected.",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 48,
+      "name": "The Elgin, Darjeeling",
+      "district": "darjeeling",
+      "officialUrl": "https://www.elginhotels.com/elgin-darjeeling/",
+      "copyrightText": "© Elgin Hotels Pvt. Ltd. All Rights Reserved",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 49,
+      "name": "Lepchajagat Nature & Wilderness Resort (WBFDC)",
+      "district": "darjeeling",
+      "officialUrl": "https://wbfdc.com/",
+      "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 57,
+      "name": "Chatakpur Eco Village Resort (WBFDC)",
+      "district": "darjeeling",
+      "officialUrl": "https://wbfdc.com/",
+      "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 58,
+      "name": "Humro Home Chatakpur",
+      "district": "darjeeling",
+      "officialUrl": "https://humrohome.com/",
+      "copyrightText": "copyright\" content=\"https://www.humrohome.com/\">",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 59,
+      "name": "Roudra Chhaya Tourism Property (Kurseong Tourist Lodge)",
+      "district": "darjeeling",
+      "officialUrl": "https://www.wbtdcl.com/",
+      "copyrightText": null,
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 65,
+      "name": "Hotel Jagjeet & Restaurant, Mirik",
+      "district": "darjeeling",
+      "officialUrl": "https://www.jagjeethotelsandresorts.com/",
+      "copyrightText": "copyright font14 text-center text-center-xs amb-15-xs\">Copyright © 2026, Jagjeet&#x27;s Hotels &amp; Resorts Pvt. Ltd.",
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 73,
+      "name": "MAYFAIR Tea Resort, Siliguri (Matigara)",
+      "district": "darjeeling",
+      "officialUrl": "https://www.mayfairhotels.com/mayfair-siliguri/",
+      "copyrightText": null,
+      "disposition": "excluded_no_open_license"
+    },
+    {
+      "accommodationId": 74,
+      "name": "Sinclairs Siliguri",
+      "district": "darjeeling",
+      "officialUrl": "https://www.sinclairshotels.com/siliguri",
+      "copyrightText": "©",
+      "disposition": "excluded_no_open_license"
+    }
+  ]
+}

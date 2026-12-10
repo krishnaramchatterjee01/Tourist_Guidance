@@ -1,0 +1,631 @@
+{
+  "generatedAt": "2026-12-09T03:57:37.054Z",
+  "totalBacklogProperties": 41,
+  "darjeelingBacklog": 23,
+  "puruliaBacklog": 18,
+  "items": [
+    {
+      "accommodationId": 2,
+      "sourceId": "acc_kumari_kanan",
+      "name": "Kumari Kanan Eco Tourism Centre",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": true,
+      "linkedDestinationSlugs": [],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://prdtourism.wb.gov.in/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 3,
+      "sourceId": "acc_wbfdc_garhpanchkot",
+      "name": "WBFDC Garhpanchkot Prakriti Bhraman Kendra",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "garhpanchkot-ruins-panchet-dam",
+        "panchet-hill"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.wbfdc.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 5,
+      "sourceId": "acc_gp_resort",
+      "name": "GP Resort & Spa (Garh Panchkot Eco Tourism)",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "garhpanchkot-ruins-panchet-dam",
+        "panchet-hill"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://gpecotourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 6,
+      "sourceId": "acc_baranti_village",
+      "name": "Baranti Village Resort",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "baranti-muradi-dam"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://barantivillageresort.in/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 7,
+      "sourceId": "acc_baranti_banalata",
+      "name": "Baranti Banalata Resort",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "baranti-muradi-dam"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://barantibanalataresort.in/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 8,
+      "sourceId": "acc_murguma_palash_bitan",
+      "name": "Murguma Palash Bitan Nature Resort",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.palashbitan.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 9,
+      "sourceId": "acc_murguma_eco_hut",
+      "name": "Murguma Eco Hut",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://liveinnholidays.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 10,
+      "sourceId": "acc_pearltree_purulia",
+      "name": "PearlTree Hotels & Resorts (Purulia Town)",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "saheb-bandh",
+        "charan-pahari-puncha",
+        "patloi-dam",
+        "surulia-eco-park"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.pearltreehotels.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 11,
+      "sourceId": "acc_brindaban_homestay",
+      "name": "Brindaban Homestay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 12,
+      "sourceId": "acc_roy_homestay",
+      "name": "Roy Home Stay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "duarsini"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 13,
+      "sourceId": "acc_mohul_polash",
+      "name": "Mohul Polash Home Stay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "pardi-dam"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 14,
+      "sourceId": "acc_maa_lakshi",
+      "name": "Maa Lakshi Homestay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 15,
+      "sourceId": "acc_kalpana",
+      "name": "Kalpana Tourist Stay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "bamni-falls",
+        "turga-falls",
+        "charida-mask-village",
+        "ppsp-lower-dam"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 16,
+      "sourceId": "acc_fulmani",
+      "name": "Fulmani Homestay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": true,
+      "linkedDestinationSlugs": [],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 17,
+      "sourceId": "acc_deepjyoti_homestay",
+      "name": "Deepjyoti Homestay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "mathaburu"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 18,
+      "sourceId": "acc_baskey",
+      "name": "Baskey Homestay",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": true,
+      "linkedDestinationSlugs": [],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 20,
+      "sourceId": "acc_akash_hilltop",
+      "name": "Akash Hilltop Resort",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://akashhilltop.in/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 21,
+      "sourceId": "acc_anjana_lodge",
+      "name": "Anjana Tourist Lodge",
+      "districtSlug": "purulia",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "pardi-dam"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 46,
+      "sourceId": "acc-darjeeling-sinclairs",
+      "name": "Sinclairs Darjeeling",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "batasia-loop-war-memorial",
+        "darjeeling-himalayan-railway-toy-train",
+        "ghoom-monastery-yiga-choeling",
+        "padmaja-naidu-himalayan-zoological-park",
+        "himalayan-mountaineering-institute",
+        "japanese-temple-peace-pagoda",
+        "darjeeling-ropeway",
+        "chowrasta-mall-road",
+        "happy-valley-tea-estate",
+        "dali-monastery",
+        "rock-garden-darjeeling",
+        "ganga-maya-park",
+        "observatory-hill-mahakal-temple",
+        "tibetan-refugee-self-help-centre",
+        "lloyd-botanical-garden",
+        "tenzing-gombu-rock",
+        "bengal-natural-history-museum",
+        "lepchajagat",
+        "ghum-railway-museum",
+        "senchal-lake-wildlife-sanctuary",
+        "ava-art-gallery",
+        "darjeeling-old-cemetery",
+        "st-andrews-church-darjeeling",
+        "bhutia-busti-monastery",
+        "dhirdham-temple",
+        "shrubbery-nightingale-park",
+        "step-aside-deshbandhu-museum",
+        "mag-dhog-yolmowa-monastery",
+        "samten-choling-monastery",
+        "roy-villa-darjeeling"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.sinclairshotels.com/darjeeling",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 49,
+      "sourceId": "acc-lepchajagat-wbfdc-nature-resort",
+      "name": "Lepchajagat Nature & Wilderness Resort (WBFDC)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "lepchajagat",
+        "manebhanjan",
+        "chataidhura"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://wbfdc.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 50,
+      "sourceId": "acc-jorepokhari-gta-lodge",
+      "name": "Jorepokhari Tourist Lodge (GTA)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "mirik-sumendu-lake",
+        "lepchajagat",
+        "dhotrey",
+        "manebhanjan",
+        "chitrey",
+        "chataidhura"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 52,
+      "sourceId": "acc-takdah-sambhala-heritage",
+      "name": "Sambhala Heritage Bunglow No. 3, Takdah",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "takdah"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 53,
+      "sourceId": "acc-tinchuley-gurung-guest-house",
+      "name": "Tinchuley Gurung's Guest House",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "tinchuley",
+        "takdah",
+        "bara-mangwa",
+        "chota-mangwa"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 54,
+      "sourceId": "acc-lamahatta-pine-crest-lodge",
+      "name": "Lamahatta Eco Village Homestays (Pine-Ridge Cluster)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "tinchuley",
+        "takdah",
+        "dawaipani",
+        "bara-mangwa"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 55,
+      "sourceId": "acc-bara-mangwa-blossom-eco",
+      "name": "Darjeeling Blossom Eco Tourism Complex — Bara Mangwa Unit",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "tinchuley",
+        "bara-mangwa",
+        "chota-mangwa"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 56,
+      "sourceId": "acc-chota-mangwa-blossom-eco",
+      "name": "Darjeeling Blossom Eco Tourism Complex — Chota Mangwa Unit",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "chota-mangwa"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 57,
+      "sourceId": "acc-chatakpur-wbfdc-eco-cottage",
+      "name": "Chatakpur Eco Village Resort (WBFDC)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "senchal-lake-wildlife-sanctuary",
+        "chatakpur"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://wbfdc.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 58,
+      "sourceId": "acc-chatakpur-humro-home",
+      "name": "Humro Home Chatakpur",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "senchal-lake-wildlife-sanctuary",
+        "chatakpur"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://humrohome.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 61,
+      "sourceId": "acc-kurseong-allita-resorts",
+      "name": "Allita Hotels & Resorts, Kurseong",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "eagles-crag-kurseong",
+        "giddapahar-viewpoint"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 62,
+      "sourceId": "acc-latpanchar-ahaldara-homestay",
+      "name": "Ahaldara View Point & Latpanchar Hornbill Homestays",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "latpanchar",
+        "ahaldara-viewpoint",
+        "namthing-pokhri"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 63,
+      "sourceId": "acc-sittong-pine-ridge-homestay",
+      "name": "Sittong Orange Orchard Homestay Cluster",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "dow-hill-deer-park",
+        "netaji-museum-giddapahar",
+        "namthing-pokhri",
+        "sittong",
+        "jogighat",
+        "tindharia",
+        "kurseong-dhr-museum",
+        "makaibari-tea-estate"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 64,
+      "sourceId": "acc-mirik-gta-tourist-lodge",
+      "name": "Mirik Tourist Lodge (GTA)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "mirik-sumendu-lake",
+        "thurbo-tea-estate",
+        "manjushree-park",
+        "bokar-monastery-mirik",
+        "tingling-view-point"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 65,
+      "sourceId": "acc-mirik-hotel-jagjeet",
+      "name": "Hotel Jagjeet & Restaurant, Mirik",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "thurbo-tea-estate",
+        "manjushree-park",
+        "tingling-view-point"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.jagjeethotelsandresorts.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 66,
+      "sourceId": "acc-dhotrey-orchid-dell-homestay",
+      "name": "Orchid Dell & Dhotrey Village Homestays",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "singalila-national-park",
+        "dhotrey",
+        "rimbik",
+        "manebhanjan",
+        "chitrey",
+        "tonglu",
+        "palmajua"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 67,
+      "sourceId": "acc-palmajua-singalila-jungle-lodge",
+      "name": "Singalila Jungle Lodge, Palmajua",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "dhotrey",
+        "rimbik",
+        "palmajua"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 68,
+      "sourceId": "acc-srikhola-gta-trekkers-hut",
+      "name": "Srikhola Trekkers Hut (GTA) & Riverside Stays",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "srikhola",
+        "gurdum"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 69,
+      "sourceId": "acc-gorkhey-dan-barse-homestay",
+      "name": "Dan Barse & Gorkhey Valley Homestays",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "phalut",
+        "gorkhey",
+        "samanden"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 70,
+      "sourceId": "acc-gurdum-backpackers-homestay",
+      "name": "Gurdum Backpackers & Forest Homestays",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "srikhola",
+        "gurdum"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": null,
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 71,
+      "sourceId": "acc-sandakphu-gta-trekkers-hut",
+      "name": "Sandakphu Trekkers Hut (GTA) & Summit Lodges",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "sandakphu",
+        "phalut",
+        "singalila-national-park"
+      ],
+      "blockerCategory": "no_verified_open_licensed_property_photo",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 73,
+      "sourceId": "acc-siliguri-mayfair-tea-resort",
+      "name": "MAYFAIR Tea Resort, Siliguri (Matigara)",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "north-bengal-science-centre",
+        "savin-kingdom",
+        "mahananda-wildlife-sanctuary-sukna",
+        "sevoke-kali-mandir"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.mayfairhotels.com/mayfair-siliguri/",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    },
+    {
+      "accommodationId": 74,
+      "sourceId": "acc-siliguri-sinclairs",
+      "name": "Sinclairs Siliguri",
+      "districtSlug": "darjeeling",
+      "isUnlinkedToPlace": false,
+      "linkedDestinationSlugs": [
+        "north-bengal-science-centre",
+        "savin-kingdom",
+        "mahananda-wildlife-sanctuary-sukna",
+        "sevoke-kali-mandir"
+      ],
+      "blockerCategory": "official_website_copyrighted_no_open_license",
+      "officialWebsite": "https://www.sinclairshotels.com/siliguri",
+      "recommendation": "Acquire CC BY / CC BY-SA field photography or obtain written owner license before setting accommodations.image_url."
+    }
+  ]
+}

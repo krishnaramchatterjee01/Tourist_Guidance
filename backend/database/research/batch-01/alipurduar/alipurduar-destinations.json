@@ -1,0 +1,1496 @@
+{
+  "districtSlug": "alipurduar",
+  "totalApproved": 17,
+  "topRatedCount": 6,
+  "offbeatCount": 11,
+  "destinations": [
+    {
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": 1,
+      "name": "Jaldapara National Park",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jaldapara-national-park",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Madarihat-Birpara",
+      "category": "National Park & Rhino Reserve",
+      "secondaryCategories": [],
+      "location": "Torsa River Floodplains, Madarihat",
+      "nearestTownVillage": "Madarihat",
+      "description": "216.51 sq km riverine tall-grassland sanctuary protecting the second-largest population of Indian one-horned rhinoceros after Kaziranga.",
+      "aboutText": "Straddling the braided Torsa and Malangi rivers, Jaldapara hosts one-horned rhinos, Asian elephants, Bengal floricans, and gaur across open savanna grasslands. Note: Historic Hollong Forest Bungalow inside the park suffered fire damage in June 2024 and remains closed under reconstruction.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Premier wildlife national park of Alipurduar & western Dooars (already DB ID 1).",
+      "localLegends": null,
+      "highlights": [
+        "One-horned rhino & wild elephant sightings",
+        "Car safari routes & regulated elephant rides (verify ops at Madarihat)",
+        "Torsa grassland landscapes"
+      ],
+      "thingsToDo": [
+        "Regulated jeep safari",
+        "Wildlife photography (Madarihat gate)"
+      ],
+      "bestTimeToVisit": "November to May (closed mid-Jun to mid-Sep monsoon)",
+      "latitude": 26.684774,
+      "longitude": 89.304718,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Jaldapara National Park, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.684774,89.304718",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Park closed annually during monsoon breeding season (June 16 to September 15); historic Hollong Forest Bungalow currently closed for post-2024 fire reconstruction.",
+        "requiredPermissions": "Mandatory Forest Entry Permit via Madarihat Jaldapara Tourist Office / official WB Forest portal; elephant safari availability must be verified at gate counter."
+      },
+      "transportInfo": "Main entry hub at Madarihat on NH-17 (~122 km east of Siliguri).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Strictly remain inside authorized safari vehicles/mounts with forest mahouts and guides.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Nationally celebrated rhino reserve & existing DB ID 1.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge",
+        "acc-apd-rajabhatkhawa-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Buxa Tiger Reserve",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "buxa-tiger-reserve",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini / Alipurduar II",
+      "category": "Tiger Reserve & Forest Landscape",
+      "secondaryCategories": [],
+      "location": "Eastern Dooars–Bhutan Hills, Alipurduar",
+      "nearestTownVillage": "Rajabhatkhawa / Alipurduar",
+      "description": "Vast 760 sq km Himalayan-foothills tiger reserve uniting dense Dooars sal forests, braided river beds, high trekking ridges, and rich avian habitats.",
+      "aboutText": "Declared India 15th Tiger Reserve in 1983 bordering Bhutan Phibsoo Wildlife Sanctuary, Buxa spans alluvial plains up to 1,750 m peaks and shelters rich biodiversity across Rajabhatkhawa, Jayanti, Buxa Fort, Raymatang, and Bhutanghat.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Largest protected forest landscape of Alipurduar listed on alipurduar.gov.in.",
+      "localLegends": null,
+      "highlights": [
+        "Biodiverse Himalayan foothill forest",
+        "Regulated Rajabhatkhawa–Jayanti safari trails",
+        "Rare hornbills & butterflies"
+      ],
+      "thingsToDo": [
+        "Permitted forest jeep safari",
+        "Birdwatching",
+        "Regulated ridge trekking"
+      ],
+      "bestTimeToVisit": "November to May (closed Jun 16–Sep 15)",
+      "latitude": 26.65,
+      "longitude": 89.58,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Buxa Tiger Reserve, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.65,89.58",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Core safari zones closed monsoon (June 16 to September 15).",
+        "requiredPermissions": "Mandatory Forest Entry & Vehicle/Trekking Permit from Rajabhatkhawa / Santalabari checkposts with licensed forest guide."
+      },
+      "transportInfo": "Visitor entry headquarters at Rajabhatkhawa (16 km north of Alipurduar town).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild elephant corridors along forest roads; carry photo ID and avoid off-trail roaming.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official flagship national tiger reserve anchor of Alipurduar.",
+      "accommodationIds": [
+        "acc-apd-rajabhatkhawa-wbfdc",
+        "acc-apd-jayanti-wbfdc",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-fort-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Buxa Tiger Reserve)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": 2,
+      "name": "Buxa Fort",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Santalabari Trailhead",
+        "Buxa Hill Fort"
+      ],
+      "slug": "buxa-fort-tiger-reserve",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Historic Hill Fort & Freedom Heritage",
+      "secondaryCategories": [],
+      "location": "Buxa Hill at 867 m above Santalabari",
+      "nearestTownVillage": "Santalabari / Kalchini",
+      "description": "Atmospheric mountain fortress ruins famed for locking away Indian freedom fighters during the British Raj, reached via a misty forest trek from Santalabari.",
+      "aboutText": "Guarding an ancient Silk Route pass between Bengal and Bhutan before becoming a notorious British political prison in the 1930s for revolutionaries like Netaji associates and Anushilan members, Buxa Fort stands on a lush green saddle above Santalabari (merges Santalabari trek hub & DB ID 2 route).",
+      "historyText": null,
+      "culturalNaturalSignificance": "Iconic Indian independence-movement heritage fortress in Eastern Himalayas.",
+      "localLegends": null,
+      "highlights": [
+        "Freedom-fighter detention barracks ruins",
+        "Historic Silk Route pass views",
+        "Misty forest ridge trek"
+      ],
+      "thingsToDo": [
+        "Guided mountain trek from Santalabari",
+        "Heritage exploration"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Buxa Fort, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Buxa%20Fort%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "BTR trek access subject to monsoon closure (June 16 to September 15).",
+        "requiredPermissions": "BTR Forest checkpost clearance & local guide mandatory at Santalabari Zero Point."
+      },
+      "transportInfo": "Santalabari lies 25 km north of Alipurduar town via Rajabhatkhawa.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable vehicles stop at Santalabari; final ~4.5 km ascent is trek/forest-trail only (limited registered Boleros only up to Sadar Bazaar stretch when permitted).",
+        "lastMileAccess": "~4.5 km uphill forest footpath from Santalabari.",
+        "trekDistanceKm": 4.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep rocky path; bring rain gear, sturdy footwear, and avoid evening descents.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Premier heritage & trekking landmark (reconciled with existing DB ID 2 & merged Santalabari roadhead).",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": 3,
+      "name": "Jayanti",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Jayanti Riverbed"
+      ],
+      "slug": "jayanti-river-mahakal-cave",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Forest River Valley",
+      "secondaryCategories": [],
+      "location": "Jayanti River Bank, Buxa Tiger Reserve",
+      "nearestTownVillage": "Rajabhatkhawa / Alipurduar",
+      "description": "Serene forest village flanking the wide snowy-pebble riverbed of the Jayanti River directly facing dramatic green Bhutan hills.",
+      "aboutText": "Renowned across Bengal for its moonlit white-boulder riverbed and forested mountain wall across the Bhutan border, Jayanti serves as the base for Pokhri Hill and Mahakal Cave excursions inside Buxa Tiger Reserve.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Flagship Dooars scenic river valley featured on alipurduar.gov.in (reconciled with existing DB ID 3, whose legacy caterpillar image is logged in backlog).",
+      "localLegends": null,
+      "highlights": [
+        "Wide pebble-strewn Jayanti riverbed",
+        "Buxa hills backdrop",
+        "Base for Mahakal & Pokhri treks"
+      ],
+      "thingsToDo": [
+        "Riverbank birdwatching",
+        "Forest photography",
+        "Trekking base"
+      ],
+      "bestTimeToVisit": "November to April (monsoon closed Jun 16–Sep 15)",
+      "latitude": 26.7072,
+      "longitude": 89.6113,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Jayanti, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.7072,89.6113",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; riverbed unsafe during mountain rains.",
+        "requiredPermissions": "Mandatory BTR forest permit at Rajabhatkhawa/Jayanti entry gate."
+      },
+      "transportInfo": "30 km north of Alipurduar town via Rajabhatkhawa forest road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect elephant corridors along Rajabhatkhawa–Jayanti woodland road.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official top-tier alipurduar.gov.in scenic icon.",
+      "accommodationIds": [
+        "acc-apd-jayanti-wbfdc",
+        "acc-apd-rajabhatkhawa-wbfdc",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Jayanti, West Bengal)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": 4,
+      "name": "Chilapata Forest",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "chilapata-forest",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Alipurduar I",
+      "category": "Elephant Corridor & Dense Woodland",
+      "secondaryCategories": [],
+      "location": "Between Jaldapara & Buxa Reserves",
+      "nearestTownVillage": "Hasimara / Alipurduar",
+      "description": "Lush ancient woodland bridging Jaldapara and Buxa wildlife corridors, famous for its tangled Ramguna trees and hidden Nalraja Garh fort ruins.",
+      "aboutText": "Serving as an indispensable elephant migration corridor between Jaldapara National Park and Buxa Tiger Reserve, Chilapata charms visitors with dense mixed jungle safaris, leopards, rhinos, and historical Gupta-era ruins.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Vital Dooars wildlife corridor already seeded (DB ID 4).",
+      "localLegends": null,
+      "highlights": [
+        "Critical Jaldapara–Buxa elephant corridor",
+        "Blood-sap Ramguna trees",
+        "Access to Nalraja Garh ruins"
+      ],
+      "thingsToDo": [
+        "Guided BTR/Chilapata jungle safari",
+        "Corridor birding"
+      ],
+      "bestTimeToVisit": "November to May (closed Jun 16–Sep 15)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Chilapata Forest, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chilapata%20Forest%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed during monsoon breeding period (June 16 to September 15).",
+        "requiredPermissions": "Forest entry ticket & mandatory registered local forest guide from Chilapata beat office."
+      },
+      "transportInfo": "20 km northwest of Alipurduar town off Hasimara–Cooch Behar road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "High wildlife density; no private walk-ins inside forest trails without armed/licensed guard.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Top-visited wildlife safari corridor already seeded (DB ID 4).",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Rajabhatkhawa",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Rajabhatkhawa Nature Interpretation Centre"
+      ],
+      "slug": "rajabhatkhawa",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Reserve Headquarters & Wildlife Museum",
+      "secondaryCategories": [],
+      "location": "Southern Gate of Buxa Tiger Reserve",
+      "nearestTownVillage": "Alipurduar",
+      "description": "Quiet forest-encircled township housing the Buxa Nature Interpretation Centre, orchidarium, vulture conservation zone, and main safari gate.",
+      "aboutText": "Historically tied to Cooch Behar royal lore and today serving as Buxa Tiger Reserve main permit gateway, Rajabhatkhawa unites its railway heritage charm, informative Wildlife Museum & Orchid House (merged NIC candidate #7), and access toward Jayanti.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official alipurduar.gov.in gateway & educational interpretation centre.",
+      "localLegends": null,
+      "highlights": [
+        "Nature Interpretation Centre museum",
+        "Orchidarium & animal rescue corner",
+        "Buxa permit issuing gate"
+      ],
+      "thingsToDo": [
+        "Visit Nature Interpretation Centre",
+        "Collect Buxa permits",
+        "Forest village walks"
+      ],
+      "bestTimeToVisit": "October to May (vulture breeding centre outer viewing is strictly off-limits for close public entry)",
+      "latitude": 26.62,
+      "longitude": 89.53,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Rajabhatkhawa, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.62,89.53",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "16 km north of Alipurduar Junction.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Rajabhatkhawa Vulture Conservation Breeding Centre is a bio-secure zone closed to public walkthroughs; NIC & main safari counters welcome visitors."
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official gateway & Nature Interpretation hub of Buxa Tiger Reserve.",
+      "accommodationIds": [
+        "acc-apd-rajabhatkhawa-wbfdc",
+        "acc-apd-jayanti-wbfdc",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Rajabhatkhawa)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Kunjanagar Eco Park",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "kunjanagar-eco-park",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Falakata",
+      "category": "Eco Park & Rescue Corner",
+      "secondaryCategories": [],
+      "location": "Along Buri Torsa beside Kodalbasti Forest",
+      "nearestTownVillage": "Falakata",
+      "description": "Peaceful landscaped forest-edge eco park beside the Buri Torsa stream bordering Jaldapara–Kodalbasti woods near Falakata.",
+      "aboutText": "Confirmed at 26.5505, 89.2323 via OSM in Falakata block, Kunjanagar blends shaded botanical walks, watchtower lookouts into Jaldapara edge, and quiet family leisure.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Established WB Forest eco-park in Falakata block.",
+      "localLegends": null,
+      "highlights": [
+        "Forest fringe watchtower",
+        "Buri Torsa riverbank park",
+        "Botanical avenues"
+      ],
+      "thingsToDo": [
+        "Eco park walk",
+        "Birdwatching"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": 26.550525,
+      "longitude": 89.232261,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Kunjanagar Eco Park, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.550525,89.232261",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "7 km north of Falakata along the Kodalbasti road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet Falakata eco park away from core Jaldapara crowds.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge",
+        "acc-apd-rajabhatkhawa-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-totopara",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Totopara",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "totopara",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Madarihat-Birpara",
+      "category": "Indigenous Heritage Village",
+      "secondaryCategories": [],
+      "location": "Torsa River Hills, Indo-Bhutan Border",
+      "nearestTownVillage": "Madarihat",
+      "description": "Unique hillside settlement on the Bhutan border, the sole ancestral home of the indigenous Toto community.",
+      "aboutText": "Featured on alipurduar.gov.in as a notable tribal heritage village beside the Torsa foothills north of Madarihat, Totopara preserves the distinct language, bamboo-stilt dwellings, and agrarian customs of the Toto people.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Sole ancestral homeland of one of India most vulnerable indigenous communities (alipurduar.gov.in).",
+      "localLegends": null,
+      "highlights": [
+        "Living Toto indigenous heritage",
+        "Sub-Himalayan border valley views",
+        "Traditional bamboo dwellings"
+      ],
+      "thingsToDo": [
+        "Respectful cultural observation",
+        "Guided village walk"
+      ],
+      "bestTimeToVisit": "October to April (sandy riverbeds uncrossed by bridges can disrupt monsoon access)",
+      "latitude": 26.83,
+      "longitude": 89.31,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Totopara, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.83,89.31",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "22 km north of Madarihat across dry-season river crossings (high-clearance vehicles advised).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Practice sensitive, respectful tourism: obtain consent before photographing residents/homes; respect village customs and cross-river safety in rain."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Culturally sensitive indigenous heritage destination requiring guided etiquette.",
+      "accommodationIds": [
+        "acc-apd-malangi-lodge",
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-rajabhatkhawa-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Totopara)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-raymatang",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Raymatang (Raimatang)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Raimatang"
+      ],
+      "slug": "raymatang",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Remote Forest River Village",
+      "secondaryCategories": [],
+      "location": "Western Rim of Buxa Tiger Reserve",
+      "nearestTownVillage": "Kalchini / Hasimara",
+      "description": "Deep jungle hamlet framed by the meandering Raimatang riverbed and towering Bhutanese cliffs listed on alipurduar.gov.in.",
+      "aboutText": "Accessible via a dusty tea-garden and dry riverbed trail north of Kalchini, Raymatang lies tucked inside Buxa Tiger Reserve buffer surrounded by pure jungle serenity.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official alipurduar.gov.in offbeat jungle retreat.",
+      "localLegends": null,
+      "highlights": [
+        "Dramatic dry riverbed vistas",
+        "Bhutan-border foothills",
+        "Jungle hornbill calls"
+      ],
+      "thingsToDo": [
+        "Forest homestay retreat",
+        "Permitted forest walks",
+        "Birding"
+      ],
+      "bestTimeToVisit": "November to April (monsoon access interrupted by flooding streams & forest closure)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Raymatang (Raimatang), alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Raymatang%20(Raimatang)%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "BTR seasonal closure Jun 16–Sep 15; heavy seasonal river crossings make monsoon road impassable.",
+        "requiredPermissions": "BTR forest checkpoint entry permit & local escort."
+      },
+      "transportInfo": "Approx. 17 km north of Kalchini across dry river streams (high-ground-clearance 4WD/SUV necessary).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote off-grid forest hamlet reachable only across seasonal river tracks.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-lepchakha",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Lepchakha",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "lepchakha",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "High-Altitude Tribal Hilltop Village",
+      "secondaryCategories": [],
+      "location": "Drukpa Ridge above Buxa Fort",
+      "nearestTownVillage": "Santalabari",
+      "description": "Car-free hilltop Drukpa village perched above Buxa Fort offering panoramic sweeps over eleven serpentine Dooars rivers below.",
+      "aboutText": "Sitting atop a grassy spur roughly 45 minutes steep climb beyond Buxa Fort (accessible strictly by foot), Lepchakha charms trekkers with neat wooden houses, traditional Drukpa hospitality, and aerial views over the entire Buxa forest floor.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Highest trekkable offbeat Drukpa village in Alipurduar.",
+      "localLegends": null,
+      "highlights": [
+        "Aerial view of serpentine Dooars rivers",
+        "Drukpa homestay culture",
+        "Car-free hillside meadow"
+      ],
+      "thingsToDo": [
+        "Ridge trek beyond Buxa Fort",
+        "Birdwatching",
+        "Sunset viewing"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Lepchakha, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lepchakha%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; severe leech & slippery gradient risk in rain.",
+        "requiredPermissions": "Mandatory BTR entry permit & guide from Santalabari gate."
+      },
+      "transportInfo": "Trek from Santalabari (25 km north of Alipurduar town).",
+      "accessibilityDetails": {
+        "roadAccess": "Strictly no motor road; trek approx. 6–7 km uphill from Santalabari via Buxa Fort.",
+        "lastMileAccess": "Steep trek ~1.5 km above Buxa Fort (~45–60 min climb past the fort).",
+        "trekDistanceKm": 6.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Remote trek-only Drukpa hilltop above Buxa Fort.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-sikiajhora",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Sikiajhora",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "sikiajhora",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Alipurduar II / Kalchini",
+      "category": "Forest Creek Boat Safari",
+      "secondaryCategories": [],
+      "location": "Sikiajhora Creek, Buxa Reserve",
+      "nearestTownVillage": "Damanpur / Alipurduar",
+      "description": "Serene forest-canopied stream winding inside Buxa Tiger Reserve offering peaceful non-motorized country-boat wildlife rides.",
+      "aboutText": "Carved cleanly through sal & khair jungle just outside Damanpur near Alipurduar town, Sikiajhora allows registered visitors to drift quietly along wooded jungle banks watching kingfishers and grazing deer.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Distinctive offbeat silent forest boat-safari stream in Buxa.",
+      "localLegends": null,
+      "highlights": [
+        "Quiet jungle boat cruise",
+        "Dense overhanging forest canopy",
+        "Close proximity to Alipurduar town"
+      ],
+      "thingsToDo": [
+        "Permitted forest boat ride",
+        "Avian photography"
+      ],
+      "bestTimeToVisit": "November to April (closed during monsoon Jun 16–Sep 15)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Sikiajhora, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sikiajhora%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed monsoon June 16 to September 15.",
+        "requiredPermissions": "Forest Department boat ticket & guide at Sikiajhora gate."
+      },
+      "transportInfo": "Approx. 10 km north of Alipurduar town via Damanpur.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Peaceful silent boat-ride forest stream near Damanpur.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-nalraja-garh",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Nalraja Garh & Mendabari",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Mendabari Fort",
+        "Mendabari Watchtower"
+      ],
+      "slug": "nalraja-garh",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini / Alipurduar I Fringe",
+      "category": "Ancient Forest Fort Ruins & Watchtower",
+      "secondaryCategories": [],
+      "location": "Inside Chilapata Forest near Kodalbasti/Mendabari",
+      "nearestTownVillage": "Hasimara / Alipurduar",
+      "description": "Overgrown 5th-century Gupta-era brick fortress ruins tucked deep inside Chilapata jungle, paired with the nearby Mendabari jungle camp.",
+      "aboutText": "Merging both Nalraja Garh and Mendabari Fort aliases (#14/#15), these moss-covered ancient brick walls near the Torsha forest margin are accessible strictly via permitted Chilapata forest safaris and watchtower routes.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Rare early-medieval archaeological ruin deep inside Dooars jungle (merges duplicate aliases).",
+      "localLegends": null,
+      "highlights": [
+        "5th-century forest brick ramparts",
+        "Mendabari wildlife corridor watchtower",
+        "Ramguna trees nearby"
+      ],
+      "thingsToDo": [
+        "Permitted Chilapata safari to fort site",
+        "Heritage history appreciation"
+      ],
+      "bestTimeToVisit": "November to May (closed Jun 16–Sep 15)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Nalraja Garh & Mendabari, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nalraja%20Garh%20%26%20Mendabari%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed annually Jun 16–Sep 15.",
+        "requiredPermissions": "Mandatory Chilapata/BTR safari permit & armed/licensed forest guard escort; no solo entry."
+      },
+      "transportInfo": "Entered via Chilapata / Mendabari Forest Beat off Hasimara–Alipurduar road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild rhino, elephant & leopard habitat inside dense jungle.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Consolidated ancient jungle ruin accessible exclusively by guided Chilapata safari.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-mahakal-cave",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Chota Mahakal",
+        "Bada Mahakal"
+      ],
+      "slug": "mahakal-cave",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Limestone Cave Shrine & Jungle Trek",
+      "secondaryCategories": [],
+      "location": "Upper Jayanti River Gorge, Buxa hills",
+      "nearestTownVillage": "Jayanti",
+      "description": "Sacred natural limestone stalactite cavern shrine perched deep inside the Jayanti hills, reached via boulder-strewn riverbed & forest climbs.",
+      "aboutText": "Consolidating both Mahakal Cave and Mahakal Dham into one authentic pilgrimage-trek destination north of Jayanti (carefully excluding Ujjain Mahakaleshwar!), this cool stalactite cave shrine attracts Shiva devotees on dry-season treks.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Unique natural karst-limestone shrine inside Buxa hills (reconciled clearly from out-of-state namesake).",
+      "localLegends": null,
+      "highlights": [
+        "Natural stalactite limestone formations",
+        "Boulder riverbed & jungle hike",
+        "Sacred mountain pilgrimage lore"
+      ],
+      "thingsToDo": [
+        "Dry-season guided riverbed trek"
+      ],
+      "bestTimeToVisit": "November to March (strictly closed/unsafe during monsoon)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Mahakal Cave & Mahakal Dham (Jayanti), alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mahakal%20Cave%20%26%20Mahakal%20Dham%20(Jayanti)%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "BTR closed Jun 16–Sep 15; active river flash-flood & landslide danger after rain.",
+        "requiredPermissions": "Forest entry ticket + local forest guide from Jayanti checkpost."
+      },
+      "transportInfo": "Departs from Jayanti village checkpost.",
+      "accessibilityDetails": {
+        "roadAccess": "Initial Jayanti riverbed safari track (if river dry) followed by ~2.5 km steep hill climb to upper cave.",
+        "lastMileAccess": null,
+        "trekDistanceKm": 4,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Requires sturdy hiking footwear and dry weather; slippery narrow cave approach.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Adventure limestone cave trek north of Jayanti.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-pokhri-lake",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Pokhri Hill"
+      ],
+      "slug": "pokhri-lake",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kalchini",
+      "category": "Sacred Hilltop Forest Pond",
+      "secondaryCategories": [],
+      "location": "Forest Hill above Jayanti Village",
+      "nearestTownVillage": "Jayanti",
+      "description": "Small hilltop pond perched amidst quiet forest canopy above Jayanti, famed locally for sacred tortoises, catfish, and devotional peace.",
+      "aboutText": "Consolidating Pokhri Hill and Pokhri Lake into one unified trek destination (~3 km steep forest path climbing east of Jayanti village), visitors trek beneath shaded sal trees to reach the tranquil hillside pond.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Revered local nature-sacred lake above Jayanti (merges Pokhri Hill & Pokhri Lake).",
+      "localLegends": null,
+      "highlights": [
+        "Sacred forest pond with catfish & tortoises",
+        "Shaded jungle climb",
+        "Zero commercial stalls"
+      ],
+      "thingsToDo": [
+        "Guided forest trek from Jayanti"
+      ],
+      "bestTimeToVisit": "November to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Pokhri Lake (Pokhri Hill), alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pokhri%20Lake%20(Pokhri%20Hill)%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "challenging",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed monsoon Jun 16–Sep 15.",
+        "requiredPermissions": "BTR Jayanti gate permit & registered local guide required."
+      },
+      "transportInfo": "Trail begins inside Jayanti village.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "~3–4 km steep uphill forest trek from Jayanti village; no motor access.",
+        "trekDistanceKm": 3.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Wild elephant zone along forest climb; travel strictly with forest guide.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Trek-only sacred forest pond above Jayanti.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Bhutan Ghat",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bhutan-ghat",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Kumargram",
+      "category": "Border River & Forest Valley",
+      "secondaryCategories": [],
+      "location": "Raidak River Indo-Bhutan Border",
+      "nearestTownVillage": "Bhatibari / Barobisha",
+      "description": "Remote emerald-river valley along the Raidak River on the Bhutan border in eastern Alipurduar famed for forest drives and migratory ducks.",
+      "aboutText": "Positioned at the far north-eastern frontier of Buxa Tiger Reserve where the Raidak river enters India from Bhutan, Bhutanghat rewards nature lovers with untouched forest scenery and birdwatching.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Easternmost borderland forest attraction of Buxa Tiger Reserve.",
+      "localLegends": null,
+      "highlights": [
+        "Raidak emerald river gorge",
+        "Winter migratory birds",
+        "Remote frontier calm"
+      ],
+      "thingsToDo": [
+        "Permitted border riverside drive",
+        "Birding"
+      ],
+      "bestTimeToVisit": "November to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bhutan Ghat, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bhutan%20Ghat%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; heavy river flood risk in rains.",
+        "requiredPermissions": "Mandatory Buxa Tiger Reserve permit via Hatipota/Rydak gate & strict SSB border ID inspection."
+      },
+      "transportInfo": "Approx. 55 km northeast of Alipurduar via Samuktala / Hatipota.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Active international Indo-Bhutan border & Tiger Reserve core buffer; carry original government ID; do not cross river boundary."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Far-eastern frontier river valley with strict permit controls.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-south-khayerbari",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "south-khayerbari",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Madarihat-Birpara",
+      "category": "Wildlife Rescue & River Eco Park",
+      "secondaryCategories": [],
+      "location": "Near Madarihat along Buri Torsa",
+      "nearestTownVillage": "Madarihat",
+      "description": "Peaceful riverside nature park & state forest rehabilitation enclosure beside Madarihat caring for rescued leopards alongside boating on Buri Torsa.",
+      "aboutText": "Operated near Madarihat beside Jaldapara southern fringe on the banks of Buri Torsa, South Khayerbari Rescue Centre houses rehabilitated big cats while offering quiet nature walkways away from main safari crowds.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Verified Alipurduar wildlife rescue & eco-park near Madarihat.",
+      "localLegends": null,
+      "highlights": [
+        "Rehabilitated leopard enclosure viewing",
+        "Buri Torsa riverbank park",
+        "Boating facilities"
+      ],
+      "thingsToDo": [
+        "Eco-park visit",
+        "Guided rescue enclosure viewing"
+      ],
+      "bestTimeToVisit": "October to April (check weekly closing days at gate)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "South Khayerbari Leopard Rescue Centre, alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=South%20Khayerbari%20Leopard%20Rescue%20Centre%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "ticketed",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Approx. 10 km southwest of Madarihat near Sisubari.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Maintain quiet perimeter distance outside wild animal enclosures.",
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet educational rescue park near Madarihat (reconciled away from Dhupguri false geo hit).",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-bakla-beel",
+      "stateSlug": "west-bengal",
+      "districtSlug": "alipurduar",
+      "existingDbPlaceId": null,
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bakla-beel",
+      "subdivision": "Alipurduar",
+      "administrativeBlock": "Alipurduar I / II",
+      "category": "Birdwatching Wetland",
+      "secondaryCategories": [],
+      "location": "Rural Wetland near Alipurduar Town",
+      "nearestTownVillage": "Alipurduar",
+      "description": "Tranquil oxbow wetland near Alipurduar famous among local birders for winter flocks of migratory ducks, storks, and lapwings.",
+      "aboutText": "Sitting in calm agrarian surroundings outside Alipurduar town, Bakla Beel transforms every winter into an unhurried sanctuary for migratory waterfowl.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Newly discovered genuine rural birding wetland of Alipurduar.",
+      "localLegends": null,
+      "highlights": [
+        "Winter waterfowl flocks",
+        "Rural Dooars sunset vistas",
+        "Zero commercial crowds"
+      ],
+      "thingsToDo": [
+        "Early morning winter birding",
+        "Nature photography"
+      ],
+      "bestTimeToVisit": "November to February",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bakla Beel (Buxa Wetlands), alipurduar, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bakla%20Beel%20(Buxa%20Wetlands)%2C%20Alipurduar%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Short rural drive from Alipurduar town.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Genuine offbeat natural birding wetland discovered during regional audit.",
+      "accommodationIds": [
+        "acc-apd-jaldapara-lodge",
+        "acc-apd-malangi-lodge"
+      ],
+      "nearbyAttractionSlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ],
+      "sourceIds": [
+        "src_apd_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,870 @@
+{
+  "districtSlug": "alipurduar",
+  "totalPairs": 40,
+  "distances": [
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "destinationSlug": "jaldapara-national-park",
+      "destinationName": "Jaldapara National Park",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.638404,
+      "originLon": 89.285384,
+      "destLat": 26.684774,
+      "destLon": 89.304718,
+      "roadDistanceKm": 7.48,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.5,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 17,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.285368,
+          26.63862
+        ],
+        "destSnapped": [
+          89.28546,
+          26.69579
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "destinationSlug": "jaldapara-national-park",
+      "destinationName": "Jaldapara National Park",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.684774,
+      "destLon": 89.304718,
+      "roadDistanceKm": 12.05,
+      "trekDistanceKm": null,
+      "straightLineKm": 8.45,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 12,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.28546,
+          26.69579
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "destinationSlug": "jaldapara-national-park",
+      "destinationName": "Jaldapara National Park",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.684774,
+      "destLon": 89.304718,
+      "roadDistanceKm": 36.48,
+      "trekDistanceKm": null,
+      "straightLineKm": 23.52,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 33,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.530082,
+          26.619599
+        ],
+        "destSnapped": [
+          89.28546,
+          26.69579
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (36.48 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "destinationSlug": "buxa-tiger-reserve",
+      "destinationName": "Buxa Tiger Reserve",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.65,
+      "destLon": 89.58,
+      "roadDistanceKm": 3.62,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.99,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 4,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.530082,
+          26.619599
+        ],
+        "destSnapped": [
+          89.534181,
+          26.650079
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": false
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "destinationSlug": "buxa-tiger-reserve",
+      "destinationName": "Buxa Tiger Reserve",
+      "accommodationSourceId": "acc-apd-jayanti-wbfdc",
+      "accommodationName": "BTR Jayanti Forest Rest House & River Homestays",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7072,
+      "originLon": 89.6113,
+      "destLat": 26.65,
+      "destLon": 89.58,
+      "roadDistanceKm": 11.86,
+      "trekDistanceKm": null,
+      "straightLineKm": 7.08,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 14,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.610853,
+          26.703857
+        ],
+        "destSnapped": [
+          89.534181,
+          26.650079
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "destinationSlug": "buxa-tiger-reserve",
+      "destinationName": "Buxa Tiger Reserve",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.65,
+      "destLon": 89.58,
+      "roadDistanceKm": 30.18,
+      "trekDistanceKm": null,
+      "straightLineKm": 25.15,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 30,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.534181,
+          26.650079
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (30.18 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "destinationSlug": "buxa-fort-tiger-reserve",
+      "destinationName": "Buxa Fort",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 4.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "~4.5 km uphill forest footpath from Santalabari."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "destinationSlug": "buxa-fort-tiger-reserve",
+      "destinationName": "Buxa Fort",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 4.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "~4.5 km uphill forest footpath from Santalabari."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti",
+      "accommodationSourceId": "acc-apd-jayanti-wbfdc",
+      "accommodationName": "BTR Jayanti Forest Rest House & River Homestays",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7072,
+      "originLon": 89.6113,
+      "destLat": 26.7072,
+      "destLon": 89.6113,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.7072,
+      "destLon": 89.6113,
+      "roadDistanceKm": 15.48,
+      "trekDistanceKm": null,
+      "straightLineKm": 12.62,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 18,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.530082,
+          26.619599
+        ],
+        "destSnapped": [
+          89.610853,
+          26.703857
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.7072,
+      "destLon": 89.6113,
+      "roadDistanceKm": 42.04,
+      "trekDistanceKm": null,
+      "straightLineKm": 26.16,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 44,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.610853,
+          26.703857
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (42.04 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-chilapata-forest",
+      "destinationSlug": "chilapata-forest",
+      "destinationName": "Chilapata Forest",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-chilapata-forest",
+      "destinationSlug": "chilapata-forest",
+      "destinationName": "Chilapata Forest",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "destinationSlug": "rajabhatkhawa",
+      "destinationName": "Rajabhatkhawa",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.62,
+      "destLon": 89.53,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "destinationSlug": "rajabhatkhawa",
+      "destinationName": "Rajabhatkhawa",
+      "accommodationSourceId": "acc-apd-jayanti-wbfdc",
+      "accommodationName": "BTR Jayanti Forest Rest House & River Homestays",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.7072,
+      "originLon": 89.6113,
+      "destLat": 26.62,
+      "destLon": 89.53,
+      "roadDistanceKm": 15.48,
+      "trekDistanceKm": null,
+      "straightLineKm": 12.62,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 18,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.610853,
+          26.703857
+        ],
+        "destSnapped": [
+          89.530082,
+          26.619599
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "destinationSlug": "rajabhatkhawa",
+      "destinationName": "Rajabhatkhawa",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.62,
+      "destLon": 89.53,
+      "roadDistanceKm": 26.56,
+      "trekDistanceKm": null,
+      "straightLineKm": 22.71,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 26,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.530082,
+          26.619599
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (26.56 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.638404,
+      "originLon": 89.285384,
+      "destLat": 26.550525,
+      "destLon": 89.232261,
+      "roadDistanceKm": 33.49,
+      "trekDistanceKm": null,
+      "straightLineKm": 11.11,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 48,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.285368,
+          26.63862
+        ],
+        "destSnapped": [
+          89.232191,
+          26.550595
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (33.49 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.550525,
+      "destLon": 89.232261,
+      "roadDistanceKm": 39.52,
+      "trekDistanceKm": null,
+      "straightLineKm": 24.97,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 44,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.232191,
+          26.550595
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (39.52 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.550525,
+      "destLon": 89.232261,
+      "roadDistanceKm": 57.03,
+      "trekDistanceKm": null,
+      "straightLineKm": 30.6,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 53,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.530082,
+          26.619599
+        ],
+        "destSnapped": [
+          89.232191,
+          26.550595
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (57.03 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-totopara",
+      "destinationSlug": "totopara",
+      "destinationName": "Totopara",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.748012,
+      "originLon": 89.351863,
+      "destLat": 26.83,
+      "destLon": 89.31,
+      "roadDistanceKm": 17.28,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.02,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 36,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.352715,
+          26.748429
+        ],
+        "destSnapped": [
+          89.309804,
+          26.829677
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-totopara",
+      "destinationSlug": "totopara",
+      "destinationName": "Totopara",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.638404,
+      "originLon": 89.285384,
+      "destLat": 26.83,
+      "destLon": 89.31,
+      "roadDistanceKm": 25.92,
+      "trekDistanceKm": null,
+      "straightLineKm": 21.44,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 50,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.285368,
+          26.63862
+        ],
+        "destSnapped": [
+          89.309804,
+          26.829677
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (25.92 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-totopara",
+      "destinationSlug": "totopara",
+      "destinationName": "Totopara",
+      "accommodationSourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "accommodationName": "WBFDC Rajabhatkhawa Forest Cottages",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.62,
+      "originLon": 89.53,
+      "destLat": 26.83,
+      "destLon": 89.31,
+      "roadDistanceKm": 41.71,
+      "trekDistanceKm": null,
+      "straightLineKm": 31.98,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 57,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          89.530082,
+          26.619599
+        ],
+        "destSnapped": [
+          89.309804,
+          26.829677
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (41.71 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-raymatang",
+      "destinationSlug": "raymatang",
+      "destinationName": "Raymatang (Raimatang)",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-raymatang",
+      "destinationSlug": "raymatang",
+      "destinationName": "Raymatang (Raimatang)",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-lepchakha",
+      "destinationSlug": "lepchakha",
+      "destinationName": "Lepchakha",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 6.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Steep trek ~1.5 km above Buxa Fort (~45–60 min climb past the fort)."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-lepchakha",
+      "destinationSlug": "lepchakha",
+      "destinationName": "Lepchakha",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 6.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Steep trek ~1.5 km above Buxa Fort (~45–60 min climb past the fort)."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-sikiajhora",
+      "destinationSlug": "sikiajhora",
+      "destinationName": "Sikiajhora",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-sikiajhora",
+      "destinationSlug": "sikiajhora",
+      "destinationName": "Sikiajhora",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-nalraja-garh",
+      "destinationSlug": "nalraja-garh",
+      "destinationName": "Nalraja Garh & Mendabari",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-nalraja-garh",
+      "destinationSlug": "nalraja-garh",
+      "destinationName": "Nalraja Garh & Mendabari",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-mahakal-cave",
+      "destinationSlug": "mahakal-cave",
+      "destinationName": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 4,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Initial Jayanti riverbed safari track (if river dry) followed by ~2.5 km steep hill climb to upper cave."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-mahakal-cave",
+      "destinationSlug": "mahakal-cave",
+      "destinationName": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 4,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Initial Jayanti riverbed safari track (if river dry) followed by ~2.5 km steep hill climb to upper cave."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-pokhri-lake",
+      "destinationSlug": "pokhri-lake",
+      "destinationName": "Pokhri Lake (Pokhri Hill)",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 3.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "~3–4 km steep uphill forest trek from Jayanti village; no motor access."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-pokhri-lake",
+      "destinationSlug": "pokhri-lake",
+      "destinationName": "Pokhri Lake (Pokhri Hill)",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 3.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "~3–4 km steep uphill forest trek from Jayanti village; no motor access."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "destinationSlug": "bhutan-ghat",
+      "destinationName": "Bhutan Ghat",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "destinationSlug": "bhutan-ghat",
+      "destinationName": "Bhutan Ghat",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-south-khayerbari",
+      "destinationSlug": "south-khayerbari",
+      "destinationName": "South Khayerbari Leopard Rescue Centre",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-south-khayerbari",
+      "destinationSlug": "south-khayerbari",
+      "destinationName": "South Khayerbari Leopard Rescue Centre",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bakla-beel",
+      "destinationSlug": "bakla-beel",
+      "destinationName": "Bakla Beel (Buxa Wetlands)",
+      "accommodationSourceId": "acc-apd-jaldapara-lodge",
+      "accommodationName": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bakla-beel",
+      "destinationSlug": "bakla-beel",
+      "destinationName": "Bakla Beel (Buxa Wetlands)",
+      "accommodationSourceId": "acc-apd-malangi-lodge",
+      "accommodationName": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    }
+  ],
+  "summary": {
+    "totalPairs": 40,
+    "verifiedRoadDriving": 18,
+    "trekOnlyFinalSegment": 8,
+    "unknownCoordinates": 14,
+    "failedOsrm": 0
+  }
+}

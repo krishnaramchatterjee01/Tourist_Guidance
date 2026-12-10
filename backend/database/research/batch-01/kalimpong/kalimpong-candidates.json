@@ -1,0 +1,483 @@
+{
+  "districtSlug": "kalimpong",
+  "totalReviewed": 61,
+  "candidates": [
+    {
+      "name": "Deolo Hill",
+      "slug": "deolo-hill",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 41
+    },
+    {
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 43
+    },
+    {
+      "name": "Morgan House",
+      "slug": "morgan-house",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 42
+    },
+    {
+      "name": "Mangal Dham",
+      "slug": "mangal-dham",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Pine View Cactus Nursery",
+      "slug": "pine-view-cactus-nursery",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 44
+    },
+    {
+      "name": "Dr. Graham's Homes",
+      "slug": "dr-grahams-homes",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Kalimpong Science Centre",
+      "slug": "kalimpong-science-centre",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "MacFarlane Memorial Church",
+      "slug": "macfarlane-memorial-church",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Lava",
+      "slug": "lava",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "slug": "lava-monastery",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Loleygaon (Kaffer)",
+      "slug": "loleygaon",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Rishop (Rishyap)",
+      "slug": "rishop",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Neora Valley National Park",
+      "slug": "neora-valley-national-park",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Changey Waterfall",
+      "slug": "changey-waterfall",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jhalong",
+      "slug": "jhalong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bindu",
+      "slug": "bindu",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "slug": "thongsa-gumba",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Tharpa Choling Monastery",
+      "slug": "tharpa-choling-monastery",
+      "sourceType": "newly_discovered_genuine_destination",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "slug": "hanuman-mandir-kalimpong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Lepcha Museum",
+      "slug": "lepcha-museum",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Dipankara Shanti Stupa",
+      "slug": "dipankara-shanti-stupa",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Pedong",
+      "slug": "pedong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Sangchen Dorjee Monastery",
+      "slug": "sangchen-dorjee-monastery",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Cross Hill, Pedong",
+      "slug": "cross-hill-pedong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "slug": "st-theresa-church-pedong",
+      "sourceType": "newly_discovered_genuine_destination",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Damsang Fort",
+      "slug": "damsang-fort",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Sillery Gaon",
+      "slug": "sillery-gaon",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Icchey Gaon (Icche Gaon)",
+      "slug": "icchey-gaon",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Ramdhura",
+      "slug": "ramdhura",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Kolakham",
+      "slug": "kolakham",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Charkhole",
+      "slug": "charkhole",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jhandi",
+      "slug": "jhandi",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Rikkisum",
+      "slug": "rikkisum",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Nimbong",
+      "slug": "nimbong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Relli River & Valley",
+      "slug": "relli-valley",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Tiffin Dara Viewpoint",
+      "slug": "tiffin-dara-viewpoint",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Munsong",
+      "slug": "munsong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Yelbong (Yelbong Canyon)",
+      "slug": "yelbong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Chuikhim",
+      "slug": "chuikhim",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Dalim Fort (Gorubathan)",
+      "slug": "dalim-fort",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Gorubathan",
+      "slug": "gorubathan",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Paren",
+      "slug": "paren",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Panbu Dara Viewpoint",
+      "slug": "panbu-viewpoint",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Dalgaon",
+      "slug": "dalgaon",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Chisang",
+      "slug": "chisang",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Mongpong",
+      "slug": "mongpong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Rishikhola (Reshi Khola)",
+      "slug": "rishikhola",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Samthar Plateau",
+      "slug": "samthar-plateau",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Mouchuki",
+      "slug": "mouchuki",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Kumai",
+      "slug": "kumai",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Rocky Island",
+      "slug": "rocky-island",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Suntalekhola",
+      "slug": "suntalekhola",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Todey & Tangta",
+      "slug": "todey-tangta",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Durpin Dara Viewpoint",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "reason": "Same summit ridge complex as existing DB ID 43 (Zang Dhok Palri Phodang & Durpin Dara)."
+    },
+    {
+      "name": "Loleygaon Canopy Walk",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Primary sub-attraction inside Loleygaon Heritage Forest."
+    },
+    {
+      "name": "Kaffer",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Historical/local locality name for Loleygaon."
+    },
+    {
+      "name": "Samsing (Tea Estate & Village)",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "samsing",
+      "reason": "Samsing settlement and tea gardens lie principally inside Matiali CD block, Jalpaiguri (while Rocky Island & Suntalekhola sit in Kalimpong Gorubathan block)."
+    },
+    {
+      "name": "Bagrakote",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "bagrakote",
+      "reason": "Administratively confirmed inside Mal CD block, Jalpaiguri district via Wikimedia & OSM."
+    },
+    {
+      "name": "Gauripur House",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "pending_verification",
+      "reason": "Historical Tagore heritage site reported under restoration/structural repair; public entry status & opening schedule unconfirmed in 2026."
+    },
+    {
+      "name": "Mulkharka Lake",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "pending_verification",
+      "reason": "Trekking route originates in Kalimpong (Lingsey/Tagathan), while high-altitude lake sits close to the WB–Sikkim ridge; formal forest-boundary map confirmation pending."
+    },
+    {
+      "name": "Silent Valley (Pedong / Kalimpong)",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "pending_verification",
+      "reason": "Limited official documentation & forest access confirmation."
+    }
+  ]
+}

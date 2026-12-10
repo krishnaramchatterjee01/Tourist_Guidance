@@ -1,0 +1,2988 @@
+{
+  "auditDate": "2026-12-08T09:23:14.099Z",
+  "totalAccommodations": 53,
+  "darjeelingCount": 32,
+  "puruliaCount": 21,
+  "existingPopulatedCount": 3,
+  "properties": [
+    {
+      "accommodationId": 1,
+      "sourceId": "acc_wbcadc_ajodhya",
+      "name": "WBCADC Ajodhya Hills Guest House (Niharika / Malabika / Bivabari)",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Government Tourist Guest House",
+      "operatorName": "West Bengal Comprehensive Area Development Corporation (WBCADC)",
+      "address": "Village & P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://prdtourism.wb.gov.in/",
+      "bookingUrl": "https://prdtourism.wb.gov.in/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        78,
+        174,
+        175,
+        176,
+        180,
+        182
+      ],
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills",
+        "bamni-falls",
+        "turga-falls",
+        "marble-lake-durga-bera",
+        "ppsp-upper-dam",
+        "mayur-pahar"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg",
+      "existingApiImageUrl": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg",
+      "existingImageSource": "wbcadc.com",
+      "existingImageHttpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 79189,
+        "finalUrl": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg",
+        "error": null
+      },
+      "imageIdentityVerified": "verified_authentic_property_url_preserved",
+      "licenseOrAuthorization": "wbcadc_wbtdcl_official_legacy_seeded_preserved",
+      "rootCauseOfMissingImage": null,
+      "proposedCorrection": "preserve_existing_valid_image",
+      "finalCorrectionStatus": "preserved_existing_valid_image",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": "https://wbcadc.com/wp-content/uploads/2019/07/Malabika-Guest-House-6.jpg"
+    },
+    {
+      "accommodationId": 2,
+      "sourceId": "acc_kumari_kanan",
+      "name": "Kumari Kanan Eco Tourism Centre",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills / Baghmundi",
+      "accommodationType": "Government Eco Tourism Lodge",
+      "operatorName": "WBCADC (Ajodhya Hills Project)",
+      "address": "Jashudi / Ajodhya Hills Region, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://prdtourism.wb.gov.in/",
+      "bookingUrl": "https://prdtourism.wb.gov.in/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [],
+      "linkedDestinationSlugs": [],
+      "linkedDistricts": [],
+      "isUnlinkedToPlace": true,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "fetch_error",
+        "error": "fetch failed",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 3,
+      "sourceId": "acc_wbfdc_garhpanchkot",
+      "name": "WBFDC Garhpanchkot Prakriti Bhraman Kendra",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Garh Panchakot",
+      "accommodationType": "Government Eco Resort",
+      "operatorName": "West Bengal Forest Development Corporation Limited (WBFDCL)",
+      "address": "Village Baghmara, P.O. Rampur, P.S. Neturia, Raghunathpur Sub-Division, Purulia",
+      "officialWebsite": "https://www.wbfdc.com/",
+      "bookingUrl": "https://www.wbfdc.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        79,
+        183
+      ],
+      "linkedDestinationSlugs": [
+        "garhpanchkot-ruins-panchet-dam",
+        "panchet-hill"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.wbfdc.com/",
+        "ogImage": null,
+        "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 4,
+      "sourceId": "acc_kushal_pally",
+      "name": "Kushal Pally Resort (PearlTree Hotels & Resorts)",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Boutique Resort",
+      "operatorName": "PearlTree Hotels & Resorts",
+      "address": "Kachuirekha Hill, Ajodhya Hill Top, Purulia",
+      "officialWebsite": "https://www.kushalpalli.in/",
+      "bookingUrl": "https://www.kushalpalli.in/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        78,
+        174,
+        175,
+        176,
+        179,
+        180,
+        181,
+        182
+      ],
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills",
+        "bamni-falls",
+        "turga-falls",
+        "marble-lake-durga-bera",
+        "charida-mask-village",
+        "ppsp-upper-dam",
+        "ppsp-lower-dam",
+        "mayur-pahar"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp",
+      "existingApiImageUrl": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp",
+      "existingImageSource": "www.kushalpalli.in",
+      "existingImageHttpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/webp",
+        "bytes": 210826,
+        "finalUrl": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp",
+        "error": null
+      },
+      "imageIdentityVerified": "verified_authentic_property_url_preserved",
+      "licenseOrAuthorization": "copyrighted_resort_site_legacy_seeded_preserved",
+      "rootCauseOfMissingImage": null,
+      "proposedCorrection": "preserve_existing_valid_image",
+      "finalCorrectionStatus": "preserved_existing_valid_image",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": "https://www.kushalpalli.in/_next/static/media/kp-home-banner.3f4403a7.webp"
+    },
+    {
+      "accommodationId": 5,
+      "sourceId": "acc_gp_resort",
+      "name": "GP Resort & Spa (Garh Panchkot Eco Tourism)",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Garh Panchakot",
+      "accommodationType": "Eco Resort",
+      "operatorName": "Private Resort Operator",
+      "address": "Forest Road / Rampur, Neturia, Purulia",
+      "officialWebsite": "https://gpecotourism.com/",
+      "bookingUrl": "https://gpecotourism.com/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        79,
+        183
+      ],
+      "linkedDestinationSlugs": [
+        "garhpanchkot-ruins-panchet-dam",
+        "panchet-hill"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://gpecotourism.com/",
+        "ogImage": "assets/images/about.jpg",
+        "copyrightText": "copyright\">",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 6,
+      "sourceId": "acc_baranti_village",
+      "name": "Baranti Village Resort",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Baranti",
+      "accommodationType": "Lakeside Resort",
+      "operatorName": "Private Resort Operator",
+      "address": "Village Baranti, P.O. Muradi, P.S. Santuri, Purulia",
+      "officialWebsite": "https://barantivillageresort.in/",
+      "bookingUrl": "https://barantivillageresort.in/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        173
+      ],
+      "linkedDestinationSlugs": [
+        "baranti-muradi-dam"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://barantivillageresort.in/",
+        "ogImage": "https://barantivillageresort.in/wp-content/uploads/2021/02/Baranti-Logo-1.png",
+        "copyrightText": "copyright-area\">",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 7,
+      "sourceId": "acc_baranti_banalata",
+      "name": "Baranti Banalata Resort",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Baranti",
+      "accommodationType": "Lakeside Resort",
+      "operatorName": "Private Resort Operator",
+      "address": "Dandahit, Baranti, Santuri, Near Muradi Dam, Purulia",
+      "officialWebsite": "https://barantibanalataresort.in/",
+      "bookingUrl": "https://barantibanalataresort.in/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        173
+      ],
+      "linkedDestinationSlugs": [
+        "baranti-muradi-dam"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://barantibanalataresort.in/",
+        "ogImage": "https://barantibanalataresort.in/wp-content/uploads/2026/07/B-02.jpg-1.jpeg",
+        "copyrightText": "© Copyright BARANTI BANALATA RESORT. All rights reserved.",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 8,
+      "sourceId": "acc_murguma_palash_bitan",
+      "name": "Murguma Palash Bitan Nature Resort",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Murguma",
+      "accommodationType": "Nature Resort",
+      "operatorName": "Private Nature Stay",
+      "address": "Murguma, Jhalda II, Purulia",
+      "officialWebsite": "https://www.palashbitan.com/",
+      "bookingUrl": "https://www.palashbitan.com/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        81
+      ],
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.palashbitan.com/",
+        "ogImage": "https://www.palashbitan.com/images/murguma.png",
+        "copyrightText": "copyright laws.",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 9,
+      "sourceId": "acc_murguma_eco_hut",
+      "name": "Murguma Eco Hut",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Murguma",
+      "accommodationType": "Eco Stay",
+      "operatorName": "Live Inn Holidays",
+      "address": "Murguma Dam Site, Purulia",
+      "officialWebsite": "https://liveinnholidays.com/",
+      "bookingUrl": "https://liveinnholidays.com/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        81
+      ],
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://liveinnholidays.com/",
+        "ogImage": null,
+        "copyrightText": "copyright\">",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 10,
+      "sourceId": "acc_pearltree_purulia",
+      "name": "PearlTree Hotels & Resorts (Purulia Town)",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Purulia Town",
+      "accommodationType": "Commercial Hotel",
+      "operatorName": "PearlTree Hotels & Resorts",
+      "address": "Munsifdanga, Purulia Town, West Bengal",
+      "officialWebsite": "https://www.pearltreehotels.com/",
+      "bookingUrl": "https://www.pearltreehotels.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        185,
+        189,
+        203,
+        214
+      ],
+      "linkedDestinationSlugs": [
+        "saheb-bandh",
+        "charan-pahari-puncha",
+        "patloi-dam",
+        "surulia-eco-park"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.pearltreehotels.com/",
+        "ogImage": "http://pearltreehotels.com/wp-content/uploads/2015/01/flowers_top.png",
+        "copyrightText": "copyright-area\">",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 11,
+      "sourceId": "acc_brindaban_homestay",
+      "name": "Brindaban Homestay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Murguma",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill+P.O. Murguma, P.S. Kotshila, Jhalda-II Block",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        81
+      ],
+      "linkedDestinationSlugs": [
+        "muruguma-dam-lake"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 12,
+      "sourceId": "acc_roy_homestay",
+      "name": "Roy Home Stay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Bandwan",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill+P.O. Dhadka, P.S. Bandwan, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        191
+      ],
+      "linkedDestinationSlugs": [
+        "duarsini"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 13,
+      "sourceId": "acc_mohul_polash",
+      "name": "Mohul Polash Home Stay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill Chhatatar, P.O. Pathardi, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        199
+      ],
+      "linkedDestinationSlugs": [
+        "pardi-dam"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 14,
+      "sourceId": "acc_maa_lakshi",
+      "name": "Maa Lakshi Homestay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill+P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        78
+      ],
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 15,
+      "sourceId": "acc_kalpana",
+      "name": "Kalpana Tourist Stay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Baghmundi",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill+P.O.+P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        174,
+        175,
+        179,
+        181
+      ],
+      "linkedDestinationSlugs": [
+        "bamni-falls",
+        "turga-falls",
+        "charida-mask-village",
+        "ppsp-lower-dam"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 16,
+      "sourceId": "acc_fulmani",
+      "name": "Fulmani Homestay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill+P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [],
+      "linkedDestinationSlugs": [],
+      "linkedDistricts": [],
+      "isUnlinkedToPlace": true,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 17,
+      "sourceId": "acc_deepjyoti_homestay",
+      "name": "Deepjyoti Homestay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Matha Forest",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill Matha, P.O. Matha Forest, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        193
+      ],
+      "linkedDestinationSlugs": [
+        "mathaburu"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 18,
+      "sourceId": "acc_baskey",
+      "name": "Baskey Homestay",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill Chhatni, P.O. Ajodhya, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [],
+      "linkedDestinationSlugs": [],
+      "linkedDistricts": [],
+      "isUnlinkedToPlace": true,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 19,
+      "sourceId": "acc_ajodhya_flame_tree",
+      "name": "Ajodhya Flame Tree",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Hilltop Cottage Resort",
+      "operatorName": "Ajodhya Flame Tree Hospitality",
+      "address": "Ajodhya Hill Top, Bagmundi, Purulia",
+      "officialWebsite": "https://ajodhyaflametree.com/",
+      "bookingUrl": "https://ajodhyaflametree.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        78
+      ],
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": "https://ajodhyaflametree.com/assets/img/cottages-row.webp",
+      "existingApiImageUrl": "https://ajodhyaflametree.com/assets/img/cottages-row.webp",
+      "existingImageSource": "ajodhyaflametree.com",
+      "existingImageHttpCheck": {
+        "status": "ok_image",
+        "httpStatus": 200,
+        "contentType": "image/webp",
+        "bytes": 93248,
+        "finalUrl": "https://ajodhyaflametree.com/assets/img/cottages-row.webp",
+        "error": null
+      },
+      "imageIdentityVerified": "verified_authentic_property_url_preserved",
+      "licenseOrAuthorization": "wbcadc_wbtdcl_official_legacy_seeded_preserved",
+      "rootCauseOfMissingImage": null,
+      "proposedCorrection": "preserve_existing_valid_image",
+      "finalCorrectionStatus": "preserved_existing_valid_image",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": "https://ajodhyaflametree.com/assets/img/cottages-row.webp"
+    },
+    {
+      "accommodationId": 20,
+      "sourceId": "acc_akash_hilltop",
+      "name": "Akash Hilltop Resort",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Ajodhya Hills",
+      "accommodationType": "Hilltop Resort",
+      "operatorName": "Akash Hilltop Resort",
+      "address": "Baghmundi–Purulia Road, Ajodhya Hills, Purulia",
+      "officialWebsite": "https://akashhilltop.in/",
+      "bookingUrl": "https://akashhilltop.in/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        78
+      ],
+      "linkedDestinationSlugs": [
+        "ayodhya-hills-ajodhya-hills"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://akashhilltop.in/",
+        "ogImage": "https://storage.googleapis.com/gpt-engineer-file-uploads/jZEng2NknvYiw1cmVzTlMyEGlUP2/uploads/1770617461929-Akash_Hilltop_Resort_logo_(1).png",
+        "copyrightText": null,
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 21,
+      "sourceId": "acc_anjana_lodge",
+      "name": "Anjana Tourist Lodge",
+      "districtId": 21,
+      "districtSlug": "purulia",
+      "districtName": "Purulia",
+      "zoneName": "Pathardi / Baghmundi",
+      "accommodationType": "Registered Rural Homestay / Lodge",
+      "operatorName": "District Directory Registered Host",
+      "address": "Vill Pathardi, P.O. Pathardi, P.S. Baghmundi, Dist. Purulia",
+      "officialWebsite": "https://purulia.gov.in/accommodation/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        199
+      ],
+      "linkedDestinationSlugs": [
+        "pardi-dam"
+      ],
+      "linkedDistricts": [
+        "purulia"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 43,
+      "sourceId": "acc-darjeeling-meghbalika-lodge",
+      "name": "Meghbalika Tourism Property (Darjeeling Tourist Lodge)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / Mall Road",
+      "accommodationType": "Government Tourist Lodge (WBTDCL)",
+      "operatorName": "West Bengal Tourism Development Corporation Ltd. (WBTDCL)",
+      "address": "Bhanu Bhakta Sarani (Mall Road), Darjeeling, West Bengal",
+      "officialWebsite": "https://www.wbtdcl.com/",
+      "bookingUrl": "https://www.wbtdcl.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        21,
+        22,
+        23,
+        24,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        247,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        297
+      ],
+      "linkedDestinationSlugs": [
+        "batasia-loop-war-memorial",
+        "darjeeling-himalayan-railway-toy-train",
+        "ghoom-monastery-yiga-choeling",
+        "padmaja-naidu-himalayan-zoological-park",
+        "himalayan-mountaineering-institute",
+        "japanese-temple-peace-pagoda",
+        "darjeeling-ropeway",
+        "chowrasta-mall-road",
+        "happy-valley-tea-estate",
+        "dali-monastery",
+        "rock-garden-darjeeling",
+        "ganga-maya-park",
+        "observatory-hill-mahakal-temple",
+        "tibetan-refugee-self-help-centre",
+        "lloyd-botanical-garden",
+        "tenzing-gombu-rock",
+        "bengal-natural-history-museum",
+        "ghum-railway-museum",
+        "jamuni-tourist-complex",
+        "ava-art-gallery",
+        "darjeeling-old-cemetery",
+        "st-andrews-church-darjeeling",
+        "bhutia-busti-monastery",
+        "dhirdham-temple",
+        "shrubbery-nightingale-park",
+        "step-aside-deshbandhu-museum",
+        "mag-dhog-yolmowa-monastery",
+        "samten-choling-monastery",
+        "roy-villa-darjeeling"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Aian Bhattacharya)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Meghbalika_Tourism_Property%2C_Darjeeling.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Meghbalika_Tourism_Property,_Darjeeling.jpg",
+        "commonsTitle": "File:Meghbalika Tourism Property, Darjeeling.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Aian Bhattacharya",
+        "width": 1280,
+        "height": 1280,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 277355
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 44,
+      "sourceId": "acc-darjeeling-cedar-inn",
+      "name": "Cedar Inn",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / Jalapahar",
+      "accommodationType": "Boutique Hill Hotel",
+      "operatorName": "Cedar Inn Darjeeling",
+      "address": "Dr. Zakir Hussain Road (Jalapahar Ridge), Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        245,
+        247,
+        249,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        297
+      ],
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "batasia-loop-war-memorial",
+        "darjeeling-himalayan-railway-toy-train",
+        "ghoom-monastery-yiga-choeling",
+        "padmaja-naidu-himalayan-zoological-park",
+        "himalayan-mountaineering-institute",
+        "japanese-temple-peace-pagoda",
+        "darjeeling-ropeway",
+        "chowrasta-mall-road",
+        "happy-valley-tea-estate",
+        "dali-monastery",
+        "rock-garden-darjeeling",
+        "ganga-maya-park",
+        "observatory-hill-mahakal-temple",
+        "tibetan-refugee-self-help-centre",
+        "lloyd-botanical-garden",
+        "tenzing-gombu-rock",
+        "bengal-natural-history-museum",
+        "lepchajagat",
+        "ghum-railway-museum",
+        "senchal-lake-wildlife-sanctuary",
+        "ava-art-gallery",
+        "darjeeling-old-cemetery",
+        "st-andrews-church-darjeeling",
+        "bhutia-busti-monastery",
+        "dhirdham-temple",
+        "shrubbery-nightingale-park",
+        "step-aside-deshbandhu-museum",
+        "mag-dhog-yolmowa-monastery",
+        "samten-choling-monastery",
+        "roy-villa-darjeeling"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Cedar Inn)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cedar_Inn.jpg/1280px-Cedar_Inn.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cedar_Inn.jpg",
+        "commonsTitle": "File:Cedar Inn.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Cedar Inn",
+        "width": 1920,
+        "height": 1282,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 516480
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 45,
+      "sourceId": "acc-darjeeling-mayfair-hill-resort",
+      "name": "MAYFAIR Hill Resort Darjeeling",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / Mall Road",
+      "accommodationType": "Heritage Luxury Resort",
+      "operatorName": "MAYFAIR Hotels & Resorts",
+      "address": "The Mall (Opposite Governor House), Darjeeling, West Bengal",
+      "officialWebsite": "https://www.mayfairhotels.com/mayfair-darjeeling/",
+      "bookingUrl": "https://www.mayfairhotels.com/mayfair-darjeeling/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        21,
+        22,
+        23,
+        24,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        233,
+        234,
+        235,
+        236,
+        237,
+        247,
+        278,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        297
+      ],
+      "linkedDestinationSlugs": [
+        "batasia-loop-war-memorial",
+        "darjeeling-himalayan-railway-toy-train",
+        "ghoom-monastery-yiga-choeling",
+        "padmaja-naidu-himalayan-zoological-park",
+        "himalayan-mountaineering-institute",
+        "japanese-temple-peace-pagoda",
+        "darjeeling-ropeway",
+        "chowrasta-mall-road",
+        "happy-valley-tea-estate",
+        "dali-monastery",
+        "rock-garden-darjeeling",
+        "observatory-hill-mahakal-temple",
+        "tibetan-refugee-self-help-centre",
+        "lloyd-botanical-garden",
+        "tenzing-gombu-rock",
+        "bengal-natural-history-museum",
+        "ghum-railway-museum",
+        "jamuni-tourist-complex",
+        "ava-art-gallery",
+        "darjeeling-old-cemetery",
+        "st-andrews-church-darjeeling",
+        "bhutia-busti-monastery",
+        "dhirdham-temple",
+        "shrubbery-nightingale-park",
+        "step-aside-deshbandhu-museum",
+        "mag-dhog-yolmowa-monastery",
+        "samten-choling-monastery",
+        "roy-villa-darjeeling"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Mr. Debapriya Hore)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mayfair_Hotel%2C_Darjeeling%2C_West_Bengal%2C_India.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mayfair_Hotel,_Darjeeling,_West_Bengal,_India.jpg",
+        "commonsTitle": "File:Mayfair Hotel, Darjeeling, West Bengal, India.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mr. Debapriya Hore",
+        "width": 912,
+        "height": 684,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 185721
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 46,
+      "sourceId": "acc-darjeeling-sinclairs",
+      "name": "Sinclairs Darjeeling",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / Gandhi Road",
+      "accommodationType": "Established Hill Hotel",
+      "operatorName": "Sinclairs Hotels & Resorts",
+      "address": "18/1 Gandhi Road, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.sinclairshotels.com/darjeeling",
+      "bookingUrl": "https://www.sinclairshotels.com/darjeeling",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        245,
+        247,
+        249,
+        279,
+        280,
+        281,
+        282,
+        283,
+        284,
+        285,
+        286,
+        287,
+        297
+      ],
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "batasia-loop-war-memorial",
+        "darjeeling-himalayan-railway-toy-train",
+        "ghoom-monastery-yiga-choeling",
+        "padmaja-naidu-himalayan-zoological-park",
+        "himalayan-mountaineering-institute",
+        "japanese-temple-peace-pagoda",
+        "darjeeling-ropeway",
+        "chowrasta-mall-road",
+        "happy-valley-tea-estate",
+        "dali-monastery",
+        "rock-garden-darjeeling",
+        "ganga-maya-park",
+        "observatory-hill-mahakal-temple",
+        "tibetan-refugee-self-help-centre",
+        "lloyd-botanical-garden",
+        "tenzing-gombu-rock",
+        "bengal-natural-history-museum",
+        "lepchajagat",
+        "ghum-railway-museum",
+        "senchal-lake-wildlife-sanctuary",
+        "ava-art-gallery",
+        "darjeeling-old-cemetery",
+        "st-andrews-church-darjeeling",
+        "bhutia-busti-monastery",
+        "dhirdham-temple",
+        "shrubbery-nightingale-park",
+        "step-aside-deshbandhu-museum",
+        "mag-dhog-yolmowa-monastery",
+        "samten-choling-monastery",
+        "roy-villa-darjeeling"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.sinclairshotels.com/hotels/darjeeling",
+        "ogImage": "https://www.sinclairshotels.com/images/hotels/darjeeling/destination/Sinclairs-Darjeeling-Entrance-1.webp",
+        "copyrightText": "©",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 47,
+      "sourceId": "acc-darjeeling-windamere-hotel",
+      "name": "Windamere Hotel",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / Observatory Hill",
+      "accommodationType": "Historic Heritage Hotel",
+      "operatorName": "Windamere Hotel Darjeeling",
+      "address": "Observatory Hill, The Mall, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.windamerehotel.com/",
+      "bookingUrl": "https://www.windamerehotel.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [],
+      "linkedDestinationSlugs": [],
+      "linkedDistricts": [],
+      "isUnlinkedToPlace": true,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 3.0 (Artist: The original uploader was P.K.Niyogi at English Wikipedia .)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Darjeeling_Windermere_Hotel.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling_Windermere_Hotel.jpg",
+        "commonsTitle": "File:Darjeeling Windermere Hotel.jpg",
+        "license": "CC BY-SA 3.0",
+        "artist": "The original uploader was P.K.Niyogi at English Wikipedia .",
+        "width": 640,
+        "height": 480,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 163752
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update_unlinked_db_row",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 48,
+      "sourceId": "acc-darjeeling-elgin",
+      "name": "The Elgin, Darjeeling",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Darjeeling Town / H.D. Lama Road",
+      "accommodationType": "Heritage Luxury Hotel",
+      "operatorName": "Elgin Hotels & Resorts",
+      "address": "18 H.D. Lama Road, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.elginhotels.com/elgin-darjeeling/",
+      "bookingUrl": "https://www.elginhotels.com/elgin-darjeeling/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [],
+      "linkedDestinationSlugs": [],
+      "linkedDistricts": [],
+      "isUnlinkedToPlace": true,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 2.0 (Artist: Adam Jones from Kelowna, BC, Canada)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg/1280px-Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_(12406988513).jpg",
+        "commonsTitle": "File:Colonial-Era Hotel Elgin - Darjeeling - West Bengal - India (12406988513).jpg",
+        "license": "CC BY-SA 2.0",
+        "artist": "Adam Jones from Kelowna, BC, Canada",
+        "width": 3648,
+        "height": 2736,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 501364
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update_unlinked_db_row",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 49,
+      "sourceId": "acc-lepchajagat-wbfdc-nature-resort",
+      "name": "Lepchajagat Nature & Wilderness Resort (WBFDC)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Lepchajagat–Jorebunglow Forest Corridor",
+      "accommodationType": "Government Forest Eco-Resort (WBFDC)",
+      "operatorName": "West Bengal Forest Development Corporation (WBFDC)",
+      "address": "Lepchajagat, P.O. Ghoom, Darjeeling, West Bengal",
+      "officialWebsite": "https://wbfdc.com/",
+      "bookingUrl": "https://wbfdc.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        245,
+        262,
+        289
+      ],
+      "linkedDestinationSlugs": [
+        "lepchajagat",
+        "manebhanjan",
+        "chataidhura"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://wbfdc.com/",
+        "ogImage": null,
+        "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 50,
+      "sourceId": "acc-jorepokhari-gta-lodge",
+      "name": "Jorepokhari Tourist Lodge (GTA)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Jorepokhari–Sukhiapokhri Ridge",
+      "accommodationType": "Regional Tourism Lodge (GTA)",
+      "operatorName": "Gorkhaland Territorial Administration (GTA Tourism)",
+      "address": "Jorepokhari Sanctuary Ridge, via Sukhiapokhri, Darjeeling, West Bengal",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "bookingUrl": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        241,
+        245,
+        256,
+        262,
+        263,
+        289
+      ],
+      "linkedDestinationSlugs": [
+        "mirik-sumendu-lake",
+        "lepchajagat",
+        "dhotrey",
+        "manebhanjan",
+        "chitrey",
+        "chataidhura"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 51,
+      "sourceId": "acc-takdah-heritage-bungalow-12",
+      "name": "Heritage Bungalow No. 12, Takdah",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Takdah–Lamahatta–Tinchuley Circuit",
+      "accommodationType": "Restored Colonial Heritage Bungalow",
+      "operatorName": "Sainik Welfare / Heritage Homestay Management",
+      "address": "Bungalow No. 12, Takdah Cantonment, P.O. Takdah, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        244,
+        250,
+        251,
+        253,
+        254
+      ],
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "tinchuley",
+        "takdah",
+        "dawaipani",
+        "bara-mangwa"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY 4.0 (Artist: Amitabha Gupta)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg/1280px-Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg",
+        "commonsTitle": "File:Heritage Bungalow no 12 at Takdah or Tukdah cantonment in Darjeeling district 12.jpg",
+        "license": "CC BY 4.0",
+        "artist": "Amitabha Gupta",
+        "width": 6000,
+        "height": 4000,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 457741
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 52,
+      "sourceId": "acc-takdah-sambhala-heritage",
+      "name": "Sambhala Heritage Bunglow No. 3, Takdah",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Takdah–Lamahatta–Tinchuley Circuit",
+      "accommodationType": "Restored Heritage Stay",
+      "operatorName": "Sambhala Heritage Takdah",
+      "address": "Bungalow No. 3, Takdah Cantonment, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        244,
+        251
+      ],
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "takdah"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 53,
+      "sourceId": "acc-tinchuley-gurung-guest-house",
+      "name": "Tinchuley Gurung's Guest House",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Takdah–Lamahatta–Tinchuley Circuit",
+      "accommodationType": "Community Eco Guest House",
+      "operatorName": "Gurung Family (Tinchuley Community Ecotourism)",
+      "address": "Tinchuley Village, P.O. Takdah, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        244,
+        250,
+        251,
+        254,
+        255
+      ],
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "tinchuley",
+        "takdah",
+        "bara-mangwa",
+        "chota-mangwa"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 54,
+      "sourceId": "acc-lamahatta-pine-crest-lodge",
+      "name": "Lamahatta Eco Village Homestays (Pine-Ridge Cluster)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Takdah–Lamahatta–Tinchuley Circuit",
+      "accommodationType": "Registered Rural Homestay Cluster",
+      "operatorName": "Lamahatta Community Homestay Operators",
+      "address": "Lamahatta Eco Park Vicinity, P.O. Takdah, Darjeeling, West Bengal",
+      "officialWebsite": "https://darjeelingkalimpongtourism.com/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        244,
+        250,
+        251,
+        253,
+        254
+      ],
+      "linkedDestinationSlugs": [
+        "lamahatta-eco-park",
+        "tinchuley",
+        "takdah",
+        "dawaipani",
+        "bara-mangwa"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 55,
+      "sourceId": "acc-bara-mangwa-blossom-eco",
+      "name": "Darjeeling Blossom Eco Tourism Complex — Bara Mangwa Unit",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Bara Mangwa & Chota Mangwa Citrus Valley",
+      "accommodationType": "Farmhouse Eco Cottages (4-cottage unit)",
+      "operatorName": "Darjeeling Blossom Eco Tourism Complex (Pradhan Family)",
+      "address": "Bara Mangwa Village, Teesta Valley Slope, P.O. Takdah, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        250,
+        254,
+        255
+      ],
+      "linkedDestinationSlugs": [
+        "tinchuley",
+        "bara-mangwa",
+        "chota-mangwa"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 56,
+      "sourceId": "acc-chota-mangwa-blossom-eco",
+      "name": "Darjeeling Blossom Eco Tourism Complex — Chota Mangwa Unit",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Bara Mangwa & Chota Mangwa Citrus Valley",
+      "accommodationType": "Hilltop Eco Resort (14-cottage unit)",
+      "operatorName": "Darjeeling Blossom Eco Tourism Complex (Pradhan Family)",
+      "address": "Chota Mangwa Ridge, P.O. Takdah, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        255
+      ],
+      "linkedDestinationSlugs": [
+        "chota-mangwa"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 57,
+      "sourceId": "acc-chatakpur-wbfdc-eco-cottage",
+      "name": "Chatakpur Eco Village Resort (WBFDC)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Chatakpur–Senchal Sanctuary Circuit",
+      "accommodationType": "Government Forest Eco-Cottages (WBFDC)",
+      "operatorName": "West Bengal Forest Development Corporation (WBFDC)",
+      "address": "Chatakpur Forest Village, Senchal WLS, P.O. Sonada, Darjeeling, West Bengal",
+      "officialWebsite": "https://wbfdc.com/",
+      "bookingUrl": "https://wbfdc.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        20,
+        249,
+        252
+      ],
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "senchal-lake-wildlife-sanctuary",
+        "chatakpur"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://wbfdc.com/",
+        "ogImage": null,
+        "copyrightText": "All Rights Reserved. &nbsp; &nbsp;&nbsp;  Site Developed by",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 58,
+      "sourceId": "acc-chatakpur-humro-home",
+      "name": "Humro Home Chatakpur",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Chatakpur–Senchal Sanctuary Circuit",
+      "accommodationType": "Community Network Homestay",
+      "operatorName": "Humro Home Network / Local Chatakpur Hosts",
+      "address": "Chatakpur Village, P.O. Sonada, Darjeeling, West Bengal",
+      "officialWebsite": "https://humrohome.com/",
+      "bookingUrl": "https://humrohome.com/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        20,
+        249,
+        252
+      ],
+      "linkedDestinationSlugs": [
+        "tiger-hill",
+        "senchal-lake-wildlife-sanctuary",
+        "chatakpur"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.humrohome.com/",
+        "ogImage": null,
+        "copyrightText": "copyright\" content=\"https://www.humrohome.com/\">",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 59,
+      "sourceId": "acc-kurseong-roudrachhaya-lodge",
+      "name": "Roudra Chhaya Tourism Property (Kurseong Tourist Lodge)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Kurseong & Dow Hill Circuit",
+      "accommodationType": "Government Tourist Lodge (WBTDCL)",
+      "operatorName": "West Bengal Tourism Development Corporation Ltd. (WBTDCL)",
+      "address": "Hill Cart Road (Near Eagle Crag / Dow Hill approach), Kurseong, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.wbtdcl.com/",
+      "bookingUrl": "https://www.wbtdcl.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        242,
+        243,
+        246,
+        248,
+        269,
+        271,
+        272,
+        273,
+        274,
+        275,
+        288,
+        294
+      ],
+      "linkedDestinationSlugs": [
+        "eagles-crag-kurseong",
+        "dow-hill-deer-park",
+        "netaji-museum-giddapahar",
+        "giddapahar-viewpoint",
+        "sittong",
+        "bagora",
+        "chimney-village",
+        "st-marys-hill",
+        "ambotia-shiva-temple",
+        "tindharia",
+        "kurseong-dhr-museum",
+        "makaibari-tea-estate"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Rangan Datta Wiki)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/WB_Lodge.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:WB_Lodge.jpg",
+        "commonsTitle": "File:WB Lodge.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Rangan Datta Wiki",
+        "width": 900,
+        "height": 596,
+        "httpStatus": 429,
+        "contentType": "text/html; charset=utf-8",
+        "bytes": 3223
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 60,
+      "sourceId": "acc-kurseong-cochrane-place",
+      "name": "Cochrane Place, Kurseong",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Kurseong & Makaibari–Ambootia Circuit",
+      "accommodationType": "Colonial Heritage Boutique Hotel",
+      "operatorName": "Cochrane Place Heritage",
+      "address": "132 Pankhabari Road, Kurseong, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        242,
+        243,
+        246,
+        248,
+        269,
+        272,
+        273,
+        274,
+        275,
+        288,
+        294
+      ],
+      "linkedDestinationSlugs": [
+        "eagles-crag-kurseong",
+        "dow-hill-deer-park",
+        "netaji-museum-giddapahar",
+        "giddapahar-viewpoint",
+        "sittong",
+        "chimney-village",
+        "st-marys-hill",
+        "ambotia-shiva-temple",
+        "tindharia",
+        "kurseong-dhr-museum",
+        "makaibari-tea-estate"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Rangan Datta Wiki)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cochrane_Place_Hotel%2C_Kurseong.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cochrane_Place_Hotel,_Kurseong.jpg",
+        "commonsTitle": "File:Cochrane Place Hotel, Kurseong.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Rangan Datta Wiki",
+        "width": 929,
+        "height": 622,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 590731
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 61,
+      "sourceId": "acc-kurseong-allita-resorts",
+      "name": "Allita Hotels & Resorts, Kurseong",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Kurseong & Dow Hill Circuit",
+      "accommodationType": "Boutique Hill Resort",
+      "operatorName": "Allita Hotels & Resorts",
+      "address": "Ashram Busti, Giddapahar / Dow Hill Road, Kurseong, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        242,
+        248
+      ],
+      "linkedDestinationSlugs": [
+        "eagles-crag-kurseong",
+        "giddapahar-viewpoint"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 62,
+      "sourceId": "acc-latpanchar-ahaldara-homestay",
+      "name": "Ahaldara View Point & Latpanchar Hornbill Homestays",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Latpanchar–Sittong–Shelpu Circuit",
+      "accommodationType": "Rural Eco-Homestay & Birding Camp",
+      "operatorName": "Latpanchar & Shelpu Local Homestay Operators",
+      "address": "Latpanchar / Shelpu Ridge, Kurseong Subdivision, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        266,
+        267,
+        268
+      ],
+      "linkedDestinationSlugs": [
+        "latpanchar",
+        "ahaldara-viewpoint",
+        "namthing-pokhri"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 63,
+      "sourceId": "acc-sittong-pine-ridge-homestay",
+      "name": "Sittong Orange Orchard Homestay Cluster",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Latpanchar–Sittong–Shelpu Circuit",
+      "accommodationType": "Rural Village Homestay Cluster",
+      "operatorName": "Upper & Middle Sittong Community Hosts",
+      "address": "Upper & Middle Sittong, P.O. Mungpoo, Darjeeling, West Bengal",
+      "officialWebsite": "https://darjeelingkalimpongtourism.com/",
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        243,
+        246,
+        268,
+        269,
+        270,
+        275,
+        288,
+        294
+      ],
+      "linkedDestinationSlugs": [
+        "dow-hill-deer-park",
+        "netaji-museum-giddapahar",
+        "namthing-pokhri",
+        "sittong",
+        "jogighat",
+        "tindharia",
+        "kurseong-dhr-museum",
+        "makaibari-tea-estate"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 64,
+      "sourceId": "acc-mirik-gta-tourist-lodge",
+      "name": "Mirik Tourist Lodge (GTA)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Mirik Lake & Bokar Ridge",
+      "accommodationType": "Regional Tourism Lodge (GTA)",
+      "operatorName": "Gorkhaland Territorial Administration (GTA Tourism)",
+      "address": "Near Sumendu Lake, Mirik, Darjeeling, West Bengal",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "bookingUrl": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        241,
+        276,
+        277,
+        295,
+        296
+      ],
+      "linkedDestinationSlugs": [
+        "mirik-sumendu-lake",
+        "thurbo-tea-estate",
+        "manjushree-park",
+        "bokar-monastery-mirik",
+        "tingling-view-point"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 65,
+      "sourceId": "acc-mirik-hotel-jagjeet",
+      "name": "Hotel Jagjeet & Restaurant, Mirik",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Mirik Lake & Bokar Ridge",
+      "accommodationType": "Lakefront Hill Hotel",
+      "operatorName": "Jagjeet Hotels & Resorts",
+      "address": "Krishnanagar, Ward No. 3, Near Mirik Lake, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.jagjeethotelsandresorts.com/",
+      "bookingUrl": "https://www.jagjeethotelsandresorts.com/",
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        276,
+        277,
+        296
+      ],
+      "linkedDestinationSlugs": [
+        "thurbo-tea-estate",
+        "manjushree-park",
+        "tingling-view-point"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.jagjeethotelsandresorts.com/",
+        "ogImage": "https://www.jagjeethotelsandresorts.com/images/banner/1.jpg",
+        "copyrightText": "copyright font14 text-center text-center-xs amb-15-xs\">Copyright © 2026, Jagjeet&#x27;s Hotels &amp; Resorts Pvt. Ltd.",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 66,
+      "sourceId": "acc-dhotrey-orchid-dell-homestay",
+      "name": "Orchid Dell & Dhotrey Village Homestays",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Foothills (Dhotrey–Palmajua–Rimbik)",
+      "accommodationType": "Mountain Trekker Homestay",
+      "operatorName": "Dhotrey Local Homestay Association",
+      "address": "Dhotrey Village, P.O. Sukhiapokhri, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        240,
+        256,
+        259,
+        262,
+        263,
+        264,
+        265
+      ],
+      "linkedDestinationSlugs": [
+        "singalila-national-park",
+        "dhotrey",
+        "rimbik",
+        "manebhanjan",
+        "chitrey",
+        "tonglu",
+        "palmajua"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 67,
+      "sourceId": "acc-palmajua-singalila-jungle-lodge",
+      "name": "Singalila Jungle Lodge, Palmajua",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Foothills (Dhotrey–Palmajua–Rimbik)",
+      "accommodationType": "Eco Nature Lodge",
+      "operatorName": "Singalila Jungle Lodge Palmajua",
+      "address": "Palmajua Village, P.O. Lodhama, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        256,
+        259,
+        265
+      ],
+      "linkedDestinationSlugs": [
+        "dhotrey",
+        "rimbik",
+        "palmajua"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 68,
+      "sourceId": "acc-srikhola-gta-trekkers-hut",
+      "name": "Srikhola Trekkers Hut (GTA) & Riverside Stays",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Valley & High-Altitude Ridge",
+      "accommodationType": "Regional Trekker Lodge (GTA)",
+      "operatorName": "Gorkhaland Territorial Administration (GTA Tourism)",
+      "address": "Srikhola Valley (via Sepi–Rimbik), Darjeeling, West Bengal",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "bookingUrl": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        260,
+        261
+      ],
+      "linkedDestinationSlugs": [
+        "srikhola",
+        "gurdum"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 69,
+      "sourceId": "acc-gorkhey-dan-barse-homestay",
+      "name": "Dan Barse & Gorkhey Valley Homestays",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Valley & High-Altitude Ridge",
+      "accommodationType": "Trek-Only Alpine Homestay",
+      "operatorName": "Gorkhey Community Homestay Operators",
+      "address": "Gorkhey Valley (Foot Trek Only via Phalut / Samanden / Sepi), Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        239,
+        257,
+        258
+      ],
+      "linkedDestinationSlugs": [
+        "phalut",
+        "gorkhey",
+        "samanden"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 70,
+      "sourceId": "acc-gurdum-backpackers-homestay",
+      "name": "Gurdum Backpackers & Forest Homestays",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Valley & High-Altitude Ridge",
+      "accommodationType": "Forest Trail Homestay",
+      "operatorName": "Gurdum Local Trail Hosts",
+      "address": "Gurdum Hamlet, Rimbik–Sandakphu Footpath, Darjeeling, West Bengal",
+      "officialWebsite": null,
+      "bookingUrl": null,
+      "verificationStatus": "operator_listed",
+      "linkedDestinationIds": [
+        260,
+        261
+      ],
+      "linkedDestinationSlugs": [
+        "srikhola",
+        "gurdum"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "no_official_url"
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 71,
+      "sourceId": "acc-sandakphu-gta-trekkers-hut",
+      "name": "Sandakphu Trekkers Hut (GTA) & Summit Lodges",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Singalila Valley & High-Altitude Ridge",
+      "accommodationType": "High-Altitude Trekker Lodge (GTA)",
+      "operatorName": "Gorkhaland Territorial Administration (GTA) / Summit Operators",
+      "address": "Sandakphu Summit (3,636 m), Singalila National Park, Darjeeling, West Bengal",
+      "officialWebsite": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "bookingUrl": "https://accommodation.darjeelingkalimpongtourism.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        238,
+        239,
+        240
+      ],
+      "linkedDestinationSlugs": [
+        "sandakphu",
+        "phalut",
+        "singalila-national-park"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "no_verified_open_licensed_photo_found",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_no_open_photo",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "skipped_portal_or_aggregator",
+        "ogImage": null,
+        "copyrightText": null
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 72,
+      "sourceId": "acc-siliguri-courtyard-marriott",
+      "name": "Courtyard by Marriott Siliguri",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Siliguri & Matigara Foothills Gateway",
+      "accommodationType": "Upscale City Gateway Hotel",
+      "operatorName": "Marriott International",
+      "address": "Mallaguri, Hill Cart Road, Siliguri, Darjeeling District, West Bengal",
+      "officialWebsite": "https://www.marriott.com/",
+      "bookingUrl": "https://www.marriott.com/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        290,
+        291,
+        292,
+        293
+      ],
+      "linkedDestinationSlugs": [
+        "north-bengal-science-centre",
+        "savin-kingdom",
+        "mahananda-wildlife-sanctuary-sukna",
+        "sevoke-kali-mandir"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "verified_wikimedia_commons_authentic_property_photo",
+      "licenseOrAuthorization": "CC BY-SA 4.0 (Artist: Mr. Debapriya Hore)",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": {
+        "targetField": "accommodations.image_url",
+        "proposedUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg/1280px-Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg",
+        "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_by_Marriott,_Siliguri,_West_Bengal.jpg",
+        "commonsTitle": "File:Courtyard by Marriott, Siliguri, West Bengal.jpg",
+        "license": "CC BY-SA 4.0",
+        "artist": "Mr. Debapriya Hore",
+        "width": 3378,
+        "height": 2038,
+        "httpStatus": 200,
+        "contentType": "image/jpeg",
+        "bytes": 226139
+      },
+      "finalCorrectionStatus": "ready_for_scoped_update",
+      "sharedWithOtherDistricts": [],
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 73,
+      "sourceId": "acc-siliguri-mayfair-tea-resort",
+      "name": "MAYFAIR Tea Resort, Siliguri (Matigara)",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Siliguri & Matigara Foothills Gateway",
+      "accommodationType": "Luxury Tea-Estate Foothills Resort",
+      "operatorName": "MAYFAIR Hotels & Resorts",
+      "address": "Dagapur / New Chumta Tea Estate Corridor, Matigara, Siliguri, Darjeeling, West Bengal",
+      "officialWebsite": "https://www.mayfairhotels.com/mayfair-siliguri/",
+      "bookingUrl": "https://www.mayfairhotels.com/mayfair-siliguri/",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        290,
+        291,
+        292,
+        293
+      ],
+      "linkedDestinationSlugs": [
+        "north-bengal-science-centre",
+        "savin-kingdom",
+        "mahananda-wildlife-sanctuary-sukna",
+        "sevoke-kali-mandir"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_404",
+        "finalUrl": "https://www.mayfairhotels.com/mayfair-siliguri/",
+        "ogImage": "https://assets.simplotel.com/simplotel/image/upload/x_0,y_100,w_1920,h_1080,r_0,c_crop/q_80,w_900,dpr_1,f_auto,fl_progressive,c_limit/mayfair-hotels-resorts/wellness-589774_1920_1_kh52kr",
+        "copyrightText": null,
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    },
+    {
+      "accommodationId": 74,
+      "sourceId": "acc-siliguri-sinclairs",
+      "name": "Sinclairs Siliguri",
+      "districtId": 6,
+      "districtSlug": "darjeeling",
+      "districtName": "Darjeeling",
+      "zoneName": "Siliguri & Matigara Foothills Gateway",
+      "accommodationType": "Business & Transit Hotel",
+      "operatorName": "Sinclairs Hotels & Resorts",
+      "address": "PO Pradhan Nagar, Siliguri, Darjeeling District, West Bengal",
+      "officialWebsite": "https://www.sinclairshotels.com/siliguri",
+      "bookingUrl": "https://www.sinclairshotels.com/siliguri",
+      "verificationStatus": "verified_operational",
+      "linkedDestinationIds": [
+        290,
+        291,
+        292,
+        293
+      ],
+      "linkedDestinationSlugs": [
+        "north-bengal-science-centre",
+        "savin-kingdom",
+        "mahananda-wildlife-sanctuary-sukna",
+        "sevoke-kali-mandir"
+      ],
+      "linkedDistricts": [
+        "darjeeling"
+      ],
+      "isUnlinkedToPlace": false,
+      "existingDbImageUrl": null,
+      "existingApiImageUrl": null,
+      "existingImageSource": null,
+      "existingImageHttpCheck": {
+        "status": "missing",
+        "httpStatus": null,
+        "contentType": null,
+        "bytes": 0,
+        "error": null
+      },
+      "imageIdentityVerified": "none_available_under_open_license",
+      "licenseOrAuthorization": "blocked_commercial_copyright_all_rights_reserved",
+      "rootCauseOfMissingImage": "accommodations.image_url_is_null",
+      "proposedCorrection": "retain_honest_neutral_placeholder",
+      "finalCorrectionStatus": "placeholder_retained_copyright_blocked",
+      "sharedWithOtherDistricts": [],
+      "officialSiteCheck": {
+        "status": "http_200",
+        "finalUrl": "https://www.sinclairshotels.com/hotels/siliguri",
+        "ogImage": "https://www.sinclairshotels.com/images/hotels/siliguri/destination/Sinclairs-Siliguri-with-pool.webp",
+        "copyrightText": "©",
+        "hasOpenLicense": false
+      },
+      "liveDbImageUrlBefore": null
+    }
+  ],
+  "lastReconciledAt": "2026-12-09T03:57:37.048Z",
+  "summaryCounts": {
+    "totalAccommodations": 53,
+    "darjeelingCount": 32,
+    "puruliaCount": 21,
+    "existingPopulatedPreserved": 3,
+    "missingImageUrlBefore": 50,
+    "authorizedCandidatesReadyToPromote": 9,
+    "authorizedLinkedReadyToPromote": 7,
+    "authorizedUnlinkedReadyToPromote": 2,
+    "placeholderRetainedCopyrightBlocked": 15,
+    "placeholderRetainedNoOpenPhoto": 26,
+    "sharedAcrossDistricts": 0
+  }
+}

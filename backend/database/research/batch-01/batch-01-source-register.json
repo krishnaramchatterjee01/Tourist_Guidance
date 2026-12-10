@@ -1,0 +1,69 @@
+{
+  "generatedAt": "2026-12-09",
+  "totalUniqueSources": 9,
+  "sources": [
+    {
+      "sourceId": "src_kal_gov",
+      "title": "Kalimpong District Official Tourist Places Portal",
+      "url": "https://kalimpong.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_wbtdcl",
+      "title": "West Bengal Tourism Development Corporation Official Booking Portal",
+      "url": "https://wbtdcl.wbtourismgov.in/",
+      "type": "government_tourism_corporation",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_wbfdc",
+      "title": "West Bengal Forest Development Corporation Official Eco-Tourism Portal",
+      "url": "https://www.wbfdc.com/",
+      "type": "government_forest_corporation",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_osm_nom",
+      "title": "OpenStreetMap Nominatim Geocoder (Alipurduar District)",
+      "url": "https://nominatim.openstreetmap.org/",
+      "type": "geospatial_osm",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_wiki_commons",
+      "title": "Wikipedia & Wikimedia Commons Open-Licensed Media Archive",
+      "url": "https://commons.wikimedia.org/",
+      "type": "encyclopedia_media",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_osrm",
+      "title": "OSRM Public Road Routing Engine (Driving Profile)",
+      "url": "https://router.project-osrm.org/",
+      "type": "routing_engine",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_jal_gov",
+      "title": "Jalpaiguri District Official Tourist Places Portal",
+      "url": "https://jalpaiguri.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_jal_tourism",
+      "title": "Jalpaiguri District Tourism Information Portal",
+      "url": "https://jalpaiguri.gov.in/tourism/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09"
+    },
+    {
+      "sourceId": "src_apd_gov",
+      "title": "Alipurduar District Official Tourist Places Portal",
+      "url": "https://alipurduar.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09"
+    }
+  ]
+}

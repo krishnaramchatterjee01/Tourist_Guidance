@@ -1,0 +1,310 @@
+{
+  "districtSlug": "jalpaiguri",
+  "totalReviewed": 40,
+  "candidates": [
+    {
+      "name": "Gorumara National Park",
+      "slug": "gorumara-national-park",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 33
+    },
+    {
+      "name": "Chapramari Wildlife Sanctuary",
+      "slug": "chapramari-wildlife-sanctuary",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Lataguri",
+      "slug": "lataguri",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Murti River",
+      "slug": "murti-river",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 34
+    },
+    {
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "slug": "gajoldoba",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "slug": "bengal-safari-park",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "slug": "salugara-monastery",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "ISKCON Temple, Siliguri",
+      "slug": "iskcon-temple-siliguri",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jalpesh Temple",
+      "slug": "jalpesh-temple",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 36
+    },
+    {
+      "name": "Samsing",
+      "slug": "samsing",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 35
+    },
+    {
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "slug": "dhupjhora",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Ramsai (Kalipur Eco Village)",
+      "slug": "ramsai",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Khuttimari Forest",
+      "slug": "khuttimari-forest",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "slug": "bodaganj-bhramari-devi",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Baikunthapur Forest",
+      "slug": "baikunthapur-forest",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "slug": "jalpaiguri-rajbari",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jatileshwar Temple",
+      "slug": "jatileshwar-temple",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "slug": "devi-chaudhurani-temple",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jubilee Park, Jalpaiguri",
+      "slug": "jubilee-park-jalpaiguri",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Chalsa",
+      "slug": "chalsa",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bagrakote",
+      "slug": "bagrakote",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Teesta Udyan, Jalpaiguri",
+      "slug": "teesta-udyan-jalpaiguri",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "sourceType": "newly_discovered_genuine_destination",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Shikarpur Tea Estate Heritage",
+      "slug": "shikarpur-tea-garden",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Jatraprasad Watchtower",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower with no independent entry (Lataguri counter permit required)."
+    },
+    {
+      "name": "Medla Watchtower",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower (Ramsai Kalipur permit counter)."
+    },
+    {
+      "name": "Chandrachur Watchtower",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower."
+    },
+    {
+      "name": "Chukchuki Birdwatching Point",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Safari birding tower inside Gorumara National Park."
+    },
+    {
+      "name": "Rhino Point",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Observation tower inside Gorumara National Park."
+    },
+    {
+      "name": "Teesta Barrage",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "Part of unified Gajoldoba / Bhorer Alo Teesta barrage reservoir destination."
+    },
+    {
+      "name": "Bhorer Alo Tourism Hub",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "WBTDCL waterfront hub at Gajoldoba reservoir."
+    },
+    {
+      "name": "Baikunthapur Rajbari",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "jalpaiguri-rajbari",
+      "reason": "Historical dynasty alias for Jalpaiguri Rajbari."
+    },
+    {
+      "name": "Jhalong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "jhalong",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "name": "Bindu",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "bindu",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "name": "Mongpong",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mongpong",
+      "reason": "Confirmed in Kalimpong district east of Coronation Bridge."
+    },
+    {
+      "name": "Suntalekhola",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "suntalekhola",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district (note: existing Jalpaiguri DB id=35 Samsing & Suntalekhola documented in cross-district reconciliation)."
+    },
+    {
+      "name": "Rocky Island",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "rocky-island",
+      "reason": "OSM confirmed at 27.0083, 88.8010 in Kalimpong district."
+    },
+    {
+      "name": "Mouchuki",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mouchuki",
+      "reason": "Neora edge forest trail above Suntalekhola inside Kalimpong."
+    },
+    {
+      "name": "Sarojendra Deb Raikat Kala Kendra",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "pending_verification",
+      "reason": "Museum opening schedule & current exhibition access unconfirmed via public government portal."
+    }
+  ]
+}

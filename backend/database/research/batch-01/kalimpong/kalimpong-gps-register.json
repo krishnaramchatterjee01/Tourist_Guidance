@@ -1,0 +1,537 @@
+{
+  "districtSlug": "kalimpong",
+  "verifiedCount": 20,
+  "searchOnlyCount": 33,
+  "entries": [
+    {
+      "slug": "deolo-hill",
+      "name": "Deolo Hill",
+      "latitude": 27.08876,
+      "longitude": 88.502641,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.08876,88.502641",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "latitude": 27.038139,
+      "longitude": 88.460778,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.038139,88.460778",
+      "coordinateSource": "Wikipedia coordinates (Zang Dhok Palri Phodang)"
+    },
+    {
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "latitude": 27.04538,
+      "longitude": 88.460942,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.04538,88.460942",
+      "coordinateSource": "Wikipedia coordinates (Morgan House, Kalimpong)"
+    },
+    {
+      "slug": "mangal-dham",
+      "name": "Mangal Dham",
+      "latitude": 27.072389,
+      "longitude": 88.476747,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.072389,88.476747",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "pine-view-cactus-nursery",
+      "name": "Pine View Cactus Nursery",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pine%20View%20Cactus%20Nursery%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "dr-grahams-homes",
+      "name": "Dr. Graham's Homes",
+      "latitude": 27.0841,
+      "longitude": 88.4922,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.0841,88.4922",
+      "coordinateSource": "Wikipedia coordinates (Dr. Graham's Homes)"
+    },
+    {
+      "slug": "kalimpong-science-centre",
+      "name": "Kalimpong Science Centre",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kalimpong%20Science%20Centre%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "macfarlane-memorial-church",
+      "name": "MacFarlane Memorial Church",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=MacFarlane%20Memorial%20Church%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "lava",
+      "name": "Lava",
+      "latitude": 27.086111,
+      "longitude": 88.660556,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.086111,88.660556",
+      "coordinateSource": "Wikipedia coordinates (Lava, West Bengal)"
+    },
+    {
+      "slug": "lava-monastery",
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "latitude": 27.086,
+      "longitude": 88.6638,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.086,88.6638",
+      "coordinateSource": "Wikipedia coordinates (Lava Monastery)"
+    },
+    {
+      "slug": "loleygaon",
+      "name": "Loleygaon (Kaffer)",
+      "latitude": 27.02071,
+      "longitude": 88.565018,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.02071,88.565018",
+      "coordinateSource": "Wikipedia coordinates (Loleygaon)"
+    },
+    {
+      "slug": "rishop",
+      "name": "Rishop (Rishyap)",
+      "latitude": 27.112111,
+      "longitude": 88.649666,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.112111,88.649666",
+      "coordinateSource": "Wikipedia coordinates (Rishop)"
+    },
+    {
+      "slug": "neora-valley-national-park",
+      "name": "Neora Valley National Park",
+      "latitude": 27.054769,
+      "longitude": 88.771342,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.054769,88.771342",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "changey-waterfall",
+      "name": "Changey Waterfall",
+      "latitude": 27.11298,
+      "longitude": 88.67867,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.11298,88.67867",
+      "coordinateSource": "Wikipedia coordinates (Changey Waterfall)"
+    },
+    {
+      "slug": "jhalong",
+      "name": "Jhalong",
+      "latitude": 27.04,
+      "longitude": 88.871944,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.04,88.871944",
+      "coordinateSource": "Wikipedia coordinates (Jhalong)"
+    },
+    {
+      "slug": "bindu",
+      "name": "Bindu",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bindu%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "thongsa-gumba",
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Thongsa%20Gumba%20(Bhutanese%20Monastery)%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "tharpa-choling-monastery",
+      "name": "Tharpa Choling Monastery",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tharpa%20Choling%20Monastery%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "hanuman-mandir-kalimpong",
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Hanuman%20Mandir%20(Hanuman%20Tok%2C%20Deolo)%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "lepcha-museum",
+      "name": "Lepcha Museum",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lepcha%20Museum%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "dipankara-shanti-stupa",
+      "name": "Dipankara Shanti Stupa",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dipankara%20Shanti%20Stupa%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "pedong",
+      "name": "Pedong",
+      "latitude": 27.155833,
+      "longitude": 88.613056,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.155833,88.613056",
+      "coordinateSource": "Wikipedia coordinates (Pedong)"
+    },
+    {
+      "slug": "sangchen-dorjee-monastery",
+      "name": "Sangchen Dorjee Monastery",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sangchen%20Dorjee%20Monastery%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "cross-hill-pedong",
+      "name": "Cross Hill, Pedong",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Cross%20Hill%2C%20Pedong%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "st-theresa-church-pedong",
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=St.%20Theresa's%20Catholic%20Church%2C%20Pedong%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "damsang-fort",
+      "name": "Damsang Fort",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Damsang%20Fort%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "sillery-gaon",
+      "name": "Sillery Gaon",
+      "latitude": 27.139728,
+      "longitude": 88.580361,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.139728,88.580361",
+      "coordinateSource": "OSM Nominatim (node/9313388764)"
+    },
+    {
+      "slug": "icchey-gaon",
+      "name": "Icchey Gaon (Icche Gaon)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Icchey%20Gaon%20(Icche%20Gaon)%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "ramdhura",
+      "name": "Ramdhura",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Ramdhura%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "kolakham",
+      "name": "Kolakham",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kolakham%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "charkhole",
+      "name": "Charkhole",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Charkhole%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jhandi",
+      "name": "Jhandi",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jhandi%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "rikkisum",
+      "name": "Rikkisum",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rikkisum%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "nimbong",
+      "name": "Nimbong",
+      "latitude": 26.966192,
+      "longitude": 88.557607,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.966192,88.557607",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "relli-valley",
+      "name": "Relli River & Valley",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Relli%20River%20%26%20Valley%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "tiffin-dara-viewpoint",
+      "name": "Tiffin Dara Viewpoint",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tiffin%20Dara%20Viewpoint%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "munsong",
+      "name": "Munsong",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Munsong%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "yelbong",
+      "name": "Yelbong (Yelbong Canyon)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Yelbong%20(Yelbong%20Canyon)%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "chuikhim",
+      "name": "Chuikhim",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chuikhim%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "dalim-fort",
+      "name": "Dalim Fort (Gorubathan)",
+      "latitude": 27.018611,
+      "longitude": 88.70884,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.018611,88.70884",
+      "coordinateSource": "OSM Nominatim (node/8974993790)"
+    },
+    {
+      "slug": "gorubathan",
+      "name": "Gorubathan",
+      "latitude": 26.97,
+      "longitude": 88.7,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.97,88.7",
+      "coordinateSource": "Wikipedia coordinates (Gorubathan)"
+    },
+    {
+      "slug": "paren",
+      "name": "Paren",
+      "latitude": 27.063674,
+      "longitude": 88.873408,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.063674,88.873408",
+      "coordinateSource": "OSM Nominatim (node/6535361116)"
+    },
+    {
+      "slug": "panbu-viewpoint",
+      "name": "Panbu Dara Viewpoint",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Panbu%20Dara%20Viewpoint%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "dalgaon",
+      "name": "Dalgaon",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Dalgaon%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "chisang",
+      "name": "Chisang",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chisang%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "mongpong",
+      "name": "Mongpong",
+      "latitude": 26.8776,
+      "longitude": 88.5022,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.8776,88.5022",
+      "coordinateSource": "Wikipedia coordinates (Mongpong)"
+    },
+    {
+      "slug": "rishikhola",
+      "name": "Rishikhola (Reshi Khola)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Rishikhola%20(Reshi%20Khola)%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "samthar-plateau",
+      "name": "Samthar Plateau",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Samthar%20Plateau%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "mouchuki",
+      "name": "Mouchuki",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mouchuki%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "kumai",
+      "name": "Kumai",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Kumai%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "rocky-island",
+      "name": "Rocky Island",
+      "latitude": 27.008269,
+      "longitude": 88.801022,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.008269,88.801022",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "suntalekhola",
+      "name": "Suntalekhola",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Suntalekhola%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "todey-tangta",
+      "name": "Todey & Tangta",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Todey%20%26%20Tangta%2C%20Kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    }
+  ]
+}

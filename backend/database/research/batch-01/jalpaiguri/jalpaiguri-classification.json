@@ -1,0 +1,133 @@
+{
+  "districtSlug": "jalpaiguri",
+  "editorialPolicy": "Top Rated and Offbeat are editorial categories based on verified tourism significance, footfall, infrastructure, and heritage status — no fabricated numeric ratings.",
+  "topRated": [
+    {
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "rationale": "Flagship national park (ID 33); consolidates 5 regulated safari watchtowers that lack independent entry."
+    },
+    {
+      "slug": "chapramari-wildlife-sanctuary",
+      "name": "Chapramari Wildlife Sanctuary",
+      "rationale": "Historic wildlife sanctuary featured prominently on jalpaiguri.gov.in."
+    },
+    {
+      "slug": "lataguri",
+      "name": "Lataguri",
+      "rationale": "Principal Dooars visitor hub attracting heavy tourism infrastructure."
+    },
+    {
+      "slug": "murti-river",
+      "name": "Murti River",
+      "rationale": "Top-tier Dooars scenic icon already seeded (ID 34)."
+    },
+    {
+      "slug": "gajoldoba",
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "rationale": "Major state tourism project & premier winter birding destination (merges 3 overlapping leads)."
+    },
+    {
+      "slug": "bengal-safari-park",
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "rationale": "One of North Bengal highest-footfall family attractions, administratively in Jalpaiguri district."
+    },
+    {
+      "slug": "salugara-monastery",
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "rationale": "Landmark stupa on Sevoke Road confirmed administratively within Jalpaiguri (Rajganj)."
+    },
+    {
+      "slug": "iskcon-temple-siliguri",
+      "name": "ISKCON Temple, Siliguri",
+      "rationale": "High-footfall cultural landmark confirmed within Jalpaiguri district via OSM."
+    },
+    {
+      "slug": "jalpesh-temple",
+      "name": "Jalpesh Temple",
+      "rationale": "Iconic historic temple already seeded (DB ID 36)."
+    },
+    {
+      "slug": "samsing",
+      "name": "Samsing",
+      "rationale": "Major established Dooars tea-hill destination pinned in Jalpaiguri Matiali block."
+    }
+  ],
+  "offbeat": [
+    {
+      "slug": "dhupjhora",
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "rationale": "Quiet forest-edge eco village away from Lataguri bazaar traffic."
+    },
+    {
+      "slug": "ramsai",
+      "name": "Ramsai (Kalipur Eco Village)",
+      "rationale": "Quiet eastern Gorumara village counter-hub."
+    },
+    {
+      "slug": "khuttimari-forest",
+      "name": "Khuttimari Forest",
+      "rationale": "Official offbeat forest corridor listed on jalpaiguri.gov.in."
+    },
+    {
+      "slug": "bodaganj-bhramari-devi",
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "rationale": "Quiet woodland pilgrimage site off major tour circuits."
+    },
+    {
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "rationale": "Official jalpaiguri.gov.in woodland zone."
+    },
+    {
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "rationale": "Dedicated birding sanctuary complementary to Gajoldoba."
+    },
+    {
+      "slug": "jalpaiguri-rajbari",
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "rationale": "Historic dynastic estate (merges Jalpaiguri Rajbari & Baikunthapur Rajbari aliases)."
+    },
+    {
+      "slug": "jatileshwar-temple",
+      "name": "Jatileshwar Temple",
+      "rationale": "Ancient historic temple rarely crowded outside local festivals."
+    },
+    {
+      "slug": "devi-chaudhurani-temple",
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "rationale": "Folklore heritage shrine tucked off tourist highways."
+    },
+    {
+      "slug": "jubilee-park-jalpaiguri",
+      "name": "Jubilee Park, Jalpaiguri",
+      "rationale": "Local civic heritage green space inside Jalpaiguri town."
+    },
+    {
+      "slug": "chalsa",
+      "name": "Chalsa",
+      "rationale": "Peaceful tea town serving as scenic base for Dooars circuits."
+    },
+    {
+      "slug": "bagrakote",
+      "name": "Bagrakote",
+      "rationale": "Quiet foothills tea basin confirmed inside Jalpaiguri Mal block."
+    },
+    {
+      "slug": "teesta-udyan-jalpaiguri",
+      "name": "Teesta Udyan, Jalpaiguri",
+      "rationale": "Authentic local riverside park discovered during town heritage audit."
+    },
+    {
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "rationale": "Authentic local cultural temple enriching Jalpaiguri urban circuit."
+    },
+    {
+      "slug": "shikarpur-tea-garden",
+      "name": "Shikarpur Tea Estate Heritage",
+      "rationale": "Historic Terai tea corridor linked to Baikunthapur heritage."
+    }
+  ]
+}

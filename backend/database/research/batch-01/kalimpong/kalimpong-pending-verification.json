@@ -1,0 +1,24 @@
+{
+  "districtSlug": "kalimpong",
+  "pendingCount": 3,
+  "entries": [
+    {
+      "name": "Gauripur House",
+      "category": "Tagore Heritage Building",
+      "reason": "Historical Tagore heritage site reported under restoration/structural repair; public entry status & opening schedule unconfirmed in 2026.",
+      "suggestedStatus": "pending_physical_and_access_verification"
+    },
+    {
+      "name": "Mulkharka Lake",
+      "category": "High-Altitude Trek Lake",
+      "reason": "Trekking route originates in Kalimpong (Lingsey/Tagathan), while high-altitude lake sits close to the WB–Sikkim ridge; formal forest-boundary map confirmation pending.",
+      "suggestedStatus": "pending_boundary_and_permit_verification"
+    },
+    {
+      "name": "Silent Valley (Pedong / Kalimpong)",
+      "category": "Forest Clearing",
+      "reason": "Limited official documentation & forest access confirmation.",
+      "suggestedStatus": "pending_access_verification"
+    }
+  ]
+}

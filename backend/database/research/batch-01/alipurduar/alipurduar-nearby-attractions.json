@@ -1,0 +1,158 @@
+{
+  "districtSlug": "alipurduar",
+  "relationships": [
+    {
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "nearbySlugs": [
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ]
+    },
+    {
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-fort-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ]
+    },
+    {
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "jayanti-river-mahakal-cave"
+      ]
+    },
+    {
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "rajabhatkhawa",
+      "name": "Rajabhatkhawa",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "kunjanagar-eco-park",
+      "name": "Kunjanagar Eco Park",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "totopara",
+      "name": "Totopara",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "raymatang",
+      "name": "Raymatang (Raimatang)",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "lepchakha",
+      "name": "Lepchakha",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "sikiajhora",
+      "name": "Sikiajhora",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "nalraja-garh",
+      "name": "Nalraja Garh & Mendabari",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "mahakal-cave",
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "pokhri-lake",
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "bhutan-ghat",
+      "name": "Bhutan Ghat",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "south-khayerbari",
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    },
+    {
+      "slug": "bakla-beel",
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "nearbySlugs": [
+        "jaldapara-national-park",
+        "buxa-tiger-reserve",
+        "buxa-fort-tiger-reserve"
+      ]
+    }
+  ]
+}

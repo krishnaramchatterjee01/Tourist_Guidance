@@ -1,0 +1,257 @@
+{
+  "districtSlug": "jalpaiguri",
+  "verifiedCount": 12,
+  "searchOnlyCount": 13,
+  "entries": [
+    {
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "latitude": 26.747488,
+      "longitude": 88.814586,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.747488,88.814586",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "chapramari-wildlife-sanctuary",
+      "name": "Chapramari Wildlife Sanctuary",
+      "latitude": 26.899305,
+      "longitude": 88.842861,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.899305,88.842861",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "lataguri",
+      "name": "Lataguri",
+      "latitude": 26.706542,
+      "longitude": 88.768984,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.706542,88.768984",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "murti-river",
+      "name": "Murti River",
+      "latitude": 26.8425,
+      "longitude": 88.8254,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.8425,88.8254",
+      "coordinateSource": "Wikipedia coordinates (Murti, West Bengal)"
+    },
+    {
+      "slug": "gajoldoba",
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "latitude": 26.7515,
+      "longitude": 88.5856,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.7515,88.5856",
+      "coordinateSource": "Wikipedia coordinates (Gajoldoba)"
+    },
+    {
+      "slug": "bengal-safari-park",
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bengal%20Safari%20Park%20(North%20Bengal%20Wild%20Animals%20Park)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "salugara-monastery",
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Salugara%20Monastery%20(Tashi%20Gomang%20Stupa)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "iskcon-temple-siliguri",
+      "name": "ISKCON Temple, Siliguri",
+      "latitude": 26.729049,
+      "longitude": 88.443404,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.729049,88.443404",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "jalpesh-temple",
+      "name": "Jalpesh Temple",
+      "latitude": 26.52565,
+      "longitude": 88.86684,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.52565,88.86684",
+      "coordinateSource": "Wikipedia coordinates (Jalpesh Temple)"
+    },
+    {
+      "slug": "samsing",
+      "name": "Samsing",
+      "latitude": 26.9901,
+      "longitude": 88.8117,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.9901,88.8117",
+      "coordinateSource": "Wikipedia coordinates (Samsing)"
+    },
+    {
+      "slug": "dhupjhora",
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "latitude": 26.836702,
+      "longitude": 88.811987,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.836702,88.811987",
+      "coordinateSource": "OSM Nominatim (node/8153962078)"
+    },
+    {
+      "slug": "ramsai",
+      "name": "Ramsai (Kalipur Eco Village)",
+      "latitude": 26.72,
+      "longitude": 88.85,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.72,88.85",
+      "coordinateSource": "Wikipedia coordinates (Ramsai)"
+    },
+    {
+      "slug": "khuttimari-forest",
+      "name": "Khuttimari Forest",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Khuttimari%20Forest%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "bodaganj-bhramari-devi",
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bodaganj%20(Bhramari%20Devi%20Shakti%20Peeth)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "latitude": 26.78,
+      "longitude": 88.515,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.78,88.515",
+      "coordinateSource": "Wikipedia coordinates (Baikunthapur Forest)"
+    },
+    {
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakhibitan%20Wildlife%20Sanctuary%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jalpaiguri-rajbari",
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jalpaiguri%20Rajbari%20(Baikunthapur%20Palace%20Gate)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jatileshwar-temple",
+      "name": "Jatileshwar Temple",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jatileshwar%20Temple%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "devi-chaudhurani-temple",
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Devi%20Chaudhurani%20Temple%20(Shikarpur%20%2F%20Gosanimari%20Road)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jubilee-park-jalpaiguri",
+      "name": "Jubilee Park, Jalpaiguri",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jubilee%20Park%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "chalsa",
+      "name": "Chalsa",
+      "latitude": 26.882151,
+      "longitude": 88.79825,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.882151,88.79825",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "bagrakote",
+      "name": "Bagrakote",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bagrakote%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "teesta-udyan-jalpaiguri",
+      "name": "Teesta Udyan, Jalpaiguri",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Teesta%20Udyan%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jogomaya%20Kalibari%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "shikarpur-tea-garden",
+      "name": "Shikarpur Tea Estate Heritage",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shikarpur%20Tea%20Estate%20Heritage%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    }
+  ]
+}

@@ -1,0 +1,352 @@
+{
+  "verifiedAt": "2026-12-10T05:12:29.209Z",
+  "dbSummaryAfter": [
+    {
+      "district_id": 6,
+      "slug": "darjeeling",
+      "total": 32,
+      "with_image_url": "9",
+      "placeholder": "23"
+    },
+    {
+      "district_id": 21,
+      "slug": "purulia",
+      "total": 21,
+      "with_image_url": "3",
+      "placeholder": "18"
+    }
+  ],
+  "totalPopulatedAfter": 12,
+  "darjeelingLinkedRenderedInChromium": 7,
+  "darjeelingUnlinkedUpdatedInDb": 2,
+  "puruliaPreservedAndRenderedInChromium": 3,
+  "remainingHonestPlaceholders": 41,
+  "cdpBeforeSummary": [
+    {
+      "key": "batasia-loop",
+      "cards": 4,
+      "withImg": 0,
+      "loadedOk": 0
+    },
+    {
+      "key": "takdah",
+      "cards": 4,
+      "withImg": 0,
+      "loadedOk": 0
+    },
+    {
+      "key": "eagles-crag",
+      "cards": 3,
+      "withImg": 0,
+      "loadedOk": 0
+    },
+    {
+      "key": "science-centre",
+      "cards": 3,
+      "withImg": 0,
+      "loadedOk": 0
+    },
+    {
+      "key": "ayodhya-hills",
+      "cards": 5,
+      "withImg": 3,
+      "loadedOk": 3
+    }
+  ],
+  "cdpAfterSummary": [
+    {
+      "key": "batasia-loop",
+      "cards": 4,
+      "withImg": 3,
+      "decodedWithNonZeroWidth": 3,
+      "overflowDesktop": false,
+      "overflowMobile": false
+    },
+    {
+      "key": "takdah",
+      "cards": 4,
+      "withImg": 1,
+      "decodedWithNonZeroWidth": 1,
+      "overflowDesktop": false,
+      "overflowMobile": false
+    },
+    {
+      "key": "eagles-crag",
+      "cards": 3,
+      "withImg": 2,
+      "decodedWithNonZeroWidth": 2,
+      "overflowDesktop": false,
+      "overflowMobile": false
+    },
+    {
+      "key": "science-centre",
+      "cards": 3,
+      "withImg": 1,
+      "decodedWithNonZeroWidth": 1,
+      "overflowDesktop": false,
+      "overflowMobile": false
+    },
+    {
+      "key": "ayodhya-hills",
+      "cards": 5,
+      "withImg": 3,
+      "decodedWithNonZeroWidth": 3,
+      "overflowDesktop": false,
+      "overflowMobile": false
+    }
+  ],
+  "responsiveGridRegression": [
+    {
+      "district": "darjeeling",
+      "width": 1920,
+      "height": 1080,
+      "expectedCols": 5,
+      "cols": 5,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 815,
+          "y": 2863,
+          "w": 206,
+          "h": 24
+        },
+        "offRect": {
+          "x": 1031,
+          "y": 2863,
+          "w": 64,
+          "h": 24
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 1440,
+      "height": 900,
+      "expectedCols": 5,
+      "cols": 5,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 595,
+          "y": 2799,
+          "w": 206,
+          "h": 24
+        },
+        "offRect": {
+          "x": 595,
+          "y": 2828,
+          "w": 64,
+          "h": 24
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 1280,
+      "height": 800,
+      "expectedCols": 4,
+      "cols": 4,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 35,
+          "y": 3760,
+          "w": 206,
+          "h": 24
+        },
+        "offRect": {
+          "x": 35,
+          "y": 3790,
+          "w": 64,
+          "h": 24
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 1024,
+      "height": 768,
+      "expectedCols": 3,
+      "cols": 3,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 691,
+          "y": 4611,
+          "w": 206,
+          "h": 24
+        },
+        "offRect": {
+          "x": 915,
+          "y": 4611,
+          "w": 64,
+          "h": 24
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 768,
+      "height": 1024,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 31,
+          "y": 7398,
+          "w": 206,
+          "h": 24
+        },
+        "offRect": {
+          "x": 301,
+          "y": 7398,
+          "w": 64,
+          "h": 24
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 390,
+      "height": 844,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 20,
+          "y": 6811,
+          "w": 162,
+          "h": 36
+        },
+        "offRect": {
+          "x": 20,
+          "y": 6851,
+          "w": 61,
+          "h": 22
+        }
+      }
+    },
+    {
+      "district": "darjeeling",
+      "width": 320,
+      "height": 700,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 78,
+      "chatakpurOverlap": {
+        "overlapPx": 0,
+        "catRect": {
+          "x": 18,
+          "y": 6751,
+          "w": 130,
+          "h": 36
+        },
+        "offRect": {
+          "x": 18,
+          "y": 6790,
+          "w": 61,
+          "h": 22
+        }
+      }
+    },
+    {
+      "district": "purulia",
+      "width": 1920,
+      "height": 1080,
+      "expectedCols": 5,
+      "cols": 5,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 1440,
+      "height": 900,
+      "expectedCols": 5,
+      "cols": 5,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 1280,
+      "height": 800,
+      "expectedCols": 4,
+      "cols": 4,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 1024,
+      "height": 768,
+      "expectedCols": 3,
+      "cols": 3,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 768,
+      "height": 1024,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 390,
+      "height": 844,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    },
+    {
+      "district": "purulia",
+      "width": 320,
+      "height": 700,
+      "expectedCols": 2,
+      "cols": 2,
+      "overflowX": false,
+      "restrictionBadges": 0,
+      "totalCards": 56,
+      "chatakpurOverlap": null
+    }
+  ]
+}

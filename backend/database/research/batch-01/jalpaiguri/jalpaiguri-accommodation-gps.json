@@ -1,0 +1,106 @@
+{
+  "districtSlug": "jalpaiguri",
+  "verifiedCount": 8,
+  "searchOnlyCount": 1,
+  "entries": [
+    {
+      "sourceId": "acc-jal-banani-murti",
+      "name": "WBFDC Banani Eco-Tourism Complex, Murti",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.8425,
+      "longitude": 88.8254,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.8425,88.8254",
+      "coordinateSource": "Wikipedia coordinates (Murti, West Bengal)"
+    },
+    {
+      "sourceId": "acc-jal-tilabari",
+      "name": "Tilabari Tourism Property (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.882151,
+      "longitude": 88.79825,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.882151,88.79825",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "sourceId": "acc-jal-bhorer-alo",
+      "name": "Bhorer Alo Tourism Property (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.7515,
+      "longitude": 88.5856,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.7515,88.5856",
+      "coordinateSource": "Wikipedia coordinates (Gajoldoba)"
+    },
+    {
+      "sourceId": "acc-jal-teesta-sundari",
+      "name": "Teesta Sundari Tourism Property (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Teesta%20Sundari%20Tourism%20Property%20(WBTDCL)%2C%20jalpaiguri%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-jal-hornbill-lataguri",
+      "name": "WBFDC Hornbill Nest Eco Cottage, Lataguri",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.706542,
+      "longitude": 88.768984,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.706542,88.768984",
+      "coordinateSource": "OSM Nominatim (node/6127938839)"
+    },
+    {
+      "sourceId": "acc-jal-dhupjhora-wbfdc",
+      "name": "WBFDC Gachhbari / Dhupjhora Elephant Camp",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.836702,
+      "longitude": 88.811987,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.836702,88.811987",
+      "coordinateSource": "OSM Nominatim (node/8153962078)"
+    },
+    {
+      "sourceId": "acc-jal-kalipur-wbfdc",
+      "name": "WBFDC Kalipur Eco Village, Ramsai",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.72,
+      "longitude": 88.85,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.72,88.85",
+      "coordinateSource": "Wikipedia coordinates (Ramsai)"
+    },
+    {
+      "sourceId": "acc-jal-rhino-camp-ramsai",
+      "name": "WBFDC Rhino Camp, Ramsai",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.72,
+      "longitude": 88.85,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.72,88.85",
+      "coordinateSource": "Wikipedia coordinates (Ramsai)"
+    },
+    {
+      "sourceId": "acc-jal-sinclairs-chalsa",
+      "name": "Sinclairs Retreat Dooars, Chalsa",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.886758,
+      "longitude": 88.802329,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.886758,88.802329",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    }
+  ]
+}

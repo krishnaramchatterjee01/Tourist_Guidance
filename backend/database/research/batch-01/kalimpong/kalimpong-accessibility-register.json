@@ -1,0 +1,906 @@
+{
+  "districtSlug": "kalimpong",
+  "entries": [
+    {
+      "slug": "deolo-hill",
+      "name": "Deolo Hill",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Paragliding should only be booked through licensed Kalimpong operators under clear wind conditions."
+    },
+    {
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Maintain respectful silence inside the main prayer hall; remove footwear outside sanctum."
+    },
+    {
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "publicAccessStatus": "restricted_hours_or_permission",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": "Interior rooms reserved for registered WBTDCL guests; verify day-visitor lawn entry permit at the property gate.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect guest privacy inside this functioning WBTDCL heritage lodge."
+    },
+    {
+      "slug": "mangal-dham",
+      "name": "Mangal Dham",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "pine-view-cactus-nursery",
+      "name": "Pine View Cactus Nursery",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Do not touch thorny cactus specimens inside narrow greenhouse aisles."
+    },
+    {
+      "slug": "dr-grahams-homes",
+      "name": "Dr. Graham's Homes",
+      "publicAccessStatus": "restricted_hours_or_permission",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": "Active residential boarding school; visitor access strictly limited to permitted visiting hours with campus gate clearance.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect academic schedules and student residential privacy; verify visitor pass before entering."
+    },
+    {
+      "slug": "kalimpong-science-centre",
+      "name": "Kalimpong Science Centre",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "macfarlane-memorial-church",
+      "name": "MacFarlane Memorial Church",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Observe Sunday worship times quietly if visiting during services."
+    },
+    {
+      "slug": "lava",
+      "name": "Lava",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Carry warm woollens year-round evenings; foggy hill curves require cautious daytime driving."
+    },
+    {
+      "slug": "lava-monastery",
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "loleygaon",
+      "name": "Loleygaon (Kaffer)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Slippery forest mosses during rain; adhere strictly to visitor capacity limits on the hanging canopy bridge."
+    },
+    {
+      "slug": "rishop",
+      "name": "Rishop (Rishyap)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep rocky mountain track from Lava (4x4 / high-ground-clearance local cabs advised).",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep last-mile ascent is unsuitable for low-clearance sedans during wet weather."
+    },
+    {
+      "slug": "neora-valley-national-park",
+      "name": "Neora Valley National Park",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Closed annually during monsoon breeding season (June 16 to September 15); verify WBFDC/Forest dates before travel.",
+      "requiredPermissions": "Mandatory Forest Entry Permit issued via Lava Nature Interpretation Centre with registered local guide.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": "Only high-ground-clearance 4WD vehicles permitted on rough forest tracks beyond Zero Point.",
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Wild animals & severe mountain weather; strictly accompanied by licensed forest guide; no independent off-trail hiking."
+    },
+    {
+      "slug": "changey-waterfall",
+      "name": "Changey Waterfall",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "Approx. 900 m steep stone-stepped forest descent from vehicle drop point near Kolakham.",
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep wet steps require sturdy grip shoes; do not climb slippery gorge boulders at base."
+    },
+    {
+      "slug": "jhalong",
+      "name": "Jhalong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Located close to the India–Bhutan border; barrage core zone photography restrictions apply."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "bindu",
+      "name": "Bindu",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "International India–Bhutan border zone; carry government photo ID and respect SSB checkpoints & barrage photography bans."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "thongsa-gumba",
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "tharpa-choling-monastery",
+      "name": "Tharpa Choling Monastery",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "hanuman-mandir-kalimpong",
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "lepcha-museum",
+      "name": "Lepcha Museum",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "dipankara-shanti-stupa",
+      "name": "Dipankara Shanti Stupa",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "pedong",
+      "name": "Pedong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "sangchen-dorjee-monastery",
+      "name": "Sangchen Dorjee Monastery",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "cross-hill-pedong",
+      "name": "Cross Hill, Pedong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "st-theresa-church-pedong",
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "damsang-fort",
+      "name": "Damsang Fort",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "No direct motor road to ruins; footpath trail from Sillery Gaon (~2–3 km uphill) or Pedong.",
+        "lastMileAccess": "Forest foot trail only; sturdy footwear required.",
+        "trekDistanceKm": 2.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Guided walk recommended in dense mist; watch for leeches during post-rain months."
+    },
+    {
+      "slug": "sillery-gaon",
+      "name": "Sillery Gaon",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep unmetalled mountain lane off Pedong road (~4 km); high-clearance taxis advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "icchey-gaon",
+      "name": "Icchey Gaon (Icche Gaon)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Last few kilometres narrow rural hill track; high-ground-clearance cabs advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "ramdhura",
+      "name": "Ramdhura",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "kolakham",
+      "name": "Kolakham",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep boulder-paved forest road from Lava requiring local 4WD / Bolero-class vehicles.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Avoid travelling after dark; steep stony bends become treacherous in heavy monsoon rains."
+    },
+    {
+      "slug": "charkhole",
+      "name": "Charkhole",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep narrow forest road connecting from Loleygaon or Samthar/Pabong side.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jhandi",
+      "name": "Jhandi",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "rikkisum",
+      "name": "Rikkisum",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "nimbong",
+      "name": "Nimbong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Remote mountain hill road via Loop Pull / Pabong; local cabs preferred.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "relli-valley",
+      "name": "Relli River & Valley",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Riverbanks unsafe during monsoon (June–September) due to sudden flash floods.",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Do not enter deep rapid currents or camp on low gravel bars during rainy weather."
+    },
+    {
+      "slug": "tiffin-dara-viewpoint",
+      "name": "Tiffin Dara Viewpoint",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Footpath trek only (~1.5 km steep climb up from Rishop village).",
+        "lastMileAccess": "Steep dirt forest path; bring torch & warm layers before dawn.",
+        "trekDistanceKm": 1.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Start before dawn with warm clothes and reliable headlamp."
+    },
+    {
+      "slug": "munsong",
+      "name": "Munsong",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Processing/nursery enclosures remain government-restricted; scenic roads and viewpoints are accessible."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "yelbong",
+      "name": "Yelbong (Yelbong Canyon)",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "Canyon gorge CLOSED & strictly unsafe during monsoon (May–October) due to violent flash flooding.",
+      "requiredPermissions": "Mandatory local community guide & life-jacket protocol for canyon gorge descent.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "High flash-flood & slippery rock hazard; enter gorge ONLY in dry weather with trained local village guide."
+    },
+    {
+      "slug": "chuikhim",
+      "name": "Chuikhim",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep rural hill climb from Bagrakote / Washabari road; high-clearance vehicles advised.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "dalim-fort",
+      "name": "Dalim Fort (Gorubathan)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "Final footpath climb up Dalim hill from nearest motorable village road near Gorubathan.",
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Overgrown ruins with uneven stones; wear sturdy shoes and visit in daylight."
+    },
+    {
+      "slug": "gorubathan",
+      "name": "Gorubathan",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "paren",
+      "name": "Paren",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "panbu-viewpoint",
+      "name": "Panbu Dara Viewpoint",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Steep winding mountain road ascending from Kalijhora/Chitre.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "dalgaon",
+      "name": "Dalgaon",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "chisang",
+      "name": "Chisang",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Near international Bhutan boundary; carry photo ID."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "mongpong",
+      "name": "Mongpong",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "rishikhola",
+      "name": "Rishikhola (Reshi Khola)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "River edge dangerous during monsoon flash-flooding (Jun–Sep).",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "State boundary checkpost near Reshi Bridge (WB/Sikkim); keep valid ID."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "samthar-plateau",
+      "name": "Samthar Plateau",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Long rough hill road from Kalimpong or Bagrakote via Suruk; high-clearance cab needed.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "mouchuki",
+      "name": "Mouchuki",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "Monsoon forest closure June 16 to September 15.",
+      "requiredPermissions": "Forest entry formalities & guide check at Suntalekhola/Neora edge.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "kumai",
+      "name": "Kumai",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Private tea factory interiors require management permission; public mountain roads & ridges remain open."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "rocky-island",
+      "name": "Rocky Island",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Boulders slippery & flash-flood prone in monsoon (Jun–Sep).",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "suntalekhola",
+      "name": "Suntalekhola",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Vehicle entry stops near parking before suspension footbridge; forest trails beyond WBFDC require permit."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "todey-tangta",
+      "name": "Todey & Tangta",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "International India–Bhutan border sector; valid government photo ID required at security posts."
+      },
+      "safetyNotes": null
+    }
+  ]
+}

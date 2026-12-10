@@ -1,0 +1,294 @@
+{
+  "districtSlug": "alipurduar",
+  "entries": [
+    {
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Park closed annually during monsoon breeding season (June 16 to September 15); historic Hollong Forest Bungalow currently closed for post-2024 fire reconstruction.",
+      "requiredPermissions": "Mandatory Forest Entry Permit via Madarihat Jaldapara Tourist Office / official WB Forest portal; elephant safari availability must be verified at gate counter.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Strictly remain inside authorized safari vehicles/mounts with forest mahouts and guides."
+    },
+    {
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Core safari zones closed monsoon (June 16 to September 15).",
+      "requiredPermissions": "Mandatory Forest Entry & Vehicle/Trekking Permit from Rajabhatkhawa / Santalabari checkposts with licensed forest guide.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild elephant corridors along forest roads; carry photo ID and avoid off-trail roaming."
+    },
+    {
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "BTR trek access subject to monsoon closure (June 16 to September 15).",
+      "requiredPermissions": "BTR Forest checkpost clearance & local guide mandatory at Santalabari Zero Point.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable vehicles stop at Santalabari; final ~4.5 km ascent is trek/forest-trail only (limited registered Boleros only up to Sadar Bazaar stretch when permitted).",
+        "lastMileAccess": "~4.5 km uphill forest footpath from Santalabari.",
+        "trekDistanceKm": 4.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Steep rocky path; bring rain gear, sturdy footwear, and avoid evening descents."
+    },
+    {
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; riverbed unsafe during mountain rains.",
+      "requiredPermissions": "Mandatory BTR forest permit at Rajabhatkhawa/Jayanti entry gate.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect elephant corridors along Rajabhatkhawa–Jayanti woodland road."
+    },
+    {
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Closed during monsoon breeding period (June 16 to September 15).",
+      "requiredPermissions": "Forest entry ticket & mandatory registered local forest guide from Chilapata beat office.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "High wildlife density; no private walk-ins inside forest trails without armed/licensed guard."
+    },
+    {
+      "slug": "rajabhatkhawa",
+      "name": "Rajabhatkhawa",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Rajabhatkhawa Vulture Conservation Breeding Centre is a bio-secure zone closed to public walkthroughs; NIC & main safari counters welcome visitors."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "kunjanagar-eco-park",
+      "name": "Kunjanagar Eco Park",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "totopara",
+      "name": "Totopara",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Practice sensitive, respectful tourism: obtain consent before photographing residents/homes; respect village customs and cross-river safety in rain."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "raymatang",
+      "name": "Raymatang (Raimatang)",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "BTR seasonal closure Jun 16–Sep 15; heavy seasonal river crossings make monsoon road impassable.",
+      "requiredPermissions": "BTR forest checkpoint entry permit & local escort.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "lepchakha",
+      "name": "Lepchakha",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; severe leech & slippery gradient risk in rain.",
+      "requiredPermissions": "Mandatory BTR entry permit & guide from Santalabari gate.",
+      "accessibilityDetails": {
+        "roadAccess": "Strictly no motor road; trek approx. 6–7 km uphill from Santalabari via Buxa Fort.",
+        "lastMileAccess": "Steep trek ~1.5 km above Buxa Fort (~45–60 min climb past the fort).",
+        "trekDistanceKm": 6.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "sikiajhora",
+      "name": "Sikiajhora",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Closed monsoon June 16 to September 15.",
+      "requiredPermissions": "Forest Department boat ticket & guide at Sikiajhora gate.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "nalraja-garh",
+      "name": "Nalraja Garh & Mendabari",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Closed annually Jun 16–Sep 15.",
+      "requiredPermissions": "Mandatory Chilapata/BTR safari permit & armed/licensed forest guard escort; no solo entry.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild rhino, elephant & leopard habitat inside dense jungle."
+    },
+    {
+      "slug": "mahakal-cave",
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "BTR closed Jun 16–Sep 15; active river flash-flood & landslide danger after rain.",
+      "requiredPermissions": "Forest entry ticket + local forest guide from Jayanti checkpost.",
+      "accessibilityDetails": {
+        "roadAccess": "Initial Jayanti riverbed safari track (if river dry) followed by ~2.5 km steep hill climb to upper cave.",
+        "lastMileAccess": null,
+        "trekDistanceKm": 4,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Requires sturdy hiking footwear and dry weather; slippery narrow cave approach."
+    },
+    {
+      "slug": "pokhri-lake",
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "challenging",
+      "seasonalRestrictions": "Closed monsoon Jun 16–Sep 15.",
+      "requiredPermissions": "BTR Jayanti gate permit & registered local guide required.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": "~3–4 km steep uphill forest trek from Jayanti village; no motor access.",
+        "trekDistanceKm": 3.5,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Wild elephant zone along forest climb; travel strictly with forest guide."
+    },
+    {
+      "slug": "bhutan-ghat",
+      "name": "Bhutan Ghat",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Monsoon forest closure Jun 16–Sep 15; heavy river flood risk in rains.",
+      "requiredPermissions": "Mandatory Buxa Tiger Reserve permit via Hatipota/Rydak gate & strict SSB border ID inspection.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Active international Indo-Bhutan border & Tiger Reserve core buffer; carry original government ID; do not cross river boundary."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "south-khayerbari",
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "publicAccessStatus": "ticketed",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Maintain quiet perimeter distance outside wild animal enclosures."
+    },
+    {
+      "slug": "bakla-beel",
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    }
+  ]
+}

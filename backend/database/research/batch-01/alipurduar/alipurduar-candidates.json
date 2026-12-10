@@ -1,0 +1,218 @@
+{
+  "districtSlug": "alipurduar",
+  "totalReviewed": 28,
+  "candidates": [
+    {
+      "name": "Jaldapara National Park",
+      "slug": "jaldapara-national-park",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 1
+    },
+    {
+      "name": "Buxa Tiger Reserve",
+      "slug": "buxa-tiger-reserve",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Buxa Fort",
+      "slug": "buxa-fort-tiger-reserve",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 2
+    },
+    {
+      "name": "Jayanti",
+      "slug": "jayanti-river-mahakal-cave",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 3
+    },
+    {
+      "name": "Chilapata Forest",
+      "slug": "chilapata-forest",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": 4
+    },
+    {
+      "name": "Rajabhatkhawa",
+      "slug": "rajabhatkhawa",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Top Rated",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Kunjanagar Eco Park",
+      "slug": "kunjanagar-eco-park",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Totopara",
+      "slug": "totopara",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Raymatang (Raimatang)",
+      "slug": "raymatang",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Lepchakha",
+      "slug": "lepchakha",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Sikiajhora",
+      "slug": "sikiajhora",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Nalraja Garh & Mendabari",
+      "slug": "nalraja-garh",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "slug": "mahakal-cave",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "slug": "pokhri-lake",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bhutan Ghat",
+      "slug": "bhutan-ghat",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "slug": "south-khayerbari",
+      "sourceType": "newly_discovered_genuine_destination",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "slug": "bakla-beel",
+      "sourceType": "newly_discovered_genuine_destination",
+      "disposition": "approved",
+      "badge": "Offbeat",
+      "existingDbPlaceId": null
+    },
+    {
+      "name": "Rasikbil (Rasikbill Bird Sanctuary)",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "excluded_outside_district",
+      "targetSlug": null,
+      "reason": "Confirmed administratively inside Tufanganj-II block, Cooch Behar district (26.4139, 89.7250)."
+    },
+    {
+      "name": "Jaigaon",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "excluded_gateway_town_only",
+      "targetSlug": null,
+      "reason": "Section 10 rule: border commercial transit town opposite Phuentsholing rather than an independent attraction."
+    },
+    {
+      "name": "Hasimara",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "excluded_gateway_town_only",
+      "targetSlug": null,
+      "reason": "Section 10 rule: airbase & rail transit town rather than independent tourist destination."
+    },
+    {
+      "name": "Madarihat",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "excluded_gateway_town_only",
+      "targetSlug": null,
+      "reason": "Section 10 rule: primary Jaldapara safari accommodation gateway town rather than independent attraction."
+    },
+    {
+      "name": "Rajabhatkhawa Nature Interpretation Centre",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "rajabhatkhawa",
+      "reason": "Core educational exhibit within Rajabhatkhawa visitor hub."
+    },
+    {
+      "name": "Mendabari Fort / Mendabari Forest Area",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "nalraja-garh",
+      "reason": "Combined under Chilapata historical ruin Nalraja Garh & Mendabari safari zone."
+    },
+    {
+      "name": "Mahakal Dham",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "mahakal-cave",
+      "reason": "Same limestone shrine site north of Jayanti (distinct from Ujjain Mahakaleshwar)."
+    },
+    {
+      "name": "Pokhri Hill",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "pokhri-lake",
+      "reason": "Combined under Pokhri Lake & sacred hill trek."
+    },
+    {
+      "name": "Santalabari (Santrabari)",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Primary vehicle terminus & checkpost roadhead for Buxa Fort trek."
+    },
+    {
+      "name": "Buxa & Jayanti Trekking Circuits",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Multi-point trekking corridors represented by Buxa Fort, Lepchakha, Mahakal Cave & Pokhri Lake."
+    },
+    {
+      "name": "Recognized Torsa Riverside Tourism Locations (Rural River Embankments)",
+      "sourceType": "preliminary_prompt_candidate",
+      "disposition": "pending_verification",
+      "reason": "Seasonal braided river sandbanks outside Jaldapara lack permanent tourist infrastructure or verified safe visitor points."
+    }
+  ]
+}

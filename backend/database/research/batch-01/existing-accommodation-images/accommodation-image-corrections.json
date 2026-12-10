@@ -1,0 +1,122 @@
+{
+  "executedAt": "2026-12-10T05:05:11.821Z",
+  "database": "explore_india",
+  "schemaMigrations": false,
+  "cimsEntityTypesAdded": false,
+  "updatedCount": 9,
+  "operations": [
+    {
+      "accommodationId": 43,
+      "name": "Meghbalika Tourism Property (Darjeeling Tourist Lodge)",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Meghbalika_Tourism_Property%2C_Darjeeling.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Aian Bhattacharya",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Meghbalika_Tourism_Property,_Darjeeling.jpg"
+    },
+    {
+      "accommodationId": 44,
+      "name": "Cedar Inn",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Cedar_Inn.jpg/1280px-Cedar_Inn.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Cedar Inn",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cedar_Inn.jpg"
+    },
+    {
+      "accommodationId": 45,
+      "name": "MAYFAIR Hill Resort Darjeeling",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Mayfair_Hotel%2C_Darjeeling%2C_West_Bengal%2C_India.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Mr. Debapriya Hore",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Mayfair_Hotel,_Darjeeling,_West_Bengal,_India.jpg"
+    },
+    {
+      "accommodationId": 47,
+      "name": "Windamere Hotel",
+      "isUnlinkedToPlace": true,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Darjeeling_Windermere_Hotel.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 3.0",
+      "artist": "The original uploader was P.K.Niyogi at English Wikipedia .",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Darjeeling_Windermere_Hotel.jpg"
+    },
+    {
+      "accommodationId": 48,
+      "name": "The Elgin, Darjeeling",
+      "isUnlinkedToPlace": true,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg/1280px-Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_%2812406988513%29.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 2.0",
+      "artist": "Adam Jones from Kelowna, BC, Canada",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Colonial-Era_Hotel_Elgin_-_Darjeeling_-_West_Bengal_-_India_(12406988513).jpg"
+    },
+    {
+      "accommodationId": 51,
+      "name": "Heritage Bungalow No. 12, Takdah",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg/1280px-Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg",
+      "affectedRows": 1,
+      "license": "CC BY 4.0",
+      "artist": "Amitabha Gupta",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Heritage_Bungalow_no_12_at_Takdah_or_Tukdah_cantonment_in_Darjeeling_district_12.jpg"
+    },
+    {
+      "accommodationId": 59,
+      "name": "Roudra Chhaya Tourism Property (Kurseong Tourist Lodge)",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/WB_Lodge.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Rangan Datta Wiki",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:WB_Lodge.jpg"
+    },
+    {
+      "accommodationId": 60,
+      "name": "Cochrane Place, Kurseong",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Cochrane_Place_Hotel%2C_Kurseong.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Rangan Datta Wiki",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Cochrane_Place_Hotel,_Kurseong.jpg"
+    },
+    {
+      "accommodationId": 72,
+      "name": "Courtyard by Marriott Siliguri",
+      "isUnlinkedToPlace": false,
+      "beforeImageUrl": null,
+      "afterImageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg/1280px-Courtyard_by_Marriott%2C_Siliguri%2C_West_Bengal.jpg",
+      "affectedRows": 1,
+      "license": "CC BY-SA 4.0",
+      "artist": "Mr. Debapriya Hore",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Courtyard_by_Marriott,_Siliguri,_West_Bengal.jpg"
+    }
+  ],
+  "postUpdateCountsByDistrict": [
+    {
+      "district_id": 6,
+      "total": 32,
+      "populated": "9",
+      "placeholders": "23"
+    },
+    {
+      "district_id": 21,
+      "total": 21,
+      "populated": "3",
+      "placeholders": "18"
+    }
+  ]
+}

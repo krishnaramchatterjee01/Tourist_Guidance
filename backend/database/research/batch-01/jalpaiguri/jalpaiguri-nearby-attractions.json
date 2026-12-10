@@ -1,0 +1,230 @@
+{
+  "districtSlug": "jalpaiguri",
+  "relationships": [
+    {
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "nearbySlugs": [
+        "chapramari-wildlife-sanctuary",
+        "lataguri",
+        "murti-river"
+      ]
+    },
+    {
+      "slug": "chapramari-wildlife-sanctuary",
+      "name": "Chapramari Wildlife Sanctuary",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "lataguri",
+        "murti-river"
+      ]
+    },
+    {
+      "slug": "lataguri",
+      "name": "Lataguri",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "murti-river"
+      ]
+    },
+    {
+      "slug": "murti-river",
+      "name": "Murti River",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "gajoldoba",
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "bengal-safari-park",
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "salugara-monastery",
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "iskcon-temple-siliguri",
+      "name": "ISKCON Temple, Siliguri",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "jalpesh-temple",
+      "name": "Jalpesh Temple",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "samsing",
+      "name": "Samsing",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "dhupjhora",
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "ramsai",
+      "name": "Ramsai (Kalipur Eco Village)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "khuttimari-forest",
+      "name": "Khuttimari Forest",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "bodaganj-bhramari-devi",
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "jalpaiguri-rajbari",
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "jatileshwar-temple",
+      "name": "Jatileshwar Temple",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "devi-chaudhurani-temple",
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "jubilee-park-jalpaiguri",
+      "name": "Jubilee Park, Jalpaiguri",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "chalsa",
+      "name": "Chalsa",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "bagrakote",
+      "name": "Bagrakote",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "teesta-udyan-jalpaiguri",
+      "name": "Teesta Udyan, Jalpaiguri",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    },
+    {
+      "slug": "shikarpur-tea-garden",
+      "name": "Shikarpur Tea Estate Heritage",
+      "nearbySlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ]
+    }
+  ]
+}

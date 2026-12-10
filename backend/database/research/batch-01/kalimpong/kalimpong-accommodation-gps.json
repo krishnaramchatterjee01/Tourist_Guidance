@@ -1,0 +1,128 @@
+{
+  "districtSlug": "kalimpong",
+  "verifiedCount": 7,
+  "searchOnlyCount": 4,
+  "entries": [
+    {
+      "sourceId": "acc-kal-morgan-house",
+      "name": "Morgan House Tourism Property (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.04538,
+      "longitude": 88.460942,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.04538,88.460942",
+      "coordinateSource": "Wikipedia coordinates (Morgan House, Kalimpong)"
+    },
+    {
+      "sourceId": "acc-kal-tashiding",
+      "name": "Tashiding Tourism Property (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Tashiding%20Tourism%20Property%20(WBTDCL)%2C%20kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-kal-deolo-lodge",
+      "name": "Deolo Tourist Lodge (GTA Tourism)",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.08876,
+      "longitude": 88.502641,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.08876,88.502641",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "sourceId": "acc-kal-sinclairs",
+      "name": "Sinclairs Retreat Kalimpong",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sinclairs%20Retreat%20Kalimpong%2C%20kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-kal-elgin-silver-oaks",
+      "name": "The Elgin Silver Oaks, Kalimpong",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=The%20Elgin%20Silver%20Oaks%2C%20Kalimpong%2C%20kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-kal-lava-wbfdc",
+      "name": "WBFDC Lava Nature Resort",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.086111,
+      "longitude": 88.660556,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.086111,88.660556",
+      "coordinateSource": "Wikipedia coordinates (Lava, West Bengal)"
+    },
+    {
+      "sourceId": "acc-kal-loleygaon-wbfdc",
+      "name": "WBFDC Loleygaon Nature Resort",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.02071,
+      "longitude": 88.565018,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.02071,88.565018",
+      "coordinateSource": "Wikipedia coordinates (Loleygaon)"
+    },
+    {
+      "sourceId": "acc-kal-jhalong-wbfdc",
+      "name": "WBFDC Jhalong River Camp",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.04,
+      "longitude": 88.871944,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.04,88.871944",
+      "coordinateSource": "Wikipedia coordinates (Jhalong)"
+    },
+    {
+      "sourceId": "acc-kal-suntalekhola-wbfdc",
+      "name": "WBFDC Suntalekhola River Camp",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=WBFDC%20Suntalekhola%20River%20Camp%2C%20kalimpong%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-kal-paren-wbfdc",
+      "name": "WBFDC Paren Nature Resort",
+      "operationalStatus": "verified_operational",
+      "latitude": 27.063674,
+      "longitude": 88.873408,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=27.063674,88.873408",
+      "coordinateSource": "OSM Nominatim (node/6535361116)"
+    },
+    {
+      "sourceId": "acc-kal-mongpong-wbfdc",
+      "name": "WBFDC Mongpong Nature Resort",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.8776,
+      "longitude": 88.5022,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.8776,88.5022",
+      "coordinateSource": "Wikipedia coordinates (Mongpong)"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "districtSlug": "alipurduar",
+  "excludedOrMergedCount": 10,
+  "entries": [
+    {
+      "name": "Rasikbil (Rasikbill Bird Sanctuary)",
+      "disposition": "excluded_outside_district",
+      "targetDistrict": "cooch-behar",
+      "reason": "Confirmed administratively inside Tufanganj-II block, Cooch Behar district (26.4139, 89.7250)."
+    },
+    {
+      "name": "Jaigaon",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: border commercial transit town opposite Phuentsholing rather than an independent attraction."
+    },
+    {
+      "name": "Hasimara",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: airbase & rail transit town rather than independent tourist destination."
+    },
+    {
+      "name": "Madarihat",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: primary Jaldapara safari accommodation gateway town rather than independent attraction."
+    },
+    {
+      "name": "Rajabhatkhawa Nature Interpretation Centre",
+      "disposition": "merged",
+      "targetSlug": "rajabhatkhawa",
+      "reason": "Core educational exhibit within Rajabhatkhawa visitor hub."
+    },
+    {
+      "name": "Mendabari Fort / Mendabari Forest Area",
+      "disposition": "merged",
+      "targetSlug": "nalraja-garh",
+      "reason": "Combined under Chilapata historical ruin Nalraja Garh & Mendabari safari zone."
+    },
+    {
+      "name": "Mahakal Dham",
+      "disposition": "merged",
+      "targetSlug": "mahakal-cave",
+      "reason": "Same limestone shrine site north of Jayanti (distinct from Ujjain Mahakaleshwar)."
+    },
+    {
+      "name": "Pokhri Hill",
+      "disposition": "merged",
+      "targetSlug": "pokhri-lake",
+      "reason": "Combined under Pokhri Lake & sacred hill trek."
+    },
+    {
+      "name": "Santalabari (Santrabari)",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Primary vehicle terminus & checkpost roadhead for Buxa Fort trek."
+    },
+    {
+      "name": "Buxa & Jayanti Trekking Circuits",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Multi-point trekking corridors represented by Buxa Fort, Lepchakha, Mahakal Cave & Pokhri Lake."
+    }
+  ]
+}

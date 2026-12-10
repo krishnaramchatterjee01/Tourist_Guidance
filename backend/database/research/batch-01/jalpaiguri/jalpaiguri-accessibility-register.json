@@ -1,0 +1,430 @@
+{
+  "districtSlug": "jalpaiguri",
+  "entries": [
+    {
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Park & all interior watchtowers CLOSED annually during monsoon breeding season (June 16 to September 15) and closed every Thursday.",
+      "requiredPermissions": "Mandatory online/counter Safari Permit & registered forest guide from Lataguri Wildlife Range counter; watchtowers have NO independent walk-in entry.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Remain inside designated forest vehicles and watchtowers; wildlife area rules strictly enforced."
+    },
+    {
+      "slug": "chapramari-wildlife-sanctuary",
+      "name": "Chapramari Wildlife Sanctuary",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Closed monsoon June 16 to September 15 and Thursdays.",
+      "requiredPermissions": "Safari entry ticket & licensed guide required through Lataguri/Chalsa forest counter.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild elephant crossing zone along highway and forest track; never disembark safari vehicles."
+    },
+    {
+      "slug": "lataguri",
+      "name": "Lataguri",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect night-time speed restrictions along Lataguri–Chalsa wildlife highway corridor."
+    },
+    {
+      "slug": "murti-river",
+      "name": "Murti River",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Pebble banks inundated in monsoon floods (June–September); evening elephant corridor movement near forest edge.",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Never linger on secluded riverbanks after dusk due to crossing wild elephants & gaur."
+    },
+    {
+      "slug": "gajoldoba",
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Avoid unauthorized entry onto barrage structural sluice zones; use licensed life-jacket boats only."
+    },
+    {
+      "slug": "bengal-safari-park",
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "publicAccessStatus": "ticketed",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "salugara-monastery",
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "iskcon-temple-siliguri",
+      "name": "ISKCON Temple, Siliguri",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jalpesh-temple",
+      "name": "Jalpesh Temple",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "samsing",
+      "name": "Samsing",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Working private tea gardens; stick to public access roads and viewing points."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "dhupjhora",
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Park activity & safaris suspended Jun 16–Sep 15.",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "ramsai",
+      "name": "Ramsai (Kalipur Eco Village)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": "Forest safari zone closed Jun 16–Sep 15.",
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "khuttimari-forest",
+      "name": "Khuttimari Forest",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Interior reserve forest tracks require Forest Division permission; do not stop inside active elephant crossing stretches."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "bodaganj-bhramari-devi",
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Interior forest compartments require DFO permission; strictly obey wild elephant warning signs."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": "Comply with boatman registration & no-disturbance zones inside sanctuary waters.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jalpaiguri-rajbari",
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Main residential estate areas are private; outer gate, pond promenade, and temples welcome respectful visitors."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jatileshwar-temple",
+      "name": "Jatileshwar Temple",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "devi-chaudhurani-temple",
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jubilee-park-jalpaiguri",
+      "name": "Jubilee Park, Jalpaiguri",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "chalsa",
+      "name": "Chalsa",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "bagrakote",
+      "name": "Bagrakote",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Public NH roads & loop viewpoints are open; private tea factory bungalows require prior permission."
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "teesta-udyan-jalpaiguri",
+      "name": "Teesta Udyan, Jalpaiguri",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null
+    },
+    {
+      "slug": "shikarpur-tea-garden",
+      "name": "Shikarpur Tea Estate Heritage",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "physicalAccessibility": "moderate",
+      "seasonalRestrictions": null,
+      "requiredPermissions": null,
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Private tea estate; public estate roads open while factory & bungalow zones require estate approval."
+      },
+      "safetyNotes": null
+    }
+  ]
+}

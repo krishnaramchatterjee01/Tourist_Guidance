@@ -1,0 +1,77 @@
+{
+  "districtSlug": "alipurduar",
+  "pendingCount": 8,
+  "backlog": [
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "destinationSlug": "buxa-fort-tiger-reserve",
+      "destinationName": "Buxa Fort",
+      "existingDbPlaceId": 2,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti",
+      "existingDbPlaceId": 3,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": "CRITICAL EXISTING SEED BUG: live DB id=3 (jayanti-river-mahakal-cave) currently uses Caterpillar_of_Tailed_Jay; curated replacement File:Jayanti river Alipurduar.jpg is staged in image-candidates.",
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-lepchakha",
+      "destinationSlug": "lepchakha",
+      "destinationName": "Lepchakha",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-sikiajhora",
+      "destinationSlug": "sikiajhora",
+      "destinationName": "Sikiajhora",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-pokhri-lake",
+      "destinationSlug": "pokhri-lake",
+      "destinationName": "Pokhri Lake (Pokhri Hill)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bakla-beel",
+      "destinationSlug": "bakla-beel",
+      "destinationName": "Bakla Beel (Buxa Wetlands)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti River & Mahakal Cave (Existing Live DB Image Defect)",
+      "existingDbPlaceId": 3,
+      "reason": "Live DB img_id=1644 currently renders File:Caterpillar_of_Tailed_Jay_Graphium_agamemnon_WLB_DSC_0397.jpg; staged clean photo File:Jayanti river Alipurduar.jpg awaits Phase 2 approval.",
+      "placeholderAction": "Awaiting Phase 2 CIMS image replacement approval."
+    }
+  ]
+}

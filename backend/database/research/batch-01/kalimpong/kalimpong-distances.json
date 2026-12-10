@@ -1,0 +1,2746 @@
+{
+  "districtSlug": "kalimpong",
+  "totalPairs": 126,
+  "distances": [
+    {
+      "destinationSourceId": "west-bengal-kalimpong-deolo-hill",
+      "destinationSlug": "deolo-hill",
+      "destinationName": "Deolo Hill",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.08876,
+      "destLon": 88.502641,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-deolo-hill",
+      "destinationSlug": "deolo-hill",
+      "destinationName": "Deolo Hill",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.08876,
+      "destLon": 88.502641,
+      "roadDistanceKm": 10.47,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.35,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 15,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.502493,
+          27.088658
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-deolo-hill",
+      "destinationSlug": "deolo-hill",
+      "destinationName": "Deolo Hill",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.08876,
+      "destLon": 88.502641,
+      "roadDistanceKm": 32.6,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.77,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 38,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.502493,
+          27.088658
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (32.6 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "destinationSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "destinationName": "Zang Dhok Palri Phodang & Durpin Dara",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.038139,
+      "destLon": 88.460778,
+      "roadDistanceKm": 1.41,
+      "trekDistanceKm": null,
+      "straightLineKm": 0.81,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 3,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.460952,
+          27.038036
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "destinationSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "destinationName": "Zang Dhok Palri Phodang & Durpin Dara",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.038139,
+      "destLon": 88.460778,
+      "roadDistanceKm": 11.88,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.99,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 18,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.460952,
+          27.038036
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "destinationSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "destinationName": "Zang Dhok Palri Phodang & Durpin Dara",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.038139,
+      "destLon": 88.460778,
+      "roadDistanceKm": 35.21,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.51,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 40,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.460952,
+          27.038036
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (35.21 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-morgan-house",
+      "destinationSlug": "morgan-house",
+      "destinationName": "Morgan House",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.04538,
+      "destLon": 88.460942,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-morgan-house",
+      "destinationSlug": "morgan-house",
+      "destinationName": "Morgan House",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.04538,
+      "destLon": 88.460942,
+      "roadDistanceKm": 10.47,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.35,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 15,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.460682,
+          27.045185
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-morgan-house",
+      "destinationSlug": "morgan-house",
+      "destinationName": "Morgan House",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.04538,
+      "destLon": 88.460942,
+      "roadDistanceKm": 33.79,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.67,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 37,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.460682,
+          27.045185
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (33.79 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mangal-dham",
+      "destinationSlug": "mangal-dham",
+      "destinationName": "Mangal Dham",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.072389,
+      "destLon": 88.476747,
+      "roadDistanceKm": 6.62,
+      "trekDistanceKm": null,
+      "straightLineKm": 3.14,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 11,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.476475,
+          27.07255
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mangal-dham",
+      "destinationSlug": "mangal-dham",
+      "destinationName": "Mangal Dham",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.072389,
+      "destLon": 88.476747,
+      "roadDistanceKm": 4.14,
+      "trekDistanceKm": null,
+      "straightLineKm": 3.39,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 7,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.476475,
+          27.07255
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mangal-dham",
+      "destinationSlug": "mangal-dham",
+      "destinationName": "Mangal Dham",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.072389,
+      "destLon": 88.476747,
+      "roadDistanceKm": 29.94,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.46,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 32,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.476475,
+          27.07255
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (29.94 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "destinationSlug": "pine-view-cactus-nursery",
+      "destinationName": "Pine View Cactus Nursery",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "destinationSlug": "pine-view-cactus-nursery",
+      "destinationName": "Pine View Cactus Nursery",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "destinationSlug": "dr-grahams-homes",
+      "destinationName": "Dr. Graham's Homes",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.0841,
+      "destLon": 88.4922,
+      "roadDistanceKm": 10.04,
+      "trekDistanceKm": null,
+      "straightLineKm": 1.16,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 18,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.491522,
+          27.085019
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": false
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "destinationSlug": "dr-grahams-homes",
+      "destinationName": "Dr. Graham's Homes",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.0841,
+      "destLon": 88.4922,
+      "roadDistanceKm": 6.95,
+      "trekDistanceKm": null,
+      "straightLineKm": 5.3,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 14,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.491522,
+          27.085019
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "destinationSlug": "dr-grahams-homes",
+      "destinationName": "Dr. Graham's Homes",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.0841,
+      "destLon": 88.4922,
+      "roadDistanceKm": 33.36,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.08,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 40,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.491522,
+          27.085019
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (33.36 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kalimpong-science-centre",
+      "destinationSlug": "kalimpong-science-centre",
+      "destinationName": "Kalimpong Science Centre",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kalimpong-science-centre",
+      "destinationSlug": "kalimpong-science-centre",
+      "destinationName": "Kalimpong Science Centre",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-macfarlane-memorial-church",
+      "destinationSlug": "macfarlane-memorial-church",
+      "destinationName": "MacFarlane Memorial Church",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-macfarlane-memorial-church",
+      "destinationSlug": "macfarlane-memorial-church",
+      "destinationName": "MacFarlane Memorial Church",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava",
+      "destinationSlug": "lava",
+      "destinationName": "Lava",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.086111,
+      "destLon": 88.660556,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava",
+      "destinationSlug": "lava",
+      "destinationName": "Lava",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.086111,
+      "destLon": 88.660556,
+      "roadDistanceKm": 23.01,
+      "trekDistanceKm": null,
+      "straightLineKm": 11.93,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.660723,
+          27.085777
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava",
+      "destinationSlug": "lava",
+      "destinationName": "Lava",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.086111,
+      "destLon": 88.660556,
+      "roadDistanceKm": 27.38,
+      "trekDistanceKm": null,
+      "straightLineKm": 15.64,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.660723,
+          27.085777
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (27.38 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava-monastery",
+      "destinationSlug": "lava-monastery",
+      "destinationName": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.086,
+      "destLon": 88.6638,
+      "roadDistanceKm": 0.4,
+      "trekDistanceKm": null,
+      "straightLineKm": 0.32,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 0,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.663719,
+          27.085667
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava-monastery",
+      "destinationSlug": "lava-monastery",
+      "destinationName": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.086,
+      "destLon": 88.6638,
+      "roadDistanceKm": 22.39,
+      "trekDistanceKm": null,
+      "straightLineKm": 12.18,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 21,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.663719,
+          27.085667
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lava-monastery",
+      "destinationSlug": "lava-monastery",
+      "destinationName": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.086,
+      "destLon": 88.6638,
+      "roadDistanceKm": 26.75,
+      "trekDistanceKm": null,
+      "straightLineKm": 15.96,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.663719,
+          27.085667
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (26.75 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-loleygaon",
+      "destinationSlug": "loleygaon",
+      "destinationName": "Loleygaon (Kaffer)",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.02071,
+      "destLon": 88.565018,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-loleygaon",
+      "destinationSlug": "loleygaon",
+      "destinationName": "Loleygaon (Kaffer)",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.02071,
+      "destLon": 88.565018,
+      "roadDistanceKm": 32.6,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.77,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 38,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.565401,
+          27.020116
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (32.6 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-loleygaon",
+      "destinationSlug": "loleygaon",
+      "destinationName": "Loleygaon (Kaffer)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 27.02071,
+      "destLon": 88.565018,
+      "roadDistanceKm": 33.79,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.67,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 37,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.565401,
+          27.020116
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (33.79 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishop",
+      "destinationSlug": "rishop",
+      "destinationName": "Rishop (Rishyap)",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.112111,
+      "destLon": 88.649666,
+      "roadDistanceKm": 10.37,
+      "trekDistanceKm": null,
+      "straightLineKm": 3.09,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 12,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.650941,
+          27.110296
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishop",
+      "destinationSlug": "rishop",
+      "destinationName": "Rishop (Rishyap)",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.112111,
+      "destLon": 88.649666,
+      "roadDistanceKm": 27.47,
+      "trekDistanceKm": null,
+      "straightLineKm": 13.17,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.650941,
+          27.110296
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (27.47 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishop",
+      "destinationSlug": "rishop",
+      "destinationName": "Rishop (Rishyap)",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.112111,
+      "destLon": 88.649666,
+      "roadDistanceKm": 22.48,
+      "trekDistanceKm": null,
+      "straightLineKm": 14.78,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 30,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.650941,
+          27.110296
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "destinationSlug": "neora-valley-national-park",
+      "destinationName": "Neora Valley National Park",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 27.054769,
+      "destLon": 88.771342,
+      "roadDistanceKm": 16.89,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.1,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.8722,
+          27.040163
+        ],
+        "destSnapped": [
+          88.807154,
+          27.035971
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "destinationSlug": "neora-valley-national-park",
+      "destinationName": "Neora Valley National Park",
+      "accommodationSourceId": "acc-kal-paren-wbfdc",
+      "accommodationName": "WBFDC Paren Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.063674,
+      "originLon": 88.873408,
+      "destLat": 27.054769,
+      "destLon": 88.771342,
+      "roadDistanceKm": 21.53,
+      "trekDistanceKm": null,
+      "straightLineKm": 10.16,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 34,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.873647,
+          27.063692
+        ],
+        "destSnapped": [
+          88.807154,
+          27.035971
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "destinationSlug": "neora-valley-national-park",
+      "destinationName": "Neora Valley National Park",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.054769,
+      "destLon": 88.771342,
+      "roadDistanceKm": 109.77,
+      "trekDistanceKm": null,
+      "straightLineKm": 11.51,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 101,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.807154,
+          27.035971
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (109.77 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": false
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-changey-waterfall",
+      "destinationSlug": "changey-waterfall",
+      "destinationName": "Changey Waterfall",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.11298,
+      "destLon": 88.67867,
+      "roadDistanceKm": 5.3,
+      "trekDistanceKm": null,
+      "straightLineKm": 3.48,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 14,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.655553,
+          27.106055
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-changey-waterfall",
+      "destinationSlug": "changey-waterfall",
+      "destinationName": "Changey Waterfall",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.11298,
+      "destLon": 88.67867,
+      "roadDistanceKm": 24.26,
+      "trekDistanceKm": null,
+      "straightLineKm": 15.23,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 31,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.655553,
+          27.106055
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-changey-waterfall",
+      "destinationSlug": "changey-waterfall",
+      "destinationName": "Changey Waterfall",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.11298,
+      "destLon": 88.67867,
+      "roadDistanceKm": 23.77,
+      "trekDistanceKm": null,
+      "straightLineKm": 17.63,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 33,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.655553,
+          27.106055
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-jhalong",
+      "destinationSlug": "jhalong",
+      "destinationName": "Jhalong",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 27.04,
+      "destLon": 88.871944,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-jhalong",
+      "destinationSlug": "jhalong",
+      "destinationName": "Jhalong",
+      "accommodationSourceId": "acc-kal-paren-wbfdc",
+      "accommodationName": "WBFDC Paren Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.063674,
+      "originLon": 88.873408,
+      "destLat": 27.04,
+      "destLon": 88.871944,
+      "roadDistanceKm": 4.92,
+      "trekDistanceKm": null,
+      "straightLineKm": 2.64,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 6,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.873647,
+          27.063692
+        ],
+        "destSnapped": [
+          88.8722,
+          27.040163
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-jhalong",
+      "destinationSlug": "jhalong",
+      "destinationName": "Jhalong",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.04,
+      "destLon": 88.871944,
+      "roadDistanceKm": 97.87,
+      "trekDistanceKm": null,
+      "straightLineKm": 21.55,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 79,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.8722,
+          27.040163
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (97.87 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-bindu",
+      "destinationSlug": "bindu",
+      "destinationName": "Bindu",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-bindu",
+      "destinationSlug": "bindu",
+      "destinationName": "Bindu",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-thongsa-gumba",
+      "destinationSlug": "thongsa-gumba",
+      "destinationName": "Thongsa Gumba (Bhutanese Monastery)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-thongsa-gumba",
+      "destinationSlug": "thongsa-gumba",
+      "destinationName": "Thongsa Gumba (Bhutanese Monastery)",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-tharpa-choling-monastery",
+      "destinationSlug": "tharpa-choling-monastery",
+      "destinationName": "Tharpa Choling Monastery",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-tharpa-choling-monastery",
+      "destinationSlug": "tharpa-choling-monastery",
+      "destinationName": "Tharpa Choling Monastery",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-hanuman-mandir-kalimpong",
+      "destinationSlug": "hanuman-mandir-kalimpong",
+      "destinationName": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-hanuman-mandir-kalimpong",
+      "destinationSlug": "hanuman-mandir-kalimpong",
+      "destinationName": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lepcha-museum",
+      "destinationSlug": "lepcha-museum",
+      "destinationName": "Lepcha Museum",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-lepcha-museum",
+      "destinationSlug": "lepcha-museum",
+      "destinationName": "Lepcha Museum",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dipankara-shanti-stupa",
+      "destinationSlug": "dipankara-shanti-stupa",
+      "destinationName": "Dipankara Shanti Stupa",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dipankara-shanti-stupa",
+      "destinationSlug": "dipankara-shanti-stupa",
+      "destinationName": "Dipankara Shanti Stupa",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pedong",
+      "destinationSlug": "pedong",
+      "destinationName": "Pedong",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.155833,
+      "destLon": 88.613056,
+      "roadDistanceKm": 24.01,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.07,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 17,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.612856,
+          27.155815
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pedong",
+      "destinationSlug": "pedong",
+      "destinationName": "Pedong",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.155833,
+      "destLon": 88.613056,
+      "roadDistanceKm": 15.89,
+      "trekDistanceKm": null,
+      "straightLineKm": 13.23,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 20,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.612856,
+          27.155815
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pedong",
+      "destinationSlug": "pedong",
+      "destinationName": "Pedong",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.155833,
+      "destLon": 88.613056,
+      "roadDistanceKm": 41.11,
+      "trekDistanceKm": null,
+      "straightLineKm": 15.76,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 34,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.612856,
+          27.155815
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (41.11 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sangchen-dorjee-monastery",
+      "destinationSlug": "sangchen-dorjee-monastery",
+      "destinationName": "Sangchen Dorjee Monastery",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sangchen-dorjee-monastery",
+      "destinationSlug": "sangchen-dorjee-monastery",
+      "destinationName": "Sangchen Dorjee Monastery",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-cross-hill-pedong",
+      "destinationSlug": "cross-hill-pedong",
+      "destinationName": "Cross Hill, Pedong",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-cross-hill-pedong",
+      "destinationSlug": "cross-hill-pedong",
+      "destinationName": "Cross Hill, Pedong",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-st-theresa-church-pedong",
+      "destinationSlug": "st-theresa-church-pedong",
+      "destinationName": "St. Theresa's Catholic Church, Pedong",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-st-theresa-church-pedong",
+      "destinationSlug": "st-theresa-church-pedong",
+      "destinationName": "St. Theresa's Catholic Church, Pedong",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-damsang-fort",
+      "destinationSlug": "damsang-fort",
+      "destinationName": "Damsang Fort",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 2.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Forest foot trail only; sturdy footwear required."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-damsang-fort",
+      "destinationSlug": "damsang-fort",
+      "destinationName": "Damsang Fort",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 2.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Forest foot trail only; sturdy footwear required."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sillery-gaon",
+      "destinationSlug": "sillery-gaon",
+      "destinationName": "Sillery Gaon",
+      "accommodationSourceId": "acc-kal-deolo-lodge",
+      "accommodationName": "Deolo Tourist Lodge (GTA Tourism)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.08876,
+      "originLon": 88.502641,
+      "destLat": 27.139728,
+      "destLon": 88.580361,
+      "roadDistanceKm": 17.42,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.55,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502493,
+          27.088658
+        ],
+        "destSnapped": [
+          88.580349,
+          27.139065
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sillery-gaon",
+      "destinationSlug": "sillery-gaon",
+      "destinationName": "Sillery Gaon",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.139728,
+      "destLon": 88.580361,
+      "roadDistanceKm": 25.54,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.93,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 26,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.580349,
+          27.139065
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (25.54 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sillery-gaon",
+      "destinationSlug": "sillery-gaon",
+      "destinationName": "Sillery Gaon",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.139728,
+      "destLon": 88.580361,
+      "roadDistanceKm": 42.63,
+      "trekDistanceKm": null,
+      "straightLineKm": 13.32,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 43,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.580349,
+          27.139065
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (42.63 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-icchey-gaon",
+      "destinationSlug": "icchey-gaon",
+      "destinationName": "Icchey Gaon (Icche Gaon)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-icchey-gaon",
+      "destinationSlug": "icchey-gaon",
+      "destinationName": "Icchey Gaon (Icche Gaon)",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-ramdhura",
+      "destinationSlug": "ramdhura",
+      "destinationName": "Ramdhura",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-ramdhura",
+      "destinationSlug": "ramdhura",
+      "destinationName": "Ramdhura",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kolakham",
+      "destinationSlug": "kolakham",
+      "destinationName": "Kolakham",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kolakham",
+      "destinationSlug": "kolakham",
+      "destinationName": "Kolakham",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-charkhole",
+      "destinationSlug": "charkhole",
+      "destinationName": "Charkhole",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-charkhole",
+      "destinationSlug": "charkhole",
+      "destinationName": "Charkhole",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-jhandi",
+      "destinationSlug": "jhandi",
+      "destinationName": "Jhandi",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-jhandi",
+      "destinationSlug": "jhandi",
+      "destinationName": "Jhandi",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rikkisum",
+      "destinationSlug": "rikkisum",
+      "destinationName": "Rikkisum",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rikkisum",
+      "destinationSlug": "rikkisum",
+      "destinationName": "Rikkisum",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-nimbong",
+      "destinationSlug": "nimbong",
+      "destinationName": "Nimbong",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 26.966192,
+      "destLon": 88.557607,
+      "roadDistanceKm": 13.7,
+      "trekDistanceKm": null,
+      "straightLineKm": 6.11,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 16,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.557519,
+          26.966517
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-nimbong",
+      "destinationSlug": "nimbong",
+      "destinationName": "Nimbong",
+      "accommodationSourceId": "acc-kal-mongpong-wbfdc",
+      "accommodationName": "WBFDC Mongpong Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8776,
+      "originLon": 88.5022,
+      "destLat": 26.966192,
+      "destLon": 88.557607,
+      "roadDistanceKm": 33.05,
+      "trekDistanceKm": null,
+      "straightLineKm": 11.28,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 29,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.502264,
+          26.877557
+        ],
+        "destSnapped": [
+          88.557519,
+          26.966517
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (33.05 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-nimbong",
+      "destinationSlug": "nimbong",
+      "destinationName": "Nimbong",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 26.966192,
+      "destLon": 88.557607,
+      "roadDistanceKm": 47.3,
+      "trekDistanceKm": null,
+      "straightLineKm": 13.01,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 53,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.557519,
+          26.966517
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (47.3 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-relli-valley",
+      "destinationSlug": "relli-valley",
+      "destinationName": "Relli River & Valley",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-relli-valley",
+      "destinationSlug": "relli-valley",
+      "destinationName": "Relli River & Valley",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-tiffin-dara-viewpoint",
+      "destinationSlug": "tiffin-dara-viewpoint",
+      "destinationName": "Tiffin Dara Viewpoint",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 1.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Steep dirt forest path; bring torch & warm layers before dawn."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-tiffin-dara-viewpoint",
+      "destinationSlug": "tiffin-dara-viewpoint",
+      "destinationName": "Tiffin Dara Viewpoint",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "trek_trail_and_road_hybrid",
+      "travelMode": "trek_only_final_segment",
+      "roadDistanceKm": null,
+      "trekDistanceKm": 1.5,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "trek_verified_no_motor_final_access",
+      "distanceNote": "Steep dirt forest path; bring torch & warm layers before dawn."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-munsong",
+      "destinationSlug": "munsong",
+      "destinationName": "Munsong",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-munsong",
+      "destinationSlug": "munsong",
+      "destinationName": "Munsong",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-yelbong",
+      "destinationSlug": "yelbong",
+      "destinationName": "Yelbong (Yelbong Canyon)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-yelbong",
+      "destinationSlug": "yelbong",
+      "destinationName": "Yelbong (Yelbong Canyon)",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chuikhim",
+      "destinationSlug": "chuikhim",
+      "destinationName": "Chuikhim",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chuikhim",
+      "destinationSlug": "chuikhim",
+      "destinationName": "Chuikhim",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalim-fort",
+      "destinationSlug": "dalim-fort",
+      "destinationName": "Dalim Fort (Gorubathan)",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.018611,
+      "destLon": 88.70884,
+      "roadDistanceKm": 44.84,
+      "trekDistanceKm": null,
+      "straightLineKm": 8.9,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 44,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.708416,
+          27.01851
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (44.84 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": false
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalim-fort",
+      "destinationSlug": "dalim-fort",
+      "destinationName": "Dalim Fort (Gorubathan)",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 27.018611,
+      "destLon": 88.70884,
+      "roadDistanceKm": 66.83,
+      "trekDistanceKm": null,
+      "straightLineKm": 14.25,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 65,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.708416,
+          27.01851
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (66.83 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalim-fort",
+      "destinationSlug": "dalim-fort",
+      "destinationName": "Dalim Fort (Gorubathan)",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 27.018611,
+      "destLon": 88.70884,
+      "roadDistanceKm": 67.74,
+      "trekDistanceKm": null,
+      "straightLineKm": 16.33,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 70,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.8722,
+          27.040163
+        ],
+        "destSnapped": [
+          88.708416,
+          27.01851
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (67.74 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-gorubathan",
+      "destinationSlug": "gorubathan",
+      "destinationName": "Gorubathan",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 26.97,
+      "destLon": 88.7,
+      "roadDistanceKm": 38.3,
+      "trekDistanceKm": null,
+      "straightLineKm": 13.49,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 27,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.7005,
+          26.96978
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (38.3 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-gorubathan",
+      "destinationSlug": "gorubathan",
+      "destinationName": "Gorubathan",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 26.97,
+      "destLon": 88.7,
+      "roadDistanceKm": 60.29,
+      "trekDistanceKm": null,
+      "straightLineKm": 14.51,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 48,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.7005,
+          26.96978
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (60.29 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-gorubathan",
+      "destinationSlug": "gorubathan",
+      "destinationName": "Gorubathan",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 26.97,
+      "destLon": 88.7,
+      "roadDistanceKm": 59.58,
+      "trekDistanceKm": null,
+      "straightLineKm": 18.73,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 51,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.8722,
+          27.040163
+        ],
+        "destSnapped": [
+          88.7005,
+          26.96978
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (59.58 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-paren",
+      "destinationSlug": "paren",
+      "destinationName": "Paren",
+      "accommodationSourceId": "acc-kal-paren-wbfdc",
+      "accommodationName": "WBFDC Paren Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.063674,
+      "originLon": 88.873408,
+      "destLat": 27.063674,
+      "destLon": 88.873408,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-paren",
+      "destinationSlug": "paren",
+      "destinationName": "Paren",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 27.063674,
+      "destLon": 88.873408,
+      "roadDistanceKm": 4.92,
+      "trekDistanceKm": null,
+      "straightLineKm": 2.64,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 6,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.8722,
+          27.040163
+        ],
+        "destSnapped": [
+          88.873647,
+          27.063692
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-paren",
+      "destinationSlug": "paren",
+      "destinationName": "Paren",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.063674,
+      "destLon": 88.873408,
+      "roadDistanceKm": 102.52,
+      "trekDistanceKm": null,
+      "straightLineKm": 21.22,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 84,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.873647,
+          27.063692
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (102.52 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-panbu-viewpoint",
+      "destinationSlug": "panbu-viewpoint",
+      "destinationName": "Panbu Dara Viewpoint",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-panbu-viewpoint",
+      "destinationSlug": "panbu-viewpoint",
+      "destinationName": "Panbu Dara Viewpoint",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalgaon",
+      "destinationSlug": "dalgaon",
+      "destinationName": "Dalgaon",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalgaon",
+      "destinationSlug": "dalgaon",
+      "destinationName": "Dalgaon",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chisang",
+      "destinationSlug": "chisang",
+      "destinationName": "Chisang",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chisang",
+      "destinationSlug": "chisang",
+      "destinationName": "Chisang",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mongpong",
+      "destinationSlug": "mongpong",
+      "destinationName": "Mongpong",
+      "accommodationSourceId": "acc-kal-mongpong-wbfdc",
+      "accommodationName": "WBFDC Mongpong Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 26.8776,
+      "originLon": 88.5022,
+      "destLat": 26.8776,
+      "destLon": 88.5022,
+      "roadDistanceKm": 0,
+      "trekDistanceKm": null,
+      "straightLineKm": 0,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 1,
+      "routingProvider": "OSRM-same-premises",
+      "routingProfile": "driving",
+      "within25KmDefault": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mongpong",
+      "destinationSlug": "mongpong",
+      "destinationName": "Mongpong",
+      "accommodationSourceId": "acc-kal-loleygaon-wbfdc",
+      "accommodationName": "WBFDC Loleygaon Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.02071,
+      "originLon": 88.565018,
+      "destLat": 26.8776,
+      "destLon": 88.5022,
+      "roadDistanceKm": 47.3,
+      "trekDistanceKm": null,
+      "straightLineKm": 17.09,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 40,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.565401,
+          27.020116
+        ],
+        "destSnapped": [
+          88.502264,
+          26.877557
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (47.3 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mongpong",
+      "destinationSlug": "mongpong",
+      "destinationName": "Mongpong",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04538,
+      "originLon": 88.460942,
+      "destLat": 26.8776,
+      "destLon": 88.5022,
+      "roadDistanceKm": 49.67,
+      "trekDistanceKm": null,
+      "straightLineKm": 19.1,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 41,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.460682,
+          27.045185
+        ],
+        "destSnapped": [
+          88.502264,
+          26.877557
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (49.67 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishikhola",
+      "destinationSlug": "rishikhola",
+      "destinationName": "Rishikhola (Reshi Khola)",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishikhola",
+      "destinationSlug": "rishikhola",
+      "destinationName": "Rishikhola (Reshi Khola)",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-samthar-plateau",
+      "destinationSlug": "samthar-plateau",
+      "destinationName": "Samthar Plateau",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-samthar-plateau",
+      "destinationSlug": "samthar-plateau",
+      "destinationName": "Samthar Plateau",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mouchuki",
+      "destinationSlug": "mouchuki",
+      "destinationName": "Mouchuki",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mouchuki",
+      "destinationSlug": "mouchuki",
+      "destinationName": "Mouchuki",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kumai",
+      "destinationSlug": "kumai",
+      "destinationName": "Kumai",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kumai",
+      "destinationSlug": "kumai",
+      "destinationName": "Kumai",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rocky-island",
+      "destinationSlug": "rocky-island",
+      "destinationName": "Rocky Island",
+      "accommodationSourceId": "acc-kal-jhalong-wbfdc",
+      "accommodationName": "WBFDC Jhalong River Camp",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.04,
+      "originLon": 88.871944,
+      "destLat": 27.008269,
+      "destLon": 88.801022,
+      "roadDistanceKm": 22.36,
+      "trekDistanceKm": null,
+      "straightLineKm": 7.86,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 32,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.8722,
+          27.040163
+        ],
+        "destSnapped": [
+          88.801033,
+          27.008205
+        ]
+      },
+      "within25KmDefault": true,
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rocky-island",
+      "destinationSlug": "rocky-island",
+      "destinationName": "Rocky Island",
+      "accommodationSourceId": "acc-kal-paren-wbfdc",
+      "accommodationName": "WBFDC Paren Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.063674,
+      "originLon": 88.873408,
+      "destLat": 27.008269,
+      "destLon": 88.801022,
+      "roadDistanceKm": 27.01,
+      "trekDistanceKm": null,
+      "straightLineKm": 9.45,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 37,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.873647,
+          27.063692
+        ],
+        "destSnapped": [
+          88.801033,
+          27.008205
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (27.01 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rocky-island",
+      "destinationSlug": "rocky-island",
+      "destinationName": "Rocky Island",
+      "accommodationSourceId": "acc-kal-lava-wbfdc",
+      "accommodationName": "WBFDC Lava Nature Resort",
+      "routeSegmentType": "road_driving",
+      "travelMode": "driving",
+      "originLat": 27.086111,
+      "originLon": 88.660556,
+      "destLat": 27.008269,
+      "destLon": 88.801022,
+      "roadDistanceKm": 59.36,
+      "trekDistanceKm": null,
+      "straightLineKm": 16.38,
+      "verificationStatus": "verified_osrm_road_driving",
+      "durationMinutes": 59,
+      "routingProvider": "OSRM",
+      "routingProfile": "driving",
+      "routeEndpoints": {
+        "originSnapped": [
+          88.660723,
+          27.085777
+        ],
+        "destSnapped": [
+          88.801033,
+          27.008205
+        ]
+      },
+      "within25KmDefault": false,
+      "circuitExceptionNote": "Hill/Dooars mountain or valley circuit road distance (59.36 km > 25 km straight default) verified via OSRM.",
+      "routePlausible": true
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-suntalekhola",
+      "destinationSlug": "suntalekhola",
+      "destinationName": "Suntalekhola",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-suntalekhola",
+      "destinationSlug": "suntalekhola",
+      "destinationName": "Suntalekhola",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-todey-tangta",
+      "destinationSlug": "todey-tangta",
+      "destinationName": "Todey & Tangta",
+      "accommodationSourceId": "acc-kal-morgan-house",
+      "accommodationName": "Morgan House Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-todey-tangta",
+      "destinationSlug": "todey-tangta",
+      "destinationName": "Todey & Tangta",
+      "accommodationSourceId": "acc-kal-tashiding",
+      "accommodationName": "Tashiding Tourism Property (WBTDCL)",
+      "routeSegmentType": "unknown",
+      "travelMode": "unknown",
+      "roadDistanceKm": null,
+      "trekDistanceKm": null,
+      "reason": "Destination coordinates map_search_only",
+      "verificationStatus": "unknown_coordinates_unpinned"
+    }
+  ],
+  "summary": {
+    "totalPairs": 126,
+    "verifiedRoadDriving": 60,
+    "trekOnlyFinalSegment": 4,
+    "unknownCoordinates": 62,
+    "failedOsrm": 0
+  }
+}

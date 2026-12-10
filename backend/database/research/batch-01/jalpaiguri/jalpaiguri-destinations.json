@@ -1,0 +1,2172 @@
+{
+  "districtSlug": "jalpaiguri",
+  "totalApproved": 25,
+  "topRatedCount": 10,
+  "offbeatCount": 15,
+  "destinations": [
+    {
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": 33,
+      "name": "Gorumara National Park",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Jatraprasad Watchtower",
+        "Medla Watchtower",
+        "Chandrachur Watchtower",
+        "Chukchuki Birdwatching Point",
+        "Rhino Point"
+      ],
+      "slug": "gorumara-national-park",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Mal / Matiali / Nagrakata",
+      "category": "National Park & Rhino Sanctuary",
+      "secondaryCategories": [],
+      "location": "Murti–Jaldhaka Basin, Jalpaiguri",
+      "nearestTownVillage": "Lataguri",
+      "description": "Celebrated 79.45 sq km Terai grassland & riverine forest park renowned for its thriving Indian one-horned rhinoceros population and watchtower safaris.",
+      "aboutText": "Declared a national park in 1994, Gorumara protects alluvial grasslands and moist deciduous sal forests along the Murti and Raidak rivers, with regulated gypsy safaris visiting Jatraprasad, Medla, Chandrachur, Rhino Point, and Chukchuki watchtowers.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Primary wildlife tourism icon of Jalpaiguri district & Dooars region.",
+      "localLegends": null,
+      "highlights": [
+        "Indian one-horned rhinoceros sightings",
+        "Jatraprasad, Medla & Chandrachur watchtowers (permit safaris)",
+        "Chukchuki avian sanctuary corner"
+      ],
+      "thingsToDo": [
+        "Licensed forest gypsy safari",
+        "Watchtower wildlife viewing",
+        "Chukchuki birdwatching"
+      ],
+      "bestTimeToVisit": "November to May (closed mid-June to mid-September)",
+      "latitude": 26.747488,
+      "longitude": 88.814586,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Gorumara National Park, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.747488,88.814586",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Park & all interior watchtowers CLOSED annually during monsoon breeding season (June 16 to September 15) and closed every Thursday.",
+        "requiredPermissions": "Mandatory online/counter Safari Permit & registered forest guide from Lataguri Wildlife Range counter; watchtowers have NO independent walk-in entry."
+      },
+      "transportInfo": "Booking & safari departure hub at Lataguri on NH-17 (~45 km northeast of Siliguri).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Remain inside designated forest vehicles and watchtowers; wildlife area rules strictly enforced.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Flagship national park (ID 33); consolidates 5 regulated safari watchtowers that lack independent entry.",
+      "accommodationIds": [
+        "acc-jal-kalipur-wbfdc",
+        "acc-jal-rhino-camp-ramsai",
+        "acc-jal-hornbill-lataguri"
+      ],
+      "nearbyAttractionSlugs": [
+        "chapramari-wildlife-sanctuary",
+        "lataguri",
+        "murti-river"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Chapramari Wildlife Sanctuary",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "chapramari-wildlife-sanctuary",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Nagrakata",
+      "category": "Wildlife Sanctuary",
+      "secondaryCategories": [],
+      "location": "East of Murti River near Chalsa",
+      "nearestTownVillage": "Chalsa / Murti",
+      "description": "Compact 9.6 sq km foothills wildlife reserve celebrated for wild Asian elephants, gaur herds, and misty Kanchenjunga backdrops.",
+      "aboutText": "Connected ecologically to Gorumara across the Murti River and featured on jalpaiguri.gov.in, Chapramari offers peaceful early-morning & afternoon forest safaris toward Panjhora & Chapramari watchtower.",
+      "historyText": null,
+      "culturalNaturalSignificance": "One of West Bengal oldest wildlife reserves & official jalpaiguri.gov.in destination.",
+      "localLegends": null,
+      "highlights": [
+        "Wild elephant & gaur sightings",
+        "Dense canopy & riverine forest road",
+        "Historic forest rest house backdrop"
+      ],
+      "thingsToDo": [
+        "Permitted morning/evening watchtower safari"
+      ],
+      "bestTimeToVisit": "November to May",
+      "latitude": 26.899305,
+      "longitude": 88.842861,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Chapramari Wildlife Sanctuary, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.899305,88.842861",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "permit_required",
+      "travelAdvisoryStatus": "restricted",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Closed monsoon June 16 to September 15 and Thursdays.",
+        "requiredPermissions": "Safari entry ticket & licensed guide required through Lataguri/Chalsa forest counter."
+      },
+      "transportInfo": "Approx. 18 km north of Lataguri via Chalsa and Panjhora.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Active wild elephant crossing zone along highway and forest track; never disembark safari vehicles.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic wildlife sanctuary featured prominently on jalpaiguri.gov.in.",
+      "accommodationIds": [
+        "acc-jal-sinclairs-chalsa",
+        "acc-jal-tilabari",
+        "acc-jal-banani-murti"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "lataguri",
+        "murti-river"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-lataguri",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Lataguri",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "lataguri",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Mal",
+      "category": "Forest Gateway & Nature Centre",
+      "secondaryCategories": [],
+      "location": "Gorumara Fringe on NH-17",
+      "nearestTownVillage": "Lataguri",
+      "description": "Primary safari-booking and eco-resort hub flanking Gorumara National Park, featuring the Forest Nature Interpretation Centre.",
+      "aboutText": "Serving as the operational nerve centre for Gorumara & Chapramari wildlife tourism, Lataguri hosts the Forest Department safari ticket counter, Nature Interpretation Centre museum, and Dooars forest lodges.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Essential safari logistics & visitor interpretation hub of Jalpaiguri Dooars.",
+      "localLegends": null,
+      "highlights": [
+        "Gorumara Nature Interpretation Centre",
+        "Official safari permit hub",
+        "Forest corridor surroundings"
+      ],
+      "thingsToDo": [
+        "Explore Nature Interpretation Centre",
+        "Book official Gorumara safaris"
+      ],
+      "bestTimeToVisit": "November to May",
+      "latitude": 26.706542,
+      "longitude": 88.768984,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Lataguri, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.706542,88.768984",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "46 km northeast of Siliguri and 27 km north of Jalpaiguri town via NH-17 / NH-27.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Respect night-time speed restrictions along Lataguri–Chalsa wildlife highway corridor.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Principal Dooars visitor hub attracting heavy tourism infrastructure.",
+      "accommodationIds": [
+        "acc-jal-hornbill-lataguri",
+        "acc-jal-kalipur-wbfdc",
+        "acc-jal-rhino-camp-ramsai"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "murti-river"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": 34,
+      "name": "Murti River",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "murti-river",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Matiali",
+      "category": "Scenic Forest Riverbank",
+      "secondaryCategories": [],
+      "location": "Murti Village near Chalsa & Gorumara",
+      "nearestTownVillage": "Chalsa / Murti",
+      "description": "Gently flowing boulder-lined Dooars river skirting Gorumara and Chapramari forests, famous for golden riverside sunsets and rhino-corridor vistas.",
+      "aboutText": "Originating near Neora Valley and meandering past Samsing, Chalsa, and Banani Eco-Resort, Murti River offers open pebble riverbanks flanked by lush sal forests.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Iconic Dooars riverfront already seeded in explore_india DB (ID 34).",
+      "localLegends": null,
+      "highlights": [
+        "Shaded gravel riverbanks",
+        "Murti WBFDC Banani viewpoint",
+        "Wild elephant corridor views"
+      ],
+      "thingsToDo": [
+        "Riverside evening stroll",
+        "Nature photography"
+      ],
+      "bestTimeToVisit": "October to May (high floodwaters Jun–Sep)",
+      "latitude": 26.8425,
+      "longitude": 88.8254,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Murti River, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.8425,88.8254",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Pebble banks inundated in monsoon floods (June–September); evening elephant corridor movement near forest edge.",
+        "requiredPermissions": null
+      },
+      "transportInfo": "8 km southeast of Chalsa on the Chalsa–Lataguri loop.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Never linger on secluded riverbanks after dusk due to crossing wild elephants & gaur.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Top-tier Dooars scenic icon already seeded (ID 34).",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-dhupjhora-wbfdc",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Murti, West Bengal)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-gajoldoba",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Gajoldoba (Bhorer Alo & Teesta Barrage)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Bhorer Alo Tourism Hub",
+        "Teesta Barrage"
+      ],
+      "slug": "gajoldoba",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Mal Fringe",
+      "category": "Barrage Lake & Birding Wetland Hub",
+      "secondaryCategories": [],
+      "location": "Teesta Barrage Reservoir, Jalpaiguri",
+      "nearestTownVillage": "Oodlabari / Siliguri",
+      "description": "Vast Teesta river barrage reservoir and West Bengal flagship Bhorer Alo eco-tourism hub famous for winter migratory waterfowl and boat rides.",
+      "aboutText": "Anchored by the major Teesta Barrage and WBTDCL Bhorer Alo tourism complex inside Baikunthapur–Jalpaiguri wetlands, Gajoldoba hosts thousands of migratory waterbirds each winter against faint mountain silhouettes.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Merged flagship reservoir tourism zone uniting Teesta Barrage, Gajoldoba & Bhorer Alo.",
+      "localLegends": null,
+      "highlights": [
+        "Winter migratory waterfowl boating",
+        "Teesta Barrage vistas",
+        "Bhorer Alo lakeside promenade"
+      ],
+      "thingsToDo": [
+        "Regulated country boating",
+        "Winter bird photography",
+        "Lakeside sightseeing"
+      ],
+      "bestTimeToVisit": "November to March (peak migratory birds)",
+      "latitude": 26.7515,
+      "longitude": 88.5856,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Gajoldoba (Bhorer Alo & Teesta Barrage), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.7515,88.5856",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "26 km east of Siliguri via Fulbari–Gajoldoba canal road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": "Avoid unauthorized entry onto barrage structural sluice zones; use licensed life-jacket boats only.",
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major state tourism project & premier winter birding destination (merges 3 overlapping leads).",
+      "accommodationIds": [
+        "acc-jal-bhorer-alo",
+        "acc-jal-hornbill-lataguri",
+        "acc-jal-dhupjhora-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Gajoldoba)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bengal-safari-park",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj (Siliguri Fringe)",
+      "category": "Zoological Safari Park",
+      "secondaryCategories": [],
+      "location": "Sevoke Road (NH-10 / NH-17), Salugara–Dabgram",
+      "nearestTownVillage": "Siliguri",
+      "description": "297-hectare West Bengal Zoo Authority open-forest safari park featuring bus safaris through tiger, Asiatic black bear, and mixed herbivore enclosures.",
+      "aboutText": "Carved along Mahananda Sanctuary edge in Jalpaiguri district (Rajganj block / Siliguri fringe), Bengal Safari Park offers regulated AC bus safaris, a walk-in aviary, and family interpretation trails.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Flagship zoological safari attraction of North Bengal.",
+      "localLegends": null,
+      "highlights": [
+        "Royal Bengal Tiger bus safari",
+        "Mixed herbivore & deer safari",
+        "Walk-in aviary & elephant rides (subject to park ops)"
+      ],
+      "thingsToDo": [
+        "Guided bus safari",
+        "Aviary walk",
+        "Interpretation visit"
+      ],
+      "bestTimeToVisit": "October to April (closed weekly Monday)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bengal Safari Park (North Bengal Wild Animals Park), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bengal%20Safari%20Park%20(North%20Bengal%20Wild%20Animals%20Park)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "ticketed",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "verified_schedule",
+        "openingHours": "Typically Tuesday–Sunday daytime slots (closed Mondays); verify ticket slots online.",
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "9 km northeast of Siliguri town along Sevoke Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "One of North Bengal highest-footfall family attractions, administratively in Jalpaiguri district.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-salugara-monastery",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Salugara Monastery (Tashi Gomang Stupa)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "salugara-monastery",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj (Siliguri Fringe)",
+      "category": "Buddhist Stupa & Monastery",
+      "secondaryCategories": [],
+      "location": "Salugara, Sevoke Road",
+      "nearestTownVillage": "Siliguri",
+      "description": "Serene Buddhist monastery complex anchored by a towering 100-foot Great International Tashi Gomang Stupa founded by Kalu Rinpoche followers.",
+      "aboutText": "Located in Salugara (Rajganj CD block, Jalpaiguri district) along the Siliguri–Sevoke highway, this Karma Kagyu monastic complex houses five sacred Tibetan Buddhist relics inside its monumental chorten.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major Buddhist stupa landmark in the Siliguri–Jalpaiguri foothills corridor.",
+      "localLegends": null,
+      "highlights": [
+        "100-foot Tashi Gomang Stupa",
+        "Hand-painted Tibetan mandala interiors",
+        "Monastic prayer wheels"
+      ],
+      "thingsToDo": [
+        "Circumambulate stupa",
+        "Quiet meditation & photography"
+      ],
+      "bestTimeToVisit": "Year-round",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Salugara Monastery (Tashi Gomang Stupa), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Salugara%20Monastery%20(Tashi%20Gomang%20Stupa)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "6 km northeast of Siliguri via Sevoke Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Landmark stupa on Sevoke Road confirmed administratively within Jalpaiguri (Rajganj).",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-iskcon-temple-siliguri",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "ISKCON Temple, Siliguri",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "iskcon-temple-siliguri",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Dabgram",
+      "category": "Modern Spiritual Temple",
+      "secondaryCategories": [],
+      "location": "Gitalpara, Eastern Bypass, Siliguri",
+      "nearestTownVillage": "Siliguri",
+      "description": "Large Sri Sri Radha Madhav Sundar Mandir featuring landscaped gardens, Vedic cultural halls, and devotional evening aartis.",
+      "aboutText": "Confirmed by OSM boundaries at 26.7290, 88.4434 inside Jalpaiguri district (Dabgram / Eastern Bypass Siliguri), the temple stands among the largest spiritual centres in North Bengal.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major cultural and pilgrimage attraction confirmed inside Jalpaiguri district.",
+      "localLegends": null,
+      "highlights": [
+        "Ornate sanctum & lotus architecture",
+        "Landscaped temple gardens",
+        "Govinda prasadam dining hall"
+      ],
+      "thingsToDo": [
+        "Temple darshan",
+        "Evening sandhya aarti"
+      ],
+      "bestTimeToVisit": "Year-round",
+      "latitude": 26.729049,
+      "longitude": 88.443404,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "ISKCON Temple, Siliguri, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.729049,88.443404",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "5 km east of Siliguri Junction via Eastern Bypass Road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "High-footfall cultural landmark confirmed within Jalpaiguri district via OSM.",
+      "accommodationIds": [
+        "acc-jal-bhorer-alo",
+        "acc-jal-hornbill-lataguri"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": 36,
+      "name": "Jalpesh Temple",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jalpesh-temple",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Maynaguri",
+      "category": "Ancient Shiva Pilgrimage",
+      "secondaryCategories": [],
+      "location": "Jalpesh, near Maynaguri",
+      "nearestTownVillage": "Maynaguri",
+      "description": "Historic brick-and-stone Shiva temple celebrated for its subterranean Swayambhu Shivalinga and annual Shravani & Shivaratri fairs.",
+      "aboutText": "Originally patronized by the Koch rulers of Cooch Behar over centuries and rebuilt in 1665 CE by Raja Prana Narayana, Jalpesh Mandir attracts lakhs of pilgrims annually from across North Bengal and Assam.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Foremost historic Hindu Shaivite shrine in the Dooars (already DB ID 36).",
+      "localLegends": null,
+      "highlights": [
+        "Subterranean Shivalinga",
+        "Historic 17th-century Koch architecture",
+        "Jarda river surroundings"
+      ],
+      "thingsToDo": [
+        "Temple darshan",
+        "Heritage architectural observation"
+      ],
+      "bestTimeToVisit": "October to March (peak crowds during Maha Shivaratri & Shravan)",
+      "latitude": 26.52565,
+      "longitude": 88.86684,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Jalpesh Temple, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.52565,88.86684",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "10 km southwest of Maynaguri town / 20 km east of Jalpaiguri.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Iconic historic temple already seeded (DB ID 36).",
+      "accommodationIds": [
+        "acc-jal-kalipur-wbfdc",
+        "acc-jal-rhino-camp-ramsai",
+        "acc-jal-hornbill-lataguri"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Jalpesh Temple)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": 35,
+      "name": "Samsing",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "samsing",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Matiali",
+      "category": "Dooars Tea Foothill Village",
+      "secondaryCategories": [],
+      "location": "Northern Matiali Block, Jalpaiguri",
+      "nearestTownVillage": "Chalsa / Malbazar",
+      "description": "Emerald foothill tea garden village bordered by orange groves and misty hills, anchoring Dooars–Neora Valley border excursions.",
+      "aboutText": "Situated primarily in Matiali block of Jalpaiguri district where rolling plains meet Kalimpong foothills (connecting upward to Kalimpong Rocky Island & Suntalekhola), Samsing offers scenic public tea-garden roads and mountain weather.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Beloved Dooars foothill tea destination (reconciled distinctly from Kalimpong Rocky Island & Suntalekhola).",
+      "localLegends": null,
+      "highlights": [
+        "Rolling Samsing Tea Estate slopes",
+        "Foothill orange stalls in winter",
+        "Murti valley vistas"
+      ],
+      "thingsToDo": [
+        "Scenic tea-road drives",
+        "Nature walks"
+      ],
+      "bestTimeToVisit": "October to May",
+      "latitude": 26.9901,
+      "longitude": 88.8117,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Samsing, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.9901,88.8117",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "18 km north of Chalsa via Matiali.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Working private tea gardens; stick to public access roads and viewing points."
+      },
+      "safetyNotes": null,
+      "badge": "Top Rated",
+      "isPopular": true,
+      "isOffbeat": false,
+      "isTopRated": true,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Major established Dooars tea-hill destination pinned in Jalpaiguri Matiali block.",
+      "accommodationIds": [
+        "acc-jal-sinclairs-chalsa",
+        "acc-jal-tilabari",
+        "acc-jal-banani-murti"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Samsing)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "dhupjhora",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Matiali",
+      "category": "Eco Forest Camp & River Valley",
+      "secondaryCategories": [],
+      "location": "Eastern Fringe of Gorumara on Murti River",
+      "nearestTownVillage": "Chalsa / Lataguri",
+      "description": "Peaceful tree-house and riverside forest camp along the eastern edge of Gorumara known for Kunki elephant interactions and forest walks.",
+      "aboutText": "Operated along the Murti riverbank edge opposite Gorumara National Park, Dhupjhora offers serene forest views and a close-up rural eco-camp setting.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Distinctive offbeat Gorumara fringe eco-camp verified by OSM at 26.8367, 88.8120.",
+      "localLegends": null,
+      "highlights": [
+        "Murti riverside camp",
+        "Forest treehouse aesthetic",
+        "Gorumara safari access"
+      ],
+      "thingsToDo": [
+        "Riverside nature stay",
+        "Gorumara permit safari staging"
+      ],
+      "bestTimeToVisit": "November to May (closed mid-Jun to mid-Sep monsoon)",
+      "latitude": 26.836702,
+      "longitude": 88.811987,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Dhupjhora Elephant Camp & Riverside, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.836702,88.811987",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Park activity & safaris suspended Jun 16–Sep 15.",
+        "requiredPermissions": null
+      },
+      "transportInfo": "12 km northeast of Lataguri via Chalsa–Batabari road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet forest-edge eco village away from Lataguri bazaar traffic.",
+      "accommodationIds": [
+        "acc-jal-dhupjhora-wbfdc",
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (node/8153962078)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-ramsai",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Ramsai (Kalipur Eco Village)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "ramsai",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Maynaguri Fringe / Mal",
+      "category": "Forest Fringe Eco Village",
+      "secondaryCategories": [],
+      "location": "Southeastern Fringe of Gorumara",
+      "nearestTownVillage": "Maynaguri / Lataguri",
+      "description": "Tranquil agricultural & forest-edge settlement bordering southeastern Gorumara serving as gateway to Medla Watchtower & bullock-cart trails.",
+      "aboutText": "Anchored by Kalipur Eco Village and the Rhino Camp along the Jaldhaka–Murti belt, Ramsai offers peaceful Dooars farm landscapes paired with quiet access to Gorumara.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Traditional rural eco-tourism counter-gateway on Gorumara southeastern edge.",
+      "localLegends": null,
+      "highlights": [
+        "Medla Watchtower ticket hub",
+        "Rural Dooars farmland & bullock trails"
+      ],
+      "thingsToDo": [
+        "Bullock-cart ride to Medla (in season)",
+        "Village walks"
+      ],
+      "bestTimeToVisit": "November to May",
+      "latitude": 26.72,
+      "longitude": 88.85,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Ramsai (Kalipur Eco Village), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.72,88.85",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": "Forest safari zone closed Jun 16–Sep 15.",
+        "requiredPermissions": null
+      },
+      "transportInfo": "18 km southeast of Lataguri via Ramsai forest road.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet eastern Gorumara village counter-hub.",
+      "accommodationIds": [
+        "acc-jal-kalipur-wbfdc",
+        "acc-jal-rhino-camp-ramsai",
+        "acc-jal-hornbill-lataguri"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Ramsai)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Khuttimari Forest",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "khuttimari-forest",
+      "subdivision": "Jalpaiguri Sadar / Malbazar",
+      "administrativeBlock": "Dhupguri",
+      "category": "Reserved Timber & Wildlife Forest",
+      "secondaryCategories": [],
+      "location": "Along NH-17 near Gairkata",
+      "nearestTownVillage": "Dhupguri / Gairkata",
+      "description": "Lush sal, teak, and jarul timber forest listed on jalpaiguri.gov.in as a peaceful Dooars drive and nature reserve near Moraghat.",
+      "aboutText": "Featured on jalpaiguri.gov.in as Khuttimary Forest, this tranquil woodland corridor bridges Gorumara and Jaldapara ecological belts.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official jalpaiguri.gov.in woodland attraction.",
+      "localLegends": null,
+      "highlights": [
+        "Tall Dooars sal canopy",
+        "Wildlife corridor scenery"
+      ],
+      "thingsToDo": [
+        "Highway forest drive",
+        "Outer edge birding"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Khuttimari Forest, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Khuttimari%20Forest%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Near Gairkata on NH-17 east of Lataguri.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Interior reserve forest tracks require Forest Division permission; do not stop inside active elephant crossing stretches."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official offbeat forest corridor listed on jalpaiguri.gov.in.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-bodaganj-bhramari-devi",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bodaganj-bhramari-devi",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Jalpaiguri Sadar",
+      "category": "Forest-Edge Shakti Peeth Temple",
+      "secondaryCategories": [],
+      "location": "Baikunthapur Fringe, Bodaganj",
+      "nearestTownVillage": "Jalpaiguri / Belakoba",
+      "description": "Sacred Devi Bhramari shrine revered as a Shakti Peeth beside the Teesta and Karala river banks inside Baikunthapur forest.",
+      "aboutText": "Revered locally as the Trisrota / Bhramari Devi Shakti Peeth set peacefully amid sal woodlands on the edge of Baikunthapur Forest near Belakoba.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Major regional Shakti Peeth heritage shrine in rural Jalpaiguri.",
+      "localLegends": null,
+      "highlights": [
+        "Sacred Bhramari Devi temple",
+        "Wooded Baikunthapur setting",
+        "Tranquil pilgrimage ambiance"
+      ],
+      "thingsToDo": [
+        "Temple darshan",
+        "Peaceful forest drive"
+      ],
+      "bestTimeToVisit": "October to March (busy during Durga Puja & Chaitra Navratri)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bodaganj (Bhramari Devi Shakti Peeth), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bodaganj%20(Bhramari%20Devi%20Shakti%20Peeth)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "22 km northwest of Jalpaiguri town via Belakoba.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet woodland pilgrimage site off major tour circuits.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Baikunthapur Forest",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "baikunthapur-forest",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Sadar",
+      "category": "Historic Terai Sal Forest",
+      "secondaryCategories": [],
+      "location": "Between Mahananda & Teesta Rivers",
+      "nearestTownVillage": "Siliguri / Jalpaiguri",
+      "description": "Historic Terai sal forest tract featured on jalpaiguri.gov.in linking Mahananda Sanctuary wetlands to Gajoldoba & Bodaganj.",
+      "aboutText": "Featured prominently on jalpaiguri.gov.in, Baikunthapur Forest encompasses rich Terai woodlands, wild elephant corridors, and secluded forest shrines.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Official jalpaiguri.gov.in historic Terai ecosystem.",
+      "localLegends": null,
+      "highlights": [
+        "Mature Terai sal trees",
+        "Birdwatching corridors",
+        "Links Gajoldoba & Bodaganj"
+      ],
+      "thingsToDo": [
+        "Outer road forest drives",
+        "Permitted nature walks"
+      ],
+      "bestTimeToVisit": "November to March",
+      "latitude": 26.78,
+      "longitude": 88.515,
+      "mapVerificationStatus": "official_verified",
+      "mapQuery": "Baikunthapur Forest, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.78,88.515",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "caution",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Traversed by Belakoba–Gajoldoba road ~20 km east of Siliguri.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Interior forest compartments require DFO permission; strictly obey wild elephant warning signs."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Official jalpaiguri.gov.in woodland zone.",
+      "accommodationIds": [
+        "acc-jal-bhorer-alo",
+        "acc-jal-hornbill-lataguri",
+        "acc-jal-dhupjhora-wbfdc"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Wikipedia coordinates (Baikunthapur Forest)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Mal Fringe",
+      "category": "Wetland Bird Sanctuary",
+      "secondaryCategories": [],
+      "location": "Teesta Barrage Reservoir Zone, Gajoldoba",
+      "nearestTownVillage": "Gajoldoba",
+      "description": "Notified bird sanctuary across the expansive marshlands and islands of Gajoldoba Teesta reservoir hosting dozens of migratory duck and wading species.",
+      "aboutText": "Established specifically to conserve winter migratory waterfowl and wetland avifauna congregating across the Teesta barrage impoundment at Gajoldoba.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Officially notified avian wildlife sanctuary adjoining Bhorer Alo.",
+      "localLegends": null,
+      "highlights": [
+        "Migratory ruddy shelducks & bar-headed geese",
+        "Wetland boating birding"
+      ],
+      "thingsToDo": [
+        "Early-morning binocular birding",
+        "Quiet boat watch"
+      ],
+      "bestTimeToVisit": "November to February",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Pakhibitan Wildlife Sanctuary, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pakhibitan%20Wildlife%20Sanctuary%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": "Comply with boatman registration & no-disturbance zones inside sanctuary waters."
+      },
+      "transportInfo": "Adjacent to Gajoldoba Teesta Barrage hub (~26 km east of Siliguri).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Dedicated birding sanctuary complementary to Gajoldoba.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpaiguri-rajbari",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Jalpaiguri Rajbari (Baikunthapur Palace Gate)",
+      "bengaliName": null,
+      "alternativeNames": [
+        "Baikunthapur Rajbari"
+      ],
+      "slug": "jalpaiguri-rajbari",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Jalpaiguri Municipality",
+      "category": "Royal Heritage Palace Complex",
+      "secondaryCategories": [],
+      "location": "Rajbari Para, Jalpaiguri Town",
+      "nearestTownVillage": "Jalpaiguri",
+      "description": "Historic seat of the Raikat Dynasty of Baikunthapur featuring the 19th-century ornamental palace gate, Manasha Mandir, and lotus ponds.",
+      "aboutText": "Consolidating both Jalpaiguri Rajbari and Baikunthapur Rajbari aliases into one verified historical site, the 500-year-old Raikat estate preserves serene temple ponds, historic masonry gates, and heritage Durga Puja traditions.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Primary royal architectural heritage site in Jalpaiguri headquarters (merges two duplicate candidate names).",
+      "localLegends": null,
+      "highlights": [
+        "Iconic Rajbari Entrance Arch",
+        "Historic palace Manasha & Durga shrines",
+        "Serene Dighi lake"
+      ],
+      "thingsToDo": [
+        "Heritage complex walk",
+        "Cultural history visit"
+      ],
+      "bestTimeToVisit": "October to March (vibrant during Durga Puja & Manasha Puja)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Jalpaiguri Rajbari (Baikunthapur Palace Gate), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jalpaiguri%20Rajbari%20(Baikunthapur%20Palace%20Gate)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Located within 2 km of Jalpaiguri town centre.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Main residential estate areas are private; outer gate, pond promenade, and temples welcome respectful visitors."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic dynastic estate (merges Jalpaiguri Rajbari & Baikunthapur Rajbari aliases).",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jatileshwar-temple",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Jatileshwar Temple",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jatileshwar-temple",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Maynaguri",
+      "category": "Ancient Archaeological Temple",
+      "secondaryCategories": [],
+      "location": "Purba Dahar / Hussainabad near Maynaguri",
+      "nearestTownVillage": "Maynaguri",
+      "description": "Ancient stone-and-brick Pala-era archaeological Shiva temple on the outskirts of Maynaguri dating back over a millennium.",
+      "aboutText": "Distinct from North 24 Parganas Jatileshwar (explicitly excluded during source audit), this historic Maynaguri shrine preserves carved stone doorframes and ancient terracotta masonry amid peaceful rural fields.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Protected early-medieval Hindu archaeological site in Dooars plains.",
+      "localLegends": null,
+      "highlights": [
+        "Pala-era carved stone relics",
+        "Quiet rural surroundings"
+      ],
+      "thingsToDo": [
+        "Archaeological sightseeing",
+        "Temple visit"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Jatileshwar Temple, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jatileshwar%20Temple%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "8 km west of Maynaguri town / 15 km northeast of Jalpaiguri.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Ancient historic temple rarely crowded outside local festivals.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-devi-chaudhurani-temple",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road)",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "devi-chaudhurani-temple",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Jalpaiguri",
+      "category": "Literary & Folklore Kali Shrine",
+      "secondaryCategories": [],
+      "location": "Shikarpur / Gosaihat Fringe, Jalpaiguri",
+      "nearestTownVillage": "Belakoba / Jalpaiguri",
+      "description": "Atmospheric forest-bound Kali temple steeped in 18th-century Sannyasi Rebellion legends immortalized in Bankim Chandra Chattopadhyay novel Devi Chaudhurani.",
+      "aboutText": "Visited both in its historic Shikarpur–Baikunthapur forest clearing and celebrated through town memorial shrines, this Kali temple preserves living Bengal literary and anti-colonial folk memory.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Iconic cultural-literary heritage shrine of Jalpaiguri.",
+      "localLegends": null,
+      "highlights": [
+        "Association with Bankim Chandra classic novel",
+        "Historic Sannyasi-Fakir rebellion lore"
+      ],
+      "thingsToDo": [
+        "Heritage darshan",
+        "Folklore history study"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Devi Chaudhurani Temple (Shikarpur / Gosanimari Road), jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Devi%20Chaudhurani%20Temple%20(Shikarpur%20%2F%20Gosanimari%20Road)%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Accessible via Belakoba–Shikarpur tea belt (~20 km north of Jalpaiguri town).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Folklore heritage shrine tucked off tourist highways.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jubilee-park-jalpaiguri",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Jubilee Park, Jalpaiguri",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jubilee-park-jalpaiguri",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Jalpaiguri Municipality",
+      "category": "Heritage Town Park",
+      "secondaryCategories": [],
+      "location": "Teesta Embankment, Jalpaiguri Town",
+      "nearestTownVillage": "Jalpaiguri",
+      "description": "Scenic tree-lined municipal heritage park nestled along the western Karala–Teesta confluence embankment in Jalpaiguri town.",
+      "aboutText": "Popular with morning walkers, families, and local river-gazers, Jubilee Park pairs shady avenues, floral gardens, and proximity to the Teesta barrage embankment.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Historic municipal green space along Jalpaiguri town riverfront.",
+      "localLegends": null,
+      "highlights": [
+        "Riverside promenade",
+        "Shade gardens",
+        "Evening town hub"
+      ],
+      "thingsToDo": [
+        "Evening walk",
+        "Family recreation"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Jubilee Park, Jalpaiguri, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jubilee%20Park%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "Inside Jalpaiguri town (~1.5 km from station road).",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Local civic heritage green space inside Jalpaiguri town.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-chalsa",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Chalsa",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "chalsa",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Matiali",
+      "category": "Dooars Tea Valley Crossroads",
+      "secondaryCategories": [],
+      "location": "NH-17 Junction above Murti Valley",
+      "nearestTownVillage": "Chalsa",
+      "description": "Scenic tea-estate hillock town perched overlooking Dooars tea belts, anchoring drives to Samsing, Jhalong, Murti, and Chapramari.",
+      "aboutText": "Set on gently undulating ground surrounded by rolling tea estates and distant Bhutanese foothills, Chalsa offers historic Mangalbari market charm, hillside resort vantage points, and quick access to multiple Dooars sanctuaries.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Classic central Dooars tea-garden town and heritage crossroads.",
+      "localLegends": null,
+      "highlights": [
+        "Sweeping tea garden vistas",
+        "Gateway to Samsing, Murti & Jhalong"
+      ],
+      "thingsToDo": [
+        "Tea hillside drives",
+        "Sunset viewpoints near Chalsa hill"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": 26.882151,
+      "longitude": 88.79825,
+      "mapVerificationStatus": "osm_verified",
+      "mapQuery": "Chalsa, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps?q=26.882151,88.79825",
+      "googlePlaceId": null,
+      "directionsEnabled": true,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "62 km east of Siliguri and 15 km north of Lataguri on NH-17.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Peaceful tea town serving as scenic base for Dooars circuits.",
+      "accommodationIds": [
+        "acc-jal-tilabari",
+        "acc-jal-sinclairs-chalsa",
+        "acc-jal-banani-murti"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "OSM Nominatim (undefined/undefined)",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-bagrakote",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Bagrakote",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "bagrakote",
+      "subdivision": "Malbazar",
+      "administrativeBlock": "Mal",
+      "category": "Foothill Tea Valley & Loop",
+      "secondaryCategories": [],
+      "location": "Leesh River Foothills, NH-17",
+      "nearestTownVillage": "Oodlabari / Malbazar",
+      "description": "Lush tea-estate foothill valley on the Leesh River famed for historic Himalayan rail-highway loops, Chuikhim climb, and calm Dooars scenery.",
+      "aboutText": "Confirmed administratively inside Mal CD block of Jalpaiguri district, Bagrakote blends expansive heritage tea slopes with views of the Leesh river gorge ascending toward Chuikhim and Kalimpong.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Scenic Mal-block tea valley gateway confirmed in Jalpaiguri district.",
+      "localLegends": null,
+      "highlights": [
+        "Bagrakote Loop foothill curves",
+        "Leesh River valley panoramas",
+        "Tea garden plains"
+      ],
+      "thingsToDo": [
+        "Scenic highway photography",
+        "Base for Chuikhim & Yelbong ascent"
+      ],
+      "bestTimeToVisit": "October to April",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Bagrakote, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bagrakote%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "42 km east of Siliguri along NH-17.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Public NH roads & loop viewpoints are open; private tea factory bungalows require prior permission."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Quiet foothills tea basin confirmed inside Jalpaiguri Mal block.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-teesta-udyan-jalpaiguri",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Teesta Udyan, Jalpaiguri",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "teesta-udyan-jalpaiguri",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Jalpaiguri Municipality",
+      "category": "Riverside Urban Park",
+      "secondaryCategories": [],
+      "location": "Teesta Spur Bank, Jalpaiguri",
+      "nearestTownVillage": "Jalpaiguri",
+      "description": "Breezy municipal park on the Teesta embankment in Jalpaiguri town offering wide sandy riverbed vistas and tranquil evening walks.",
+      "aboutText": "Complementary to nearby Jubilee Park along Jalpaiguri town eastern Teesta spur, Teesta Udyan provides landscaped greenery overlooking the vast sandy channels of the Teesta River.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Local Teesta riverside recreation point in Jalpaiguri town.",
+      "localLegends": null,
+      "highlights": [
+        "Expansive Teesta riverbank views",
+        "Family lawns"
+      ],
+      "thingsToDo": [
+        "Sunset river gazing",
+        "Evening promenade"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Teesta Udyan, Jalpaiguri, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Teesta%20Udyan%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "2 km east of Jalpaiguri town centre.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Authentic local riverside park discovered during town heritage audit.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jogomaya-kalibari-jalpaiguri",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Jalpaiguri Municipality",
+      "category": "Historic Town Temple",
+      "secondaryCategories": [],
+      "location": "Karala Riverbank, Dinbazar, Jalpaiguri",
+      "nearestTownVillage": "Jalpaiguri",
+      "description": "Centuries-old riverside Kali temple along the Karala River in central Jalpaiguri town revered for Kali Puja & Durga Puja traditions.",
+      "aboutText": "Deeply woven into Jalpaiguri town heritage on the banks of the Karala stream, Jogomaya Kalibari preserves historic Bengal religious continuity away from commercial resorts.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Newly documented civic heritage temple of Jalpaiguri town.",
+      "localLegends": null,
+      "highlights": [
+        "Historic Karala riverside shrine",
+        "Active local festival traditions"
+      ],
+      "thingsToDo": [
+        "Evening darshan",
+        "Heritage walk"
+      ],
+      "bestTimeToVisit": "Year-round (festive Oct–Nov)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Jogomaya Kalibari, Jalpaiguri, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Jogomaya%20Kalibari%2C%20Jalpaiguri%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_public",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "In central Jalpaiguri town near Dinbazar Bridge.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": null
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Authentic local cultural temple enriching Jalpaiguri urban circuit.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "stateSlug": "west-bengal",
+      "districtSlug": "jalpaiguri",
+      "existingDbPlaceId": null,
+      "name": "Shikarpur Tea Estate Heritage",
+      "bengaliName": null,
+      "alternativeNames": [],
+      "slug": "shikarpur-tea-garden",
+      "subdivision": "Jalpaiguri Sadar",
+      "administrativeBlock": "Rajganj / Belakoba",
+      "category": "Dooars Tea Heritage Zone",
+      "secondaryCategories": [],
+      "location": "Shikarpur Tea Belt near Belakoba",
+      "nearestTownVillage": "Belakoba / Siliguri",
+      "description": "Expansive historic Dooars tea plantation zone bordering Baikunthapur forest and Devi Chaudhurani heritage route.",
+      "aboutText": "Stretching across flat Terai plains between Belakoba and Baikunthapur woodland, Shikarpur Tea Estate offers picturesque green tea rows bordering the historic Devi Chaudhurani shrine.",
+      "historyText": null,
+      "culturalNaturalSignificance": "Terai tea plantation heritage route in western Jalpaiguri.",
+      "localLegends": null,
+      "highlights": [
+        "Lush Terai tea stretches",
+        "Proximity to Baikunthapur & Devi Chaudhurani shrine"
+      ],
+      "thingsToDo": [
+        "Public road tea-landscape drive"
+      ],
+      "bestTimeToVisit": "October to March",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "mapQuery": "Shikarpur Tea Estate Heritage, jalpaiguri, West Bengal",
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Shikarpur%20Tea%20Estate%20Heritage%2C%20Jalpaiguri%2C%20West%20Bengal",
+      "googlePlaceId": null,
+      "directionsEnabled": false,
+      "physicalAccessibility": "moderate",
+      "publicAccessStatus": "open_with_restrictions",
+      "travelAdvisoryStatus": "normal",
+      "publicationStatus": "approved_research_staged",
+      "decisionReason": "Independently verified destination in target administrative district.",
+      "visitorInfo": {
+        "entryFeeStatus": "unconfirmed",
+        "entryFeeNote": "Verify current ticket fees at site counter / official WB Forest or municipal portal.",
+        "openingHoursStatus": "unconfirmed",
+        "openingHours": null,
+        "seasonalRestrictions": null,
+        "requiredPermissions": null
+      },
+      "transportInfo": "18 km north of Jalpaiguri via Belakoba.",
+      "accessibilityDetails": {
+        "roadAccess": "Motorable approach via district hill/Dooars road network.",
+        "lastMileAccess": null,
+        "trekDistanceKm": null,
+        "vehicleRestrictions": null,
+        "borderOrForestNote": "Private tea estate; public estate roads open while factory & bungalow zones require estate approval."
+      },
+      "safetyNotes": null,
+      "badge": "Offbeat",
+      "isPopular": false,
+      "isOffbeat": true,
+      "isTopRated": false,
+      "ratingValue": null,
+      "ratingScale": null,
+      "ratingSource": null,
+      "classificationRationale": "Historic Terai tea corridor linked to Baikunthapur heritage.",
+      "accommodationIds": [
+        "acc-jal-banani-murti",
+        "acc-jal-tilabari"
+      ],
+      "nearbyAttractionSlugs": [
+        "gorumara-national-park",
+        "chapramari-wildlife-sanctuary",
+        "lataguri"
+      ],
+      "sourceIds": [
+        "src_jal_gov",
+        "src_wiki_commons"
+      ],
+      "verificationMetadata": {
+        "verifiedAt": "2026-12-09",
+        "coordinateSource": "Google Maps search query fallback",
+        "administrativeJurisdictionVerified": true
+      }
+    }
+  ]
+}

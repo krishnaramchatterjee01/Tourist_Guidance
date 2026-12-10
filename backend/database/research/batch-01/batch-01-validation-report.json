@@ -1,0 +1,58 @@
+{
+  "validatedAt": "2026-12-10T05:07:12.594Z",
+  "valid": true,
+  "errorCount": 0,
+  "warningCount": 0,
+  "errors": [],
+  "warnings": [],
+  "districtStats": {
+    "kalimpong": {
+      "candidatesReviewed": 61,
+      "approved": 53,
+      "topRated": 15,
+      "offbeat": 38,
+      "verifiedCoordinates": 20,
+      "searchOnlyMaps": 33,
+      "accommodations": 11,
+      "verifiedAccCoordinates": 7,
+      "distancesTotal": 126,
+      "verifiedOsrmRoad": 60,
+      "trekOnlyRoutes": 4,
+      "unknownRoutes": 62,
+      "eligibleImages": 29,
+      "imageBacklog": 24
+    },
+    "jalpaiguri": {
+      "candidatesReviewed": 40,
+      "approved": 25,
+      "topRated": 10,
+      "offbeat": 15,
+      "verifiedCoordinates": 12,
+      "searchOnlyMaps": 13,
+      "accommodations": 9,
+      "verifiedAccCoordinates": 8,
+      "distancesTotal": 61,
+      "verifiedOsrmRoad": 35,
+      "trekOnlyRoutes": 0,
+      "unknownRoutes": 26,
+      "eligibleImages": 13,
+      "imageBacklog": 12
+    },
+    "alipurduar": {
+      "candidatesReviewed": 28,
+      "approved": 17,
+      "topRated": 6,
+      "offbeat": 11,
+      "verifiedCoordinates": 6,
+      "searchOnlyMaps": 11,
+      "accommodations": 6,
+      "verifiedAccCoordinates": 5,
+      "distancesTotal": 40,
+      "verifiedOsrmRoad": 18,
+      "trekOnlyRoutes": 8,
+      "unknownRoutes": 14,
+      "eligibleImages": 10,
+      "imageBacklog": 8
+    }
+  }
+}

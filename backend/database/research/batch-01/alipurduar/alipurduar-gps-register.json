@@ -1,0 +1,177 @@
+{
+  "districtSlug": "alipurduar",
+  "verifiedCount": 6,
+  "searchOnlyCount": 11,
+  "entries": [
+    {
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "latitude": 26.684774,
+      "longitude": 89.304718,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.684774,89.304718",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "latitude": 26.65,
+      "longitude": 89.58,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.65,89.58",
+      "coordinateSource": "Wikipedia coordinates (Buxa Tiger Reserve)"
+    },
+    {
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Buxa%20Fort%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "latitude": 26.7072,
+      "longitude": 89.6113,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.7072,89.6113",
+      "coordinateSource": "Wikipedia coordinates (Jayanti, West Bengal)"
+    },
+    {
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Chilapata%20Forest%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "rajabhatkhawa",
+      "name": "Rajabhatkhawa",
+      "latitude": 26.62,
+      "longitude": 89.53,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.62,89.53",
+      "coordinateSource": "Wikipedia coordinates (Rajabhatkhawa)"
+    },
+    {
+      "slug": "kunjanagar-eco-park",
+      "name": "Kunjanagar Eco Park",
+      "latitude": 26.550525,
+      "longitude": 89.232261,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.550525,89.232261",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "slug": "totopara",
+      "name": "Totopara",
+      "latitude": 26.83,
+      "longitude": 89.31,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.83,89.31",
+      "coordinateSource": "Wikipedia coordinates (Totopara)"
+    },
+    {
+      "slug": "raymatang",
+      "name": "Raymatang (Raimatang)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Raymatang%20(Raimatang)%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "lepchakha",
+      "name": "Lepchakha",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lepchakha%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "sikiajhora",
+      "name": "Sikiajhora",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Sikiajhora%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "nalraja-garh",
+      "name": "Nalraja Garh & Mendabari",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Nalraja%20Garh%20%26%20Mendabari%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "mahakal-cave",
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Mahakal%20Cave%20%26%20Mahakal%20Dham%20(Jayanti)%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "pokhri-lake",
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Pokhri%20Lake%20(Pokhri%20Hill)%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "bhutan-ghat",
+      "name": "Bhutan Ghat",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bhutan%20Ghat%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "south-khayerbari",
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=South%20Khayerbari%20Leopard%20Rescue%20Centre%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "slug": "bakla-beel",
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bakla%20Beel%20(Buxa%20Wetlands)%2C%20Alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    }
+  ]
+}

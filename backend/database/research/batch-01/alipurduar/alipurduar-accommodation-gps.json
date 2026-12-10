@@ -1,0 +1,73 @@
+{
+  "districtSlug": "alipurduar",
+  "verifiedCount": 5,
+  "searchOnlyCount": 1,
+  "entries": [
+    {
+      "sourceId": "acc-apd-jaldapara-lodge",
+      "name": "Aranya / Jaldapara Tourist Lodge (WBTDCL)",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.638404,
+      "longitude": 89.285384,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.638404,89.285384",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "sourceId": "acc-apd-malangi-lodge",
+      "name": "WBFDC Malangi Lodge, Hasimara–Barodabri",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.748012,
+      "longitude": 89.351863,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.748012,89.351863",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    },
+    {
+      "sourceId": "acc-apd-mendabari-wbfdc",
+      "name": "WBFDC Mendabari Jungle Camp",
+      "operationalStatus": "verified_operational",
+      "latitude": null,
+      "longitude": null,
+      "mapVerificationStatus": "map_search_only",
+      "directionsEnabled": false,
+      "mapUrl": "https://www.google.com/maps/search/?api=1&query=WBFDC%20Mendabari%20Jungle%20Camp%2C%20alipurduar%2C%20West%20Bengal",
+      "coordinateSource": "Google Maps search query fallback"
+    },
+    {
+      "sourceId": "acc-apd-rajabhatkhawa-wbfdc",
+      "name": "WBFDC Rajabhatkhawa Forest Cottages",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.62,
+      "longitude": 89.53,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.62,89.53",
+      "coordinateSource": "Wikipedia coordinates (Rajabhatkhawa)"
+    },
+    {
+      "sourceId": "acc-apd-jayanti-wbfdc",
+      "name": "BTR Jayanti Forest Rest House & River Homestays",
+      "operationalStatus": "verified_operational",
+      "latitude": 26.7072,
+      "longitude": 89.6113,
+      "mapVerificationStatus": "official_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.7072,89.6113",
+      "coordinateSource": "Wikipedia coordinates (Jayanti, West Bengal)"
+    },
+    {
+      "sourceId": "acc-apd-hollong-bungalow",
+      "name": "Hollong Forest Bungalow (Jaldapara — Under Reconstruction)",
+      "operationalStatus": "under_reconstruction",
+      "latitude": 26.547929,
+      "longitude": 89.249636,
+      "mapVerificationStatus": "osm_verified",
+      "directionsEnabled": true,
+      "mapUrl": "https://www.google.com/maps?q=26.547929,89.249636",
+      "coordinateSource": "OSM Nominatim (undefined/undefined)"
+    }
+  ]
+}

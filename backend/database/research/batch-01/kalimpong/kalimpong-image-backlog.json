@@ -1,0 +1,222 @@
+{
+  "districtSlug": "kalimpong",
+  "pendingCount": 24,
+  "backlog": [
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "destinationSlug": "dr-grahams-homes",
+      "destinationName": "Dr. Graham's Homes",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kalimpong-science-centre",
+      "destinationSlug": "kalimpong-science-centre",
+      "destinationName": "Kalimpong Science Centre",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-hanuman-mandir-kalimpong",
+      "destinationSlug": "hanuman-mandir-kalimpong",
+      "destinationName": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dipankara-shanti-stupa",
+      "destinationSlug": "dipankara-shanti-stupa",
+      "destinationName": "Dipankara Shanti Stupa",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-pedong",
+      "destinationSlug": "pedong",
+      "destinationName": "Pedong",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sangchen-dorjee-monastery",
+      "destinationSlug": "sangchen-dorjee-monastery",
+      "destinationName": "Sangchen Dorjee Monastery",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-cross-hill-pedong",
+      "destinationSlug": "cross-hill-pedong",
+      "destinationName": "Cross Hill, Pedong",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-st-theresa-church-pedong",
+      "destinationSlug": "st-theresa-church-pedong",
+      "destinationName": "St. Theresa's Catholic Church, Pedong",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-sillery-gaon",
+      "destinationSlug": "sillery-gaon",
+      "destinationName": "Sillery Gaon",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-icchey-gaon",
+      "destinationSlug": "icchey-gaon",
+      "destinationName": "Icchey Gaon (Icche Gaon)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-ramdhura",
+      "destinationSlug": "ramdhura",
+      "destinationName": "Ramdhura",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kolakham",
+      "destinationSlug": "kolakham",
+      "destinationName": "Kolakham",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-nimbong",
+      "destinationSlug": "nimbong",
+      "destinationName": "Nimbong",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chuikhim",
+      "destinationSlug": "chuikhim",
+      "destinationName": "Chuikhim",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-gorubathan",
+      "destinationSlug": "gorubathan",
+      "destinationName": "Gorubathan",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-paren",
+      "destinationSlug": "paren",
+      "destinationName": "Paren",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-dalgaon",
+      "destinationSlug": "dalgaon",
+      "destinationName": "Dalgaon",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-chisang",
+      "destinationSlug": "chisang",
+      "destinationName": "Chisang",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-rishikhola",
+      "destinationSlug": "rishikhola",
+      "destinationName": "Rishikhola (Reshi Khola)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-samthar-plateau",
+      "destinationSlug": "samthar-plateau",
+      "destinationName": "Samthar Plateau",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-mouchuki",
+      "destinationSlug": "mouchuki",
+      "destinationName": "Mouchuki",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-kumai",
+      "destinationSlug": "kumai",
+      "destinationName": "Kumai",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-suntalekhola",
+      "destinationSlug": "suntalekhola",
+      "destinationName": "Suntalekhola",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-kalimpong-todey-tangta",
+      "destinationSlug": "todey-tangta",
+      "destinationName": "Todey & Tangta",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    }
+  ]
+}

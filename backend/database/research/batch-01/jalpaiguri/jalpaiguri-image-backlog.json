@@ -1,0 +1,114 @@
+{
+  "districtSlug": "jalpaiguri",
+  "pendingCount": 12,
+  "backlog": [
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-samsing",
+      "destinationSlug": "samsing",
+      "destinationName": "Samsing",
+      "existingDbPlaceId": 35,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "destinationSlug": "dhupjhora",
+      "destinationName": "Dhupjhora Elephant Camp & Riverside",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-ramsai",
+      "destinationSlug": "ramsai",
+      "destinationName": "Ramsai (Kalipur Eco Village)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "destinationSlug": "khuttimari-forest",
+      "destinationName": "Khuttimari Forest",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-bodaganj-bhramari-devi",
+      "destinationSlug": "bodaganj-bhramari-devi",
+      "destinationName": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "destinationSlug": "baikunthapur-forest",
+      "destinationName": "Baikunthapur Forest",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "destinationSlug": "pakhibitan-wildlife-sanctuary",
+      "destinationName": "Pakhibitan Wildlife Sanctuary",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jatileshwar-temple",
+      "destinationSlug": "jatileshwar-temple",
+      "destinationName": "Jatileshwar Temple",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jubilee-park-jalpaiguri",
+      "destinationSlug": "jubilee-park-jalpaiguri",
+      "destinationName": "Jubilee Park, Jalpaiguri",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-teesta-udyan-jalpaiguri",
+      "destinationSlug": "teesta-udyan-jalpaiguri",
+      "destinationName": "Teesta Udyan, Jalpaiguri",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-jogomaya-kalibari-jalpaiguri",
+      "destinationSlug": "jogomaya-kalibari-jalpaiguri",
+      "destinationName": "Jogomaya Kalibari, Jalpaiguri",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "destinationSlug": "shikarpur-tea-garden",
+      "destinationName": "Shikarpur Tea Estate Heritage",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    }
+  ]
+}

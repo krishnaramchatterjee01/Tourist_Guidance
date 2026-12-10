@@ -1,0 +1,273 @@
+{
+  "districtSlug": "kalimpong",
+  "editorialPolicy": "Top Rated and Offbeat are editorial categories based on verified tourism significance, footfall, infrastructure, and heritage status — no fabricated numeric ratings.",
+  "topRated": [
+    {
+      "slug": "deolo-hill",
+      "name": "Deolo Hill",
+      "rationale": "Premier established Kalimpong landmark listed on official district portal and already seeded in database."
+    },
+    {
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "rationale": "Consolidated official landmark (merges Durpin Dara Viewpoint candidate #2 & existing DB spot ID 43)."
+    },
+    {
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "rationale": "Flagship colonial heritage landmark in Kalimpong listed on WBTDCL & already seeded (ID 42)."
+    },
+    {
+      "slug": "mangal-dham",
+      "name": "Mangal Dham",
+      "rationale": "Widely visited cultural & religious landmark of Kalimpong town."
+    },
+    {
+      "slug": "pine-view-cactus-nursery",
+      "name": "Pine View Cactus Nursery",
+      "rationale": "Signature horticultural attraction already seeded in Kalimpong (DB ID 44)."
+    },
+    {
+      "slug": "dr-grahams-homes",
+      "name": "Dr. Graham's Homes",
+      "rationale": "Official heritage landmark highlighted on kalimpong.gov.in."
+    },
+    {
+      "slug": "kalimpong-science-centre",
+      "name": "Kalimpong Science Centre",
+      "rationale": "Major established family tourism attraction on the Deolo circuit."
+    },
+    {
+      "slug": "macfarlane-memorial-church",
+      "name": "MacFarlane Memorial Church",
+      "rationale": "Historic Kalimpong town landmark recognized in official heritage literature."
+    },
+    {
+      "slug": "lava",
+      "name": "Lava",
+      "rationale": "Major established Kalimpong hill station & primary forest circuit hub."
+    },
+    {
+      "slug": "lava-monastery",
+      "name": "Kagyu Thekchen Ling Monastery (Lava Monastery)",
+      "rationale": "Top visitor landmark of Lava town attracting steady monastic & eco-tourism footfall."
+    },
+    {
+      "slug": "loleygaon",
+      "name": "Loleygaon (Kaffer)",
+      "rationale": "Official top-tier kalimpong.gov.in destination merging Canopy Walk & Kaffer locality."
+    },
+    {
+      "slug": "rishop",
+      "name": "Rishop (Rishyap)",
+      "rationale": "Major established Himalayan viewpoint village paired with Lava on standard Kalimpong itineraries."
+    },
+    {
+      "slug": "neora-valley-national-park",
+      "name": "Neora Valley National Park",
+      "rationale": "National park of national ecological stature."
+    },
+    {
+      "slug": "changey-waterfall",
+      "name": "Changey Waterfall",
+      "rationale": "Top-visited natural waterfall attraction of the Lava-Kolakham circuit."
+    },
+    {
+      "slug": "jhalong",
+      "name": "Jhalong",
+      "rationale": "Major established Dooars–Kalimpong valley landmark reassigned from Jalpaiguri overlap after admin verification."
+    }
+  ],
+  "offbeat": [
+    {
+      "slug": "bindu",
+      "name": "Bindu",
+      "rationale": "Border-valley offbeat hamlet verified under Kalimpong district (Gorubathan block)."
+    },
+    {
+      "slug": "thongsa-gumba",
+      "name": "Thongsa Gumba (Bhutanese Monastery)",
+      "rationale": "Historic 1692 monastery tucked away from mainstream tourist routes."
+    },
+    {
+      "slug": "tharpa-choling-monastery",
+      "name": "Tharpa Choling Monastery",
+      "rationale": "Authentic heritage monastery largely missed by mainstream rush crowds."
+    },
+    {
+      "slug": "hanuman-mandir-kalimpong",
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "rationale": "Quiet local shrine off the main commercial circuit."
+    },
+    {
+      "slug": "lepcha-museum",
+      "name": "Lepcha Museum",
+      "rationale": "Specialized ethnographic museum outside mass-market tour buses."
+    },
+    {
+      "slug": "dipankara-shanti-stupa",
+      "name": "Dipankara Shanti Stupa",
+      "rationale": "Quiet contemplative stupa with modest visitor traffic."
+    },
+    {
+      "slug": "pedong",
+      "name": "Pedong",
+      "rationale": "Offbeat historical village hub outside commercial hill-station congestion."
+    },
+    {
+      "slug": "sangchen-dorjee-monastery",
+      "name": "Sangchen Dorjee Monastery",
+      "rationale": "Centuries-old offbeat monastery in Pedong."
+    },
+    {
+      "slug": "cross-hill-pedong",
+      "name": "Cross Hill, Pedong",
+      "rationale": "Historic offbeat landmark in Pedong."
+    },
+    {
+      "slug": "st-theresa-church-pedong",
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "rationale": "Genuine discovered architectural heritage attraction in Pedong."
+    },
+    {
+      "slug": "damsang-fort",
+      "name": "Damsang Fort",
+      "rationale": "Historic forest ruin accessible exclusively via hillside trek."
+    },
+    {
+      "slug": "sillery-gaon",
+      "name": "Sillery Gaon",
+      "rationale": "Signature Silk-Route eco-village highlighted by Kalimpong district admin."
+    },
+    {
+      "slug": "icchey-gaon",
+      "name": "Icchey Gaon (Icche Gaon)",
+      "rationale": "Official offbeat homestay village featured on kalimpong.gov.in."
+    },
+    {
+      "slug": "ramdhura",
+      "name": "Ramdhura",
+      "rationale": "Quiet homestay ridge off mainstream Kalimpong sightseeing buses."
+    },
+    {
+      "slug": "kolakham",
+      "name": "Kolakham",
+      "rationale": "Remote forest-border village accessible only via rugged hill transport."
+    },
+    {
+      "slug": "charkhole",
+      "name": "Charkhole",
+      "rationale": "Small secluded ridge hamlet with minimal commercial footprint."
+    },
+    {
+      "slug": "jhandi",
+      "name": "Jhandi",
+      "rationale": "Official offbeat ridge hamlet verified on kalimpong.gov.in."
+    },
+    {
+      "slug": "rikkisum",
+      "name": "Rikkisum",
+      "rationale": "Official lesser-visited viewpoint documented on kalimpong.gov.in."
+    },
+    {
+      "slug": "nimbong",
+      "name": "Nimbong",
+      "rationale": "Official offbeat rural village listed on kalimpong.gov.in."
+    },
+    {
+      "slug": "relli-valley",
+      "name": "Relli River & Valley",
+      "rationale": "Peaceful natural river basin below Kalimpong town."
+    },
+    {
+      "slug": "tiffin-dara-viewpoint",
+      "name": "Tiffin Dara Viewpoint",
+      "rationale": "Trek-only sunrise lookout above Rishop."
+    },
+    {
+      "slug": "munsong",
+      "name": "Munsong",
+      "rationale": "Little-visited heritage plantation settlement overlooking Sikkim border."
+    },
+    {
+      "slug": "yelbong",
+      "name": "Yelbong (Yelbong Canyon)",
+      "rationale": "Adventure offbeat gorge requiring seasonal dry-window & guide protocol."
+    },
+    {
+      "slug": "chuikhim",
+      "name": "Chuikhim",
+      "rationale": "Remote off-the-beaten-path foothill hamlet."
+    },
+    {
+      "slug": "dalim-fort",
+      "name": "Dalim Fort (Gorubathan)",
+      "rationale": "Historical offbeat fort ruin verified at 27.0186, 88.7088 via OSM."
+    },
+    {
+      "slug": "gorubathan",
+      "name": "Gorubathan",
+      "rationale": "Quiet sub-Himalayan valley hub away from mainstream hill circuits."
+    },
+    {
+      "slug": "paren",
+      "name": "Paren",
+      "rationale": "Quiet WBFDC forest hamlet verified via OSM Nominatim at 27.0637, 88.8734."
+    },
+    {
+      "slug": "panbu-viewpoint",
+      "name": "Panbu Dara Viewpoint",
+      "rationale": "Dramatic less-commercialized viewpoint documented with Wikimedia photo."
+    },
+    {
+      "slug": "dalgaon",
+      "name": "Dalgaon",
+      "rationale": "Offbeat cinchona ridge in eastern Kalimpong."
+    },
+    {
+      "slug": "chisang",
+      "name": "Chisang",
+      "rationale": "Remote eastern borderland homestay village."
+    },
+    {
+      "slug": "mongpong",
+      "name": "Mongpong",
+      "rationale": "Scenic foothill camp confirmed in Kalimpong district (reconciled from Jalpaiguri overlap)."
+    },
+    {
+      "slug": "rishikhola",
+      "name": "Rishikhola (Reshi Khola)",
+      "rationale": "Quiet riverside offbeat retreat carefully demarcated on the Kalimpong bank."
+    },
+    {
+      "slug": "samthar-plateau",
+      "name": "Samthar Plateau",
+      "rationale": "Classic off-grid plateau retreat in Kalimpong hills."
+    },
+    {
+      "slug": "mouchuki",
+      "name": "Mouchuki",
+      "rationale": "Remote forest edge reassigned exclusively to Kalimpong from Jalpaiguri overlap."
+    },
+    {
+      "slug": "kumai",
+      "name": "Kumai",
+      "rationale": "Scenic low-crowd tea slope in Gorubathan block."
+    },
+    {
+      "slug": "rocky-island",
+      "name": "Rocky Island",
+      "rationale": "Confirmed administratively inside Kalimpong via OSM Nominatim."
+    },
+    {
+      "slug": "suntalekhola",
+      "name": "Suntalekhola",
+      "rationale": "Iconic foothill stream hamlet administratively in Kalimpong Gorubathan (reconciled vs Jalpaiguri overlap)."
+    },
+    {
+      "slug": "todey-tangta",
+      "name": "Todey & Tangta",
+      "rationale": "Remote offbeat frontier hamlets in Gorubathan block."
+    }
+  ]
+}

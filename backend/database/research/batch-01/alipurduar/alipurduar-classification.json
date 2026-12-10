@@ -1,0 +1,93 @@
+{
+  "districtSlug": "alipurduar",
+  "editorialPolicy": "Top Rated and Offbeat are editorial categories based on verified tourism significance, footfall, infrastructure, and heritage status — no fabricated numeric ratings.",
+  "topRated": [
+    {
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "rationale": "Nationally celebrated rhino reserve & existing DB ID 1."
+    },
+    {
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "rationale": "Official flagship national tiger reserve anchor of Alipurduar."
+    },
+    {
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "rationale": "Premier heritage & trekking landmark (reconciled with existing DB ID 2 & merged Santalabari roadhead)."
+    },
+    {
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "rationale": "Official top-tier alipurduar.gov.in scenic icon."
+    },
+    {
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "rationale": "Top-visited wildlife safari corridor already seeded (DB ID 4)."
+    },
+    {
+      "slug": "rajabhatkhawa",
+      "name": "Rajabhatkhawa",
+      "rationale": "Official gateway & Nature Interpretation hub of Buxa Tiger Reserve."
+    }
+  ],
+  "offbeat": [
+    {
+      "slug": "kunjanagar-eco-park",
+      "name": "Kunjanagar Eco Park",
+      "rationale": "Quiet Falakata eco park away from core Jaldapara crowds."
+    },
+    {
+      "slug": "totopara",
+      "name": "Totopara",
+      "rationale": "Culturally sensitive indigenous heritage destination requiring guided etiquette."
+    },
+    {
+      "slug": "raymatang",
+      "name": "Raymatang (Raimatang)",
+      "rationale": "Remote off-grid forest hamlet reachable only across seasonal river tracks."
+    },
+    {
+      "slug": "lepchakha",
+      "name": "Lepchakha",
+      "rationale": "Remote trek-only Drukpa hilltop above Buxa Fort."
+    },
+    {
+      "slug": "sikiajhora",
+      "name": "Sikiajhora",
+      "rationale": "Peaceful silent boat-ride forest stream near Damanpur."
+    },
+    {
+      "slug": "nalraja-garh",
+      "name": "Nalraja Garh & Mendabari",
+      "rationale": "Consolidated ancient jungle ruin accessible exclusively by guided Chilapata safari."
+    },
+    {
+      "slug": "mahakal-cave",
+      "name": "Mahakal Cave & Mahakal Dham (Jayanti)",
+      "rationale": "Adventure limestone cave trek north of Jayanti."
+    },
+    {
+      "slug": "pokhri-lake",
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "rationale": "Trek-only sacred forest pond above Jayanti."
+    },
+    {
+      "slug": "bhutan-ghat",
+      "name": "Bhutan Ghat",
+      "rationale": "Far-eastern frontier river valley with strict permit controls."
+    },
+    {
+      "slug": "south-khayerbari",
+      "name": "South Khayerbari Leopard Rescue Centre",
+      "rationale": "Quiet educational rescue park near Madarihat (reconciled away from Dhupguri false geo hit)."
+    },
+    {
+      "slug": "bakla-beel",
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "rationale": "Genuine offbeat natural birding wetland discovered during regional audit."
+    }
+  ]
+}
