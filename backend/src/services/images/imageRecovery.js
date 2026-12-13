@@ -3,6 +3,7 @@ import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
 import aiQualityAssessor from './aiQualityAssessor.js';
 import { validateExternalImageUrl } from '../../utils/urlSecurity.js';
+import { invalidateCacheForCimsEntity } from '../../cache/cimsInvalidation.js';
 
 const DEFAULT_MAX_RETRIES = 2;
 const DEFAULT_BASE_RETRY_DELAY_MS = 300;
@@ -514,6 +515,7 @@ export class ImageRecoveryService {
           }
 
           await promoConn.commit();
+          await invalidateCacheForCimsEntity(entityType, entityId, { pool });
           return {
             recovered: true,
             promotedBackup: true,
@@ -768,6 +770,7 @@ export class ImageRecoveryService {
       }
 
       await writeConn.commit();
+      await invalidateCacheForCimsEntity(entityType, entityId, { pool });
       return {
         recovered: true,
         replacementFound: true,

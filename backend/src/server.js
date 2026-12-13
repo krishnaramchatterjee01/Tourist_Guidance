@@ -1,7 +1,8 @@
 import app from './app.js';
 import { env } from './config/env.js';
-import { testConnection } from './config/db.js';
+import { testConnection, closePool } from './config/db.js';
 import imageScheduler from './services/images/imageScheduler.js';
+import invalidationConsumer from './cache/invalidationConsumer.js';
 
 const PORT = env.PORT || 5000;
 
@@ -19,6 +20,10 @@ const server = app.listen(PORT, async () => {
     console.log('[MySQL] Database connection pool verified successfully.');
     // Start background image verification scheduler
     imageScheduler.start();
+    if (process.env.DISABLE_CTDMS_INVALIDATION_POLLER !== 'true') {
+      invalidationConsumer.consumePending();
+      invalidationConsumer.startPolling();
+    }
   } else {
     console.warn(`[MySQL Warning] Database connection pending: ${dbCheck.error}`);
     console.warn('[MySQL Warning] Ensure MySQL is running on 3306 and .env credentials are valid.');
@@ -29,8 +34,10 @@ const server = app.listen(PORT, async () => {
 function shutdown(signal) {
   console.log(`\nReceived ${signal}. Gracefully shutting down Express server...`);
   imageScheduler.stop();
-  server.close(() => {
+  invalidationConsumer.stopPolling();
+  server.close(async () => {
     console.log('HTTP server closed.');
+    await closePool().catch(() => {});
     process.exit(0);
   });
 

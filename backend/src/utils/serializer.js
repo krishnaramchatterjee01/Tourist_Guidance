@@ -27,8 +27,8 @@ const INTEGRATED_REGION_NAMES = new Set([
   'Delhi', 'Jammu and Kashmir', 'Ladakh', 'Lakshadweep', 'Puducherry'
 ]);
 
-function extractCommonImageFields(imgContract) {
-  return {
+function extractCommonImageFields(imgContract, { includeImageMeta = true } = {}) {
+  const fields = {
     thumbnailUrl: imgContract.thumbnailUrl,
     backupImage: imgContract.backupImage,
     backupThumbnailUrl: imgContract.backupThumbnailUrl,
@@ -49,9 +49,12 @@ function extractCommonImageFields(imgContract) {
     attribution: imgContract.attribution,
     sourcePageUrl: imgContract.sourcePageUrl,
     imageStatus: imgContract.imageStatus,
-    isPlaceholder: imgContract.isPlaceholder,
-    imageMeta: imgContract.imageMeta
+    isPlaceholder: imgContract.isPlaceholder
   };
+  if (includeImageMeta) {
+    fields.imageMeta = imgContract.imageMeta;
+  }
+  return fields;
 }
 
 /**
@@ -148,71 +151,137 @@ export function serializeDistrict(row, state = null, attractions = null) {
   return data;
 }
 
-export function serializePlace(row) {
+export const PLACE_DETAIL_ONLY_FIELDS = [
+  'sourceId',
+  'nearestTownVillage',
+  'parentPlaceSlug',
+  'providerImageId',
+  'licenseUrl',
+  'backupThumbnailUrl',
+  'backupPhotographer',
+  'backupLicense',
+  'backupLicenseUrl',
+  'backupAttribution',
+  'backupSourcePageUrl',
+  'backupProvider',
+  'imageMeta',
+  'googlePlaceId',
+  'physicalAccessibility',
+  'publicAccessStatus',
+  'travelAdvisoryStatus',
+  'publicationStatus',
+  'decisionReason',
+  'ratingSource',
+  'ratingLastChecked',
+  'aboutText',
+  'historyText',
+  'culturalNaturalSignificance',
+  'localLegends',
+  'thingsToDo',
+  'localFoodCulture',
+  'nearbyAttractions',
+  'visitorInfo',
+  'transportInfo',
+  'accessibilityDetails',
+  'safetyNotes',
+  'budgetInfo',
+  'verificationMetadata'
+];
+
+export function serializePlaceSummary(row) {
   if (!row) return null;
   const imgContract = resolveEntityImageContract(row);
   const lat = row.latitude != null ? Number(row.latitude) : null;
   const lon = row.longitude != null ? Number(row.longitude) : null;
   const ratingVal = row.rating_value != null ? Number(row.rating_value) : null;
+  const hasValidCoords = Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180;
+  const verificationStatus = row.map_verification_status || 'map_search_only';
+  const rawDirectionsEnabled = row.directions_enabled === undefined ? true : Boolean(row.directions_enabled);
+  const effectiveDirectionsEnabled =
+    row.map_verification_status === undefined
+      ? rawDirectionsEnabled
+      : (rawDirectionsEnabled &&
+          hasValidCoords &&
+          (verificationStatus === 'verified_pin' || verificationStatus === 'verified_entrance'));
 
   return {
     id: row.id,
-    sourceId: row.source_id,
     name: row.name,
     bengaliName: row.bengali_name || null,
     alternativeNames: safeParseJson(row.alternative_names, []),
     slug: row.slug,
     administrativeBlock: row.administrative_block || null,
-    nearestTownVillage: row.nearest_town_village || null,
-    parentPlaceSlug: row.parent_place_slug || null,
     category: row.category,
     secondaryCategories: safeParseJson(row.secondary_categories, []),
     location: row.location,
     description: row.description,
-    aboutText: row.about_text || row.description || null,
-    historyText: row.history_text || null,
-    culturalNaturalSignificance: row.cultural_natural_significance || null,
-    localLegends: row.local_legends || null,
     image: imgContract.image,
-    ...extractCommonImageFields(imgContract),
-    latitude: Number.isFinite(lat) ? lat : null,
-    longitude: Number.isFinite(lon) ? lon : null,
+    thumbnailUrl: imgContract.thumbnailUrl,
+    backupImage: imgContract.backupImage,
+    backupOnlineImageId: imgContract.backupOnlineImageId,
+    backupImageMeta: imgContract.backupImageMeta,
+    onlineImageId: imgContract.onlineImageId,
+    provider: imgContract.provider,
+    photographer: imgContract.photographer,
+    license: imgContract.license,
+    attribution: imgContract.attribution,
+    sourcePageUrl: imgContract.sourcePageUrl,
+    imageStatus: imgContract.imageStatus,
+    isPlaceholder: imgContract.isPlaceholder,
+    latitude: hasValidCoords ? lat : null,
+    longitude: hasValidCoords ? lon : null,
     mapQuery: row.map_query,
     mapUrl: row.map_url || (row.map_query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.map_query)}` : null),
-    mapVerificationStatus: row.map_verification_status || 'map_search_only',
-    googlePlaceId: row.google_place_id || null,
-    directionsEnabled: row.directions_enabled === undefined ? true : Boolean(row.directions_enabled),
-    physicalAccessibility: row.physical_accessibility || 'unknown',
-    publicAccessStatus: row.public_access_status || 'unconfirmed',
-    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
-    publicationStatus: row.publication_status || 'publishable',
-    decisionReason: row.decision_reason || null,
+    mapVerificationStatus: verificationStatus,
+    directionsEnabled: effectiveDirectionsEnabled,
     highlights: row.highlights,
-    thingsToDo: safeParseJson(row.things_to_do, []),
-    localFoodCulture: row.local_food_culture || null,
-    nearbyAttractions: safeParseJson(row.nearby_attractions_json, []),
     bestTime: row.best_time_to_visit,
-    visitorInfo: safeParseJson(row.visitor_info_json, null),
-    transportInfo: safeParseJson(row.transport_info_json, null),
-    accessibilityDetails: safeParseJson(row.accessibility_details_json, null),
-    safetyNotes: row.safety_notes || null,
-    budgetInfo: safeParseJson(row.budget_info_json, null),
-    verificationMetadata: safeParseJson(row.verification_metadata_json, null),
     badge: row.badge,
     isPopular: Boolean(row.is_popular),
     isOffbeat: Boolean(row.is_offbeat),
     isTopRated: Boolean(row.is_top_rated),
     ratingValue: Number.isFinite(ratingVal) ? ratingVal : null,
     ratingScale: row.rating_scale != null ? Number(row.rating_scale) : null,
-    ratingSource: row.rating_source || null,
     ratingReviewCount: row.rating_review_count != null ? Number(row.rating_review_count) : null,
-    ratingLastChecked: row.rating_last_checked || null,
     stateId: row.state_id,
-    districtId: row.district_id,
+    districtId: row.district_id
+  };
+}
+
+export function serializePlace(row) {
+  if (!row) return null;
+  const imgContract = resolveEntityImageContract(row);
+  return {
+    ...serializePlaceSummary(row),
+    sourceId: row.source_id,
+    nearestTownVillage: row.nearest_town_village || null,
+    parentPlaceSlug: row.parent_place_slug || null,
+    ...extractCommonImageFields(imgContract, { includeImageMeta: true }),
+    googlePlaceId: row.google_place_id || null,
+    physicalAccessibility: row.physical_accessibility || 'unknown',
+    publicAccessStatus: row.public_access_status || 'unconfirmed',
+    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
+    publicationStatus: row.publication_status || 'publishable',
+    decisionReason: row.decision_reason || null,
+    ratingSource: row.rating_source || null,
+    ratingLastChecked: row.rating_last_checked || null,
     stateSlug: row.state_slug || null,
     stateName: row.state_name || null,
     districtSlug: row.district_slug || null,
-    districtName: row.district_name || null
+    districtName: row.district_name || null,
+    aboutText: row.about_text || row.description || null,
+    historyText: row.history_text || null,
+    culturalNaturalSignificance: row.cultural_natural_significance || null,
+    localLegends: row.local_legends || null,
+    thingsToDo: safeParseJson(row.things_to_do, []),
+    localFoodCulture: row.local_food_culture || null,
+    nearbyAttractions: safeParseJson(row.nearby_attractions_json, []),
+    visitorInfo: safeParseJson(row.visitor_info_json, null),
+    transportInfo: safeParseJson(row.transport_info_json, null),
+    accessibilityDetails: safeParseJson(row.accessibility_details_json, null),
+    safetyNotes: row.safety_notes || null,
+    budgetInfo: safeParseJson(row.budget_info_json, null),
+    verificationMetadata: safeParseJson(row.verification_metadata_json, null)
   };
 }
 
@@ -319,10 +388,12 @@ export function serializePlaceSource(s) {
 export default {
   serializeState,
   serializeDistrict,
+  serializePlaceSummary,
   serializePlace,
   serializeAccommodation,
   serializePlaceSource,
   serializeExploreItem,
   serializeTopPlaceItem,
-  serializeSliderItem
+  serializeSliderItem,
+  PLACE_DETAIL_ONLY_FIELDS
 };

@@ -13,13 +13,14 @@ import {
   logoutAdminSession
 } from '../middleware/adminAuth.js';
 import { reportFailureLimiter, adminLoginLimiter } from '../middleware/rateLimiter.js';
+import { setNoStoreHeaders } from '../middleware/cacheHeaders.js';
 
 const router = Router();
 
 // ==========================================
 // 1. Health and Readiness
 // ==========================================
-router.get('/health', (req, res) => {
+router.get('/health', setNoStoreHeaders, (req, res) => {
   res.json({
     success: true,
     status: 'UP',
@@ -27,7 +28,7 @@ router.get('/health', (req, res) => {
   });
 });
 
-router.get('/ready', async (req, res) => {
+router.get('/ready', setNoStoreHeaders, async (req, res) => {
   const result = await testConnection();
   if (result.connected) {
     res.json({
@@ -84,11 +85,11 @@ router.get('/search', searchController.search);
 // ==========================================
 router.post('/images/report-failure', reportFailureLimiter, imageController.reportFailure);
 
-router.get('/admin/auth/status', getAdminAuthStatus);
-router.post('/admin/auth/login', adminLoginLimiter, loginAdminSession);
-router.post('/admin/auth/logout', logoutAdminSession);
+router.get('/admin/auth/status', setNoStoreHeaders, getAdminAuthStatus);
+router.post('/admin/auth/login', setNoStoreHeaders, adminLoginLimiter, loginAdminSession);
+router.post('/admin/auth/logout', setNoStoreHeaders, logoutAdminSession);
 
-router.use('/admin/images', requireAdminAuth);
+router.use('/admin/images', setNoStoreHeaders, requireAdminAuth);
 router.get('/admin/images/overview', requireAdminAuth, imageController.getDashboardOverview);
 router.get('/admin/images/filters', requireAdminAuth, imageController.getAdminFilterOptions);
 router.get('/admin/images', requireAdminAuth, imageController.getAdminImagesList);

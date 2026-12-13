@@ -1,0 +1,101 @@
+{
+  "phase": "CTDMS Phase 5",
+  "status": "VERIFIED_ISOLATED",
+  "generatedAt": "2026-12-13T10:50:00Z",
+  "requirements": [
+    {
+      "id": "REC-02",
+      "description": "Separate lightweight PlaceSummaryDTO from rich PlaceDetailDTO without breaking existing UI consumers",
+      "modules": [
+        "backend/src/utils/serializer.js",
+        "backend/src/models/District.js",
+        "backend/src/models/Place.js",
+        "backend/src/controllers/districtController.js",
+        "backend/src/controllers/placeController.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #1-#2", "ctdmsPhase5IsolatedDb #27-#30", "api-after-final.json"],
+      "measuredResult": "Darjeeling /places payload reduced from 455,967 B to 143,522 B (-68.52%, < 180,000 B threshold); ?fields=full preserves 456,105 B compatibility"
+    },
+    {
+      "id": "DEC-02",
+      "description": "Backward-compatible optional pagination (?page=&limit=1..200|all) with unbounded compat default",
+      "modules": [
+        "backend/src/utils/pagination.js",
+        "backend/src/controllers/districtController.js",
+        "backend/src/controllers/placeController.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #5-#8", "ctdmsPhase5IsolatedDb #31"],
+      "measuredResult": "?page=1&limit=20 yields 44,493 B (-90.24%); omitted params return all 78 rows; invalid params return HTTP 400"
+    },
+    {
+      "id": "REC-03",
+      "description": "Process schema capability cache, StateModel.getIdentityBySlug, covering search count & batched state image lookup",
+      "modules": [
+        "backend/src/config/schemaCapabilities.js",
+        "backend/src/models/State.js",
+        "backend/src/models/District.js",
+        "backend/src/models/Place.js",
+        "backend/src/controllers/districtController.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #9-#11", "ctdmsPhase5IsolatedDb #32-#33", "phase5_explain.mjs"],
+      "measuredResult": "Spot Detail SQL count dropped from 18 to 6 cold (0 warm); search dropped from 6 to 4 cold; StateModel.getAll optimizer cost dropped from 82,682 to ~13.12"
+    },
+    {
+      "id": "REC-05",
+      "description": "Bounded in-process LRU/TTL read cache, stampede coalescing, epoch stale guard, ETag/304, CTDMS consumer & CIMS mutation invalidation",
+      "modules": [
+        "backend/src/cache/readCache.js",
+        "backend/src/cache/invalidationConsumer.js",
+        "backend/src/cache/cimsInvalidation.js",
+        "backend/src/middleware/cacheHeaders.js",
+        "backend/src/server.js",
+        "backend/src/services/images/imageVerifier.js",
+        "backend/src/services/images/imageRecovery.js",
+        "backend/src/services/images/imageCollector.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #12-#22", "ctdmsPhase5IsolatedDb #36-#43"],
+      "measuredResult": "Warm cache hits execute 0 SQL queries; HTTP If-None-Match returns 304 Not Modified; Admin/Health routes strictly emit no-store; CTDMS handoff & CIMS commits purge cleanly"
+    },
+    {
+      "id": "REC-07",
+      "description": "Hardened MySQL pool, bounded queueLimit, MAX_EXECUTION_TIME query timeouts, HTTP 503 Retry-After, JSON request logging",
+      "modules": [
+        "backend/src/config/db.js",
+        "backend/src/middleware/errorHandler.js",
+        "backend/src/middleware/requestLogger.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #23-#24", "ctdmsPhase5IsolatedDb #44-#46, #49"],
+      "measuredResult": "queueLimit=100, connectionLimit=20, connectTimeout=5000ms, queryTimeoutMs=8000ms; real SLEEP(1) aborted cleanly; saturation & timeouts return HTTP 503 + Retry-After: 5"
+    },
+    {
+      "id": "DEC-03",
+      "description": "Refined least-privilege DB role template and isolated verification",
+      "modules": [
+        "backend/database/security/phase05_privilege_separation.template.sql"
+      ],
+      "verificationTests": ["phase5_privilege_verify.mjs", "privilege-verification-results.json"],
+      "measuredResult": "5/5 roles verified positively & negatively on explore_india_phase5_test; live explore_india accounts untouched"
+    },
+    {
+      "id": "DEC-04",
+      "description": "Helmet CSP (report-only -> enforce) across API and built frontend",
+      "modules": [
+        "backend/src/middleware/securityHeaders.js",
+        "backend/src/app.js"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #25", "ctdmsPhase5IsolatedDb #47-#48", "Playwright QA on 5055 & 5056"],
+      "measuredResult": "Zero CSP violations or console errors across Home, Purulia, Darjeeling, SpotDetail, and Admin views"
+    },
+    {
+      "id": "STAGE-14",
+      "description": "Purulia legacy map_search_only directions_enabled=1 audit & defensive presentation guard",
+      "modules": [
+        "backend/src/utils/serializer.js",
+        "frontend/src/utils/spotDetailViewModel.js",
+        "docs/ctdms/phase-05/purulia-directions-safety-audit.md"
+      ],
+      "verificationTests": ["ctdmsPhase5Unit #3-#4", "ctdmsPhase5IsolatedDb #34-#35", "Playwright Khairabera Dam check"],
+      "measuredResult": "All 23 legacy Purulia map_search_only rows serialize directionsEnabled=false cleanly; reversible SQL fix staged"
+    }
+  ]
+}

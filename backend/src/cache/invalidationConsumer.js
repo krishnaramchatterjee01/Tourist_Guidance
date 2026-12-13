@@ -1,0 +1,261 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { env } from '../config/env.js';
+import { DEFAULT_ARTIFACT_DIR, writeJsonAtomic } from '../ctdms/snapshotBackup.js';
+import { INVALIDATION_CONTRACT_VERSION } from '../ctdms/cacheInvalidationHandoff.js';
+import readCache from './readCache.js';
+
+const DEFAULT_MAX_HISTORY = 500;
+
+export function verifyHandoffEventIntegrity(event) {
+  if (!event || typeof event !== 'object') {
+    return { valid: false, reason: 'Event payload must be a non-null JSON object' };
+  }
+  if (event.contractVersion !== INVALIDATION_CONTRACT_VERSION) {
+    return { valid: false, reason: `Unsupported contractVersion '${event.contractVersion}'` };
+  }
+  if (!event.eventId || typeof event.eventId !== 'string' || !event.eventId.startsWith('ctdms-inv-')) {
+    return { valid: false, reason: 'Invalid or missing eventId' };
+  }
+  if (!event.targetDatabase || typeof event.targetDatabase !== 'string') {
+    return { valid: false, reason: 'Missing targetDatabase' };
+  }
+  if (!event.stateSlug || !event.districtSlug) {
+    return { valid: false, reason: 'Missing stateSlug or districtSlug' };
+  }
+  if (!Array.isArray(event.affectedApiResources)) {
+    return { valid: false, reason: 'affectedApiResources must be an array' };
+  }
+
+  const eventCore = {
+    contractVersion: event.contractVersion,
+    targetDatabase: event.targetDatabase,
+    planHash: event.planHash,
+    stateId: event.stateId,
+    stateSlug: event.stateSlug,
+    districtId: event.districtId,
+    districtSlug: event.districtSlug,
+    affectedPlaceIds: Array.isArray(event.affectedPlaceIds) ? event.affectedPlaceIds : [],
+    affectedPlaceSlugs: Array.isArray(event.affectedPlaceSlugs) ? event.affectedPlaceSlugs : [],
+    affectedAccommodationIds: Array.isArray(event.affectedAccommodationIds) ? event.affectedAccommodationIds : [],
+    affectedApiResources: event.affectedApiResources
+  };
+
+  const expectedDigest = crypto.createHash('sha256').update(JSON.stringify(eventCore)).digest('hex');
+  if (event.eventDigest !== expectedDigest || event.eventId !== `ctdms-inv-${expectedDigest.slice(0, 16)}`) {
+    return { valid: false, reason: 'Event digest verification failed (integrity mismatch)' };
+  }
+
+  return { valid: true };
+}
+
+export class CtdmsInvalidationConsumer {
+  constructor(options = {}) {
+    this.handoffDir = options.handoffDir || process.env.CTDMS_INVALIDATION_DIR || path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff');
+    this.checkpointFile = options.checkpointFile || path.join(this.handoffDir, 'consumer-checkpoint.json');
+    this.cache = options.cache || readCache;
+    this.targetDatabase = options.targetDatabase || null;
+    this.maxProcessedHistory = Math.max(parseInt(options.maxProcessedHistory ?? DEFAULT_MAX_HISTORY, 10) || DEFAULT_MAX_HISTORY, 10);
+    this.pollTimer = null;
+  }
+
+  resolveActiveDatabase() {
+    return this.targetDatabase || process.env.DB_NAME || env.DB_NAME;
+  }
+
+  loadCheckpoint() {
+    if (!fs.existsSync(this.checkpointFile)) {
+      return {
+        version: '1.0.0',
+        lastProcessedAt: null,
+        processedEvents: {},
+        ignoredForeignDbEvents: {},
+        rejectedFiles: {}
+      };
+    }
+    try {
+      const parsed = JSON.parse(fs.readFileSync(this.checkpointFile, 'utf8'));
+      return {
+        version: '1.0.0',
+        lastProcessedAt: parsed.lastProcessedAt || null,
+        processedEvents: parsed.processedEvents && typeof parsed.processedEvents === 'object' ? parsed.processedEvents : {},
+        ignoredForeignDbEvents: parsed.ignoredForeignDbEvents && typeof parsed.ignoredForeignDbEvents === 'object' ? parsed.ignoredForeignDbEvents : {},
+        rejectedFiles: parsed.rejectedFiles && typeof parsed.rejectedFiles === 'object' ? parsed.rejectedFiles : {}
+      };
+    } catch {
+      return {
+        version: '1.0.0',
+        lastProcessedAt: null,
+        processedEvents: {},
+        ignoredForeignDbEvents: {},
+        rejectedFiles: { _corruptedCheckpointReset: new Date().toISOString() }
+      };
+    }
+  }
+
+  #pruneRecordMap(obj) {
+    const entries = Object.entries(obj || {});
+    if (entries.length <= this.maxProcessedHistory) return obj;
+    const sorted = entries.sort((a, b) => String(a[1]).localeCompare(String(b[1])));
+    const kept = sorted.slice(sorted.length - this.maxProcessedHistory);
+    return Object.fromEntries(kept);
+  }
+
+  saveCheckpoint(state) {
+    const bounded = {
+      version: '1.0.0',
+      lastProcessedAt: state.lastProcessedAt,
+      processedEvents: this.#pruneRecordMap(state.processedEvents),
+      ignoredForeignDbEvents: this.#pruneRecordMap(state.ignoredForeignDbEvents),
+      rejectedFiles: this.#pruneRecordMap(state.rejectedFiles)
+    };
+    writeJsonAtomic(this.checkpointFile, bounded);
+    return bounded;
+  }
+
+  buildTagsFromEvent(event) {
+    const tags = new Set(event.affectedApiResources || []);
+    if (event.stateSlug) {
+      tags.add(`state:${event.stateSlug}`);
+      tags.add(`state_detail:${event.stateSlug}`);
+      tags.add(`state_districts:${event.stateSlug}`);
+    }
+    if (event.stateSlug && event.districtSlug) {
+      tags.add(`district:${event.stateSlug}:${event.districtSlug}`);
+      tags.add(`district_detail:${event.stateSlug}:${event.districtSlug}`);
+      tags.add(`district_places:${event.stateSlug}:${event.districtSlug}`);
+    }
+    for (const id of event.affectedPlaceIds || []) {
+      tags.add(`place_id:${id}`);
+    }
+    for (const slug of event.affectedPlaceSlugs || []) {
+      tags.add(`place_slug:${slug}`);
+    }
+    return Array.from(tags);
+  }
+
+  consumePending() {
+    if (!fs.existsSync(this.handoffDir)) {
+      return {
+        processedCount: 0,
+        duplicateSkippedCount: 0,
+        foreignDbSkippedCount: 0,
+        rejectedCount: 0,
+        invalidatedCacheEntries: 0
+      };
+    }
+
+    const activeDb = this.resolveActiveDatabase();
+    const checkpoint = this.loadCheckpoint();
+    const files = fs
+      .readdirSync(this.handoffDir)
+      .filter((f) => f.startsWith('ctdms-inv-') && f.endsWith('.json'))
+      .sort();
+
+    const validPending = [];
+    let duplicateSkippedCount = 0;
+    let foreignDbSkippedCount = 0;
+    let rejectedCount = 0;
+    let dirtyCheckpoint = false;
+
+    for (const fileName of files) {
+      const fullPath = path.join(this.handoffDir, fileName);
+      let parsed;
+      try {
+        parsed = JSON.parse(fs.readFileSync(fullPath, 'utf8'));
+      } catch (err) {
+        if (!checkpoint.rejectedFiles[fileName]) {
+          checkpoint.rejectedFiles[fileName] = `Malformed JSON: ${err.message}`;
+          dirtyCheckpoint = true;
+        }
+        rejectedCount += 1;
+        continue;
+      }
+
+      const validation = verifyHandoffEventIntegrity(parsed);
+      if (!validation.valid) {
+        if (!checkpoint.rejectedFiles[fileName]) {
+          checkpoint.rejectedFiles[fileName] = validation.reason;
+          dirtyCheckpoint = true;
+        }
+        rejectedCount += 1;
+        continue;
+      }
+
+      if (checkpoint.processedEvents[parsed.eventId]) {
+        duplicateSkippedCount += 1;
+        continue;
+      }
+
+      if (parsed.targetDatabase !== activeDb) {
+        if (!checkpoint.ignoredForeignDbEvents[parsed.eventId]) {
+          checkpoint.ignoredForeignDbEvents[parsed.eventId] = `${parsed.targetDatabase}@${parsed.emittedAt || ''}`;
+          dirtyCheckpoint = true;
+        }
+        foreignDbSkippedCount += 1;
+        continue;
+      }
+
+      validPending.push({ fileName, event: parsed });
+    }
+
+    // Order out-of-order arrived files chronologically by (emittedAt, eventId)
+    validPending.sort((a, b) => {
+      const tCmp = String(a.event.emittedAt || '').localeCompare(String(b.event.emittedAt || ''));
+      return tCmp !== 0 ? tCmp : a.event.eventId.localeCompare(b.event.eventId);
+    });
+
+    let processedCount = 0;
+    let invalidatedCacheEntries = 0;
+
+    for (const item of validPending) {
+      const { event } = item;
+      const tags = this.buildTagsFromEvent(event);
+      invalidatedCacheEntries += this.cache.invalidateTags(tags);
+      checkpoint.processedEvents[event.eventId] = event.emittedAt || new Date().toISOString();
+      checkpoint.lastProcessedAt = new Date().toISOString();
+      processedCount += 1;
+      dirtyCheckpoint = true;
+    }
+
+    if (dirtyCheckpoint) {
+      this.saveCheckpoint(checkpoint);
+    }
+
+    return {
+      activeDatabase: activeDb,
+      processedCount,
+      duplicateSkippedCount,
+      foreignDbSkippedCount,
+      rejectedCount,
+      invalidatedCacheEntries
+    };
+  }
+
+  startPolling(intervalMs = 5000) {
+    if (this.pollTimer) return;
+    const safeMs = Math.max(parseInt(intervalMs, 10) || 5000, 500);
+    this.pollTimer = setInterval(() => {
+      try {
+        this.consumePending();
+      } catch (err) {
+        console.warn('[CTDMS Invalidation Consumer] Poll error:', err.message);
+      }
+    }, safeMs);
+    if (typeof this.pollTimer.unref === 'function') {
+      this.pollTimer.unref();
+    }
+  }
+
+  stopPolling() {
+    if (this.pollTimer) {
+      clearInterval(this.pollTimer);
+      this.pollTimer = null;
+    }
+  }
+}
+
+export const invalidationConsumer = new CtdmsInvalidationConsumer();
+
+export default invalidationConsumer;

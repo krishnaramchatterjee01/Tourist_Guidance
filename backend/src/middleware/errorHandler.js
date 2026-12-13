@@ -1,29 +1,65 @@
+const TRANSIENT_DB_ERROR_CODES = new Set([
+  'ECONNREFUSED',
+  'PROTOCOL_CONNECTION_LOST',
+  'PROTOCOL_SEQUENCE_TIMEOUT',
+  'PROTOCOL_ENQUEUE_AFTER_QUIT',
+  'ER_QUERY_TIMEOUT',
+  'ER_CLIENT_INTERACTION_TIMEOUT',
+  'ER_CON_COUNT_ERROR',
+  'ETIMEDOUT',
+  'ENOTFOUND',
+  'POOL_ENQUEUELIMIT'
+]);
+
+const TRANSIENT_DB_ERRNOS = new Set([
+  1040, // ER_CON_COUNT_ERROR
+  1317, // ER_QUERY_INTERRUPTED
+  3024  // ER_QUERY_TIMEOUT (MAX_EXECUTION_TIME exceeded)
+]);
+
+export function isOverloadOrDbUnavailableError(err) {
+  if (!err) return false;
+  if (TRANSIENT_DB_ERROR_CODES.has(err.code)) return true;
+  if (TRANSIENT_DB_ERRNOS.has(err.errno)) return true;
+  if (typeof err.message === 'string' && /Queue limit reached/i.test(err.message)) return true;
+  return false;
+}
+
 export function errorHandler(err, req, res, next) {
-  const statusCode = err.statusCode || 500;
   const isDev = process.env.NODE_ENV === 'development';
 
-  // Do not leak stack traces or internal SQL in production
+  if (isOverloadOrDbUnavailableError(err)) {
+    const retryAfter = Math.max(parseInt(err.retryAfterSeconds ?? process.env.RETRY_AFTER_SECONDS ?? 5, 10) || 5, 1);
+    res.setHeader('Retry-After', String(retryAfter));
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(503).json({
+      success: false,
+      code: 'SERVICE_UNAVAILABLE',
+      retryAfterSeconds: retryAfter,
+      message: 'Database service is temporarily busy or unavailable. Please retry shortly.'
+    });
+  }
+
+  const statusCode = err.statusCode || 500;
+  const safeMessage =
+    statusCode >= 500 && !isDev
+      ? 'Internal Server Error'
+      : (err.message || 'Internal Server Error');
+
   const response = {
     success: false,
-    message: err.message || 'Internal Server Error'
+    message: safeMessage
   };
 
   if (isDev && err.stack) {
     response.stack = err.stack;
   }
 
-  // Handle specific database connection errors cleanly
-  if (err.code === 'ECONNREFUSED' || err.code === 'PROTOCOL_CONNECTION_LOST') {
-    return res.status(503).json({
-      success: false,
-      message: 'Database service is currently unavailable. Please ensure MySQL is running.'
-    });
-  }
-
-  res.status(statusCode).json(response);
+  return res.status(statusCode).json(response);
 }
 
 export function notFoundHandler(req, res, next) {
+  res.setHeader('Cache-Control', 'no-store');
   res.status(404).json({
     success: false,
     message: `API endpoint not found: ${req.method} ${req.originalUrl}`
@@ -31,6 +67,7 @@ export function notFoundHandler(req, res, next) {
 }
 
 export default {
+  isOverloadOrDbUnavailableError,
   errorHandler,
   notFoundHandler
 };

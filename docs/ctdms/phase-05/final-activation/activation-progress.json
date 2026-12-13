@@ -1,0 +1,98 @@
+{
+  "phase": "CTDMS Phase 5 — Final Verification & Controlled Live Activation",
+  "part": "PART_A_FINAL_VERIFICATION",
+  "status": "PHASE_05_FINAL_VERIFICATION_BLOCKED",
+  "currentStage": "Stage 13 Complete — Stopped at Explicit Approval Gate (Mandatory Release Blockers Documented)",
+  "completedStages": [
+    "Stage 1: Repository and Runtime Preflight",
+    "Stage 2: Live Read-Only Integrity Verification",
+    "Stage 3: Backup & Rollback Readiness",
+    "Stage 4: DTO, Pagination and SQL Verification",
+    "Stage 5: Centralized Cache Verification",
+    "Stage 6: CTDMS Cross-Process Invalidation Verification",
+    "Stage 7: CIMS Mutation Invalidation Verification",
+    "Stage 8: Database Reliability Verification",
+    "Stage 9: Least-Privilege Account Compatibility",
+    "Stage 10: CSP and Application Security Verification",
+    "Stage 11: Purulia Directions Correction Readiness",
+    "Stage 12: Full Regression and Browser Verification",
+    "Stage 13: Final Release Readiness Assessment (Stopped at Approval Gate)"
+  ],
+  "pendingStages": [
+    "Stage 14: Controlled Live App & Config Rollout (Gate A — NOT STARTED)",
+    "Stage 15: Live Least-Privilege DB Accounts (Gate B — NOT STARTED)",
+    "Stage 16: Live Purulia 23-Row Directions Fix (Gate C — NOT STARTED)"
+  ],
+  "partBStatus": "NOT_EXECUTED_AWAITING_OWNER_APPROVAL",
+  "authorizationState": {
+    "partAFinalVerification": "COMPLETED",
+    "gateA_LiveAppAndConfigActivation": "AWAITING_OWNER_APPROVAL_WITH_BLK01_ENV_GUARDS",
+    "gateB_LiveLeastPrivilegeAccounts": "BLOCKED_BY_BLK03_TOPOLOGY_AND_SECRETS",
+    "gateC_LivePurulia23DirectionsFix": "AWAITING_OWNER_APPROVAL",
+    "phase6Batch01Integration": "NOT_READY_BLOCKED_BY_BLK02_GAPS601_BLK03"
+  },
+  "observedBlockers": [
+    {
+      "id": "BLK-01",
+      "stage": "Stage 1 / Stage 10 / Stage 14",
+      "severity": "MEDIUM",
+      "status": "OPEN",
+      "summary": "backend/.env omits ENABLE_READ_CACHE, CSP_MODE, DISABLE_CIMS_SCHEDULER, and DISABLE_CIMS_BACKGROUND_RECOVERY; bare server.js startup defaults cache=true, CSP=enforce, and ImageScheduler verifyBatch(5) 10s post-boot."
+    },
+    {
+      "id": "BLK-02",
+      "stage": "Stage 6.4",
+      "severity": "HIGH",
+      "status": "CONFIRMED_RELEASE_BLOCKER",
+      "summary": "Reproduced commit-followed-by-handoff-failure in transactionalApplier.js:422-474: DB committed 2 synthetic places while audit falsely logged APPLY_ROLLED_BACK with zero pending-outbox retry recovery."
+    },
+    {
+      "id": "GAP-S6-01",
+      "stage": "Stage 6.3",
+      "severity": "HIGH",
+      "status": "CONFIRMED_FAILURE",
+      "summary": "Reproduced executeScopedRollback() DB deletion where external Express API poller still served stale cached count=1 (X-Cache: HIT) beyond 5.6s because rollbackGenerator.js omits invalidation handoff emission."
+    },
+    {
+      "id": "BLK-03",
+      "stage": "Stage 9",
+      "severity": "HIGH",
+      "status": "CONFIRMED_TOPOLOGY_BLOCKER",
+      "summary": "Reproduced under isolated explore_api_runtime simulation (p5_s9_api_rt): ImageVerifier threw ER_TABLEACCESS_DENIED_ERROR and ImageRecovery failed SELECT FOR UPDATE on entity_images. Requires split worker/admin hosting + DISABLE_CIMS_SCHEDULER=true and DISABLE_CIMS_BACKGROUND_RECOVERY=true before live DB_USER switch."
+    }
+  ],
+  "verifiedMetrics": {
+    "liveIntegrityParityPostTest": "EXACT_MATCH_ZERO_LIVE_MUTATIONS",
+    "isolatedBackupBytes": 6005117,
+    "isolatedBackupSha256": "336cbfcca3afd174236e8d3987dc282e7797520a5d088a769ad88be2dfb75a8f",
+    "darjeelingPlacesBytes": 143522,
+    "puruliaPlacesBytes": 97744,
+    "backendTests": "292/292 PASS (51 suites)",
+    "frontendTests": "35/35 PASS (5 suites)",
+    "frontendBuild": "PASS (1.58s)",
+    "playwrightRoutesAndBreakpoints": "PASS across 1440x900, 1200x800, 1024x768, 390x844, 320x700 including /admin/images"
+  },
+  "gitBranch": "mcp-and-ctdims-integration",
+  "gitHead": "bc2fe65",
+  "evidenceArtifacts": [
+    "docs/ctdms/phase-05/final-activation/activation-progress.json",
+    "docs/ctdms/phase-05/final-activation/final-preflight-report.md",
+    "docs/ctdms/phase-05/final-activation/live-integrity-before.json",
+    "docs/ctdms/phase-05/final-activation/backup-and-rollback-verification.md",
+    "docs/ctdms/phase-05/final-activation/dto-pagination-sql-verification.md",
+    "docs/ctdms/phase-05/final-activation/cache-final-verification.md",
+    "docs/ctdms/phase-05/final-activation/cross-process-invalidation-verification.md",
+    "docs/ctdms/phase-05/final-activation/cims-invalidation-verification.md",
+    "docs/ctdms/phase-05/final-activation/database-reliability-verification.md",
+    "docs/ctdms/phase-05/final-activation/least-privilege-compatibility-report.md",
+    "docs/ctdms/phase-05/final-activation/csp-final-verification.md",
+    "docs/ctdms/phase-05/final-activation/purulia-directions-approval-plan.md",
+    "docs/ctdms/phase-05/final-activation/final-regression-report.md",
+    "docs/ctdms/phase-05/final-activation/final-browser-verification.md",
+    "docs/ctdms/phase-05/final-activation/live-activation-approval-plan.md",
+    "docs/ctdms/phase-05/final-activation/live-activation-execution-report.md",
+    "docs/ctdms/phase-05/final-activation/live-integrity-after.json",
+    "docs/ctdms/phase-05/final-activation/phase-05-final-closure-report.md",
+    "docs/ctdms/phase-05/final-activation/phase-06-readiness-assessment.md"
+  ]
+}

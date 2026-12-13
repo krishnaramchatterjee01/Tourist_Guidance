@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import { getPool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
+import { invalidateCacheForState } from '../../cache/cimsInvalidation.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -455,6 +456,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('west-bengal');
       console.log(`[CIMS] West Bengal Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -583,6 +585,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('andhra-pradesh');
       console.log(`[CIMS] Andhra Pradesh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -701,6 +704,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('arunachal-pradesh');
       console.log(`[CIMS] Arunachal Pradesh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -818,6 +822,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('assam');
       console.log(`[CIMS] Assam Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -935,6 +940,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('bihar');
       console.log(`[CIMS] Bihar Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1052,6 +1058,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('chhattisgarh');
       console.log(`[CIMS] Chhattisgarh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1169,6 +1176,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('goa');
       console.log(`[CIMS] Goa Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1286,6 +1294,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState('gujarat');
       console.log(`[CIMS] Gujarat Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1401,6 +1410,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
+      invalidateCacheForState(stateSlug);
       console.log(`[CIMS] ${stateName} Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);

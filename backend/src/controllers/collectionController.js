@@ -4,14 +4,23 @@ import {
   serializeTopPlaceItem,
   serializeSliderItem
 } from '../utils/serializer.js';
+import { CACHE_KEYS } from '../cache/readCache.js';
+import { sendCachedJson } from '../middleware/cacheHeaders.js';
 
 export async function getDestinations(req, res, next) {
   try {
-    const items = await CollectionModel.getItems('explore');
-    const serialized = items.map(item => serializeExploreItem(item));
-    res.json({
-      success: true,
-      data: serialized
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.collection('explore'),
+      tags: ['collections_and_featured', 'catalog'],
+      ttlMs: 60000,
+      cacheControl: 'public, max-age=60, stale-while-revalidate=300',
+      loader: async () => {
+        const items = await CollectionModel.getItems('explore');
+        return {
+          success: true,
+          data: items.map((item) => serializeExploreItem(item))
+        };
+      }
     });
   } catch (error) {
     next(error);
@@ -20,11 +29,18 @@ export async function getDestinations(req, res, next) {
 
 export async function getTopPlaces(req, res, next) {
   try {
-    const items = await CollectionModel.getItems('top-places');
-    const serialized = items.map(item => serializeTopPlaceItem(item));
-    res.json({
-      success: true,
-      data: serialized
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.collection('top-places'),
+      tags: ['collections_and_featured', 'catalog'],
+      ttlMs: 60000,
+      cacheControl: 'public, max-age=60, stale-while-revalidate=300',
+      loader: async () => {
+        const items = await CollectionModel.getItems('top-places');
+        return {
+          success: true,
+          data: items.map((item) => serializeTopPlaceItem(item))
+        };
+      }
     });
   } catch (error) {
     next(error);
@@ -33,16 +49,26 @@ export async function getTopPlaces(req, res, next) {
 
 export async function getFeatured(req, res, next) {
   try {
-    const utItems = await CollectionModel.getItems('home-ut-slider');
-    const exploreItems = await CollectionModel.getItems('home-explore-slider');
-    const topPlacesItems = await CollectionModel.getItems('home-top-slider');
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.collection('featured'),
+      tags: ['collections_and_featured', 'catalog'],
+      ttlMs: 60000,
+      cacheControl: 'public, max-age=60, stale-while-revalidate=300',
+      loader: async () => {
+        const [utItems, exploreItems, topPlacesItems] = await Promise.all([
+          CollectionModel.getItems('home-ut-slider'),
+          CollectionModel.getItems('home-explore-slider'),
+          CollectionModel.getItems('home-top-slider')
+        ]);
 
-    res.json({
-      success: true,
-      data: {
-        unionTerritories: utItems.map(i => serializeSliderItem(i)),
-        explore: exploreItems.map(i => serializeSliderItem(i)),
-        topPlaces: topPlacesItems.map(i => serializeSliderItem(i))
+        return {
+          success: true,
+          data: {
+            unionTerritories: utItems.map((i) => serializeSliderItem(i)),
+            explore: exploreItems.map((i) => serializeSliderItem(i)),
+            topPlaces: topPlacesItems.map((i) => serializeSliderItem(i))
+          }
+        };
       }
     });
   } catch (error) {

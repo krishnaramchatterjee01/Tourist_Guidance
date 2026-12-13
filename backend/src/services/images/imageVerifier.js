@@ -1,5 +1,6 @@
 import { getPool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
+import { invalidateCacheForImageId } from '../../cache/cimsInvalidation.js';
 
 export class ImageVerifier {
   /**
@@ -76,6 +77,8 @@ export class ImageVerifier {
         [resultingStatus, failures, imageId]
       );
     }
+
+    await invalidateCacheForImageId(imageId, { pool });
 
     return {
       success: true,

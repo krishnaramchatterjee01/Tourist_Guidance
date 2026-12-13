@@ -1,39 +1,65 @@
-import { getPool } from '../config/db.js';
+import { getPool, queryWithTimeout } from '../config/db.js';
+import { getSchemaCapabilities, withSchemaRetry } from '../config/schemaCapabilities.js';
 
-const PLACE_IMAGE_SELECT = `
-  SELECT p.*,
-         d.name AS district_name,
-         d.slug AS district_slug,
-         s.name AS state_name,
-         s.slug AS state_slug,
-         COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url,
-         p.image_url AS local_image_url,
-         i.id AS online_image_id,
-         i.provider_image_id AS provider_image_id,
-         i.display_url AS online_image_url,
-         COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
-         i.provider_name AS image_provider,
-         i.photographer_name AS image_photographer,
-         i.license_name AS image_license,
-         i.license_url AS image_license_url,
-         i.attribution_text AS image_attribution,
-         i.source_page_url AS image_source_url,
-         i.status AS image_status,
-         ib.id AS backup_online_image_id,
-         ib.provider_image_id AS backup_provider_image_id,
-         ib.display_url AS backup_image_url,
-         COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
-         ib.provider_name AS backup_image_provider,
-         ib.photographer_name AS backup_image_photographer,
-         ib.license_name AS backup_image_license,
-         ib.license_url AS backup_image_license_url,
-         ib.attribution_text AS backup_image_attribution,
-         ib.source_page_url AS backup_image_source_url,
-         ib.status AS backup_image_status
-  FROM tourist_places p
-  LEFT JOIN districts d ON p.district_id = d.id
-  LEFT JOIN states s ON p.state_id = s.id
+const PLACE_SUMMARY_BASE_COLS = `
+  p.id, p.state_id, p.district_id,
+  p.name, p.slug, p.category, p.location, p.description,
+  p.map_query, p.map_url, p.highlights, p.best_time_to_visit, p.badge, p.display_order
 `;
+
+const PLACE_SUMMARY_ENRICHED_COLS = `
+  p.id, p.state_id, p.district_id, p.administrative_block,
+  p.name, p.bengali_name, p.alternative_names, p.slug, p.category, p.secondary_categories,
+  p.location, p.description,
+  p.map_query, p.map_url, p.latitude, p.longitude, p.map_verification_status,
+  p.directions_enabled, p.highlights, p.best_time_to_visit, p.badge,
+  p.is_popular, p.is_offbeat, p.is_top_rated,
+  p.rating_value, p.rating_scale, p.rating_review_count,
+  p.display_order
+`;
+
+function buildPlaceSelectSql({ fields = 'full', enriched = true } = {}) {
+  const selectColumns = fields === 'full'
+    ? 'p.*'
+    : (enriched ? PLACE_SUMMARY_ENRICHED_COLS : PLACE_SUMMARY_BASE_COLS);
+
+  return `
+    SELECT ${selectColumns},
+           d.name AS district_name,
+           d.slug AS district_slug,
+           s.name AS state_name,
+           s.slug AS state_slug,
+           COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url,
+           p.image_url AS local_image_url,
+           i.id AS online_image_id,
+           i.provider_image_id AS provider_image_id,
+           i.display_url AS online_image_url,
+           COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+           i.provider_name AS image_provider,
+           i.photographer_name AS image_photographer,
+           i.license_name AS image_license,
+           i.license_url AS image_license_url,
+           i.attribution_text AS image_attribution,
+           i.source_page_url AS image_source_url,
+           i.status AS image_status,
+           ib.id AS backup_online_image_id,
+           ib.provider_image_id AS backup_provider_image_id,
+           ib.display_url AS backup_image_url,
+           COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+           ib.provider_name AS backup_image_provider,
+           ib.photographer_name AS backup_image_photographer,
+           ib.license_name AS backup_image_license,
+           ib.license_url AS backup_image_license_url,
+           ib.attribution_text AS backup_image_attribution,
+           ib.source_page_url AS backup_image_source_url,
+           ib.status AS backup_image_status
+    FROM tourist_places p
+    LEFT JOIN districts d ON p.district_id = d.id
+    LEFT JOIN states s ON p.state_id = s.id
+  `;
+}
+
+const PLACE_IMAGE_SELECT = buildPlaceSelectSql({ fields: 'full' });
 
 const PLACE_IMAGE_JOINS = `
   LEFT JOIN entity_images ei ON (ei.entity_type = 'tourist_place' AND ei.place_id = p.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
@@ -43,35 +69,61 @@ const PLACE_IMAGE_JOINS = `
 `;
 
 export class PlaceModel {
-  static async getAll({ category = null, limit = 100, offset = 0 } = {}) {
+  static async getAll({ category = null, limit = 100, offset = 0, fields = 'summary' } = {}) {
     const pool = getPool();
-    let sql = `
-      ${PLACE_IMAGE_SELECT}
-      ${PLACE_IMAGE_JOINS}
-    `;
-    const params = [];
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const selectSql = buildPlaceSelectSql({ fields, enriched: enrichedColumns });
+      const clauses = [];
+      const params = [];
 
-    if (category) {
-      sql += ' WHERE p.category = ?';
-      params.push(category);
-    }
+      if (enrichedColumns) {
+        clauses.push("COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')");
+      }
+      if (category) {
+        clauses.push('p.category = ?');
+        params.push(category);
+      }
 
-    sql += ' ORDER BY p.display_order ASC, p.name ASC LIMIT ? OFFSET ?';
-    params.push(parseInt(limit, 10) || 100, parseInt(offset, 10) || 0);
+      const whereSql = clauses.length > 0 ? ` WHERE ${clauses.join(' AND ')}` : '';
+      const hasLimit = limit !== null && limit !== undefined;
+      const limitSql = hasLimit ? ' LIMIT ? OFFSET ?' : '';
+      if (hasLimit) {
+        params.push(parseInt(limit, 10) || 100, parseInt(offset, 10) || 0);
+      }
 
-    const [rows] = await pool.query(sql, params);
-    return rows;
+      const sql = `
+        ${selectSql}
+        ${PLACE_IMAGE_JOINS}
+        ${whereSql}
+        ORDER BY p.display_order ASC, p.name ASC${limitSql}
+      `;
+      const [rows] = await queryWithTimeout(sql, params);
+      return rows;
+    });
   }
 
-  static async hasEnrichmentSchema(pool) {
-    const [cols] = await pool.query("SHOW COLUMNS FROM tourist_places LIKE 'publication_status'");
-    const [acc] = await pool.query("SHOW TABLES LIKE 'accommodations'");
-    const [src] = await pool.query("SHOW TABLES LIKE 'tourist_place_sources'");
-    return {
-      enrichedColumns: cols.length > 0,
-      hasAccommodations: acc.length > 0,
-      hasSources: src.length > 0
-    };
+  static async countAll({ category = null } = {}) {
+    const pool = getPool();
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const clauses = [];
+      const params = [];
+      if (enrichedColumns) {
+        clauses.push("COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')");
+      }
+      if (category) {
+        clauses.push('p.category = ?');
+        params.push(category);
+      }
+      const whereSql = clauses.length > 0 ? ` WHERE ${clauses.join(' AND ')}` : '';
+      const [rows] = await queryWithTimeout(`SELECT COUNT(*) AS cnt FROM tourist_places p${whereSql}`, params);
+      return Number(rows?.[0]?.cnt || 0);
+    });
+  }
+
+  static async hasEnrichmentSchema(poolOverride = null) {
+    return getSchemaCapabilities(poolOverride || getPool());
   }
 
   static async getById(idOrSlug) {
@@ -80,97 +132,108 @@ export class PlaceModel {
     const isNumeric = /^\d+$/.test(String(idOrSlug).trim());
     const whereClause = isNumeric ? 'WHERE p.id = ?' : 'WHERE p.slug = ?';
     const param = isNumeric ? Number(idOrSlug) : String(idOrSlug).trim().toLowerCase();
-    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
-    const pubFilter = enrichedColumns
-      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
-      : '';
-    const sql = `
-      ${PLACE_IMAGE_SELECT}
-      ${PLACE_IMAGE_JOINS}
-      ${whereClause}
-      ${pubFilter}
-      LIMIT 1
-    `;
-    const [rows] = await pool.query(sql, [param]);
-    return rows[0] || null;
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const pubFilter = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        : '';
+      const sql = `
+        ${PLACE_IMAGE_SELECT}
+        ${PLACE_IMAGE_JOINS}
+        ${whereClause}
+        ${pubFilter}
+        LIMIT 1
+      `;
+      const [rows] = await queryWithTimeout(sql, [param]);
+      return rows[0] || null;
+    });
   }
 
   static async getByDistrictAndSlug(districtId, spotSlug) {
     if (!districtId || !spotSlug) return null;
     const pool = getPool();
-    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
-    const pubFilter = enrichedColumns
-      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
-      : '';
-    const sql = `
-      ${PLACE_IMAGE_SELECT}
-      ${PLACE_IMAGE_JOINS}
-      WHERE p.district_id = ? AND p.slug = ?
-      ${pubFilter}
-      LIMIT 1
-    `;
-    const [rows] = await pool.query(sql, [districtId, String(spotSlug).trim().toLowerCase()]);
-    return rows[0] || null;
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const pubFilter = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        : '';
+      const sql = `
+        ${PLACE_IMAGE_SELECT}
+        ${PLACE_IMAGE_JOINS}
+        WHERE p.district_id = ? AND p.slug = ?
+        ${pubFilter}
+        LIMIT 1
+      `;
+      const [rows] = await queryWithTimeout(sql, [districtId, String(spotSlug).trim().toLowerCase()]);
+      return rows[0] || null;
+    });
   }
 
   static async getAccommodations(placeId) {
     if (!placeId) return [];
     const pool = getPool();
-    const { hasAccommodations } = await this.hasEnrichmentSchema(pool);
-    if (!hasAccommodations) return [];
-    const [rows] = await pool.query(
-      `SELECT a.*, tpa.distance_km, tpa.distance_notes
-         FROM tourist_place_accommodations tpa
-         INNER JOIN accommodations a ON tpa.accommodation_id = a.id
-        WHERE tpa.place_id = ?
-        ORDER BY a.verification_status ASC, a.name ASC`,
-      [placeId]
-    );
-    return rows;
+    return withSchemaRetry(async () => {
+      const { hasAccommodations } = await this.hasEnrichmentSchema(pool);
+      if (!hasAccommodations) return [];
+      const [rows] = await queryWithTimeout(
+        `SELECT a.*, tpa.distance_km, tpa.distance_notes
+           FROM tourist_place_accommodations tpa
+           INNER JOIN accommodations a ON tpa.accommodation_id = a.id
+          WHERE tpa.place_id = ?
+          ORDER BY a.verification_status ASC, a.name ASC`,
+        [placeId]
+      );
+      return rows;
+    });
   }
 
   static async getSources(placeId) {
     if (!placeId) return [];
     const pool = getPool();
-    const { hasSources } = await this.hasEnrichmentSchema(pool);
-    if (!hasSources) return [];
-    const [rows] = await pool.query(
-      'SELECT * FROM tourist_place_sources WHERE place_id = ? ORDER BY id ASC',
-      [placeId]
-    );
-    return rows;
+    return withSchemaRetry(async () => {
+      const { hasSources } = await this.hasEnrichmentSchema(pool);
+      if (!hasSources) return [];
+      const [rows] = await queryWithTimeout(
+        'SELECT * FROM tourist_place_sources WHERE place_id = ? ORDER BY id ASC',
+        [placeId]
+      );
+      return rows;
+    });
   }
 
   static async getNearbyInDistrict(districtId, excludePlaceId, nearbySlugs = [], limit = 6) {
     if (!districtId) return [];
     const pool = getPool();
-    const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
-    const pubFilter = enrichedColumns
-      ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
-      : '';
-    const cleanSlugs = Array.isArray(nearbySlugs) ? nearbySlugs.filter(Boolean) : [];
-    if (cleanSlugs.length > 0) {
-      const placeholders = cleanSlugs.map(() => '?').join(', ');
-      const [rows] = await pool.query(
-        `${PLACE_IMAGE_SELECT}
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const summarySelect = buildPlaceSelectSql({ fields: 'summary', enriched: enrichedColumns });
+      const pubFilter = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        : '';
+      const cleanSlugs = Array.isArray(nearbySlugs) ? nearbySlugs.filter(Boolean) : [];
+      if (cleanSlugs.length > 0) {
+        const placeholders = cleanSlugs.map(() => '?').join(', ');
+        const [rows] = await queryWithTimeout(
+          `${summarySelect}
+           ${PLACE_IMAGE_JOINS}
+           WHERE p.district_id = ? AND p.id != ? AND p.slug IN (${placeholders})
+           ${pubFilter}
+           LIMIT ?`,
+          [districtId, excludePlaceId || 0, ...cleanSlugs, limit]
+        );
+        if (rows.length > 0) return rows;
+      }
+      const [fallback] = await queryWithTimeout(
+        `${summarySelect}
          ${PLACE_IMAGE_JOINS}
-         WHERE p.district_id = ? AND p.id != ? AND p.slug IN (${placeholders})
+         WHERE p.district_id = ? AND p.id != ?
          ${pubFilter}
+         ORDER BY p.display_order ASC, p.name ASC
          LIMIT ?`,
-        [districtId, excludePlaceId || 0, ...cleanSlugs, limit]
+        [districtId, excludePlaceId || 0, limit]
       );
-      if (rows.length > 0) return rows;
-    }
-    const [fallback] = await pool.query(
-      `${PLACE_IMAGE_SELECT}
-       ${PLACE_IMAGE_JOINS}
-       WHERE p.district_id = ? AND p.id != ?
-       ${pubFilter}
-       ORDER BY p.display_order ASC, p.name ASC
-       LIMIT ?`,
-      [districtId, excludePlaceId || 0, limit]
-    );
-    return fallback;
+      return fallback;
+    });
   }
 
   static async getByDistrictId(districtId) {

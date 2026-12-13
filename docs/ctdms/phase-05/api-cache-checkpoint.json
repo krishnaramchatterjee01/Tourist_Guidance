@@ -1,0 +1,449 @@
+{
+  "mode": "after",
+  "generatedAt": "2026-12-13T10:37:16.710Z",
+  "database": "explore_india_phase5_test",
+  "mysqlVersion": "8.0.46",
+  "endpoints": [
+    {
+      "endpoint": "/api/states",
+      "status": 200,
+      "itemCount": 36,
+      "rawBytes": 130623,
+      "gzipBytes": 15817,
+      "etag": "W/\"1670e43851db50b464d5c1da\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 12.343
+      },
+      "coldLatencyMs": 156.087,
+      "warmMinMs": 12.563,
+      "warmMedianMs": 16.765,
+      "warmP95Ms": 33.31,
+      "coldSqlCount": 2,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ s.* FROM states s ORDER BY s.display_order ASC, s.name ASC",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ei.state_id, ei.image_role, i.id AS online_image_id, i.provider_image_id, i.display_url, i.thumbnail_"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal",
+      "status": 200,
+      "itemCount": null,
+      "rawBytes": 81513,
+      "gzipBytes": 11769,
+      "etag": "W/\"3c324b11c4a9e69ce8bcb805\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 3.59
+      },
+      "coldLatencyMs": 33.098,
+      "warmMinMs": 5.818,
+      "warmMedianMs": 13.492,
+      "warmP95Ms": 53.053,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ s.* FROM states s WHERE s.slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ei.state_id, ei.image_role, i.id AS online_image_id, i.provider_image_id, i.display_url, i.thumbnail_",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts",
+      "status": 200,
+      "itemCount": 23,
+      "rawBytes": 78032,
+      "gzipBytes": 11289,
+      "etag": "W/\"e4a2692b5e3d614467e842b4\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 8.076
+      },
+      "coldLatencyMs": 28.561,
+      "warmMinMs": 10.447,
+      "warmMedianMs": 15.314,
+      "warmP95Ms": 64.218,
+      "coldSqlCount": 2,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/purulia",
+      "status": 200,
+      "itemCount": null,
+      "rawBytes": 97456,
+      "gzipBytes": 14958,
+      "etag": "W/\"3bb2a692ba26da116e0ab974\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 3.247
+      },
+      "coldLatencyMs": 54.42,
+      "warmMinMs": 4.542,
+      "warmMedianMs": 9.477,
+      "warmP95Ms": 36.366,
+      "coldSqlCount": 4,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT 'col_publication_status' AS cap_key, COUNT(*) AS present FROM information_schema.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NA",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/purulia/places",
+      "status": 200,
+      "itemCount": 56,
+      "rawBytes": 97721,
+      "gzipBytes": 15079,
+      "etag": "W/\"c2b44d451a47f989a84efb48\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 13.25
+      },
+      "coldLatencyMs": 39.255,
+      "warmMinMs": 6.098,
+      "warmMedianMs": 11.433,
+      "warmP95Ms": 24.848,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling",
+      "status": 200,
+      "itemCount": null,
+      "rawBytes": 143257,
+      "gzipBytes": 19138,
+      "etag": "W/\"3087fa012a7df53965447efc\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 15.57
+      },
+      "coldLatencyMs": 31.555,
+      "warmMinMs": 7.316,
+      "warmMedianMs": 18.873,
+      "warmP95Ms": 29.683,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling/places",
+      "status": 200,
+      "itemCount": 78,
+      "rawBytes": 143522,
+      "gzipBytes": 19271,
+      "etag": "W/\"5e3c7b095594c7af77ec2295\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 6.195
+      },
+      "coldLatencyMs": 40.845,
+      "warmMinMs": 7.484,
+      "warmMedianMs": 11.182,
+      "warmP95Ms": 23.666,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling/places?search=Tiger",
+      "status": 200,
+      "itemCount": 2,
+      "rawBytes": 8378,
+      "gzipBytes": 2263,
+      "etag": "W/\"babec07c16a66fb66d02e91a\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 4.557
+      },
+      "coldLatencyMs": 46.399,
+      "warmMinMs": 13.883,
+      "warmMedianMs": 16.384,
+      "warmP95Ms": 18.721,
+      "coldSqlCount": 4,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ COUNT(*) AS cnt FROM tourist_places p WHERE p.district_id = ? AND COALESCE(p.publication_status, 'pub"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling/places/batasia-loop-war-memorial",
+      "status": 200,
+      "itemCount": null,
+      "rawBytes": 25842,
+      "gzipBytes": 6195,
+      "etag": "W/\"db4a87a94884cc412f568142\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 5.839
+      },
+      "coldLatencyMs": 106.305,
+      "warmMinMs": 3.168,
+      "warmMedianMs": 14.079,
+      "warmP95Ms": 16.29,
+      "coldSqlCount": 6,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.*, d.name AS district_name, d.slug AS district_slug, s.name AS state_name, s.slug AS state_slug, CO",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ a.*, tpa.distance_km, tpa.distance_notes FROM tourist_place_accommodations tpa INNER JOIN accommodati",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ * FROM tourist_place_sources WHERE place_id = ? ORDER BY id ASC",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/featured",
+      "status": 200,
+      "itemCount": null,
+      "rawBytes": 24989,
+      "gzipBytes": 3467,
+      "etag": "W/\"7b0c6178410d9b3eb4eee583\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 17.392
+      },
+      "coldLatencyMs": 50.834,
+      "warmMinMs": 2.907,
+      "warmMedianMs": 15.129,
+      "warmP95Ms": 31.394,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ci.*, c.slug AS collection_slug, c.title AS collection_title, COALESCE(i.display_url, ib.display_url,",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ci.*, c.slug AS collection_slug, c.title AS collection_title, COALESCE(i.display_url, ib.display_url,",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ci.*, c.slug AS collection_slug, c.title AS collection_title, COALESCE(i.display_url, ib.display_url,"
+      ]
+    },
+    {
+      "endpoint": "/api/destinations",
+      "status": 200,
+      "itemCount": 16,
+      "rawBytes": 22437,
+      "gzipBytes": 3360,
+      "etag": "W/\"0bee0347ba7eabff49191bc3\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 8.114
+      },
+      "coldLatencyMs": 8.139,
+      "warmMinMs": 2.478,
+      "warmMedianMs": 15.075,
+      "warmP95Ms": 17.176,
+      "coldSqlCount": 1,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ci.*, c.slug AS collection_slug, c.title AS collection_title, COALESCE(i.display_url, ib.display_url,"
+      ]
+    },
+    {
+      "endpoint": "/api/top-places",
+      "status": 200,
+      "itemCount": 16,
+      "rawBytes": 24589,
+      "gzipBytes": 3357,
+      "etag": "W/\"e3588b73bba3dcfcea67aa30\"",
+      "cacheControl": "public, max-age=60, stale-while-revalidate=300",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 13.442
+      },
+      "coldLatencyMs": 16.595,
+      "warmMinMs": 3.04,
+      "warmMedianMs": 14.563,
+      "warmP95Ms": 16.761,
+      "coldSqlCount": 1,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ ci.*, c.slug AS collection_slug, c.title AS collection_title, COALESCE(i.display_url, ib.display_url,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling/places?page=1&limit=20",
+      "status": 200,
+      "itemCount": 20,
+      "rawBytes": 44493,
+      "gzipBytes": 6939,
+      "etag": "W/\"ebe1eb9d877b44a3ba4fc117\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 18.29
+      },
+      "coldLatencyMs": 27.699,
+      "warmMinMs": 4.285,
+      "warmMedianMs": 15.735,
+      "warmP95Ms": 42.402,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.id, p.state_id, p.district_id, p.administrative_block, p.name, p.bengali_name, p.alternative_names,"
+      ]
+    },
+    {
+      "endpoint": "/api/states/west-bengal/districts/darjeeling/places?fields=full",
+      "status": 200,
+      "itemCount": 78,
+      "rawBytes": 456105,
+      "gzipBytes": 45639,
+      "etag": "W/\"c047c84089030834efd2e6b3\"",
+      "cacheControl": "public, max-age=30, stale-while-revalidate=120",
+      "etag304": {
+        "status": 304,
+        "elapsedMs": 4.822
+      },
+      "coldLatencyMs": 48.234,
+      "warmMinMs": 17.541,
+      "warmMedianMs": 23.722,
+      "warmP95Ms": 47.878,
+      "coldSqlCount": 3,
+      "warmSqlCount": 0,
+      "coldSqlSamples": [
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ id, name, slug, capital, region_type, total_districts FROM states WHERE slug = ? LIMIT 1",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ d.*, s.name AS state_name, s.slug AS state_slug, d.image_url AS local_image_url, i.id AS online_image",
+        "SELECT /*+ MAX_EXECUTION_TIME(8000) */ p.*, COALESCE(i.display_url, ib.display_url, p.image_url) AS image_url, p.image_url AS local_image_ur"
+      ]
+    }
+  ],
+  "explainPlans": {
+    "statesPrimaryJoin": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "s",
+        "partitions": null,
+        "type": "ALL",
+        "possible_keys": null,
+        "key": null,
+        "key_len": null,
+        "ref": null,
+        "rows": 36,
+        "filtered": 100,
+        "Extra": null
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "ei_p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "fk_entity_images_state,idx_entity_lookup,idx_ei_place_lookup,idx_ei_district_lookup,idx_ei_state_lookup",
+        "key": "idx_ei_state_lookup",
+        "key_len": "9",
+        "ref": "const,explore_india_phase5_test.s.id,const,const",
+        "rows": 21,
+        "filtered": 100,
+        "Extra": "Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "pi",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "4",
+        "ref": "explore_india_phase5_test.ei_p.image_id",
+        "rows": 1,
+        "filtered": 100,
+        "Extra": null
+      }
+    ],
+    "darjeelingPlacesList": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "idx_places_pub_status,idx_places_offbeat,idx_places_top_rated,idx_places_block,idx_places_district_list",
+        "key": "idx_places_pub_status",
+        "key_len": "6",
+        "ref": "const,const",
+        "rows": 1,
+        "filtered": 100,
+        "Extra": "Using filesort"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "ei_p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "fk_entity_images_place,idx_entity_lookup,idx_ei_place_lookup,idx_ei_district_lookup,idx_ei_state_lookup",
+        "key": "idx_ei_place_lookup",
+        "key_len": "9",
+        "ref": "const,explore_india_phase5_test.p.id,const,const",
+        "rows": 8,
+        "filtered": 100,
+        "Extra": "Using index"
+      },
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "pi",
+        "partitions": null,
+        "type": "eq_ref",
+        "possible_keys": "PRIMARY",
+        "key": "PRIMARY",
+        "key_len": "4",
+        "ref": "explore_india_phase5_test.ei_p.image_id",
+        "rows": 1,
+        "filtered": 100,
+        "Extra": null
+      }
+    ],
+    "placeDetailLookup": [
+      {
+        "id": 1,
+        "select_type": "SIMPLE",
+        "table": "p",
+        "partitions": null,
+        "type": "ref",
+        "possible_keys": "idx_places_slug,idx_places_pub_status,idx_places_offbeat,idx_places_top_rated,idx_places_block,idx_places_district_list",
+        "key": "idx_places_slug",
+        "key_len": "602",
+        "ref": "const",
+        "rows": 1,
+        "filtered": 27.96,
+        "Extra": "Using where"
+      }
+    ]
+  }
+}

@@ -1,28 +1,72 @@
 import PlaceModel from '../models/Place.js';
-import { serializePlace, serializeAccommodation, serializePlaceSource } from '../utils/serializer.js';
+import {
+  serializePlaceSummary,
+  serializePlace,
+  serializeAccommodation,
+  serializePlaceSource
+} from '../utils/serializer.js';
+import {
+  parseFieldsMode,
+  parsePaginationParams
+} from '../utils/pagination.js';
+import { CACHE_KEYS } from '../cache/readCache.js';
+import { sendCachedJson } from '../middleware/cacheHeaders.js';
 
 export async function getPlaces(req, res, next) {
   try {
-    const { category, limit = 100, page = 1 } = req.query;
-    const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200);
-    const safePage = Math.max(parseInt(page, 10) || 1, 1);
-    const offset = (safePage - 1) * safeLimit;
+    const { category } = req.query;
+    const fieldsParsed = parseFieldsMode(req.query);
+    if (!fieldsParsed.valid) {
+      return res.status(400).json({ success: false, message: fieldsParsed.message });
+    }
 
-    const rows = await PlaceModel.getAll({
-      category: category || null,
-      limit: safeLimit,
-      offset
-    });
+    const paginationParsed = parsePaginationParams(req.query, { defaultLimit: 100, maxLimit: 200 });
+    if (!paginationParsed.valid) {
+      return res.status(400).json({ success: false, message: paginationParsed.message });
+    }
 
-    const serialized = rows.map(r => serializePlace(r));
+    const safeLimit = paginationParsed.limitAll ? null : (paginationParsed.limit || 100);
+    const safePage = paginationParsed.page || 1;
+    const offset = safeLimit ? (safePage - 1) * safeLimit : 0;
+    const cleanCat = typeof category === 'string' && category.trim() ? category.trim() : null;
 
-    res.json({
-      success: true,
-      data: serialized,
-      pagination: {
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.placesList({
+        category: cleanCat || 'all',
         page: safePage,
-        limit: safeLimit,
-        count: serialized.length
+        limit: safeLimit || 'all',
+        fields: fieldsParsed.fields
+      }),
+      tags: ['places_list', 'catalog'],
+      ttlMs: 30000,
+      cacheControl: 'public, max-age=30, stale-while-revalidate=120',
+      loader: async () => {
+        const [rows, totalCount] = await Promise.all([
+          PlaceModel.getAll({
+            category: cleanCat,
+            limit: safeLimit,
+            offset,
+            fields: fieldsParsed.fields
+          }),
+          PlaceModel.countAll({ category: cleanCat })
+        ]);
+
+        const serializer = fieldsParsed.fields === 'full' ? serializePlace : serializePlaceSummary;
+        const serialized = rows.map((r) => serializer(r));
+        const totalPages = safeLimit ? Math.ceil(totalCount / safeLimit) : (totalCount > 0 ? 1 : 0);
+
+        return {
+          success: true,
+          data: serialized,
+          pagination: {
+            page: safePage,
+            limit: safeLimit,
+            count: serialized.length,
+            totalCount,
+            totalPages,
+            hasMore: safeLimit ? safePage < totalPages : false
+          }
+        };
       }
     });
   } catch (error) {
@@ -33,31 +77,57 @@ export async function getPlaces(req, res, next) {
 export async function getPlaceById(req, res, next) {
   try {
     const { id } = req.params;
-    const place = await PlaceModel.getById(id);
+    const cleanId = String(id || '').trim().toLowerCase();
 
-    if (!place) {
-      return res.status(404).json({
-        success: false,
-        message: `Tourist place '${id}' not found`
-      });
-    }
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.placeById(cleanId),
+      tags: [`place_id:${cleanId}`, `place_slug:${cleanId}`],
+      ttlMs: 30000,
+      cacheControl: 'public, max-age=30, stale-while-revalidate=120',
+      getDynamicTags: (payload) => {
+        const d = payload?.data;
+        if (!d) return [];
+        const extra = [];
+        if (d.id) extra.push(`place_id:${d.id}`);
+        if (d.slug) extra.push(`place_slug:${d.slug}`);
+        if (d.stateSlug) extra.push(`state:${d.stateSlug}`);
+        if (d.stateSlug && d.districtSlug) {
+          extra.push(`district:${d.stateSlug}:${d.districtSlug}`);
+          extra.push(`place_detail:${d.stateSlug}:${d.districtSlug}:${d.slug}`);
+        }
+        return extra;
+      },
+      loader: async () => {
+        const place = await PlaceModel.getById(id);
 
-    const serializedPlace = serializePlace(place);
-    const [accommodations, sources, nearbyRows] = await Promise.all([
-      PlaceModel.getAccommodations(place.id),
-      PlaceModel.getSources(place.id),
-      place.district_id
-        ? PlaceModel.getNearbyInDistrict(place.district_id, place.id, serializedPlace.nearbyAttractions, 6)
-        : Promise.resolve([])
-    ]);
+        if (!place) {
+          return {
+            __notFound: true,
+            body: {
+              success: false,
+              message: `Tourist place '${id}' not found`
+            }
+          };
+        }
 
-    res.json({
-      success: true,
-      data: {
-        ...serializedPlace,
-        accommodations: accommodations.map(serializeAccommodation),
-        sources: sources.map(serializePlaceSource),
-        nearbyAttractions: nearbyRows.map((nr) => serializePlace(nr))
+        const serializedPlace = serializePlace(place);
+        const [accommodations, sources, nearbyRows] = await Promise.all([
+          PlaceModel.getAccommodations(place.id),
+          PlaceModel.getSources(place.id),
+          place.district_id
+            ? PlaceModel.getNearbyInDistrict(place.district_id, place.id, serializedPlace.nearbyAttractions, 6)
+            : Promise.resolve([])
+        ]);
+
+        return {
+          success: true,
+          data: {
+            ...serializedPlace,
+            accommodations: accommodations.map(serializeAccommodation),
+            sources: sources.map(serializePlaceSource),
+            nearbyAttractions: nearbyRows.map((nr) => serializePlaceSummary(nr))
+          }
+        };
       }
     });
   } catch (error) {

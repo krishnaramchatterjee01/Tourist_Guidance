@@ -1,0 +1,32 @@
+{
+  "verifiedAt": "2026-12-13T10:41:57.432Z",
+  "isolatedDatabase": "explore_india_phase5_test",
+  "rolesTested": [
+    {
+      "role": "p5_sim_runtime",
+      "status": "VERIFIED",
+      "grantsCount": 12
+    },
+    {
+      "role": "p5_sim_cims_admin",
+      "status": "VERIFIED",
+      "grantsCount": 11
+    },
+    {
+      "role": "p5_sim_importer",
+      "status": "VERIFIED",
+      "grantsCount": 10
+    },
+    {
+      "role": "p5_sim_rollback",
+      "status": "VERIFIED",
+      "grantsCount": 9
+    },
+    {
+      "role": "p5_sim_migrator",
+      "status": "VERIFIED",
+      "grantsCount": 2
+    }
+  ],
+  "remainingMatchedAccountsInMysqlUser": []
+}

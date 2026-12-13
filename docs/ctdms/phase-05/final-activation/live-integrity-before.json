@@ -1,0 +1,109 @@
+{
+  "capturedAt": "2026-12-13T17:46:00+05:30",
+  "database": "explore_india",
+  "auditMethod": "mysql-readonly MCP execute_sql (mcp_readonly@127.0.0.1)",
+  "mysqlVersion": "8.0.46",
+  "grantsVerified": [
+    "GRANT USAGE ON *.* TO `mcp_readonly`@`127.0.0.1`",
+    "GRANT SELECT ON `explore\\_india`.* TO `mcp_readonly`@`127.0.0.1`"
+  ],
+  "counts": {
+    "states": 36,
+    "districts": 784,
+    "tourist_places": 297,
+    "purulia_places": 56,
+    "darjeeling_places": 78,
+    "accommodations": 53,
+    "accommodations_with_image_url": 12,
+    "tourist_place_accommodations": 269,
+    "images": 2656,
+    "entity_images": 3151,
+    "active_entity_images": 1847,
+    "image_jobs": 20,
+    "schema_migrations": 9
+  },
+  "orphanChecks": {
+    "orphan_districts": 0,
+    "orphan_places": 0,
+    "orphan_acc": 0,
+    "orphan_tpa": 0,
+    "orphan_ei": 0
+  },
+  "tableLogicalFingerprintsXorCrc32": {
+    "states": 1431033125,
+    "districts": 2242505961,
+    "tourist_places": 323397742,
+    "accommodations": 3537392446,
+    "tpa": 1265831998,
+    "images": 3976491195,
+    "entity_images": 59970218
+  },
+  "maxUpdatedTimestamps": {
+    "states": "2026-11-29T13:35:00Z",
+    "districts": "2026-12-07T12:37:11Z",
+    "tourist_places": "2026-12-07T12:37:12Z",
+    "images": "2026-12-13T16:12:55Z",
+    "entity_images": "2026-12-07T12:37:12Z",
+    "accommodations": "2026-12-10T10:35:11Z"
+  },
+  "imageVerificationTimestampNote": "Five images (IDs 2585-2589) show last_verified_at/updated_at at 2026-12-13T16:12:47-55Z from CIMS ImageScheduler startup verifyBatch(5) during an earlier live runtime startup; catalog places, districts, states, accommodations, and active entity_images mappings remain 100% untouched.",
+  "protectedSentinels": [
+    {
+      "id": 3,
+      "district_id": 1,
+      "name": "Jayanti River & Mahakal Cave",
+      "slug": "jayanti-river-mahakal-cave",
+      "active_ei_id": 1619,
+      "active_img_id": 1644
+    },
+    {
+      "id": 34,
+      "district_id": 9,
+      "name": "Murti River & Chapramari Wildlife Sanctuary",
+      "slug": "murti-river-chapramari-wildlife-sanctuary",
+      "active_ei_id": 1650,
+      "active_img_id": 1673
+    },
+    {
+      "id": 35,
+      "district_id": 9,
+      "name": "Samsing & Suntalekhola",
+      "slug": "samsing-suntalekhola",
+      "active_ei_id": 3004,
+      "active_img_id": 2529
+    },
+    {
+      "id": 78,
+      "district_id": 21,
+      "name": "Ayodhya Hills (Ajodhya Hills)",
+      "slug": "ayodhya-hills-ajodhya-hills",
+      "active_ei_id": 3110,
+      "active_img_id": 2617
+    },
+    {
+      "id": 79,
+      "district_id": 21,
+      "name": "Garh Panchakot Fort & Temples",
+      "slug": "garhpanchkot-ruins-panchet-dam",
+      "active_ei_id": 3112,
+      "active_img_id": 2619
+    }
+  ],
+  "phase3IndexesPresent": [
+    "entity_images.idx_ei_district_lookup (entity_type,district_id,is_active,image_role,image_id)",
+    "entity_images.idx_ei_place_lookup (entity_type,place_id,is_active,image_role,image_id)",
+    "entity_images.idx_ei_state_lookup (entity_type,state_id,is_active,image_role,image_id)",
+    "states.slug (UNIQUE)",
+    "tourist_places.idx_places_district_list (district_id,is_popular,display_order,name)"
+  ],
+  "foreignKeyRestrictRules": [
+    "accommodations.fk_acc_district -> districts (DELETE_RULE=RESTRICT)",
+    "accommodations.fk_acc_state -> states (DELETE_RULE=RESTRICT)",
+    "districts.fk_districts_state -> states (DELETE_RULE=RESTRICT)",
+    "tourist_places.fk_places_district -> districts (DELETE_RULE=RESTRICT)",
+    "tourist_places.fk_places_state -> states (DELETE_RULE=RESTRICT)"
+  ],
+  "puruliaLegacyMapSearchDirectionsTrueIds": [
+    177, 180, 181, 187, 189, 191, 192, 193, 194, 196, 197, 198, 199, 200, 201, 202, 207, 209, 213, 214, 221, 222, 224
+  ]
+}

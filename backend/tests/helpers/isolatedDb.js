@@ -3,6 +3,8 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import mysql from 'mysql2/promise';
 import { env } from '../../src/config/env.js';
+import readCache from '../../src/cache/readCache.js';
+import { resetSchemaCapabilityCache } from '../../src/config/schemaCapabilities.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -145,6 +147,8 @@ export async function createIsolatedTestPool() {
 }
 
 export async function resetAndSeedSyntheticFixtures(pool) {
+  readCache.clear();
+  resetSchemaCapabilityCache();
   const conn = await pool.getConnection();
   try {
     await conn.query(`SET SESSION sql_mode = '${STRICT_TEST_SQL_MODE}'`);

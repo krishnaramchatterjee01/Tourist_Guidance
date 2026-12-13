@@ -1,4 +1,4 @@
-import { getPool } from '../config/db.js';
+import { queryWithTimeout } from '../config/db.js';
 import { resolveEntityImageContract } from '../utils/imageContract.js';
 
 export class SearchModel {
@@ -7,14 +7,13 @@ export class SearchModel {
     const q = query.trim();
     if (q.length < 1) return [];
 
-    const pool = getPool();
     const searchPattern = `%${q}%`;
     const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 50);
 
     const results = [];
 
     // 1. Search States / UTs (CIMS-aware)
-    const [states] = await pool.query(
+    const [states] = await queryWithTimeout(
       `SELECT s.id, s.name, s.slug, s.region_type, s.capital, s.short_description, s.button_url,
               s.image_url AS local_image_url,
               i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
@@ -59,7 +58,7 @@ export class SearchModel {
     });
 
     // 2. Search Districts (CIMS-aware)
-    const [districts] = await pool.query(
+    const [districts] = await queryWithTimeout(
       `SELECT d.id, d.name, d.slug, d.headquarters, d.tagline, d.short_description,
               d.image_url AS local_image_url, s.name AS state_name, s.slug AS state_slug,
               i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
@@ -107,7 +106,7 @@ export class SearchModel {
     });
 
     // 3. Search Tourist Places (CIMS-aware)
-    const [places] = await pool.query(
+    const [places] = await queryWithTimeout(
       `SELECT p.id, p.name, p.category, p.location, p.badge, p.description,
               p.image_url AS local_image_url,
               i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,

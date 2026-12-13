@@ -116,10 +116,11 @@ export function buildGoogleMapsDestinationUrl(spot, districtName = '', stateName
   const lng = spot.longitude != null ? Number(spot.longitude) : NaN;
   const hasValidCoords = Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
   const coordsTrusted =
-    spot.mapVerificationStatus === 'verified_pin' ||
-    spot.mapVerificationStatus === 'verified_entrance' ||
-    spot.mapVerificationStatus === undefined ||
-    spot.mapVerificationStatus === null;
+    spot.directionsEnabled !== false &&
+    (spot.mapVerificationStatus === 'verified_pin' ||
+      spot.mapVerificationStatus === 'verified_entrance' ||
+      spot.mapVerificationStatus === undefined ||
+      spot.mapVerificationStatus === null);
 
   if (hasValidCoords && coordsTrusted) {
     return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
