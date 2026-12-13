@@ -1,0 +1,24 @@
+{
+  "capturedAt": "2026-12-13T07:32:00Z",
+  "environment": {
+    "os": "Windows",
+    "nodeVersion": "v24.20.0",
+    "mysqlVersion": "8.0.46",
+    "targetBackend": "http://localhost:5000",
+    "sampleCountPerEndpoint": "1 cold + 2 warm",
+    "limitations": "Local single-machine measurement; not a production concurrency benchmark."
+  },
+  "endpoints": [
+    { "endpoint": "/api/health", "status": 200, "coldMs": 69.45, "warmAvgMs": 9.94, "bytes": 69, "cacheControl": null },
+    { "endpoint": "/api/states", "status": 200, "coldMs": 21.8, "warmAvgMs": 18.09, "bytes": 130623, "cacheControl": null },
+    { "endpoint": "/api/states/west-bengal/districts", "status": 200, "coldMs": 19.9, "warmAvgMs": 16.84, "bytes": 78032, "cacheControl": null },
+    { "endpoint": "/api/states/west-bengal/districts/darjeeling/places", "status": 200, "coldMs": 51.55, "warmAvgMs": 63.45, "bytes": 455967, "cacheControl": null },
+    { "endpoint": "/api/places/batasia-loop-war-memorial", "status": 200, "coldMs": 40.37, "warmAvgMs": 34.82, "bytes": 37767, "cacheControl": null },
+    { "endpoint": "/api/places/ayodhya-hills-ajodhya-hills", "status": 200, "coldMs": 34.24, "warmAvgMs": 33.74, "bytes": 55450, "cacheControl": null },
+    { "endpoint": "/api/destinations", "status": 200, "coldMs": 14.44, "warmAvgMs": 12.21, "bytes": 22437, "cacheControl": null },
+    { "endpoint": "/api/featured", "status": 200, "coldMs": 14.07, "warmAvgMs": 16.3, "bytes": 24989, "cacheControl": null }
+  ],
+  "browserWaterfallNotes": {
+    "darjeelingPlacesPage": "Chrome DevTools observed 1 aborted fetch (StrictMode dev double-mount) followed by [200] GET /api/states/west-bengal/districts/darjeeling/places?category=all."
+  }
+}

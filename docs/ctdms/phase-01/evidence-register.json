@@ -1,0 +1,20 @@
+{
+  "phase": "CTDMS Phase 1A",
+  "generatedAt": "2026-12-13T07:34:00Z",
+  "mcpAvailability": {
+    "mysql-readonly": "PASS (execute_sql, SHOW GRANTS verified read-only)",
+    "chrome-devtools": "PASS (navigate_page, list_network_requests)",
+    "playwright": "DEFERRED (not duplicated in Phase 1A; already verified in prior regression)",
+    "context7": "DEFERRED (not duplicated in Phase 1A; React & Express versions already verified)"
+  },
+  "evidence": [
+    { "id": "EV-DB-COUNTS", "source": "mysql-readonly execute_sql", "summary": "states=36, districts=784, tourist_places=297, accommodations=53, tourist_place_accommodations=269, images=2656, entity_images=3151 (active=1847)" },
+    { "id": "EV-DB-GRANTS", "source": "mysql-readonly SHOW GRANTS", "summary": "mcp_readonly@127.0.0.1 has SELECT ONLY on explore_india.*" },
+    { "id": "EV-DB-EXPLAIN-PLACES", "source": "mysql-readonly EXPLAIN FORMAT=JSON", "summary": "Darjeeling places + 2 entity_images joins: query_cost=17603.99, rows_produced=23690, using_filesort=true, key=fk_entity_images_place (place_id only)" },
+    { "id": "EV-DB-EXPLAIN-DISTRICTS", "source": "mysql-readonly EXPLAIN FORMAT=JSON", "summary": "West Bengal districts query: query_cost=105.55, using_filesort=true" },
+    { "id": "EV-DB-EXPLAIN-ACC", "source": "mysql-readonly EXPLAIN FORMAT=JSON", "summary": "Place 21 accommodations query: query_cost=3.80, key=uk_place_acc, using_filesort=true" },
+    { "id": "EV-API-PERF", "source": "http://localhost:5000 baseline script", "summary": "darjeeling/places=51.55ms cold / 63.45ms warmAvg, 455967 bytes, cacheControl=null; states=130623 bytes; districts=78032 bytes" },
+    { "id": "EV-CODE-DISTRICT", "source": "backend/src/models/District.js", "summary": "L64-105: per-request SHOW COLUMNS + SELECT p.* + unindexed LOWER/LIKE/REPLACE across 9 columns" },
+    { "id": "EV-CODE-DBPOOL", "source": "backend/src/config/db.js", "summary": "L8-21: connectionLimit=15, maxIdle=10, idleTimeout=60000, queueLimit=0" }
+  ]
+}

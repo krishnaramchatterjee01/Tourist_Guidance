@@ -1,0 +1,50 @@
+{
+  "generatedAt": "2026-12-13T08:05:00Z",
+  "phase": "CTDMS Phase 2 — Requirements Traceability Matrix",
+  "ownerDecisions": [
+    {
+      "decisionId": "DEC-01",
+      "title": "Legacy Record Reconciliation (Alipurduar ID 3, Jalpaiguri ID 34/35)",
+      "findingIds": ["FIND-INT-02"],
+      "evidenceIds": ["EV-DB-COUNTS"],
+      "designDocs": ["architecture-decision-records.md", "batch-01-pilot-integration-plan.md"],
+      "targetPhase": "Phase 6 (Pilot District Integration)"
+    },
+    {
+      "decisionId": "DEC-02",
+      "title": "Backward-Compatible Pagination & Listing DTO",
+      "findingIds": ["FIND-API-01", "FIND-SCALE-01"],
+      "evidenceIds": ["EV-API-PERF", "EV-CODE-DISTRICT"],
+      "designDocs": ["architecture-decision-records.md", "backend-api-design.md"],
+      "targetPhase": "Phase 5 (Performance, Reliability, Caching & Security)"
+    },
+    {
+      "decisionId": "DEC-03",
+      "title": "Database Least-Privilege Role Separation",
+      "findingIds": ["FIND-SEC-01"],
+      "evidenceIds": ["EV-DB-GRANTS"],
+      "designDocs": ["architecture-decision-records.md", "security-reliability-design.md"],
+      "targetPhase": "Phase 3 / Phase 5"
+    },
+    {
+      "decisionId": "DEC-04",
+      "title": "Explicit Helmet CSP Configuration & Report-Only Validation",
+      "findingIds": ["FIND-SEC-01"],
+      "evidenceIds": ["EV-CODE-DBPOOL"],
+      "designDocs": ["architecture-decision-records.md", "security-reliability-design.md"],
+      "targetPhase": "Phase 5"
+    }
+  ],
+  "recommendationMapping": [
+    { "recId": "REC-01", "priority": "P1", "findingIds": ["FIND-DB-01", "FIND-CIMS-01"], "evidenceIds": ["EV-DB-EXPLAIN-PLACES", "EV-DB-EXPLAIN-DISTRICTS"], "designDoc": "database-architecture-design.md", "targetPhase": "Phase 3" },
+    { "recId": "REC-02", "priority": "P1", "findingIds": ["FIND-API-01", "FIND-SCALE-01"], "evidenceIds": ["EV-API-PERF", "EV-CODE-DISTRICT"], "designDoc": "backend-api-design.md", "targetPhase": "Phase 5" },
+    { "recId": "REC-03", "priority": "P1", "findingIds": ["FIND-API-02"], "evidenceIds": ["EV-CODE-DISTRICT", "EV-API-PERF"], "designDoc": "backend-api-design.md", "targetPhase": "Phase 5" },
+    { "recId": "REC-04", "priority": "P0", "findingIds": ["FIND-DB-02", "FIND-INT-02"], "evidenceIds": ["EV-DB-COUNTS"], "designDoc": "database-architecture-design.md", "targetPhase": "Phase 3 & Phase 6" },
+    { "recId": "REC-05", "priority": "P1", "findingIds": ["FIND-API-04", "FIND-SCALE-01"], "evidenceIds": ["EV-API-PERF"], "designDoc": "caching-performance-design.md", "targetPhase": "Phase 5" },
+    { "recId": "REC-06", "priority": "P2", "findingIds": ["FIND-INT-01", "FIND-ARCH-01"], "evidenceIds": ["EV-CODE-DISTRICT"], "designDoc": "ctdms-integration-engine-design.md", "targetPhase": "Phase 4" },
+    { "recId": "REC-07", "priority": "P0", "findingIds": ["FIND-SEC-01"], "evidenceIds": ["EV-CODE-DBPOOL"], "designDoc": "security-reliability-design.md", "targetPhase": "Phase 5" },
+    { "recId": "REC-08", "priority": "P2", "findingIds": ["FIND-DB-01", "FIND-API-03"], "evidenceIds": ["EV-DB-EXPLAIN-PLACES", "EV-DB-EXPLAIN-ACC"], "designDoc": "database-architecture-design.md", "targetPhase": "Phase 3 (index) / Post-CTDMS Search Phase" },
+    { "recId": "REC-09", "priority": "P2", "findingIds": ["FIND-CIMS-02"], "evidenceIds": ["EV-DB-COUNTS"], "designDoc": "background-processing-design.md", "targetPhase": "Phase 4 & Post-CTDMS CIMS Phase" },
+    { "recId": "REC-10", "priority": "P3", "findingIds": ["FIND-ARCH-01"], "evidenceIds": ["EV-DB-COUNTS"], "designDoc": "database-architecture-design.md", "targetPhase": "Phase 3 (index cleanup) & Post-Phase 6 archival" }
+  ]
+}

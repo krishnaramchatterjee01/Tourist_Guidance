@@ -1,0 +1,723 @@
+{
+  "verifiedAt": "2026-12-13T08:13:51.013Z",
+  "databaseTested": "explore_india_phase3_test",
+  "note": "Measured inside isolated restore of explore_india after ANALYZE TABLE. Query timings reflect 1 warmup + 5 sequential runs; optimizer costs reflect MySQL 8.0.46 InnoDB estimates.",
+  "indexStorageBytes": [
+    {
+      "table": "accommodations",
+      "beforeBytes": 49152,
+      "afterBytes": 49152,
+      "deltaBytes": 0
+    },
+    {
+      "table": "districts",
+      "beforeBytes": 81920,
+      "afterBytes": 81920,
+      "deltaBytes": 0
+    },
+    {
+      "table": "entity_images",
+      "beforeBytes": 425984,
+      "afterBytes": 688128,
+      "deltaBytes": 262144
+    },
+    {
+      "table": "states",
+      "beforeBytes": 65536,
+      "afterBytes": 49152,
+      "deltaBytes": -16384
+    },
+    {
+      "table": "tourist_places",
+      "beforeBytes": 180224,
+      "afterBytes": 196608,
+      "deltaBytes": 16384
+    }
+  ],
+  "queries": {
+    "darjeelingListing": {
+      "name": "DistrictModel.getAttractionsFiltered(6) [Darjeeling]",
+      "rowCount": 78,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 6877.8,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_pub_status",
+            "accessType": "ref",
+            "rowsPerScan": 78,
+            "rowsProduced": 78,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 1011,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1011,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 13115,
+            "coveringIndex": false
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 13115,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 4.646,
+        "explainAnalyze": "-> Nested loop left join  (cost=6878 rows=13115) (actual time=0.638..1.47 rows=78 loops=1)\n    -> Nested loop left join  (cost=5313 rows=13115) (actual time=0.633..1.43 rows=78 loops=1)\n        -> Nested loop left join  (cost=723 rows=1011) (actual time=0.62..1.12 rows=78 loops=1)\n            -> Nested loop left join  (cost=369 rows=1011) (actual time=0.604..0.915 rows=78 loops=1)\n                -> Sort: p.is_popular DESC, p.display_order, p.`name`  (cost=15.1 rows=78) (actual time=0.571..0.581 rows=78 loops=1)\n                    -> Index lookup on p using idx_places_pub_status (district_id=6), with index condition: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=15.1 rows=78) (actual time=0.0767..0.322 rows=78 loops=1)\n                -> Filter: ((ei.is_active = true) and (ei.entity_type = 'tourist_place') and (ei.image_role = 'primary'))  (cost=3.26 rows=13) (actual time=0.0037..0.0041 rows=0.667 loops=78)\n                    -> Index lookup on ei using fk_entity_images_place (place_id=p.id)  (cost=3.26 rows=13) (actual time=0.00329..0.00367 rows=0.756 loops=78)\n            -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.00237..0.00242 rows=0.667 loops=78)\n                -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.00219..0.00221 rows=0.667 loops=78)\n        -> Filter: ((eib.is_active = true) and (eib.entity_type = 'tourist_place') and (eib.image_role = 'backup'))  (cost=3.24 rows=13) (actual time=0.00386..0.00386 rows=0 loops=78)\n            -> Index lookup on eib using fk_entity_images_place (place_id=p.id)  (cost=3.24 rows=13) (actual time=0.00316..0.00353 rows=0.756 loops=78)\n    -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0193 rows=1) (actual time=254e-6..254e-6 rows=0 loops=78)\n        -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0193 rows=1) (actual time=146e-6..146e-6 rows=0 loops=78)\n"
+      },
+      "after": {
+        "queryCost": 2333.78,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_district_list",
+            "accessType": "ref",
+            "rowsPerScan": 78,
+            "rowsProduced": 78,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 686,
+            "coveringIndex": true
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 686,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 6042,
+            "coveringIndex": true
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 6042,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 2.242,
+        "explainAnalyze": "-> Nested loop left join  (cost=2334 rows=6043) (actual time=0.0966..1.09 rows=78 loops=1)\n    -> Nested loop left join  (cost=1558 rows=6043) (actual time=0.0925..1.05 rows=78 loops=1)\n        -> Nested loop left join  (cost=387 rows=687) (actual time=0.0867..0.823 rows=78 loops=1)\n            -> Nested loop left join  (cost=147 rows=687) (actual time=0.0755..0.65 rows=78 loops=1)\n                -> Filter: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=13.5 rows=78) (actual time=0.0637..0.338 rows=78 loops=1)\n                    -> Index lookup on p using idx_places_district_list (district_id=6)  (cost=13.5 rows=78) (actual time=0.0605..0.288 rows=78 loops=1)\n                -> Covering index lookup on ei using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='primary')  (cost=0.837 rows=8.8) (actual time=0.00309..0.00381 rows=0.667 loops=78)\n            -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.00188..0.00195 rows=0.667 loops=78)\n                -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.00167..0.00169 rows=0.667 loops=78)\n        -> Covering index lookup on eib using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='backup')  (cost=0.827 rows=8.8) (actual time=0.00271..0.00271 rows=0 loops=78)\n    -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0284 rows=1) (actual time=310e-6..310e-6 rows=0 loops=78)\n        -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0284 rows=1) (actual time=159e-6..159e-6 rows=0 loops=78)\n"
+      }
+    },
+    "puruliaListing": {
+      "name": "DistrictModel.getAttractionsFiltered(21) [Purulia]",
+      "rowCount": 56,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 4939.95,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_pub_status",
+            "accessType": "ref",
+            "rowsPerScan": 56,
+            "rowsProduced": 56,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 726,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 726,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 9416,
+            "coveringIndex": false
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 9416,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 3.286,
+        "explainAnalyze": "-> Nested loop left join  (cost=4940 rows=9416) (actual time=0.407..0.92 rows=56 loops=1)\n    -> Nested loop left join  (cost=3817 rows=9416) (actual time=0.404..0.892 rows=56 loops=1)\n        -> Nested loop left join  (cost=521 rows=726) (actual time=0.393..0.696 rows=56 loops=1)\n            -> Nested loop left join  (cost=267 rows=726) (actual time=0.377..0.577 rows=56 loops=1)\n                -> Sort: p.is_popular DESC, p.display_order, p.`name`  (cost=12.9 rows=56) (actual time=0.354..0.362 rows=56 loops=1)\n                    -> Index lookup on p using idx_places_pub_status (district_id=21), with index condition: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=12.9 rows=56) (actual time=0.0884..0.289 rows=56 loops=1)\n                -> Filter: ((ei.is_active = true) and (ei.entity_type = 'tourist_place') and (ei.image_role = 'primary'))  (cost=3.26 rows=13) (actual time=0.0033..0.00363 rows=0.482 loops=56)\n                    -> Index lookup on ei using fk_entity_images_place (place_id=p.id)  (cost=3.26 rows=13) (actual time=0.00291..0.00323 rows=0.589 loops=56)\n            -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.00186..0.00191 rows=0.482 loops=56)\n                -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.00168..0.00169 rows=0.482 loops=56)\n        -> Filter: ((eib.is_active = true) and (eib.entity_type = 'tourist_place') and (eib.image_role = 'backup'))  (cost=3.24 rows=13) (actual time=0.0033..0.0033 rows=0 loops=56)\n            -> Index lookup on eib using fk_entity_images_place (place_id=p.id)  (cost=3.24 rows=13) (actual time=0.00264..0.00296 rows=0.589 loops=56)\n    -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0193 rows=1) (actual time=293e-6..293e-6 rows=0 loops=56)\n        -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0193 rows=1) (actual time=152e-6..152e-6 rows=0 loops=56)\n"
+      },
+      "after": {
+        "queryCost": 1677.13,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_district_list",
+            "accessType": "ref",
+            "rowsPerScan": 56,
+            "rowsProduced": 56,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 492,
+            "coveringIndex": true
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 492,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 4338,
+            "coveringIndex": true
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 4338,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 3.538,
+        "explainAnalyze": "-> Nested loop left join  (cost=1677 rows=4338) (actual time=0.174..1.64 rows=56 loops=1)\n    -> Nested loop left join  (cost=1120 rows=4338) (actual time=0.168..1.59 rows=56 loops=1)\n        -> Nested loop left join  (cost=279 rows=493) (actual time=0.156..1.26 rows=56 loops=1)\n            -> Nested loop left join  (cost=107 rows=493) (actual time=0.134..1.02 rows=56 loops=1)\n                -> Filter: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=11.2 rows=56) (actual time=0.115..0.588 rows=56 loops=1)\n                    -> Index lookup on p using idx_places_district_list (district_id=21)  (cost=11.2 rows=56) (actual time=0.111..0.496 rows=56 loops=1)\n                -> Covering index lookup on ei using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='primary')  (cost=0.841 rows=8.8) (actual time=0.0062..0.00717 rows=0.482 loops=56)\n            -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.00396..0.00405 rows=0.482 loops=56)\n                -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.00339..0.00342 rows=0.482 loops=56)\n        -> Covering index lookup on eib using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='backup')  (cost=0.827 rows=8.8) (actual time=0.0054..0.0054 rows=0 loops=56)\n    -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0284 rows=1) (actual time=655e-6..655e-6 rows=0 loops=56)\n        -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0284 rows=1) (actual time=382e-6..382e-6 rows=0 loops=56)\n"
+      }
+    },
+    "districtBySlug": {
+      "name": "DistrictModel.getBySlug('west-bengal','darjeeling')",
+      "rowCount": 1,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 1244.4,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "s",
+            "key": "slug",
+            "accessType": "const",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": true
+          },
+          {
+            "table": "d",
+            "key": "uk_state_district_slug",
+            "accessType": "const",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "fk_entity_images_district",
+            "accessType": "ref",
+            "rowsPerScan": 58,
+            "rowsProduced": 58,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 58,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "fk_entity_images_district",
+            "accessType": "ref",
+            "rowsPerScan": 58,
+            "rowsProduced": 3364,
+            "coveringIndex": false
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 3364,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 2.878,
+        "explainAnalyze": "-> Limit: 1 row(s)  (cost=1244 rows=1) (actual time=0.694..0.694 rows=1 loops=1)\n    -> Nested loop left join  (cost=1244 rows=3364) (actual time=0.692..0.692 rows=1 loops=1)\n        -> Nested loop left join  (cost=894 rows=3364) (actual time=0.62..0.62 rows=1 loops=1)\n            -> Nested loop left join  (cost=35.1 rows=58) (actual time=0.423..0.423 rows=1 loops=1)\n                -> Nested loop left join  (cost=14.8 rows=58) (actual time=0.336..0.336 rows=1 loops=1)\n                    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=200e-6..200e-6 rows=1 loops=1)\n                    -> Filter: ((ei.is_active = true) and (ei.entity_type = 'district') and (ei.image_role = 'primary'))  (cost=14.8 rows=58) (actual time=0.332..0.332 rows=1 loops=1)\n                        -> Index lookup on ei using fk_entity_images_district (district_id='6')  (cost=14.8 rows=58) (actual time=0.172..0.184 rows=9 loops=1)\n                -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.252 rows=1) (actual time=0.0856..0.0856 rows=1 loops=1)\n                    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.252 rows=1) (actual time=0.0818..0.0818 rows=1 loops=1)\n            -> Filter: ((eib.is_active = true) and (eib.entity_type = 'district') and (eib.image_role = 'backup'))  (cost=9.1 rows=58) (actual time=0.197..0.197 rows=1 loops=1)\n                -> Index lookup on eib using fk_entity_images_district (district_id='6')  (cost=9.1 rows=58) (actual time=0.191..0.192 rows=2 loops=1)\n        -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.00434 rows=1) (actual time=0.07..0.07 rows=1 loops=1)\n            -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.00434 rows=1) (actual time=0.0684..0.0684 rows=1 loops=1)\n"
+      },
+      "after": {
+        "queryCost": 2.6,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "s",
+            "key": "slug",
+            "accessType": "const",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": true
+          },
+          {
+            "table": "d",
+            "key": "uk_state_district_slug",
+            "accessType": "const",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_ei_district_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": true
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_ei_district_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": true
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 1.77,
+        "explainAnalyze": "-> Limit: 1 row(s)  (cost=2.6 rows=1) (actual time=0.0748..0.0749 rows=1 loops=1)\n    -> Nested loop left join  (cost=2.6 rows=1) (actual time=0.0736..0.0736 rows=1 loops=1)\n        -> Nested loop left join  (cost=2.25 rows=1) (actual time=0.0544..0.0544 rows=1 loops=1)\n            -> Nested loop left join  (cost=1.3 rows=1) (actual time=0.0436..0.0436 rows=1 loops=1)\n                -> Nested loop left join  (cost=0.95 rows=1) (actual time=0.0213..0.0213 rows=1 loops=1)\n                    -> Rows fetched before execution  (cost=0..0 rows=1) (actual time=100e-6..100e-6 rows=1 loops=1)\n                    -> Covering index lookup on ei using idx_ei_district_lookup (entity_type='district', district_id='6', is_active=true, image_role='primary')  (cost=0.95 rows=1) (actual time=0.0192..0.0192 rows=1 loops=1)\n                -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.35 rows=1) (actual time=0.0212..0.0212 rows=1 loops=1)\n                    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.35 rows=1) (actual time=0.0189..0.0189 rows=1 loops=1)\n            -> Covering index lookup on eib using idx_ei_district_lookup (entity_type='district', district_id='6', is_active=true, image_role='backup')  (cost=0.95 rows=1) (actual time=0.0102..0.0102 rows=1 loops=1)\n        -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.35 rows=1) (actual time=0.0188..0.0188 rows=1 loops=1)\n            -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.35 rows=1) (actual time=0.0178..0.0178 rows=1 loops=1)\n"
+      }
+    },
+    "statesAll": {
+      "name": "StateModel.getAll()",
+      "rowCount": 36,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 23201623.99,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "s",
+            "key": null,
+            "accessType": "ALL",
+            "rowsPerScan": 36,
+            "rowsProduced": 36,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_entity_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 78,
+            "rowsProduced": 2835,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 2835,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_entity_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 78,
+            "rowsProduced": 223398,
+            "coveringIndex": false
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 223398,
+            "coveringIndex": false
+          },
+          {
+            "table": "eih",
+            "key": "idx_entity_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 78,
+            "rowsProduced": 17598180,
+            "coveringIndex": false
+          },
+          {
+            "table": "ih",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 17598180,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 4.076,
+        "explainAnalyze": "-> Nested loop left join  (cost=5.6e+6 rows=17.6e+6) (actual time=0.781..4.31 rows=36 loops=1)\n    -> Nested loop left join  (cost=3.84e+6 rows=17.6e+6) (actual time=0.73..3.75 rows=36 loops=1)\n        -> Nested loop left join  (cost=72516 rows=223398) (actual time=0.687..2.9 rows=36 loops=1)\n            -> Nested loop left join  (cost=49468 rows=223398) (actual time=0.675..2.84 rows=36 loops=1)\n                -> Nested loop left join  (cost=1605 rows=2836) (actual time=0.643..2.33 rows=36 loops=1)\n                    -> Nested loop left join  (cost=612 rows=2836) (actual time=0.582..1.73 rows=36 loops=1)\n                        -> Sort: s.display_order, s.`name`  (cost=4.6 rows=36) (actual time=0.463..0.542 rows=36 loops=1)\n                            -> Table scan on s  (cost=4.6 rows=36) (actual time=0.0628..0.277 rows=36 loops=1)\n                        -> Index lookup on ei using idx_entity_lookup (entity_type='state', state_id=s.id), with index condition: <if>(is_not_null_compl(ei), ((ei.is_active = true) and (ei.image_role = 'primary')), true)  (cost=9.22 rows=78.8) (actual time=0.03..0.0322 rows=1 loops=36)\n                    -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.016..0.0162 rows=1 loops=36)\n                        -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.0146..0.0147 rows=1 loops=36)\n                -> Index lookup on eib using idx_entity_lookup (entity_type='state', state_id=s.id), with index condition: <if>(is_not_null_compl(eib), ((eib.is_active = true) and (eib.image_role = 'backup')), true)  (cost=9 rows=78.8) (actual time=0.0136..0.0136 rows=0 loops=36)\n            -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.00317 rows=1) (actual time=0.00111..0.00111 rows=0 loops=36)\n                -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.00317 rows=1) (actual time=736e-6..736e-6 rows=0 loops=36)\n        -> Index lookup on eih using idx_entity_lookup (entity_type='state', state_id=s.id), with index condition: <if>(is_not_null_compl(eih), ((eih.is_active = true) and (eih.image_role = 'hero')), true)  (cost=9 rows=78.8) (actual time=0.0201..0.0231 rows=1 loops=36)\n    -> Filter: (ih.`status` not in ('broken','rejected'))  (cost=40.3e-6 rows=1) (actual time=0.0148..0.015 rows=1 loops=36)\n        -> Single-row index lookup on ih using PRIMARY (id=eih.image_id)  (cost=40.3e-6 rows=1) (actual time=0.0135..0.0136 rows=1 loops=36)\n"
+      },
+      "after": {
+        "queryCost": 462576.28,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "s",
+            "key": null,
+            "accessType": "ALL",
+            "rowsPerScan": 36,
+            "rowsProduced": 36,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_ei_state_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 21,
+            "rowsProduced": 782,
+            "coveringIndex": true
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 782,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_ei_state_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 21,
+            "rowsProduced": 17000,
+            "coveringIndex": true
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 17000,
+            "coveringIndex": false
+          },
+          {
+            "table": "eih",
+            "key": "idx_ei_state_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 21,
+            "rowsProduced": 369439,
+            "coveringIndex": true
+          },
+          {
+            "table": "ih",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 369439,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 3.254,
+        "explainAnalyze": "-> Nested loop left join  (cost=93136 rows=369440) (actual time=0.434..2.01 rows=36 loops=1)\n    -> Nested loop left join  (cost=55997 rows=369440) (actual time=0.412..1.72 rows=36 loops=1)\n        -> Nested loop left join  (cost=4646 rows=17001) (actual time=0.391..1.37 rows=36 loops=1)\n            -> Nested loop left join  (cost=2750 rows=17001) (actual time=0.385..1.33 rows=36 loops=1)\n                -> Nested loop left join  (cost=387 rows=782) (actual time=0.372..1.04 rows=36 loops=1)\n                    -> Nested loop left join  (cost=113 rows=782) (actual time=0.349..0.753 rows=36 loops=1)\n                        -> Sort: s.display_order, s.`name`  (cost=4.6 rows=36) (actual time=0.322..0.379 rows=36 loops=1)\n                            -> Table scan on s  (cost=4.6 rows=36) (actual time=0.0367..0.142 rows=36 loops=1)\n                        -> Covering index lookup on ei using idx_ei_state_lookup (entity_type='state', state_id=s.id, is_active=true, image_role='primary')  (cost=0.908 rows=21.7) (actual time=0.00801..0.00979 rows=1 loops=36)\n                    -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.25 rows=1) (actual time=0.00734..0.00754 rows=1 loops=36)\n                        -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.25 rows=1) (actual time=0.00625..0.00632 rows=1 loops=36)\n                -> Covering index lookup on eib using idx_ei_state_lookup (entity_type='state', state_id=s.id, is_active=true, image_role='backup')  (cost=0.85 rows=21.7) (actual time=0.00748..0.00748 rows=0 loops=36)\n            -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0115 rows=1) (actual time=864e-6..864e-6 rows=0 loops=36)\n                -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0115 rows=1) (actual time=522e-6..522e-6 rows=0 loops=36)\n        -> Covering index lookup on eih using idx_ei_state_lookup (entity_type='state', state_id=s.id, is_active=true, image_role='hero')  (cost=0.848 rows=21.7) (actual time=0.00696..0.00924 rows=1 loops=36)\n    -> Filter: (ih.`status` not in ('broken','rejected'))  (cost=530e-6 rows=1) (actual time=0.00747..0.00768 rows=1 loops=36)\n        -> Single-row index lookup on ih using PRIMARY (id=eih.image_id)  (cost=530e-6 rows=1) (actual time=0.0065..0.00658 rows=1 loops=36)\n"
+      }
+    },
+    "placeById": {
+      "name": "PlaceModel.getById('batasia-loop-war-memorial')",
+      "rowCount": 1,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 89.03,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_slug",
+            "accessType": "ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "d",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "s",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 12,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 12,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 12,
+            "rowsProduced": 168,
+            "coveringIndex": false
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 168,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 1.331,
+        "explainAnalyze": "-> Limit: 1 row(s)  (cost=89 rows=1) (actual time=0.152..0.152 rows=1 loops=1)\n    -> Nested loop left join  (cost=89 rows=168) (actual time=0.151..0.151 rows=1 loops=1)\n        -> Nested loop left join  (cost=69 rows=168) (actual time=0.145..0.145 rows=1 loops=1)\n            -> Nested loop left join  (cost=10.1 rows=13) (actual time=0.125..0.125 rows=1 loops=1)\n                -> Nested loop left join  (cost=5.59 rows=13) (actual time=0.111..0.111 rows=1 loops=1)\n                    -> Nested loop left join  (cost=1.05 rows=1) (actual time=0.0838..0.0838 rows=1 loops=1)\n                        -> Nested loop left join  (cost=0.7 rows=1) (actual time=0.0725..0.0725 rows=1 loops=1)\n                            -> Filter: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=0.35 rows=1) (actual time=0.0562..0.0562 rows=1 loops=1)\n                                -> Index lookup on p using idx_places_slug (slug='batasia-loop-war-memorial')  (cost=0.35 rows=1) (actual time=0.0529..0.0529 rows=1 loops=1)\n                            -> Single-row index lookup on d using PRIMARY (id=p.district_id)  (cost=0.35 rows=1) (actual time=0.0147..0.0147 rows=1 loops=1)\n                        -> Single-row index lookup on s using PRIMARY (id=p.state_id)  (cost=0.35 rows=1) (actual time=0.0109..0.0109 rows=1 loops=1)\n                    -> Filter: ((ei.is_active = true) and (ei.entity_type = 'tourist_place') and (ei.image_role = 'primary'))  (cost=4.54 rows=13) (actual time=0.0267..0.0267 rows=1 loops=1)\n                        -> Index lookup on ei using fk_entity_images_place (place_id=p.id)  (cost=4.54 rows=13) (actual time=0.0215..0.0228 rows=2 loops=1)\n                -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.258 rows=1) (actual time=0.0132..0.0132 rows=1 loops=1)\n                    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.258 rows=1) (actual time=0.0119..0.0119 rows=1 loops=1)\n            -> Filter: ((eib.is_active = true) and (eib.entity_type = 'tourist_place') and (eib.image_role = 'backup'))  (cost=3.34 rows=13) (actual time=0.0197..0.0197 rows=0 loops=1)\n                -> Index lookup on eib using fk_entity_images_place (place_id=p.id)  (cost=3.34 rows=13) (actual time=0.0144..0.0174 rows=2 loops=1)\n        -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0199 rows=1) (actual time=0.0049..0.0049 rows=0 loops=1)\n            -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0199 rows=1) (actual time=0.0046..0.0046 rows=0 loops=1)\n"
+      },
+      "after": {
+        "queryCost": 30.8,
+        "usingFilesort": false,
+        "planChain": [
+          {
+            "table": "p",
+            "key": "idx_places_slug",
+            "accessType": "ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "d",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "s",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "ei",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 8,
+            "coveringIndex": true
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 8,
+            "coveringIndex": false
+          },
+          {
+            "table": "eib",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 8,
+            "rowsProduced": 77,
+            "coveringIndex": true
+          },
+          {
+            "table": "ib",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 77,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 1.138,
+        "explainAnalyze": "-> Limit: 1 row(s)  (cost=30.8 rows=1) (actual time=0.0854..0.0856 rows=1 loops=1)\n    -> Nested loop left join  (cost=30.8 rows=77.5) (actual time=0.0845..0.0845 rows=1 loops=1)\n        -> Nested loop left join  (cost=20.9 rows=77.5) (actual time=0.081..0.081 rows=1 loops=1)\n            -> Nested loop left join  (cost=5.84 rows=8.8) (actual time=0.0757..0.0757 rows=1 loops=1)\n                -> Nested loop left join  (cost=2.76 rows=8.8) (actual time=0.0673..0.0673 rows=1 loops=1)\n                    -> Nested loop left join  (cost=1.05 rows=1) (actual time=0.057..0.057 rows=1 loops=1)\n                        -> Nested loop left join  (cost=0.7 rows=1) (actual time=0.0515..0.0515 rows=1 loops=1)\n                            -> Filter: (coalesce(p.publication_status,'publishable') in ('publishable','publishable_with_advisory','informational_only'))  (cost=0.35 rows=1) (actual time=0.041..0.041 rows=1 loops=1)\n                                -> Index lookup on p using idx_places_slug (slug='batasia-loop-war-memorial')  (cost=0.35 rows=1) (actual time=0.0381..0.0381 rows=1 loops=1)\n                            -> Single-row index lookup on d using PRIMARY (id=p.district_id)  (cost=0.35 rows=1) (actual time=0.0092..0.0092 rows=1 loops=1)\n                        -> Single-row index lookup on s using PRIMARY (id=p.state_id)  (cost=0.35 rows=1) (actual time=0.0052..0.0052 rows=1 loops=1)\n                    -> Covering index lookup on ei using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='primary')  (cost=1.71 rows=8.8) (actual time=0.0096..0.0096 rows=1 loops=1)\n                -> Filter: (i.`status` not in ('broken','rejected'))  (cost=0.261 rows=1) (actual time=0.0079..0.0079 rows=1 loops=1)\n                    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.261 rows=1) (actual time=0.0073..0.0073 rows=1 loops=1)\n            -> Covering index lookup on eib using idx_ei_place_lookup (entity_type='tourist_place', place_id=p.id, is_active=true, image_role='backup')  (cost=0.926 rows=8.8) (actual time=0.0048..0.0048 rows=0 loops=1)\n        -> Filter: (ib.`status` not in ('broken','rejected'))  (cost=0.0297 rows=1) (actual time=0.0029..0.0029 rows=0 loops=1)\n            -> Single-row index lookup on ib using PRIMARY (id=eib.image_id)  (cost=0.0297 rows=1) (actual time=0.0027..0.0027 rows=0 loops=1)\n"
+      }
+    },
+    "imageServiceLookup": {
+      "name": "ImageService.getEntityImages('tourist_place', 21)",
+      "rowCount": 1,
+      "resultParityVerified": true,
+      "before": {
+        "queryCost": 0.72,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "ei",
+            "key": "fk_entity_images_place",
+            "accessType": "ref",
+            "rowsPerScan": 2,
+            "rowsProduced": 0,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 0,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 0.706,
+        "explainAnalyze": "-> Nested loop inner join  (cost=0.718 rows=2) (actual time=0.0807..0.0813 rows=1 loops=1)\n    -> Sort: (ei.image_role = 'primary') DESC, (ei.image_role = 'hero') DESC, ei.display_order  (cost=0.505 rows=2) (actual time=0.0639..0.064 rows=1 loops=1)\n        -> Filter: ((ei.is_active = true) and (ei.entity_type = 'tourist_place'))  (cost=0.505 rows=2) (actual time=0.0406..0.0439 rows=1 loops=1)\n            -> Index lookup on ei using fk_entity_images_place (place_id=21)  (cost=0.505 rows=2) (actual time=0.0356..0.0398 rows=2 loops=1)\n    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=2.25 rows=1) (actual time=0.0151..0.0152 rows=1 loops=1)\n"
+      },
+      "after": {
+        "queryCost": 0.7,
+        "usingFilesort": true,
+        "planChain": [
+          {
+            "table": "ei",
+            "key": "idx_ei_place_lookup",
+            "accessType": "ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          },
+          {
+            "table": "i",
+            "key": "PRIMARY",
+            "accessType": "eq_ref",
+            "rowsPerScan": 1,
+            "rowsProduced": 1,
+            "coveringIndex": false
+          }
+        ],
+        "avgMs": 1.17,
+        "explainAnalyze": "-> Nested loop inner join  (cost=0.7 rows=1) (actual time=0.117..0.118 rows=1 loops=1)\n    -> Sort: (ei.image_role = 'primary') DESC, (ei.image_role = 'hero') DESC, ei.display_order  (cost=0.35 rows=1) (actual time=0.0952..0.0954 rows=1 loops=1)\n        -> Index lookup on ei using idx_ei_place_lookup (entity_type='tourist_place', place_id=21, is_active=true)  (cost=0.35 rows=1) (actual time=0.0511..0.0547 rows=1 loops=1)\n    -> Single-row index lookup on i using PRIMARY (id=ei.image_id)  (cost=0.35 rows=1) (actual time=0.0192..0.0194 rows=1 loops=1)\n"
+      }
+    }
+  },
+  "alternativeDistrictIndexEvaluated": {
+    "queryCost": 2335.16,
+    "usingFilesort": false,
+    "planChain": [
+      {
+        "table": "p",
+        "key": "idx_places_district_list",
+        "accessType": "ref",
+        "rowsPerScan": 78,
+        "rowsProduced": 78,
+        "coveringIndex": false
+      },
+      {
+        "table": "ei",
+        "key": "idx_ei_place_lookup",
+        "accessType": "ref",
+        "rowsPerScan": 8,
+        "rowsProduced": 686,
+        "coveringIndex": true
+      },
+      {
+        "table": "i",
+        "key": "PRIMARY",
+        "accessType": "eq_ref",
+        "rowsPerScan": 1,
+        "rowsProduced": 686,
+        "coveringIndex": false
+      },
+      {
+        "table": "eib",
+        "key": "idx_ei_place_lookup",
+        "accessType": "ref",
+        "rowsPerScan": 8,
+        "rowsProduced": 6042,
+        "coveringIndex": true
+      },
+      {
+        "table": "ib",
+        "key": "PRIMARY",
+        "accessType": "eq_ref",
+        "rowsPerScan": 1,
+        "rowsProduced": 6042,
+        "coveringIndex": false
+      }
+    ]
+  }
+}

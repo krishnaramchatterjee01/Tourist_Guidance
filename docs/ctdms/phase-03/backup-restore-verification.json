@@ -1,0 +1,72 @@
+{
+  "verifiedAt": "2026-12-13T08:13:51.013Z",
+  "sourceDatabase": "explore_india",
+  "isolatedTestDatabase": "explore_india_phase3_test",
+  "backup": {
+    "filePath": "backend/database/backups/explore_india_pre_phase03_20261213.sql",
+    "bytes": 5988197,
+    "sha256": "bbb1e2c481a7b13d9a0ef4d5620154b10183a3612053156c3ad280c391c22b2e",
+    "exitCode": 0,
+    "gitIgnoredConfirmed": true
+  },
+  "migrationChecksums": {
+    "006_ctdms_cims_lookup_indexes.sql": "024ca665e64361f4d244962a6796043a419966ce5772d6dc826696cfeb548668",
+    "007_ctdms_district_listing_indexes.sql": "ac07f8924e6beb6c0693a906e96762fb9aceaa25d732f815f6b5bae9f62c369e",
+    "008_ctdms_redundant_index_cleanup.sql": "0dfeda39da921accbd2f7a90f4b0843a940525454f004d2c39e100ea863a88c8",
+    "009_ctdms_admin_fk_integrity.sql": "4b0565a12e1e6d38a3544ffe9a8f7a35011329de91fe1fa8c12028aecbdcca40",
+    "009_ctdms_admin_fk_integrity_rollback.sql": "20e004905045b5813cdd035d89e3ddb918902350419adb7c26d3848d486ec275",
+    "008_ctdms_redundant_index_cleanup_rollback.sql": "eca788c0fed31635e6e4b70fbfa7bd9d09efc65be5619e48880ce3dcda92296c",
+    "007_ctdms_district_listing_indexes_rollback.sql": "c3ac2953cc17a640c1896423a6ea90d6ea1e8d0fbaa22d6dd1d381402563e6aa",
+    "006_ctdms_cims_lookup_indexes_rollback.sql": "211a75e34fae86f04f6fd7f7c97a2c5858c69c97a05eef9f5064bfbe431d301c"
+  },
+  "restoredRowCountsMatchSource": true,
+  "counts": {
+    "states": 36,
+    "districts": 784,
+    "tourist_places": 297,
+    "accommodations": 53,
+    "tpa": 269,
+    "images": 2656,
+    "entity_images": 3151,
+    "active_ei": 1847,
+    "schema_migrations": 5
+  },
+  "rollbackExactMatch": true,
+  "partialRecoveryOk": true,
+  "repeatabilityMatch": true,
+  "fkRestrictionsVerified": {
+    "delete_state_west_bengal": {
+      "blocked": true,
+      "code": "ER_ROW_IS_REFERENCED_2",
+      "message": "Cannot delete or update a parent row: a foreign key constraint fails (`explore_india_phase3_test`.`accommodations`, CONSTRAINT `fk_acc_state` FOREIGN KEY (`state_id`) REFERENCES `states` (`id`) ON DELETE RESTRICT)"
+    },
+    "delete_district_darjeeling": {
+      "blocked": true,
+      "code": "ER_ROW_IS_REFERENCED_2",
+      "message": "Cannot delete or update a parent row: a foreign key constraint fails (`explore_india_phase3_test`.`accommodations`, CONSTRAINT `fk_acc_district` FOREIGN KEY (`district_id`) REFERENCES `districts` (`id`) ON DELETE RESTRICT)"
+    }
+  },
+  "stage12LiveBackup": {
+    "filePath": "backend/database/backups/explore_india_pre_stage12_live_20261213.sql",
+    "bytes": 5987967,
+    "sha256": "ef27137b7969f3ebb5996857b050dcc36c144c47bba2da91406a54eaa771a088",
+    "exitCode": 0,
+    "tableCreates": 16,
+    "hasDumpCompletedFooter": true,
+    "gitIgnoredConfirmed": true
+  },
+  "stage12LiveExecution": {
+    "database": "explore_india",
+    "executedAtUtc": "2026-12-13T09:11:03Z",
+    "appliedMigrations": [
+      { "id": 6, "version": "006_ctdms_cims_lookup_indexes.sql", "durationMs": 235 },
+      { "id": 7, "version": "007_ctdms_district_listing_indexes.sql", "durationMs": 121 },
+      { "id": 8, "version": "008_ctdms_redundant_index_cleanup.sql", "durationMs": 71 },
+      { "id": 9, "version": "009_ctdms_admin_fk_integrity.sql", "durationMs": 974 }
+    ],
+    "postMigrationSchemaMigrationsCount": 9,
+    "postMigrationIntegrityDefects": 0,
+    "statementLevelRollbackEnforced": true,
+    "rollbackTriggered": false
+  }
+}
