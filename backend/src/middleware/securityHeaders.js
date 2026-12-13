@@ -1,4 +1,5 @@
 import helmet from 'helmet';
+import { resolveSafeCspMode } from '../config/runtimeConfig.js';
 
 export const VETTED_IMAGE_ORIGINS = [
   'https://upload.wikimedia.org',
@@ -12,11 +13,8 @@ export const VETTED_IMAGE_ORIGINS = [
   'https://images.unsplash.com'
 ];
 
-export function resolveCspMode() {
-  const raw = String(process.env.CSP_MODE || 'enforce').trim().toLowerCase();
-  if (raw === 'off' || raw === 'disabled' || raw === 'false') return 'off';
-  if (raw === 'report-only' || raw === 'report_only' || raw === 'reportonly') return 'report-only';
-  return 'enforce';
+export function resolveCspMode(options = {}) {
+  return resolveSafeCspMode({ strict: false, ...options });
 }
 
 export function buildCspDirectives() {

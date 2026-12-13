@@ -3,6 +3,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAuditEvent, saveExecutionCheckpoint } from './auditLogger.js';
 import { emitInvalidationHandoff } from './cacheInvalidationHandoff.js';
+import {
+  dispatchOutboxRow,
+  enqueueOutboxEvent,
+  hasOutboxTable
+} from '../cache/invalidationOutbox.js';
 import { canonicalJson, computeDatabaseFingerprint } from './ctdmsRepository.js';
 import {
   assertAllowedTargetDatabaseName,
@@ -152,7 +157,14 @@ export async function applyApprovedPlan(conn, {
   backupSha256 = null,
   lockTimeoutSec = 2,
   invalidationConsumer = null,
-  beforeCommitHook = null
+  beforeCommitHook = null,
+  beforeOutboxHook = null,
+  afterCommitBeforePublishHook = null,
+  operationId = null,
+  requireOutbox = false,
+  handoffDir = null,
+  outboxMaxAttempts = 5,
+  outboxRetryBaseMs = 1000
 } = {}) {
   const safeTargetDb = assertAllowedTargetDatabaseName(targetDatabase);
   await verifyConnectionDatabase(conn, safeTargetDb);
@@ -173,6 +185,25 @@ export async function applyApprovedPlan(conn, {
   }
 
   const runId = `${approvedPlan.districtSlug}-${approvedPlan.planHash.slice(0, 10)}-${Date.now()}`;
+  const resolvedOperationId =
+    operationId || `ctdms-apply:${approvedPlan.planHash.slice(0, 16)}:${crypto.randomUUID()}`;
+  const outboxEnabled = await hasOutboxTable(conn);
+  if (requireOutbox && !outboxEnabled) {
+    throw new Error('CTDMS_OUTBOX_MISSING: cache_invalidation_outbox table does not exist on target database.');
+  }
+  if (outboxEnabled && operationId) {
+    const [existingOps] = await conn.query(
+      'SELECT id, delivery_status FROM cache_invalidation_outbox WHERE operation_id = ? LIMIT 1',
+      [resolvedOperationId]
+    );
+    if (existingOps && existingOps.length > 0) {
+      const dupErr = new Error(
+        `CTDMS_DUPLICATE_OPERATION: Operation '${resolvedOperationId}' already committed (status=${existingOps[0].delivery_status}).`
+      );
+      dupErr.code = 'CTDMS_DUPLICATE_OPERATION';
+      throw dupErr;
+    }
+  }
   const lockName = await acquireDistrictAdvisoryLock(
     conn,
     safeTargetDb,
@@ -224,6 +255,10 @@ export async function applyApprovedPlan(conn, {
 
     await conn.beginTransaction();
     let inTransaction = true;
+    let dbCommitted = false;
+    let rollbackArtifact = null;
+    let outboxEntry = null;
+    const stateId = snapshot.snapshotArtifact.rows?.district?.state_id || null;
 
     try {
       // 1. District about_description update if planned
@@ -388,7 +423,7 @@ export async function applyApprovedPlan(conn, {
       }
 
       // Generate rollback bundle deterministically before COMMIT
-      const rollbackArtifact = buildRollbackArtifact({
+      rollbackArtifact = buildRollbackArtifact({
         plan: approvedPlan,
         snapshotArtifact: snapshot.snapshotArtifact,
         snapshotFilePath: snapshot.filePath,
@@ -398,29 +433,10 @@ export async function applyApprovedPlan(conn, {
         updatedAccPostExpectations
       });
 
-      try {
-        await conn.commit();
-        inTransaction = false;
-      } catch (commitErr) {
-        inTransaction = false;
-        writeAuditEvent(
-          'COMMIT_OUTCOME_AMBIGUOUS',
-          {
-            errorCode: commitErr.code || null,
-            message: commitErr.message,
-            planHash: approvedPlan.planHash
-          },
-          { auditDir: path.join(artifactDir, 'audit-logs'), runId }
-        );
-        throw new Error(`CTDMS_COMMIT_AMBIGUOUS: ${commitErr.message}. Do not retry blindly without inspecting DB state.`);
-      }
-
-      const writtenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
-      const postFingerprint = await computeDatabaseFingerprint(conn, safeTargetDb, approvedPlan.districtId);
-
-      const stateId = snapshot.snapshotArtifact.rows?.district?.state_id || null;
-      const handoff = await emitInvalidationHandoff(
-        {
+      if (outboxEnabled) {
+        outboxEntry = await enqueueOutboxEvent(conn, {
+          operationId: resolvedOperationId,
+          operationType: 'ctdms_apply',
           targetDatabase: safeTargetDb,
           planHash: approvedPlan.planHash,
           stateId,
@@ -429,59 +445,175 @@ export async function applyApprovedPlan(conn, {
           districtSlug: approvedPlan.districtSlug,
           affectedPlaceIds,
           affectedPlaceSlugs,
-          affectedAccommodationIds
-        },
-        {
-          handoffDir: path.join(artifactDir, 'invalidation-handoff'),
-          consumer: invalidationConsumer
-        }
-      );
+          affectedAccommodationIds,
+          beforeInsertHook: beforeOutboxHook
+        });
+      }
 
-      const executionResult = {
-        status: 'APPLIED',
-        targetDatabase: safeTargetDb,
-        stateSlug: approvedPlan.stateSlug,
-        districtSlug: approvedPlan.districtSlug,
-        districtId: approvedPlan.districtId,
-        planHash: approvedPlan.planHash,
-        added: placesAdded,
-        updated: placesUpdated,
-        unchanged: placesUnchanged,
-        accommodationsAdded: accAdded,
-        accommodationsUpdated: accUpdated,
-        accommodationsUnchanged: accUnchanged,
-        createdPlaceIds,
-        createdAccIds,
-        snapshotFilePath: snapshot.filePath,
-        snapshotSha256: snapshot.snapshotSha256,
-        rollbackFilePath: writtenRollback.filePath,
-        rollbackSha256: writtenRollback.rollbackSha256,
-        postCommitFingerprintSha256: postFingerprint.fingerprintSha256,
-        invalidationEventId: handoff.event.eventId,
-        invalidationHandoffPath: handoff.latestPath
-      };
-
-      saveExecutionCheckpoint(
-        path.join(artifactDir, 'checkpoints', `${approvedPlan.districtSlug}-last-apply.json`),
-        executionResult
-      );
-      writeAuditEvent('APPLY_COMMITTED', executionResult, {
-        auditDir: path.join(artifactDir, 'audit-logs'),
-        runId
-      });
-
-      return executionResult;
+      try {
+        await conn.commit();
+        inTransaction = false;
+        dbCommitted = true;
+      } catch (commitErr) {
+        inTransaction = false;
+        writeAuditEvent(
+          'COMMIT_OUTCOME_AMBIGUOUS',
+          {
+            errorCode: commitErr.code || null,
+            message: commitErr.message,
+            planHash: approvedPlan.planHash,
+            operationId: resolvedOperationId,
+            stateSlug: approvedPlan.stateSlug,
+            districtSlug: approvedPlan.districtSlug,
+            targetDatabase: safeTargetDb
+          },
+          { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+        );
+        const ambErr = new Error(
+          `CTDMS_COMMIT_AMBIGUOUS: ${commitErr.message}. Inspect outbox operationId='${resolvedOperationId}' via reconcileOperationOutcome() before retrying.`
+        );
+        ambErr.code = 'CTDMS_COMMIT_AMBIGUOUS';
+        ambErr.ambiguousCommit = true;
+        ambErr.operationId = resolvedOperationId;
+        throw ambErr;
+      }
     } catch (txErr) {
       if (inTransaction) {
         await conn.rollback().catch(() => {});
       }
-      writeAuditEvent(
-        'APPLY_ROLLED_BACK',
-        { error: txErr.message, planHash: approvedPlan.planHash },
-        { auditDir: path.join(artifactDir, 'audit-logs'), runId }
-      );
+      if (!txErr?.ambiguousCommit) {
+        writeAuditEvent(
+          'APPLY_ROLLED_BACK',
+          {
+            error: txErr.message,
+            planHash: approvedPlan.planHash,
+            operationId: resolvedOperationId
+          },
+          { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+        );
+      }
       throw txErr;
     }
+
+    // Post-commit phase: DB is durably committed (`dbCommitted === true`).
+    // Never log APPLY_ROLLED_BACK for post-commit artifact or handoff delivery failures.
+    let writtenRollback = { filePath: null, rollbackSha256: rollbackArtifact?.rollbackSha256 || null };
+    let postFingerprint = { fingerprintSha256: null };
+    let postCommitError = null;
+    try {
+      writtenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
+      postFingerprint = await computeDatabaseFingerprint(conn, safeTargetDb, approvedPlan.districtId);
+    } catch (artErr) {
+      postCommitError = artErr.message;
+    }
+
+    if (typeof afterCommitBeforePublishHook === 'function') {
+      await afterCommitBeforePublishHook({
+        operationId: resolvedOperationId,
+        outboxEntry,
+        dbCommitted
+      });
+    }
+
+    const resolvedHandoffDir = handoffDir || path.join(artifactDir, 'invalidation-handoff');
+    let invalidationDeliveryStatus = 'pending';
+    let invalidationEventId = outboxEntry?.event?.eventId || null;
+    let invalidationHandoffPath = null;
+    let invalidationError = null;
+
+    if (outboxEntry) {
+      const dispatchRes = await dispatchOutboxRow(
+        conn,
+        {
+          id: outboxEntry.outboxId,
+          event_id: outboxEntry.event.eventId,
+          attempt_count: 0,
+          payload_json: outboxEntry.event
+        },
+        {
+          handoffDir: resolvedHandoffDir,
+          consumer: invalidationConsumer,
+          maxAttempts: outboxMaxAttempts,
+          baseBackoffMs: outboxRetryBaseMs
+        }
+      );
+      invalidationDeliveryStatus = dispatchRes.deliveryStatus;
+      invalidationHandoffPath = dispatchRes.latestPath || null;
+      invalidationError = dispatchRes.error || null;
+    } else {
+      try {
+        const handoff = await emitInvalidationHandoff(
+          {
+            targetDatabase: safeTargetDb,
+            planHash: approvedPlan.planHash,
+            stateId,
+            stateSlug: approvedPlan.stateSlug,
+            districtId: approvedPlan.districtId,
+            districtSlug: approvedPlan.districtSlug,
+            affectedPlaceIds,
+            affectedPlaceSlugs,
+            affectedAccommodationIds,
+            operationId: resolvedOperationId,
+            operationType: 'ctdms_apply'
+          },
+          {
+            handoffDir: resolvedHandoffDir,
+            consumer: invalidationConsumer
+          }
+        );
+        invalidationDeliveryStatus = 'published';
+        invalidationEventId = handoff.event.eventId;
+        invalidationHandoffPath = handoff.latestPath;
+      } catch (handoffErr) {
+        invalidationDeliveryStatus = 'pending';
+        invalidationError = handoffErr.message;
+      }
+    }
+
+    const executionResult = {
+      status: invalidationDeliveryStatus === 'published' ? 'APPLIED' : 'APPLIED_PENDING_INVALIDATION',
+      dbCommitted: true,
+      operationId: resolvedOperationId,
+      targetDatabase: safeTargetDb,
+      stateSlug: approvedPlan.stateSlug,
+      districtSlug: approvedPlan.districtSlug,
+      districtId: approvedPlan.districtId,
+      planHash: approvedPlan.planHash,
+      added: placesAdded,
+      updated: placesUpdated,
+      unchanged: placesUnchanged,
+      accommodationsAdded: accAdded,
+      accommodationsUpdated: accUpdated,
+      accommodationsUnchanged: accUnchanged,
+      createdPlaceIds,
+      createdAccIds,
+      snapshotFilePath: snapshot.filePath,
+      snapshotSha256: snapshot.snapshotSha256,
+      rollbackFilePath: writtenRollback.filePath,
+      rollbackSha256: writtenRollback.rollbackSha256,
+      postCommitFingerprintSha256: postFingerprint.fingerprintSha256,
+      invalidationEventId,
+      invalidationDeliveryStatus,
+      invalidationHandoffPath,
+      invalidationError,
+      postCommitArtifactError: postCommitError
+    };
+
+    try {
+      saveExecutionCheckpoint(
+        path.join(artifactDir, 'checkpoints', `${approvedPlan.districtSlug}-last-apply.json`),
+        executionResult
+      );
+      writeAuditEvent(
+        invalidationDeliveryStatus === 'published' ? 'APPLY_COMMITTED' : 'APPLY_COMMITTED_OUTBOX_PENDING',
+        executionResult,
+        { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+      );
+    } catch {
+      // Never convert committed execution into failure if local checkpoint/audit log write fails post-commit
+    }
+
+    return executionResult;
   } finally {
     await releaseDistrictAdvisoryLock(conn, lockName);
   }

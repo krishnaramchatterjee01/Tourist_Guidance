@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { getPool } from '../../config/db.js';
+import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
 import { invalidateCacheForState } from '../../cache/cimsInvalidation.js';
@@ -353,7 +353,7 @@ export class ImageCollectorService {
       };
     };
 
-    const pool = injectedPool || getPool();
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) return failurePayload('Database connection offline');
 
     const dataset = this.getVerifiedDataset();
@@ -456,7 +456,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('west-bengal');
+      await invalidateCacheForState('west-bengal', { pool });
       console.log(`[CIMS] West Bengal Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -491,7 +491,7 @@ export class ImageCollectorService {
    * Seeds/Collects Centralized Images for Andhra Pradesh Pilot (Phase 2)
    */
   async collectAndhraPradeshPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getApVerifiedDataset();
@@ -585,7 +585,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('andhra-pradesh');
+      await invalidateCacheForState('andhra-pradesh', { pool });
       console.log(`[CIMS] Andhra Pradesh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -610,7 +610,7 @@ export class ImageCollectorService {
    * Seeds/Collects Centralized Images for Arunachal Pradesh Pilot (Phase 3)
    */
   async collectArunachalPradeshPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getArunachalVerifiedDataset();
@@ -704,7 +704,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('arunachal-pradesh');
+      await invalidateCacheForState('arunachal-pradesh', { pool });
       console.log(`[CIMS] Arunachal Pradesh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -730,7 +730,7 @@ export class ImageCollectorService {
    * 35 Districts + 1 State Hero + 1 State Card
    */
   async collectAssamPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getAssamVerifiedDataset();
@@ -822,7 +822,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('assam');
+      await invalidateCacheForState('assam', { pool });
       console.log(`[CIMS] Assam Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -848,7 +848,7 @@ export class ImageCollectorService {
    * 38 Districts + 1 State Hero + 1 State Card
    */
   async collectBiharPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getBiharVerifiedDataset();
@@ -940,7 +940,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('bihar');
+      await invalidateCacheForState('bihar', { pool });
       console.log(`[CIMS] Bihar Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -966,7 +966,7 @@ export class ImageCollectorService {
    * 33 Districts + 1 State Hero + 1 State Card
    */
   async collectChhattisgarhPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getChhattisgarhVerifiedDataset();
@@ -1058,7 +1058,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('chhattisgarh');
+      await invalidateCacheForState('chhattisgarh', { pool });
       console.log(`[CIMS] Chhattisgarh Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1084,7 +1084,7 @@ export class ImageCollectorService {
    * 3 Districts + 1 State Hero + 1 State Card
    */
   async collectGoaPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getGoaVerifiedDataset();
@@ -1176,7 +1176,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('goa');
+      await invalidateCacheForState('goa', { pool });
       console.log(`[CIMS] Goa Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1202,7 +1202,7 @@ export class ImageCollectorService {
    * 34 Districts + 1 State Hero + 1 State Card
    */
   async collectGujaratPilot({ forceRefresh = false } = {}) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     const dataset = this.getGujaratVerifiedDataset();
@@ -1294,7 +1294,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState('gujarat');
+      await invalidateCacheForState('gujarat', { pool });
       console.log(`[CIMS] Gujarat Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
@@ -1319,7 +1319,7 @@ export class ImageCollectorService {
    * Universal Synchronizer for Pilot States (Phase 9 to 16)
    */
   async collectGenericStatePilot(stateSlug, stateName, dataset) {
-    const pool = getPool();
+    const pool = getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     if (!dataset) {
@@ -1410,7 +1410,7 @@ export class ImageCollectorService {
       }
 
       await conn.commit();
-      invalidateCacheForState(stateSlug);
+      await invalidateCacheForState(stateSlug, { pool });
       console.log(`[CIMS] ${stateName} Pilot synchronization complete:`);
       console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
       console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);

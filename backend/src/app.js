@@ -3,6 +3,7 @@ import cors from 'cors';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { env } from './config/env.js';
+import { validateFrontendUrl } from './config/runtimeConfig.js';
 import apiRoutes from './routes/api.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { requestLogger } from './middleware/requestLogger.js';
@@ -18,13 +19,18 @@ const app = express();
 app.use(securityHeadersMiddleware);
 
 // CORS Configuration
-const allowedOrigins = [
-  env.FRONTEND_URL,
+const validatedFrontendOrigin = validateFrontendUrl(process.env.FRONTEND_URL || env.FRONTEND_URL, 'FRONTEND_URL');
+const validatedCimsOrigin = process.env.CIMS_FRONTEND_URL
+  ? validateFrontendUrl(process.env.CIMS_FRONTEND_URL, 'CIMS_FRONTEND_URL')
+  : null;
+const allowedOrigins = Array.from(new Set([
+  validatedFrontendOrigin,
+  ...(validatedCimsOrigin ? [validatedCimsOrigin] : []),
   'http://localhost:3000',
   'http://127.0.0.1:3000',
   'http://localhost:5000',
   'http://127.0.0.1:5000'
-];
+]));
 
 app.use(cors({
   origin: (origin, callback) => {

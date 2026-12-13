@@ -1,6 +1,7 @@
 import imageService from '../services/images/imageService.js';
 import imageCollector from '../services/images/imageCollector.js';
 import imageVerifier from '../services/images/imageVerifier.js';
+import { getPublicPool, getCimsServicePool } from '../config/db.js';
 
 export async function reportFailure(req, res, next) {
   try {
@@ -16,7 +17,8 @@ export async function reportFailure(req, res, next) {
 
     const result = await imageService.reportFailure(
       parsedId,
-      String(reason || 'Client load error').slice(0, 255)
+      String(reason || 'Client load error').slice(0, 255),
+      { pool: getPublicPool() }
     );
 
     if (result?.notFound) {
@@ -31,7 +33,7 @@ export async function reportFailure(req, res, next) {
 
 export async function getDashboardOverview(req, res, next) {
   try {
-    const overview = await imageService.getDashboardOverview();
+    const overview = await imageService.getDashboardOverview({ pool: getCimsServicePool() });
     res.json({
       success: true,
       data: overview
@@ -47,7 +49,8 @@ export async function getAdminFilterOptions(req, res, next) {
     const options = await imageService.getAdminFilterOptions({
       stateId: stateId ? parseInt(stateId, 10) : null,
       stateSlug: stateSlug || null,
-      districtId: districtId ? parseInt(districtId, 10) : null
+      districtId: districtId ? parseInt(districtId, 10) : null,
+      pool: getCimsServicePool()
     });
     res.json({
       success: true,
@@ -85,7 +88,8 @@ export async function getAdminImagesList(req, res, next) {
       search: search || null,
       includeInactive: includeInactive === 'true' || includeInactive === '1',
       page: page ? parseInt(page, 10) : 1,
-      limit: limit ? parseInt(limit, 10) : 25
+      limit: limit ? parseInt(limit, 10) : 25,
+      pool: getCimsServicePool()
     });
 
     res.json({
@@ -111,7 +115,7 @@ export async function triggerManualVerify(req, res, next) {
       return res.status(400).json({ success: false, message: 'Invalid image ID' });
     }
 
-    const result = await imageVerifier.verifyImage(imageId, 'manual');
+    const result = await imageVerifier.verifyImage(imageId, 'manual', { pool: getCimsServicePool() });
     if (result?.notFound) {
       return res.status(404).json(result);
     }
@@ -123,7 +127,7 @@ export async function triggerManualVerify(req, res, next) {
 
 export async function triggerCollectPilot(req, res, next) {
   try {
-    const result = await imageCollector.collectWestBengalPilot({ forceRefresh: false });
+    const result = await imageCollector.collectWestBengalPilot({ forceRefresh: false, pool: getCimsServicePool() });
     if (!result || !result.success) {
       return res.status(500).json(
         result || {

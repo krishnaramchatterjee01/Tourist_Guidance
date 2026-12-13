@@ -1,4 +1,4 @@
-import { getPool } from '../../config/db.js';
+import { getCimsServicePool } from '../../config/db.js';
 
 export class ImageDeduplicator {
   /**
@@ -17,9 +17,9 @@ export class ImageDeduplicator {
   /**
    * Checks if an image is already used as a primary image for another district
    */
-  async isDuplicatePrimaryDistrictImage(url, providerImageId, currentDistrictId) {
+  async isDuplicatePrimaryDistrictImage(url, providerImageId, currentDistrictId, { pool: injectedPool = null } = {}) {
     try {
-      const pool = getPool();
+      const pool = injectedPool || getCimsServicePool();
       if (!pool) return false;
 
       const norm = this.normalizeUrl(url);
@@ -46,9 +46,9 @@ export class ImageDeduplicator {
   /**
    * Check if image already exists in master images table to reuse record
    */
-  async findExistingImageRecord(providerName, providerImageId, url) {
+  async findExistingImageRecord(providerName, providerImageId, url, { pool: injectedPool = null } = {}) {
     try {
-      const pool = getPool();
+      const pool = injectedPool || getCimsServicePool();
       if (!pool) return null;
 
       const [rows] = await pool.query(

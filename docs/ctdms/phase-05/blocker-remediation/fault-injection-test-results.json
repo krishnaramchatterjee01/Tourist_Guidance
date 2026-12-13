@@ -1,0 +1,61 @@
+{
+  "suite": "backend/tests/integration/ctdmsPhase5Blockers.test.js",
+  "targetDatabase": "explore_india_phase5_test",
+  "executionMode": "isolated_database_only",
+  "overallBackendRun": {
+    "command": "DB_NAME=explore_india_phase5_test NODE_ENV=test DISABLE_CIMS_SCHEDULER=true DISABLE_CIMS_BACKGROUND_RECOVERY=true npm --prefix backend test",
+    "passed": 296,
+    "failed": 0,
+    "skipped": 0,
+    "suites": 52,
+    "durationMs": 218510.89
+  },
+  "blockerTestGroups": [
+    {
+      "testName": "Stage R5 (BLK-01): Safe startup defaults keep cache off, CSP report-only, scheduler & recovery off, and reject invalid configs",
+      "status": "PASS",
+      "scenariosVerified": [
+        "Default APP_ROLE resolves to 'public_api' during boot",
+        "Default ENABLE_READ_CACHE resolves to false",
+        "Default CSP_MODE resolves to 'report-only'",
+        "Default DISABLE_CIMS_SCHEDULER and DISABLE_CIMS_BACKGROUND_RECOVERY resolve to true",
+        "Malformed booleans, invalid APP_ROLE, invalid CSP_MODE, wildcard CORS '*', malformed FRONTEND_URL, and missing CIMS_DB_* in cims_worker are rejected with validation errors"
+      ]
+    },
+    {
+      "testName": "Stage R2 (BLK-02): Fault-injection matrix across transactional outbox, commit failures, retries, reconciliation, foreign DB, & cleanup",
+      "status": "PASS",
+      "scenariosVerified": [
+        "1. Pre-commit DB failure aborts transaction with zero committed places and zero outbox rows",
+        "2. Outbox INSERT failure inside transaction aborts place writes cleanly",
+        "3. Post-commit handoff EEXIST failure preserves committed data, sets delivery_status='pending', records APPLIED_PENDING_INVALIDATION / APPLY_COMMITTED_OUTBOX_PENDING (never APPLY_ROLLED_BACK)",
+        "4. Duplicate operationId submission rejected cleanly without double writes",
+        "5. Exponential backoff retry progression until DEFAULT_OUTBOX_MAX_ATTEMPTS -> 'failed_permanent' and subsequent recovery flush",
+        "6. COMMIT_OUTCOME_AMBIGUOUS handling with reconcileOperationOutcome verifying persisted DB + outbox state",
+        "7. Foreign target_database rows quarantined as 'foreign_ignored' without touching local cache",
+        "8. Tampered event_digest rejected safely without executing unverified payload invalidations",
+        "9. Post-commit / pre-acknowledgement crash recovery drains pending outbox entries via flushPendingOutbox / consumeAllPending",
+        "10. Outbox and filesystem handoff retention cleanup removes expired artifacts cleanly"
+      ]
+    },
+    {
+      "testName": "Stage R3 (GAP-S6-01): Separate-process API cache is invalidated by committed scoped rollback while failed rollback preserves cache",
+      "status": "PASS",
+      "scenariosVerified": [
+        "Failed scoped rollback leaves warm X-Cache: HIT intact",
+        "Committed scoped rollback persists ctdms_rollback outbox event inside rollback tx",
+        "Separate public_api process drains outbox and invalidates target district cache (Purulia MISS) while preserving unrelated sibling district cache (Darjeeling HIT)"
+      ]
+    },
+    {
+      "testName": "Stage R4 (BLK-03): Live isolated least-privilege role enforcement across separated Public API + CIMS Worker + CTDMS accounts",
+      "status": "PASS",
+      "scenariosVerified": [
+        "Restricted accounts p5_r4_api, p5_r4_cims, p5_r4_imp, p5_r4_rb provisioned transiently on explore_india_phase5_test and cleaned up in finally block",
+        "public_api enforces 503 CIMS_SEPARATED_PROCESS_REQUIRED on /api/admin/* and blocks getCimsPool()",
+        "cims_worker rejects unauthenticated admin access (403) and public catalog routes (404), authenticates via CIMS_ADMIN_KEY, and triggers cross-process invalidation picked up by public_api",
+        "Each account verified for both allowed operations and denied privilege boundaries (e.g., ER_TABLEACCESS_DENIED_ERROR)"
+      ]
+    }
+  ]
+}

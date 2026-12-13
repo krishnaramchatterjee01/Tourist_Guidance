@@ -29,9 +29,7 @@ export class BoundedReadCache {
 
   isEnabled() {
     if (typeof this.enabledOverride === 'boolean') return this.enabledOverride;
-    if (process.env.ENABLE_READ_CACHE === 'false') return false;
-    if (process.env.ENABLE_READ_CACHE === 'true') return true;
-    return process.env.NODE_ENV !== 'test';
+    return String(process.env.ENABLE_READ_CACHE || '').trim().toLowerCase() === 'true';
   }
 
   setEnabled(value) {

@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-12-13T18:28:00+05:30",
+  "database": "explore_india",
+  "auditMethod": "mysql-readonly MCP execute_sql (mcp_readonly@127.0.0.1)",
+  "counts": {
+    "states": 36,
+    "districts": 784,
+    "tourist_places": 297,
+    "purulia_places": 56,
+    "darjeeling_places": 78,
+    "accommodations": 53,
+    "tourist_place_accommodations": 269,
+    "images": 2656,
+    "entity_images": 3151,
+    "active_entity_images": 1847,
+    "image_jobs": 20,
+    "schema_migrations": 9,
+    "purulia_directions_mismatches": 23
+  },
+  "fingerprintsXorCrc32": {
+    "states_fp": 614005512,
+    "districts_fp": 532641950,
+    "places_fp": 2875715394,
+    "acc_fp": 187783795,
+    "tpa_fp": 1265831998,
+    "images_fp": 2592114722,
+    "ei_fp": 59970218
+  }
+}

@@ -1,4 +1,4 @@
-import { getPool } from '../../config/db.js';
+import { getCimsServicePool } from '../../config/db.js';
 import WikimediaProvider from './providers/wikimediaProvider.js';
 import OpenverseProvider from './providers/openverseProvider.js';
 import UnsplashProvider from './providers/unsplashProvider.js';
@@ -23,9 +23,9 @@ export class ImageProviderManager {
   /**
    * Enforces zero-cost rate limits and records usage in MySQL
    */
-  async trackUsage(providerName, requestType = 'discovery') {
+  async trackUsage(providerName, requestType = 'discovery', { pool: injectedPool = null } = {}) {
     try {
-      const pool = getPool();
+      const pool = injectedPool || getCimsServicePool();
       if (!pool) return true;
 
       const today = new Date().toISOString().slice(0, 10);
@@ -47,9 +47,9 @@ export class ImageProviderManager {
   /**
    * Check if provider is within safe free limits
    */
-  async checkQuota(providerName) {
+  async checkQuota(providerName, { pool: injectedPool = null } = {}) {
     try {
-      const pool = getPool();
+      const pool = injectedPool || getCimsServicePool();
       if (!pool) return { allowed: true, remaining: 1000 };
 
       const today = new Date().toISOString().slice(0, 10);

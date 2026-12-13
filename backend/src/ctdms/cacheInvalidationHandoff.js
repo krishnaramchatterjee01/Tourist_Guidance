@@ -4,38 +4,58 @@ import path from 'node:path';
 import { DEFAULT_ARTIFACT_DIR, writeJsonAtomic } from './snapshotBackup.js';
 
 export const INVALIDATION_CONTRACT_VERSION = '1.0.0';
+export const ALLOWED_OPERATION_TYPES = new Set(['ctdms_apply', 'ctdms_rollback', 'cims_mutation']);
 
 /**
- * Constructs a deterministic Phase 4 -> Phase 5 cache invalidation handoff payload.
- * Clearly distinguishes offline CLI execution from running Express HTTP API processes:
- * persisting the event artifact allows external API workers/pollers to detect and purge
- * affected TTL/ETag cache keys cleanly without false in-memory claims across processes.
+ * Constructs a deterministic cache invalidation handoff payload.
+ * Preserves full backward compatibility with Phase 4 handoff tests while optionally binding
+ * unique operationId and operationType into the canonical SHA-256 digest when supplied.
  */
 export function buildInvalidationHandoffEvent({
   targetDatabase,
   planHash,
-  stateId,
+  stateId = null,
   stateSlug,
-  districtId,
-  districtSlug,
+  districtId = null,
+  districtSlug = null,
   affectedPlaceIds = [],
   affectedPlaceSlugs = [],
-  affectedAccommodationIds = []
+  affectedAccommodationIds = [],
+  operationId = null,
+  operationType = null
 }) {
   const uniquePlaceIds = [...new Set(affectedPlaceIds.filter((id) => Number.isInteger(id)))].sort((a, b) => a - b);
   const uniqueSlugs = [...new Set(affectedPlaceSlugs.filter(Boolean))].sort();
   const uniqueAccIds = [...new Set(affectedAccommodationIds.filter((id) => Number.isInteger(id)))].sort((a, b) => a - b);
 
-  const affectedApiResources = [
+  const resourceSet = new Set([
     'states_list',
-    `state_detail:${stateSlug}`,
-    `state_districts:${stateSlug}`,
-    `district_detail:${stateSlug}:${districtSlug}`,
-    `district_places:${stateSlug}:${districtSlug}`,
-    ...uniqueSlugs.map((slug) => `place_detail:${stateSlug}:${districtSlug}:${slug}`),
     'collections_and_featured',
+    'places_list',
     'search_index_view'
-  ];
+  ]);
+
+  if (stateSlug) {
+    resourceSet.add(`state_detail:${stateSlug}`);
+    resourceSet.add(`state_districts:${stateSlug}`);
+  }
+  if (stateSlug && districtSlug) {
+    resourceSet.add(`district:${stateSlug}:${districtSlug}`);
+    resourceSet.add(`district_detail:${stateSlug}:${districtSlug}`);
+    resourceSet.add(`district_places:${stateSlug}:${districtSlug}`);
+  }
+  for (const slug of uniqueSlugs) {
+    resourceSet.add(`place_slug:${slug}`);
+    if (stateSlug && districtSlug) {
+      resourceSet.add(`place_detail:${stateSlug}:${districtSlug}:${slug}`);
+    }
+  }
+  for (const id of uniquePlaceIds) {
+    resourceSet.add(`place_id:${id}`);
+  }
+  for (const accId of uniqueAccIds) {
+    resourceSet.add(`accommodation:${accId}`);
+  }
 
   const eventCore = {
     contractVersion: INVALIDATION_CONTRACT_VERSION,
@@ -48,8 +68,13 @@ export function buildInvalidationHandoffEvent({
     affectedPlaceIds: uniquePlaceIds,
     affectedPlaceSlugs: uniqueSlugs,
     affectedAccommodationIds: uniqueAccIds,
-    affectedApiResources
+    affectedApiResources: Array.from(resourceSet)
   };
+
+  if (operationId) {
+    eventCore.operationId = String(operationId);
+    eventCore.operationType = ALLOWED_OPERATION_TYPES.has(operationType) ? operationType : 'ctdms_apply';
+  }
 
   const eventDigest = crypto.createHash('sha256').update(JSON.stringify(eventCore)).digest('hex');
 
@@ -59,7 +84,7 @@ export function buildInvalidationHandoffEvent({
     eventDigest,
     emittedAt: new Date().toISOString(),
     crossProcessNote:
-      'CLI process emits persistent handoff event; separate Express API runtime consumers (Phase 5 cache) invalidate local memory on poll/event consumption.'
+      'CLI/Worker commits durable MySQL outbox event and emits signed handoff artifact; separate Express API consumers invalidate local cache safely.'
   };
 }
 
@@ -68,10 +93,12 @@ export function buildInvalidationHandoffEvent({
  */
 export async function emitInvalidationHandoff(params, {
   handoffDir = path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff'),
-  consumer = null
+  consumer = null,
+  precomputedEvent = null
 } = {}) {
-  const event = buildInvalidationHandoffEvent(params);
-  const latestPath = path.join(handoffDir, `${event.stateSlug}-${event.districtSlug}-latest.json`);
+  const event = precomputedEvent || buildInvalidationHandoffEvent(params);
+  const scopePrefix = [event.stateSlug || 'global', event.districtSlug || 'all'].join('-');
+  const latestPath = path.join(handoffDir, `${scopePrefix}-latest.json`);
   const historyPath = path.join(handoffDir, `${event.eventId}.json`);
 
   writeJsonAtomic(historyPath, event);
@@ -98,6 +125,7 @@ export function readLatestInvalidationHandoff(stateSlug, districtSlug, handoffDi
 
 export default {
   INVALIDATION_CONTRACT_VERSION,
+  ALLOWED_OPERATION_TYPES,
   buildInvalidationHandoffEvent,
   emitInvalidationHandoff,
   readLatestInvalidationHandoff

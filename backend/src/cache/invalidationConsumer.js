@@ -21,8 +21,8 @@ export function verifyHandoffEventIntegrity(event) {
   if (!event.targetDatabase || typeof event.targetDatabase !== 'string') {
     return { valid: false, reason: 'Missing targetDatabase' };
   }
-  if (!event.stateSlug || !event.districtSlug) {
-    return { valid: false, reason: 'Missing stateSlug or districtSlug' };
+  if (!event.stateSlug) {
+    return { valid: false, reason: 'Missing stateSlug' };
   }
   if (!Array.isArray(event.affectedApiResources)) {
     return { valid: false, reason: 'affectedApiResources must be an array' };
@@ -41,6 +41,10 @@ export function verifyHandoffEventIntegrity(event) {
     affectedAccommodationIds: Array.isArray(event.affectedAccommodationIds) ? event.affectedAccommodationIds : [],
     affectedApiResources: event.affectedApiResources
   };
+  if (event.operationId) {
+    eventCore.operationId = String(event.operationId);
+    eventCore.operationType = event.operationType || 'ctdms_apply';
+  }
 
   const expectedDigest = crypto.createHash('sha256').update(JSON.stringify(eventCore)).digest('hex');
   if (event.eventDigest !== expectedDigest || event.eventId !== `ctdms-inv-${expectedDigest.slice(0, 16)}`) {
@@ -58,6 +62,7 @@ export class CtdmsInvalidationConsumer {
     this.targetDatabase = options.targetDatabase || null;
     this.maxProcessedHistory = Math.max(parseInt(options.maxProcessedHistory ?? DEFAULT_MAX_HISTORY, 10) || DEFAULT_MAX_HISTORY, 10);
     this.pollTimer = null;
+    this.lastOutboxId = 0;
   }
 
   resolveActiveDatabase() {
@@ -117,9 +122,11 @@ export class CtdmsInvalidationConsumer {
   buildTagsFromEvent(event) {
     const tags = new Set(event.affectedApiResources || []);
     if (event.stateSlug) {
-      tags.add(`state:${event.stateSlug}`);
       tags.add(`state_detail:${event.stateSlug}`);
       tags.add(`state_districts:${event.stateSlug}`);
+      if (!event.districtSlug) {
+        tags.add(`state:${event.stateSlug}`);
+      }
     }
     if (event.stateSlug && event.districtSlug) {
       tags.add(`district:${event.stateSlug}:${event.districtSlug}`);
@@ -131,6 +138,12 @@ export class CtdmsInvalidationConsumer {
     }
     for (const slug of event.affectedPlaceSlugs || []) {
       tags.add(`place_slug:${slug}`);
+    }
+    for (const accId of event.affectedAccommodationIds || []) {
+      tags.add(`accommodation:${accId}`);
+    }
+    if ((event.affectedAccommodationIds || []).length > 0) {
+      tags.add('accommodations_list');
     }
     return Array.from(tags);
   }
@@ -233,12 +246,136 @@ export class CtdmsInvalidationConsumer {
     };
   }
 
-  startPolling(intervalMs = 5000) {
-    if (this.pollTimer) return;
-    const safeMs = Math.max(parseInt(intervalMs, 10) || 5000, 500);
-    this.pollTimer = setInterval(() => {
+  /**
+   * Consumes committed durable MySQL outbox rows strictly read-only for the active DB boundary.
+   */
+  async consumePendingOutbox(poolOrConn) {
+    if (!poolOrConn || typeof poolOrConn.query !== 'function') {
+      return {
+        outboxAvailable: false,
+        processedCount: 0,
+        duplicateSkippedCount: 0,
+        foreignDbSkippedCount: 0,
+        rejectedCount: 0,
+        invalidatedCacheEntries: 0
+      };
+    }
+
+    const activeDb = this.resolveActiveDatabase();
+    let rows;
+    try {
+      [rows] = await poolOrConn.query(
+        `SELECT id, event_id, target_database, payload_json, delivery_status, created_at
+           FROM cache_invalidation_outbox
+          WHERE id > ?
+            AND delivery_status IN ('pending', 'published', 'acknowledged')
+          ORDER BY id ASC
+          LIMIT 200`,
+        [this.lastOutboxId]
+      );
+    } catch (err) {
+      if (err?.code === 'ER_NO_SUCH_TABLE' || err?.code === 'ER_TABLEACCESS_DENIED_ERROR') {
+        return {
+          outboxAvailable: false,
+          processedCount: 0,
+          duplicateSkippedCount: 0,
+          foreignDbSkippedCount: 0,
+          rejectedCount: 0,
+          invalidatedCacheEntries: 0
+        };
+      }
+      throw err;
+    }
+
+    const checkpoint = this.loadCheckpoint();
+    let processedCount = 0;
+    let duplicateSkippedCount = 0;
+    let foreignDbSkippedCount = 0;
+    let rejectedCount = 0;
+    let invalidatedCacheEntries = 0;
+    let dirtyCheckpoint = false;
+
+    for (const row of rows) {
+      this.lastOutboxId = Math.max(this.lastOutboxId, Number(row.id) || 0);
+      let parsed;
       try {
-        this.consumePending();
+        parsed = typeof row.payload_json === 'string' ? JSON.parse(row.payload_json) : row.payload_json;
+      } catch (parseErr) {
+        const key = `outbox:${row.id}`;
+        if (!checkpoint.rejectedFiles[key]) {
+          checkpoint.rejectedFiles[key] = `Malformed outbox JSON: ${parseErr.message}`;
+          dirtyCheckpoint = true;
+        }
+        rejectedCount += 1;
+        continue;
+      }
+
+      const validation = verifyHandoffEventIntegrity(parsed);
+      if (!validation.valid) {
+        const key = `outbox:${row.id}`;
+        if (!checkpoint.rejectedFiles[key]) {
+          checkpoint.rejectedFiles[key] = validation.reason;
+          dirtyCheckpoint = true;
+        }
+        rejectedCount += 1;
+        continue;
+      }
+
+      if (row.target_database !== activeDb || parsed.targetDatabase !== activeDb) {
+        if (!checkpoint.ignoredForeignDbEvents[parsed.eventId]) {
+          checkpoint.ignoredForeignDbEvents[parsed.eventId] = `${row.target_database}@${parsed.emittedAt || ''}`;
+          dirtyCheckpoint = true;
+        }
+        foreignDbSkippedCount += 1;
+        continue;
+      }
+
+      if (checkpoint.processedEvents[parsed.eventId]) {
+        duplicateSkippedCount += 1;
+        continue;
+      }
+
+      const tags = this.buildTagsFromEvent(parsed);
+      invalidatedCacheEntries += this.cache.invalidateTags(tags);
+      checkpoint.processedEvents[parsed.eventId] = parsed.emittedAt || new Date().toISOString();
+      checkpoint.lastProcessedAt = new Date().toISOString();
+      processedCount += 1;
+      dirtyCheckpoint = true;
+    }
+
+    if (dirtyCheckpoint) {
+      this.saveCheckpoint(checkpoint);
+    }
+
+    return {
+      outboxAvailable: true,
+      activeDatabase: activeDb,
+      processedCount,
+      duplicateSkippedCount,
+      foreignDbSkippedCount,
+      rejectedCount,
+      invalidatedCacheEntries
+    };
+  }
+
+  async consumeAllPending(poolOrConn = null) {
+    const fileStats = this.consumePending();
+    const outboxStats = await this.consumePendingOutbox(poolOrConn);
+    return {
+      fileStats,
+      outboxStats,
+      processedCount: fileStats.processedCount + outboxStats.processedCount,
+      invalidatedCacheEntries: fileStats.invalidatedCacheEntries + outboxStats.invalidatedCacheEntries
+    };
+  }
+
+  startPolling(intervalMs = 2000, { poolGetter = null } = {}) {
+    if (this.pollTimer) return;
+    const safeMs = Math.max(parseInt(intervalMs, 10) || 2000, 250);
+    this.pollTimer = setInterval(async () => {
+      try {
+        const pool = typeof poolGetter === 'function' ? poolGetter() : null;
+        await this.consumeAllPending(pool);
       } catch (err) {
         console.warn('[CTDMS Invalidation Consumer] Poll error:', err.message);
       }

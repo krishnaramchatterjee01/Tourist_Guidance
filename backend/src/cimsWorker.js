@@ -1,0 +1,136 @@
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import express from 'express';
+import cors from 'cors';
+import { env } from './config/env.js';
+import { validateRuntimeConfiguration, validateFrontendUrl } from './config/runtimeConfig.js';
+import { getCimsPool, testCimsConnection, closePool } from './config/db.js';
+import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
+import { requestLogger } from './middleware/requestLogger.js';
+import { apiLimiter, adminLoginLimiter } from './middleware/rateLimiter.js';
+import { setNoStoreHeaders } from './middleware/cacheHeaders.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import {
+  requireAdminAuth,
+  getAdminAuthStatus,
+  loginAdminSession,
+  logoutAdminSession
+} from './middleware/adminAuth.js';
+import imageController from './controllers/imageController.js';
+import imageScheduler from './services/images/imageScheduler.js';
+
+/**
+ * Dedicated CIMS Admin API & Verification Worker entrypoint (BLK-03).
+ * Requires explicit CIMS_DB_USER, CIMS_DB_PASSWORD, CIMS_DB_NAME, and CIMS_ADMIN_KEY;
+ * never falls back silently to public API runtime credentials.
+ */
+export function createCimsWorkerApp() {
+  const cimsOrigin = process.env.CIMS_FRONTEND_URL || process.env.FRONTEND_URL || env.FRONTEND_URL;
+  const validatedPrimary = validateFrontendUrl(cimsOrigin, 'CIMS_FRONTEND_URL/FRONTEND_URL');
+  const allowedOrigins = Array.from(new Set([
+    validatedPrimary,
+    'http://localhost:3000',
+    'http://127.0.0.1:3000'
+  ]));
+
+  const workerApp = express();
+  workerApp.use(securityHeadersMiddleware);
+  workerApp.use(cors({
+    origin: (origin, cb) => {
+      if (!origin || allowedOrigins.includes(origin)) return cb(null, true);
+      const err = new Error('Cross-Origin Request Blocked by CORS policy');
+      err.statusCode = 403;
+      return cb(err);
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'HEAD', 'OPTIONS']
+  }));
+  workerApp.use(express.json({ limit: '1mb' }));
+  workerApp.use(express.urlencoded({ extended: true, limit: '1mb' }));
+  workerApp.use(requestLogger);
+  workerApp.use('/api', apiLimiter);
+
+  workerApp.get('/api/health', setNoStoreHeaders, (req, res) => {
+    res.json({
+      success: true,
+      role: 'cims_worker',
+      status: 'UP',
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  workerApp.get('/api/ready', setNoStoreHeaders, async (req, res) => {
+    const check = await testCimsConnection();
+    if (check.connected) {
+      return res.json({
+        success: true,
+        role: 'cims_worker',
+        status: 'READY',
+        database: 'CONNECTED',
+        timestamp: new Date().toISOString()
+      });
+    }
+    return res.status(503).json({
+      success: false,
+      role: 'cims_worker',
+      status: 'NOT_READY',
+      database: 'UNAVAILABLE',
+      error: check.error,
+      timestamp: new Date().toISOString()
+    });
+  });
+
+  workerApp.use('/api/admin', setNoStoreHeaders);
+  workerApp.get('/api/admin/auth/status', getAdminAuthStatus);
+  workerApp.post('/api/admin/auth/login', adminLoginLimiter, loginAdminSession);
+  workerApp.post('/api/admin/auth/logout', logoutAdminSession);
+
+  workerApp.use('/api/admin/images', requireAdminAuth);
+  workerApp.get('/api/admin/images/overview', imageController.getDashboardOverview);
+  workerApp.get('/api/admin/images/filters', imageController.getAdminFilterOptions);
+  workerApp.get('/api/admin/images', imageController.getAdminImagesList);
+  workerApp.post('/api/admin/images/:id/verify', imageController.triggerManualVerify);
+  workerApp.post('/api/admin/images/collect-wb', imageController.triggerCollectPilot);
+
+  workerApp.use('/api/*', notFoundHandler);
+  workerApp.use(errorHandler);
+  return workerApp;
+}
+
+const isDirectExecution = process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+if (isDirectExecution) {
+  process.env.APP_ROLE = 'cims_worker';
+  const cfg = validateRuntimeConfiguration({ defaultRole: 'cims_worker' });
+  const cimsPort = parseInt(process.env.CIMS_PORT || '5001', 10) || 5001;
+  const workerApp = createCimsWorkerApp();
+
+  const workerServer = workerApp.listen(cimsPort, async () => {
+    console.log('====================================================');
+    console.log(`Explore India CIMS Worker/Admin Server on port ${cimsPort}`);
+    console.log(`Role: ${cfg.role} | Env: ${env.NODE_ENV} | CSP: ${cfg.cspMode}`);
+    console.log('====================================================');
+
+    const dbCheck = await testCimsConnection();
+    if (dbCheck.connected) {
+      console.log('[CIMS MySQL] Dedicated privileged CIMS pool verified.');
+      imageScheduler.start(3600000, { poolGetter: () => getCimsPool({ requireExplicit: true }) });
+    } else {
+      console.warn(`[CIMS MySQL Warning] Database connectivity error: ${dbCheck.error}`);
+    }
+  });
+
+  const shutdown = (signal) => {
+    console.log(`\nReceived ${signal}. Gracefully shutting down CIMS worker...`);
+    imageScheduler.stop();
+    workerServer.close(async () => {
+      await closePool().catch(() => {});
+      process.exit(0);
+    });
+    setTimeout(() => process.exit(1), 5000).unref();
+  };
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}
+
+export default { createCimsWorkerApp };

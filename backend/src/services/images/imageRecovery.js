@@ -1,4 +1,4 @@
-import { getPool } from '../../config/db.js';
+import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
 import aiQualityAssessor from './aiQualityAssessor.js';
@@ -356,7 +356,7 @@ export class ImageRecoveryService {
       delayFn = null
     } = options;
 
-    const pool = injectedPool || getPool();
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) return { recovered: false, message: 'Database connection offline' };
 
     const activeProviderManager = injectedProviderManager || providerManager;
@@ -554,7 +554,8 @@ export class ImageRecoveryService {
             ? await activeDeduplicator.isDuplicatePrimaryDistrictImage(
                 cand.displayUrl,
                 cand.providerImageId,
-                entityId
+                entityId,
+                { pool }
               )
             : false;
         if (isDupe) continue;

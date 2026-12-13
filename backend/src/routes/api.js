@@ -14,6 +14,19 @@ import {
 } from '../middleware/adminAuth.js';
 import { reportFailureLimiter, adminLoginLimiter } from '../middleware/rateLimiter.js';
 import { setNoStoreHeaders } from '../middleware/cacheHeaders.js';
+import { resolveAppRole } from '../config/runtimeConfig.js';
+
+function requireCimsRoleEnabled(req, res, next) {
+  const role = resolveAppRole({ defaultRole: 'combined', strict: false });
+  if (role === 'public_api') {
+    return res.status(503).json({
+      success: false,
+      code: 'CIMS_SEPARATED_PROCESS_REQUIRED',
+      message: 'Administrative CIMS endpoints are disabled in public_api runtime and isolated to the cims_worker service.'
+    });
+  }
+  return next();
+}
 
 const router = Router();
 
@@ -85,11 +98,12 @@ router.get('/search', searchController.search);
 // ==========================================
 router.post('/images/report-failure', reportFailureLimiter, imageController.reportFailure);
 
-router.get('/admin/auth/status', setNoStoreHeaders, getAdminAuthStatus);
-router.post('/admin/auth/login', setNoStoreHeaders, adminLoginLimiter, loginAdminSession);
-router.post('/admin/auth/logout', setNoStoreHeaders, logoutAdminSession);
+router.use('/admin', setNoStoreHeaders, requireCimsRoleEnabled);
+router.get('/admin/auth/status', getAdminAuthStatus);
+router.post('/admin/auth/login', adminLoginLimiter, loginAdminSession);
+router.post('/admin/auth/logout', logoutAdminSession);
 
-router.use('/admin/images', setNoStoreHeaders, requireAdminAuth);
+router.use('/admin/images', requireAdminAuth);
 router.get('/admin/images/overview', requireAdminAuth, imageController.getDashboardOverview);
 router.get('/admin/images/filters', requireAdminAuth, imageController.getAdminFilterOptions);
 router.get('/admin/images', requireAdminAuth, imageController.getAdminImagesList);

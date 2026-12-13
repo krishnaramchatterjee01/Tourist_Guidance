@@ -1,4 +1,4 @@
-import { getPool } from '../../config/db.js';
+import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import { invalidateCacheForImageId } from '../../cache/cimsInvalidation.js';
 
@@ -7,7 +7,7 @@ export class ImageVerifier {
    * Verify a single image by ID (supports optional injected dependencies for testing)
    */
   async verifyImage(imageId, verificationType = 'scheduled', deps = {}) {
-    const pool = deps.pool || getPool();
+    const pool = deps.pool || getCimsServicePool();
     if (!pool) return { success: false, message: 'Database unavailable' };
 
     const activeProviderManager = deps.providerManager || providerManager;
@@ -20,7 +20,7 @@ export class ImageVerifier {
     const image = rows[0];
     const provider = activeProviderManager.getProvider(image.provider_name);
 
-    await activeProviderManager.trackUsage(image.provider_name, 'verification');
+    await activeProviderManager.trackUsage(image.provider_name, 'verification', { pool });
 
     const check = await provider.verifyUrl(image.display_url);
 
@@ -97,8 +97,8 @@ export class ImageVerifier {
   /**
    * Batch verify overdue or pending images
    */
-  async verifyBatch(limit = 10) {
-    const pool = getPool();
+  async verifyBatch(limit = 10, deps = {}) {
+    const pool = deps.pool || getCimsServicePool();
     if (!pool) return [];
 
     const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 10, 1), 100);
@@ -114,7 +114,7 @@ export class ImageVerifier {
 
     const results = [];
     for (const img of images) {
-      results.push(await this.verifyImage(img.id, 'scheduled'));
+      results.push(await this.verifyImage(img.id, 'scheduled', { ...deps, pool }));
     }
     return results;
   }

@@ -1,4 +1,5 @@
-import { getPool } from '../../config/db.js';
+import { getPublicPool, getCimsServicePool } from '../../config/db.js';
+import { resolveCimsBackgroundRecoveryDisabled } from '../../config/runtimeConfig.js';
 import verifier from './imageVerifier.js';
 import recovery from './imageRecovery.js';
 import providerManager from './imageProviderManager.js';
@@ -28,7 +29,7 @@ export class ImageService {
    */
   async getEntityImages(entityType, entityId) {
     try {
-      const pool = getPool();
+      const pool = getPublicPool();
       if (!pool) return [];
 
       const idField =
@@ -63,7 +64,7 @@ export class ImageService {
    * Real-time failure reporting endpoint handler with DB existence validation & deduplication.
    */
   async reportFailure(imageId, reason = 'Browser error loading image', deps = {}) {
-    const pool = deps.pool || getPool();
+    const pool = deps.pool || getPublicPool();
     const activeVerifier = deps.verifier || verifier;
     const activeRecovery = deps.recovery || recovery;
 
@@ -132,25 +133,25 @@ export class ImageService {
 
     const skipBackground =
       Boolean(deps.skipBackground) ||
-      process.env.DISABLE_CIMS_BACKGROUND_RECOVERY === 'true' ||
-      process.env.NODE_ENV === 'test';
+      resolveCimsBackgroundRecoveryDisabled({ strict: false });
 
     if (!skipBackground) {
       const timer = setTimeout(async () => {
+        const cimsPool = deps.cimsPool || getCimsServicePool();
         try {
-          const result = await activeVerifier.verifyImage(parsedId, 'realtime_report');
+          const result = await activeVerifier.verifyImage(parsedId, 'realtime_report', { pool: cimsPool });
           if (!result.isAccessible && !result.isRateLimited && !result.isTransient) {
-            const [mappings] = await pool.query(
+            const [mappings] = await cimsPool.query(
               'SELECT * FROM entity_images WHERE image_id = ? AND image_role = "primary" AND is_active = TRUE',
               [parsedId]
             );
             for (const m of mappings) {
               const targetId = m.district_id || m.state_id || m.place_id;
-              await activeRecovery.recoverEntityImage(m.entity_type, targetId, parsedId, cleanReason);
+              await activeRecovery.recoverEntityImage(m.entity_type, targetId, parsedId, cleanReason, { pool: cimsPool });
             }
           }
           if (jobId) {
-            await pool.query(
+            await cimsPool.query(
               "UPDATE image_jobs SET status = 'completed', completed_at = CURRENT_TIMESTAMP WHERE id = ?",
               [jobId]
             );
@@ -158,7 +159,7 @@ export class ImageService {
         } catch (err) {
           console.warn('[CIMS] Background recovery failed:', err.message);
           if (jobId) {
-            await pool
+            await cimsPool
               .query("UPDATE image_jobs SET status = 'failed', error_message = ? WHERE id = ?", [
                 err.message.slice(0, 255),
                 jobId
@@ -179,8 +180,8 @@ export class ImageService {
   /**
    * Nationwide Admin dashboard statistics overview
    */
-  async getDashboardOverview() {
-    const pool = getPool();
+  async getDashboardOverview({ pool: injectedPool = null } = {}) {
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) {
       return {
         totalImages: 0,
@@ -269,7 +270,7 @@ export class ImageService {
     const stats = statsRows[0] || {};
     const cov = coverageRows[0] || {};
     const wbCovered = Number(wbRows[0]?.covered_districts || 0);
-    const quota = await providerManager.checkQuota('wikimedia');
+    const quota = await providerManager.checkQuota('wikimedia', { pool });
 
     const verifiedCount = Number(stats.verified_count || 0);
     const brokenCount = Number(stats.broken_count || 0);
@@ -312,8 +313,8 @@ export class ImageService {
   /**
    * Returns dependent nationwide filter options (all States/UTs, Districts, Tourist Places)
    */
-  async getAdminFilterOptions({ stateId = null, stateSlug = null, districtId = null } = {}) {
-    const pool = getPool();
+  async getAdminFilterOptions({ stateId = null, stateSlug = null, districtId = null, pool: injectedPool = null } = {}) {
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) {
       return { states: [], districts: [], touristPlaces: [] };
     }
@@ -384,9 +385,10 @@ export class ImageService {
     search = null,
     includeInactive = false,
     page = 1,
-    limit = 25
+    limit = 25,
+    pool: injectedPool = null
   } = {}) {
-    const pool = getPool();
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) {
       return {
         items: [],

@@ -1,15 +1,21 @@
 import app from './app.js';
 import { env } from './config/env.js';
-import { testConnection, closePool } from './config/db.js';
+import { testConnection, closePool, getPublicPool, getCimsServicePool } from './config/db.js';
+import { validateRuntimeConfiguration, isCimsPrivilegeAllowed } from './config/runtimeConfig.js';
 import imageScheduler from './services/images/imageScheduler.js';
 import invalidationConsumer from './cache/invalidationConsumer.js';
 
+if (!process.env.APP_ROLE) {
+  process.env.APP_ROLE = 'public_api';
+}
+const runtimeConfig = validateRuntimeConfiguration({ defaultRole: 'public_api' });
 const PORT = env.PORT || 5000;
+const POLL_INTERVAL_MS = parseInt(process.env.CTDMS_POLL_INTERVAL_MS || '2000', 10) || 2000;
 
 const server = app.listen(PORT, async () => {
   console.log('====================================================');
   console.log(`Explore India REST API Server running on port ${PORT}`);
-  console.log(`Environment: ${env.NODE_ENV}`);
+  console.log(`Role: ${runtimeConfig.role} | Env: ${env.NODE_ENV} | Cache: ${runtimeConfig.readCacheEnabled} | CSP: ${runtimeConfig.cspMode}`);
   console.log(`Health Check: http://localhost:${PORT}/api/health`);
   console.log(`Readiness:   http://localhost:${PORT}/api/ready`);
   console.log('====================================================');
@@ -18,11 +24,16 @@ const server = app.listen(PORT, async () => {
   const dbCheck = await testConnection();
   if (dbCheck.connected) {
     console.log('[MySQL] Database connection pool verified successfully.');
-    // Start background image verification scheduler
-    imageScheduler.start();
+    if (isCimsPrivilegeAllowed(runtimeConfig.role)) {
+      imageScheduler.start(3600000, { poolGetter: getCimsServicePool });
+    } else {
+      console.log('[CIMS Scheduler] Not started in public_api runtime (least-privilege isolation active).');
+    }
     if (process.env.DISABLE_CTDMS_INVALIDATION_POLLER !== 'true') {
-      invalidationConsumer.consumePending();
-      invalidationConsumer.startPolling();
+      await invalidationConsumer.consumeAllPending(getPublicPool()).catch((err) => {
+        console.warn('[CTDMS Invalidation Consumer] Startup consume error:', err.message);
+      });
+      invalidationConsumer.startPolling(POLL_INTERVAL_MS, { poolGetter: getPublicPool });
     }
   } else {
     console.warn(`[MySQL Warning] Database connection pending: ${dbCheck.error}`);
