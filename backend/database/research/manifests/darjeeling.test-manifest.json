@@ -1,0 +1,51 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "darjeeling",
+  "districtIdExpected": 6,
+  "districtAbout": "Discover Darjeeling, the Queen of the Hills in northern West Bengal, renowned for panoramic Kanchenjunga sunrises, heritage Darjeeling tea estates, UNESCO Darjeeling Himalayan Railway routes, cloud-kissed Buddhist monasteries, and serene eco-tourism hamlets from Kurseong and Mirik to Singalila Ridge.",
+  "inputs": {
+    "destinations": "../darjeeling/darjeeling-tourist-spots.json",
+    "accommodations": "../darjeeling/darjeeling-accommodations.json",
+    "distances": "../darjeeling/darjeeling-distances.json",
+    "imageCandidates": "../darjeeling/darjeeling-cims-mappings.json",
+    "sources": "../darjeeling/darjeeling-research-sources.json",
+    "reconciliationRules": "./darjeeling-reconciliation.fixture.json"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-darjeeling-tiger-hill",
+      "slug": "tiger-hill",
+      "existingDbPlaceId": 20
+    },
+    {
+      "sourceId": "west-bengal-darjeeling-batasia-loop-war-memorial",
+      "slug": "batasia-loop-war-memorial",
+      "existingDbPlaceId": 21
+    },
+    {
+      "sourceId": "west-bengal-darjeeling-darjeeling-himalayan-railway-toy-train",
+      "slug": "darjeeling-himalayan-railway-toy-train",
+      "existingDbPlaceId": 22
+    },
+    {
+      "sourceId": "west-bengal-darjeeling-ghoom-monastery-yiga-choeling",
+      "slug": "ghoom-monastery-yiga-choeling",
+      "existingDbPlaceId": 23
+    },
+    {
+      "sourceId": "west-bengal-darjeeling-padmaja-naidu-himalayan-zoological-park",
+      "slug": "padmaja-naidu-himalayan-zoological-park",
+      "existingDbPlaceId": 24
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true,
+    "preserveExistingNonNullAccImages": true,
+    "preserveExistingCims": true
+  }
+}

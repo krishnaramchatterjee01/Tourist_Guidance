@@ -1,0 +1,493 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { writeAuditEvent, saveExecutionCheckpoint } from './auditLogger.js';
+import { emitInvalidationHandoff } from './cacheInvalidationHandoff.js';
+import { canonicalJson, computeDatabaseFingerprint } from './ctdmsRepository.js';
+import {
+  assertAllowedTargetDatabaseName,
+  assertSafeSql,
+  verifyConnectionDatabase
+} from './dbSafety.js';
+import { loadManifest } from './manifestLoader.js';
+import { buildRollbackArtifact, writeRollbackArtifact } from './rollbackGenerator.js';
+import { DEFAULT_ARTIFACT_DIR, capturePreChangeSnapshot } from './snapshotBackup.js';
+
+const PLACE_COLUMNS = [
+  'source_id', 'state_id', 'district_id', 'administrative_block', 'name', 'bengali_name',
+  'alternative_names', 'slug', 'category', 'secondary_categories', 'location',
+  'nearest_town_village', 'parent_place_slug', 'description', 'about_text', 'history_text',
+  'cultural_natural_significance', 'local_legends', 'image_url', 'map_query', 'map_url',
+  'latitude', 'longitude', 'map_verification_status', 'google_place_id', 'directions_enabled',
+  'physical_accessibility', 'public_access_status', 'travel_advisory_status',
+  'publication_status', 'decision_reason', 'highlights', 'things_to_do', 'local_food_culture',
+  'nearby_attractions_json', 'best_time_to_visit', 'visitor_info_json', 'transport_info_json',
+  'accessibility_details_json', 'safety_notes', 'budget_info_json', 'verification_metadata_json',
+  'badge', 'is_popular', 'is_offbeat', 'is_top_rated', 'rating_value', 'rating_scale',
+  'rating_source', 'rating_review_count', 'rating_last_checked', 'display_order'
+];
+
+const PLACE_JSON_FIELDS = new Set([
+  'alternative_names', 'secondary_categories', 'things_to_do', 'nearby_attractions_json',
+  'visitor_info_json', 'transport_info_json', 'accessibility_details_json', 'budget_info_json',
+  'verification_metadata_json'
+]);
+
+const ACC_COLUMNS = [
+  'source_id', 'state_id', 'district_id', 'zone_name', 'name', 'accommodation_type',
+  'operator_name', 'registration_info', 'address', 'pincode', 'phone', 'email',
+  'official_website', 'booking_url', 'google_maps_url', 'image_url', 'latitude', 'longitude',
+  'tariff_range', 'published_facilities_json', 'safety_evidence_json', 'verification_status',
+  'last_verified_at'
+];
+
+const ACC_JSON_FIELDS = new Set(['published_facilities_json', 'safety_evidence_json']);
+
+function serializeFieldForSql(col, val, jsonSet) {
+  if (val === undefined || val === null) return null;
+  if (jsonSet.has(col)) return typeof val === 'string' ? val : JSON.stringify(val);
+  return val;
+}
+
+/**
+ * Recomputes the canonical plan hash from an approved plan payload to detect tampering.
+ */
+export function computeDeterministicPlanHash(plan) {
+  const core = {
+    planSchemaVersion: plan.planSchemaVersion,
+    targetDatabase: plan.targetDatabase,
+    stateSlug: plan.stateSlug,
+    districtSlug: plan.districtSlug,
+    districtId: plan.districtId,
+    manifestVersion: plan.manifestVersion,
+    compositeInputChecksum: plan.compositeInputChecksum,
+    baselineFingerprintSha256: plan.baselineFingerprintSha256,
+    validationValid: plan.validationValid,
+    hasBlockingConflicts: plan.hasBlockingConflicts,
+    districtUpdate: plan.districtUpdate,
+    accommodations: plan.accommodations,
+    places: plan.places,
+    cimsStaging: plan.cimsStaging,
+    summaryCounts: plan.summaryCounts
+  };
+  return crypto.createHash('sha256').update(canonicalJson(core)).digest('hex');
+}
+
+function loadAndVerifyPlan(planInput, planFilePath, approvalHash, confirmApproval) {
+  if (confirmApproval !== true) {
+    throw new Error('CTDMS_APPROVAL_REQUIRED: Explicit --confirm-approval flag / confirmApproval=true is mandatory.');
+  }
+  if (!approvalHash || typeof approvalHash !== 'string') {
+    throw new Error('CTDMS_APPROVAL_REQUIRED: Exact --approval-hash matching the dry-run plan is mandatory.');
+  }
+
+  let plan = planInput;
+  if (planFilePath) {
+    if (!fs.existsSync(planFilePath)) {
+      throw new Error(`CTDMS_PLAN_MISSING: Approved plan file not found: '${planFilePath}'.`);
+    }
+    plan = JSON.parse(fs.readFileSync(planFilePath, 'utf8'));
+  }
+  if (!plan || typeof plan !== 'object') {
+    throw new Error('CTDMS_PLAN_MISSING: Valid approved dry-run plan payload is required.');
+  }
+
+  const recomputedHash = computeDeterministicPlanHash(plan);
+  if (recomputedHash !== plan.planHash) {
+    throw new Error(
+      `CTDMS_PLAN_TAMPERED: Approved plan contents do not match stored planHash (computed=${recomputedHash}, stored=${plan.planHash}).`
+    );
+  }
+  if (approvalHash !== plan.planHash) {
+    throw new Error(
+      `CTDMS_APPROVAL_MISMATCH: Provided approvalHash (${approvalHash}) does not match planHash (${plan.planHash}).`
+    );
+  }
+  if (!plan.canApply) {
+    throw new Error('CTDMS_PLAN_BLOCKED: Approved plan marks canApply=false due to validation or reconciliation blockers.');
+  }
+
+  return plan;
+}
+
+/**
+ * Acquires a district-scoped MySQL advisory lock and prevents concurrent writes to the same district.
+ */
+async function acquireDistrictAdvisoryLock(conn, dbName, stateSlug, districtSlug, timeoutSec = 2) {
+  const lockName = `ctdms_${dbName}_${stateSlug}_${districtSlug}`.slice(0, 64);
+  const [rows] = await conn.query('SELECT GET_LOCK(?, ?) AS got_lock', [lockName, timeoutSec]);
+  if (Number(rows?.[0]?.got_lock) !== 1) {
+    throw new Error(
+      `CTDMS_CONCURRENT_EXECUTION_BLOCKED: Could not acquire advisory lock '${lockName}' within ${timeoutSec}s.`
+    );
+  }
+  return lockName;
+}
+
+async function releaseDistrictAdvisoryLock(conn, lockName) {
+  if (!lockName) return;
+  try {
+    await conn.query('SELECT RELEASE_LOCK(?)', [lockName]);
+  } catch {
+    // Ignore errors during cleanup release
+  }
+}
+
+/**
+ * Executes an approved dry-run plan transactionally against an isolated database.
+ * Guarantee: strictly parameterized SQL, no INSERT IGNORE / REPLACE INTO,
+ * 0 writes on UNCHANGED entities, pre-change snapshot + scoped rollback artifact.
+ */
+export async function applyApprovedPlan(conn, {
+  manifestPath,
+  manifestLoaded = null,
+  plan = null,
+  planFilePath = null,
+  approvalHash,
+  confirmApproval = false,
+  targetDatabase,
+  approvedRoots,
+  artifactDir = DEFAULT_ARTIFACT_DIR,
+  backupFilePath = null,
+  backupSha256 = null,
+  lockTimeoutSec = 2,
+  invalidationConsumer = null,
+  beforeCommitHook = null
+} = {}) {
+  const safeTargetDb = assertAllowedTargetDatabaseName(targetDatabase);
+  await verifyConnectionDatabase(conn, safeTargetDb);
+
+  const approvedPlan = loadAndVerifyPlan(plan, planFilePath, approvalHash, confirmApproval);
+
+  if (approvedPlan.targetDatabase !== safeTargetDb) {
+    throw new Error(
+      `CTDMS_TARGET_MISMATCH: Approved plan targets '${approvedPlan.targetDatabase}', not '${safeTargetDb}'.`
+    );
+  }
+
+  const loaded = manifestLoaded || loadManifest(manifestPath, { approvedRoots });
+  if (loaded.compositeInputChecksum !== approvedPlan.compositeInputChecksum) {
+    throw new Error(
+      `CTDMS_STALE_INPUT_CHECKSUM: Manifest inputs changed since plan generation (current=${loaded.compositeInputChecksum}, plan=${approvedPlan.compositeInputChecksum}).`
+    );
+  }
+
+  const runId = `${approvedPlan.districtSlug}-${approvedPlan.planHash.slice(0, 10)}-${Date.now()}`;
+  const lockName = await acquireDistrictAdvisoryLock(
+    conn,
+    safeTargetDb,
+    approvedPlan.stateSlug,
+    approvedPlan.districtSlug,
+    lockTimeoutSec
+  );
+
+  try {
+    const currentBaseline = await computeDatabaseFingerprint(conn, safeTargetDb, approvedPlan.districtId);
+    if (currentBaseline.fingerprintSha256 !== approvedPlan.baselineFingerprintSha256) {
+      throw new Error(
+        `CTDMS_STALE_DATABASE_BASELINE: Database state drifted since plan approval (current=${currentBaseline.fingerprintSha256}, plan=${approvedPlan.baselineFingerprintSha256}).`
+      );
+    }
+
+    const snapshot = await capturePreChangeSnapshot(conn, approvedPlan, {
+      artifactDir,
+      backupFilePath,
+      backupSha256
+    });
+
+    writeAuditEvent(
+      'APPLY_STARTED',
+      {
+        targetDatabase: safeTargetDb,
+        stateSlug: approvedPlan.stateSlug,
+        districtSlug: approvedPlan.districtSlug,
+        planHash: approvedPlan.planHash,
+        snapshotSha256: snapshot.snapshotSha256
+      },
+      { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+    );
+
+    const createdPlaceIds = [];
+    const createdAccIds = [];
+    const updatedPlacePostExpectations = [];
+    const updatedAccPostExpectations = [];
+    const affectedPlaceIds = [];
+    const affectedPlaceSlugs = [];
+    const affectedAccommodationIds = [];
+
+    let accAdded = 0;
+    let accUpdated = 0;
+    let accUnchanged = 0;
+    let placesAdded = 0;
+    let placesUpdated = 0;
+    let placesUnchanged = 0;
+
+    await conn.beginTransaction();
+    let inTransaction = true;
+
+    try {
+      // 1. District about_description update if planned
+      if (approvedPlan.districtUpdate) {
+        const sqlDist = 'UPDATE districts SET about_description = ? WHERE id = ?';
+        assertSafeSql(sqlDist, safeTargetDb);
+        await conn.query(sqlDist, [
+          approvedPlan.districtUpdate.after,
+          approvedPlan.districtUpdate.districtId
+        ]);
+      }
+
+      // 2. Accommodations: resolve & apply ONLY ADDED or UPDATED rows
+      const accIdBySourceId = new Map();
+      for (const accOp of approvedPlan.accommodations || []) {
+        if (accOp.operation === 'UNCHANGED') {
+          accIdBySourceId.set(accOp.sourceId, accOp.existingId);
+          accUnchanged += 1;
+          continue;
+        }
+        if (accOp.operation === 'ADDED') {
+          const colsSql = ACC_COLUMNS.join(', ');
+          const phSql = ACC_COLUMNS.map(() => '?').join(', ');
+          const insertSql = `INSERT INTO accommodations (${colsSql}) VALUES (${phSql})`;
+          assertSafeSql(insertSql, safeTargetDb);
+          const vals = ACC_COLUMNS.map((c) => serializeFieldForSql(c, accOp.fields[c], ACC_JSON_FIELDS));
+          const [insRes] = await conn.query(insertSql, vals);
+          accIdBySourceId.set(accOp.sourceId, insRes.insertId);
+          createdAccIds.push(insRes.insertId);
+          affectedAccommodationIds.push(insRes.insertId);
+          accAdded += 1;
+        } else if (accOp.operation === 'UPDATED') {
+          const changedCols = Object.keys(accOp.diffs);
+          if (changedCols.length > 0) {
+            const setSql = changedCols.map((c) => `${c} = ?`).join(', ');
+            const updateSql = `UPDATE accommodations SET ${setSql} WHERE id = ?`;
+            assertSafeSql(updateSql, safeTargetDb);
+            const vals = changedCols.map((c) => serializeFieldForSql(c, accOp.fields[c], ACC_JSON_FIELDS));
+            await conn.query(updateSql, [...vals, accOp.existingId]);
+            updatedAccPostExpectations.push({
+              id: accOp.existingId,
+              expectedName: accOp.fields.name,
+              expectedVerificationStatus: accOp.fields.verification_status
+            });
+            affectedAccommodationIds.push(accOp.existingId);
+          }
+          accIdBySourceId.set(accOp.sourceId, accOp.existingId);
+          accUpdated += 1;
+        }
+      }
+
+      // Build source ID map covering any accommodations already present
+      if (accIdBySourceId.size < (approvedPlan.accommodations || []).length) {
+        const [accRows] = await conn.query(
+          'SELECT id, source_id FROM accommodations WHERE district_id = ?',
+          [approvedPlan.districtId]
+        );
+        for (const r of accRows) accIdBySourceId.set(r.source_id, r.id);
+      }
+
+      // 3. Places & dependent relationships
+      for (const pOp of approvedPlan.places || []) {
+        if (pOp.operation === 'UNCHANGED') {
+          placesUnchanged += 1;
+          continue;
+        }
+
+        let placeId = pOp.existingId;
+        if (pOp.operation === 'ADDED') {
+          const colsSql = PLACE_COLUMNS.join(', ');
+          const phSql = PLACE_COLUMNS.map(() => '?').join(', ');
+          const insertSql = `INSERT INTO tourist_places (${colsSql}) VALUES (${phSql})`;
+          assertSafeSql(insertSql, safeTargetDb);
+          const vals = PLACE_COLUMNS.map((c) => serializeFieldForSql(c, pOp.fields[c], PLACE_JSON_FIELDS));
+          const [insRes] = await conn.query(insertSql, vals);
+          placeId = insRes.insertId;
+          createdPlaceIds.push(placeId);
+          affectedPlaceIds.push(placeId);
+          affectedPlaceSlugs.push(pOp.slug);
+          placesAdded += 1;
+        } else if (pOp.operation === 'UPDATED') {
+          const changedCols = Object.keys(pOp.diffs || {});
+          if (changedCols.length > 0) {
+            const setSql = changedCols.map((c) => `${c} = ?`).join(', ');
+            const updateSql = `UPDATE tourist_places SET ${setSql} WHERE id = ?`;
+            assertSafeSql(updateSql, safeTargetDb);
+            const vals = changedCols.map((c) => serializeFieldForSql(c, pOp.fields[c], PLACE_JSON_FIELDS));
+            await conn.query(updateSql, [...vals, placeId]);
+            updatedPlacePostExpectations.push({
+              id: placeId,
+              expectedName: pOp.fields.name,
+              expectedPublicationStatus: pOp.fields.publication_status,
+              expectedIsTopRated: pOp.fields.is_top_rated
+            });
+          }
+          affectedPlaceIds.push(placeId);
+          affectedPlaceSlugs.push(pOp.slug);
+          placesUpdated += 1;
+        }
+
+        // Sync stay links ONLY when new place or diff detected
+        if (pOp.operation === 'ADDED' || pOp.stayLinksChanged) {
+          const delLinkSql = 'DELETE FROM tourist_place_accommodations WHERE place_id = ?';
+          assertSafeSql(delLinkSql, safeTargetDb);
+          await conn.query(delLinkSql, [placeId]);
+
+          const insLinkSql =
+            'INSERT INTO tourist_place_accommodations (place_id, accommodation_id, distance_km, distance_notes) VALUES (?, ?, ?, ?)';
+          assertSafeSql(insLinkSql, safeTargetDb);
+          for (const l of pOp.desiredStayLinks || []) {
+            const accId = accIdBySourceId.get(l.accommodationSourceId);
+            if (!accId) {
+              throw new Error(
+                `CTDMS_DEPENDENCY_ERROR: Missing accommodation ID for sourceId '${l.accommodationSourceId}' while linking place '${pOp.slug}'.`
+              );
+            }
+            await conn.query(insLinkSql, [placeId, accId, l.distance_km ?? null, l.distance_notes ?? null]);
+          }
+        }
+
+        // Sync sources ONLY when new place or diff detected
+        if (pOp.operation === 'ADDED' || pOp.sourcesChanged) {
+          const delSrcSql = 'DELETE FROM tourist_place_sources WHERE place_id = ?';
+          assertSafeSql(delSrcSql, safeTargetDb);
+          await conn.query(delSrcSql, [placeId]);
+
+          const insSrcSql = `INSERT INTO tourist_place_sources (
+            place_id, source_title, source_url, publisher, source_type, publication_date,
+            accessed_at, last_verified_at, supported_fields_json, limitations
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`;
+          assertSafeSql(insSrcSql, safeTargetDb);
+          for (const s of pOp.desiredSources || []) {
+            await conn.query(insSrcSql, [
+              placeId,
+              s.source_title,
+              s.source_url,
+              s.publisher,
+              s.source_type,
+              s.publication_date,
+              s.accessed_at,
+              s.last_verified_at,
+              JSON.stringify(s.supported_fields_json || []),
+              s.limitations
+            ]);
+          }
+        }
+      }
+
+      // 4. Pre-commit referential & integrity checks inside transaction
+      const [[integrity]] = await conn.query(
+        `SELECT
+          (SELECT COUNT(*) FROM tourist_places WHERE district_id = ? AND (state_id IS NULL OR district_id IS NULL)) AS null_fks,
+          (SELECT COUNT(*) FROM tourist_places p JOIN districts d ON p.district_id = d.id WHERE p.district_id = ? AND p.state_id <> d.state_id) AS mismatch_states`,
+        [approvedPlan.districtId, approvedPlan.districtId]
+      );
+      if (Number(integrity.null_fks) > 0 || Number(integrity.mismatch_states) > 0) {
+        throw new Error('CTDMS_PRECOMMIT_INTEGRITY_FAILED: Null FK or state/district hierarchy mismatch detected.');
+      }
+
+      if (typeof beforeCommitHook === 'function') {
+        await beforeCommitHook(conn);
+      }
+
+      // Generate rollback bundle deterministically before COMMIT
+      const rollbackArtifact = buildRollbackArtifact({
+        plan: approvedPlan,
+        snapshotArtifact: snapshot.snapshotArtifact,
+        snapshotFilePath: snapshot.filePath,
+        createdPlaceIds,
+        createdAccIds,
+        updatedPlacePostExpectations,
+        updatedAccPostExpectations
+      });
+
+      try {
+        await conn.commit();
+        inTransaction = false;
+      } catch (commitErr) {
+        inTransaction = false;
+        writeAuditEvent(
+          'COMMIT_OUTCOME_AMBIGUOUS',
+          {
+            errorCode: commitErr.code || null,
+            message: commitErr.message,
+            planHash: approvedPlan.planHash
+          },
+          { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+        );
+        throw new Error(`CTDMS_COMMIT_AMBIGUOUS: ${commitErr.message}. Do not retry blindly without inspecting DB state.`);
+      }
+
+      const writtenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
+      const postFingerprint = await computeDatabaseFingerprint(conn, safeTargetDb, approvedPlan.districtId);
+
+      const stateId = snapshot.snapshotArtifact.rows?.district?.state_id || null;
+      const handoff = await emitInvalidationHandoff(
+        {
+          targetDatabase: safeTargetDb,
+          planHash: approvedPlan.planHash,
+          stateId,
+          stateSlug: approvedPlan.stateSlug,
+          districtId: approvedPlan.districtId,
+          districtSlug: approvedPlan.districtSlug,
+          affectedPlaceIds,
+          affectedPlaceSlugs,
+          affectedAccommodationIds
+        },
+        {
+          handoffDir: path.join(artifactDir, 'invalidation-handoff'),
+          consumer: invalidationConsumer
+        }
+      );
+
+      const executionResult = {
+        status: 'APPLIED',
+        targetDatabase: safeTargetDb,
+        stateSlug: approvedPlan.stateSlug,
+        districtSlug: approvedPlan.districtSlug,
+        districtId: approvedPlan.districtId,
+        planHash: approvedPlan.planHash,
+        added: placesAdded,
+        updated: placesUpdated,
+        unchanged: placesUnchanged,
+        accommodationsAdded: accAdded,
+        accommodationsUpdated: accUpdated,
+        accommodationsUnchanged: accUnchanged,
+        createdPlaceIds,
+        createdAccIds,
+        snapshotFilePath: snapshot.filePath,
+        snapshotSha256: snapshot.snapshotSha256,
+        rollbackFilePath: writtenRollback.filePath,
+        rollbackSha256: writtenRollback.rollbackSha256,
+        postCommitFingerprintSha256: postFingerprint.fingerprintSha256,
+        invalidationEventId: handoff.event.eventId,
+        invalidationHandoffPath: handoff.latestPath
+      };
+
+      saveExecutionCheckpoint(
+        path.join(artifactDir, 'checkpoints', `${approvedPlan.districtSlug}-last-apply.json`),
+        executionResult
+      );
+      writeAuditEvent('APPLY_COMMITTED', executionResult, {
+        auditDir: path.join(artifactDir, 'audit-logs'),
+        runId
+      });
+
+      return executionResult;
+    } catch (txErr) {
+      if (inTransaction) {
+        await conn.rollback().catch(() => {});
+      }
+      writeAuditEvent(
+        'APPLY_ROLLED_BACK',
+        { error: txErr.message, planHash: approvedPlan.planHash },
+        { auditDir: path.join(artifactDir, 'audit-logs'), runId }
+      );
+      throw txErr;
+    }
+  } finally {
+    await releaseDistrictAdvisoryLock(conn, lockName);
+  }
+}
+
+export default {
+  computeDeterministicPlanHash,
+  applyApprovedPlan
+};

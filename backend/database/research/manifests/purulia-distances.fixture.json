@@ -1,0 +1,11 @@
+[
+  {
+    "destinationSlug": "ayodhya-hills-ajodhya-hills",
+    "destinationSourceId": "west-bengal-purulia-ayodhya-hills-ajodhya-hills",
+    "accommodationSourceId": "acc_kushal_pally",
+    "routeSegmentType": "road_driving",
+    "roadDistanceKm": 3.3,
+    "distanceNotes": "~3.3 km from central plateau pin (Hill Top zone)",
+    "verificationStatus": "verified_osrm_road_driving"
+  }
+]

@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-13T10:05:00Z",
+  "phase": "CTDMS Phase 4 — Requirements Traceability Matrix",
+  "scope": [
+    {
+      "recId": "REC-06",
+      "title": "Centralized Manifest-Driven Data Integration Engine",
+      "implementedModules": [
+        "backend/src/ctdms/dbSafety.js",
+        "backend/src/ctdms/manifestLoader.js",
+        "backend/src/ctdms/schemaValidator.js",
+        "backend/src/ctdms/ctdmsRepository.js",
+        "backend/src/ctdms/reconciliationEngine.js",
+        "backend/src/ctdms/dryRunPlanner.js",
+        "backend/src/ctdms/snapshotBackup.js",
+        "backend/src/ctdms/rollbackGenerator.js",
+        "backend/src/ctdms/transactionalApplier.js",
+        "backend/src/ctdms/cimsCompatibility.js",
+        "backend/src/ctdms/cacheInvalidationHandoff.js",
+        "backend/src/ctdms/cli.js"
+      ],
+      "testEvidence": [
+        "backend/tests/integration/ctdmsPhase4Unit.test.js",
+        "backend/tests/integration/ctdmsPhase4IsolatedDb.test.js"
+      ],
+      "verifiedStatus": "PASS_ISOLATED_DB"
+    },
+    {
+      "recId": "REC-09 (Phase 4 Offline Worker Portion)",
+      "title": "Bounded Asynchronous/Offline Enrichment Workers & Checkpoint Contracts",
+      "implementedModules": [
+        "backend/src/ctdms/checkpointManager.js",
+        "backend/src/ctdms/workers/workerRunner.js",
+        "backend/src/ctdms/workers/osrmWorker.js",
+        "backend/src/ctdms/workers/nominatimWorker.js",
+        "backend/src/ctdms/workers/wikimediaWorker.js"
+      ],
+      "testEvidence": [
+        "backend/tests/integration/ctdmsPhase4Unit.test.js (Scenarios 27-28)"
+      ],
+      "deferredScope": "CIMS broken image backlog recovery and live scheduled enrichment remain deferred cleanly to post-CTDMS CIMS remediation.",
+      "verifiedStatus": "PASS_MOCKED_ISOLATED"
+    }
+  ],
+  "deferredToFuturePhases": {
+    "Phase 5": ["REC-02", "REC-03", "REC-05", "REC-07", "DEC-02", "DEC-04"],
+    "Phase 6": ["Batch 01 (95 staged destinations: Kalimpong 53, Jalpaiguri 25, Alipurduar 17)", "DEC-01 (Legacy IDs 3, 34, 35)"]
+  }
+}

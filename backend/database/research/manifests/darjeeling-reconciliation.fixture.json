@@ -1,0 +1,11 @@
+{
+  "districtSlug": "darjeeling",
+  "note": "Read-only test manifest reconciliation rules for Darjeeling Phase 4 validation.",
+  "specialBoundaryResolutions": [
+    {
+      "candidate": "Bengal Safari Park, Salugara Monastery, ISKCON Temple Siliguri",
+      "assignedDistrict": "jalpaiguri",
+      "excludedFrom": "darjeeling"
+    }
+  ]
+}

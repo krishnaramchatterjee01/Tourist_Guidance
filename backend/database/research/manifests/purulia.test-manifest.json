@@ -1,0 +1,51 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "purulia",
+  "districtIdExpected": 21,
+  "districtAbout": "Discover Purulia, a scenic district in western West Bengal, known for its rolling hills, waterfalls, ancient temples, red soil landscapes and traditional Chhau dance. From famous attractions to lesser-known villages and hidden natural wonders, Purulia offers a unique blend of nature, history and culture.",
+  "inputs": {
+    "destinations": "../purulia/purulia-tourist-spots.json",
+    "accommodations": "../purulia/purulia-accommodations.json",
+    "distances": "./purulia-distances.fixture.json",
+    "imageCandidates": "../purulia/purulia-cims-mappings.json",
+    "sources": "../purulia/purulia-research-sources.json",
+    "reconciliationRules": "./purulia-reconciliation.fixture.json",
+    "trackingRegister": "../purulia/purulia-70-tracking-register.json"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-purulia-ayodhya-hills-ajodhya-hills",
+      "slug": "ayodhya-hills-ajodhya-hills",
+      "existingDbPlaceId": 78,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-purulia-garhpanchkot-ruins-panchet-dam",
+      "slug": "garhpanchkot-ruins-panchet-dam",
+      "existingDbPlaceId": 79
+    },
+    {
+      "sourceId": "west-bengal-purulia-joychandi-pahar",
+      "slug": "joychandi-pahar",
+      "existingDbPlaceId": 80,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-purulia-muruguma-dam-lake",
+      "slug": "muruguma-dam-lake",
+      "existingDbPlaceId": 81
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true,
+    "legacyCompatibilityMode": true,
+    "allowLegacyDirectionsTrue": true,
+    "preserveExistingNonNullAccImages": true,
+    "preserveExistingCims": true
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "verifiedAt": "2026-12-13T10:04:46Z",
+  "targetDatabase": "explore_india_phase4_test",
+  "districts": {
+    "purulia": {
+      "districtId": 21,
+      "manifestPath": "backend/database/research/manifests/purulia.test-manifest.json",
+      "manifestSha256": "388f3d84addd3fb6b8c853197f384e836ce6df2aa6769b5302b8e401957f704e",
+      "compositeInputChecksum": "4bf25a7c49c4d20ac1749b3ca63624f462807c59555c19205a82b25f3a49b676",
+      "planHash": "d6a6d236b144649b84d050d1daec510daed74d4051f83f1a59ff6a0e55ae2f71",
+      "placesTotal": 56,
+      "accommodationsTotal": 21,
+      "cimsCandidatesTotal": 27,
+      "initialApply": { "added": 0, "updated": 0, "unchanged": 56 },
+      "repeatApply": { "added": 0, "updated": 0, "unchanged": 56, "accommodationsUpdated": 0 },
+      "baselinePreserved": true
+    },
+    "darjeeling": {
+      "districtId": 6,
+      "manifestPath": "backend/database/research/manifests/darjeeling.test-manifest.json",
+      "manifestSha256": "2c0d410459f294327c81c1f383dd97cf21edb024116bd73340b6de4e15014857",
+      "compositeInputChecksum": "3ea8dbe8e77a449f24d1b6c0b4beba4a71d41fca301e12db0a6d69a19b840160",
+      "planHash": "62a85cc33dd0c492fa0db4b46e1f3f7059dd2894d00ccb324096043bb5ff41b9",
+      "placesTotal": 78,
+      "accommodationsTotal": 32,
+      "cimsCandidatesTotal": 52,
+      "initialApply": { "added": 0, "updated": 0, "unchanged": 78 },
+      "repeatApply": { "added": 0, "updated": 0, "unchanged": 78, "accommodationsUpdated": 0 },
+      "baselinePreserved": true
+    },
+    "syntheticBankuraFixture": {
+      "districtSlug": "bankura",
+      "initialApply": { "added": 1, "updated": 1, "accommodationsAdded": 1 },
+      "repeatApply": { "added": 0, "updated": 0, "unchanged": 2, "accommodationsUpdated": 0 },
+      "scopedRollbackRestoredExactDigest": true
+    }
+  }
+}
