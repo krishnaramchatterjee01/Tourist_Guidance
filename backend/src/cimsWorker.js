@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
-import { validateRuntimeConfiguration, validateFrontendUrl } from './config/runtimeConfig.js';
+import { validateRuntimeConfiguration, validateFrontendUrl, resolveCimsBackgroundRecoveryDisabled } from './config/runtimeConfig.js';
 import { getCimsPool, testCimsConnection, closePool } from './config/db.js';
 import { flushPendingOutbox, hasOutboxTable } from './cache/invalidationOutbox.js';
 import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
@@ -131,6 +131,10 @@ if (isDirectExecution) {
         console.warn('[CIMS Outbox Recovery] Startup flush warning:', err.message);
       }
       imageScheduler.start(3600000, { poolGetter: () => getCimsPool({ requireExplicit: true }) });
+      startOutboxRecoveryPoller(
+        parseInt(process.env.OUTBOX_RECOVERY_INTERVAL_MS || '15000', 10) || 15000,
+        { poolGetter: () => getCimsPool({ requireExplicit: true }) }
+      );
     } else {
       console.warn(`[CIMS MySQL Warning] Database connectivity error: ${dbCheck.error}`);
     }
@@ -138,6 +142,7 @@ if (isDirectExecution) {
 
   const shutdown = (signal) => {
     console.log(`\nReceived ${signal}. Gracefully shutting down CIMS worker...`);
+    stopOutboxRecoveryPoller();
     imageScheduler.stop();
     workerServer.close(async () => {
       await closePool().catch(() => {});
@@ -171,6 +176,42 @@ export async function recoverPendingOutboxOnWorkerStart({
     ignoreRetrySchedule
   });
   return { outboxAvailable: true, targetDatabase: resolvedDb, ...flushRes };
+}
+
+let outboxRecoveryTimer = null;
+
+/**
+ * Starts bounded periodic due-retry recovery strictly when background recovery is explicitly enabled.
+ */
+export function startOutboxRecoveryPoller(
+  intervalMs = 15000,
+  { poolGetter = () => getCimsPool({ requireExplicit: true }), handoffDir = process.env.CTDMS_INVALIDATION_DIR || undefined } = {}
+) {
+  if (resolveCimsBackgroundRecoveryDisabled({ strict: false, role: 'cims_worker' })) {
+    return false;
+  }
+  if (outboxRecoveryTimer) return false;
+  const safeMs = Math.max(parseInt(intervalMs, 10) || 15000, 1000);
+  outboxRecoveryTimer = setInterval(async () => {
+    try {
+      const pool = typeof poolGetter === 'function' ? poolGetter() : poolGetter;
+      if (!pool) return;
+      await recoverPendingOutboxOnWorkerStart({ pool, handoffDir });
+    } catch (err) {
+      console.warn('[CIMS Outbox Recovery] Periodic flush warning:', err.message);
+    }
+  }, safeMs);
+  if (typeof outboxRecoveryTimer.unref === 'function') {
+    outboxRecoveryTimer.unref();
+  }
+  return true;
+}
+
+export function stopOutboxRecoveryPoller() {
+  if (outboxRecoveryTimer) {
+    clearInterval(outboxRecoveryTimer);
+    outboxRecoveryTimer = null;
+  }
 }
 
 export default { createCimsWorkerApp, recoverPendingOutboxOnWorkerStart };

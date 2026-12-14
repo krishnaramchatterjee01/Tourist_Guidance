@@ -1,12 +1,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { buildInvalidationHandoffEvent, emitInvalidationHandoff } from '../ctdms/cacheInvalidationHandoff.js';
+import {
+  buildInvalidationHandoffEvent,
+  emitInvalidationHandoff,
+  verifyHandoffEventIntegrity
+} from '../ctdms/cacheInvalidationHandoff.js';
 import { DEFAULT_ARTIFACT_DIR } from '../ctdms/snapshotBackup.js';
 
 export const DEFAULT_OUTBOX_MAX_ATTEMPTS = 5;
 export const DEFAULT_OUTBOX_BASE_BACKOFF_MS = 1000;
 export const DEFAULT_OUTBOX_MAX_BACKOFF_MS = 60000;
 export const DEFAULT_OUTBOX_RETENTION_HOURS = 168; // 7 days
+export const DEFAULT_CLEANUP_BATCH_SIZE = 500;
+export const DEFAULT_CLEANUP_MAX_BATCHES = 20;
 
 const REDACT_RE = /(password|passwd|secret|token|authorization)=?[^\s;,]*/gi;
 
@@ -136,12 +142,99 @@ export async function dispatchOutboxRow(conn, outboxRow, {
   consumer = null,
   maxAttempts = DEFAULT_OUTBOX_MAX_ATTEMPTS,
   baseBackoffMs = DEFAULT_OUTBOX_BASE_BACKOFF_MS,
-  maxBackoffMs = DEFAULT_OUTBOX_MAX_BACKOFF_MS
+  maxBackoffMs = DEFAULT_OUTBOX_MAX_BACKOFF_MS,
+  expectedTargetDatabase = null,
+  allowPermanentReplay = false,
+  forceRedispatch = false
 } = {}) {
-  const payload = typeof outboxRow.payload_json === 'string'
-    ? JSON.parse(outboxRow.payload_json)
-    : outboxRow.payload_json;
+  const rowStatus = outboxRow?.delivery_status || 'pending';
+  if (rowStatus === 'failed_permanent' && allowPermanentReplay !== true) {
+    return {
+      published: false,
+      skippedPermanent: true,
+      outboxId: outboxRow.id,
+      eventId: outboxRow.event_id,
+      deliveryStatus: 'failed_permanent',
+      error: outboxRow.last_error || 'Permanent failure quarantined; explicit authorized replay required.'
+    };
+  }
+  if ((rowStatus === 'published' || rowStatus === 'acknowledged') && forceRedispatch !== true) {
+    return {
+      published: true,
+      alreadyDelivered: true,
+      outboxId: outboxRow.id,
+      eventId: outboxRow.event_id,
+      deliveryStatus: rowStatus
+    };
+  }
 
+  let payload;
+  try {
+    payload = typeof outboxRow.payload_json === 'string'
+      ? JSON.parse(outboxRow.payload_json)
+      : outboxRow.payload_json;
+  } catch (parseErr) {
+    const cleanErr = sanitizeErrorMessage(parseErr);
+    await conn.query(
+      `UPDATE cache_invalidation_outbox
+          SET delivery_status = 'failed_permanent',
+              last_error = ?
+        WHERE id = ?`,
+      [cleanErr, outboxRow.id]
+    ).catch(() => {});
+    return {
+      published: false,
+      permanentCorruption: true,
+      outboxId: outboxRow.id,
+      eventId: outboxRow.event_id,
+      deliveryStatus: 'failed_permanent',
+      error: cleanErr
+    };
+  }
+
+  if (expectedTargetDatabase && (
+    (outboxRow.target_database && outboxRow.target_database !== expectedTargetDatabase) ||
+    payload?.targetDatabase !== expectedTargetDatabase
+  )) {
+    const foreignMsg = `Foreign targetDatabase '${payload?.targetDatabase || outboxRow.target_database}' ignored by '${expectedTargetDatabase}'`;
+    await conn.query(
+      `UPDATE cache_invalidation_outbox
+          SET delivery_status = 'foreign_ignored',
+              last_error = ?
+        WHERE id = ?`,
+      [foreignMsg, outboxRow.id]
+    ).catch(() => {});
+    return {
+      published: false,
+      foreignIgnored: true,
+      outboxId: outboxRow.id,
+      eventId: outboxRow.event_id,
+      deliveryStatus: 'foreign_ignored',
+      error: foreignMsg
+    };
+  }
+
+  const integrity = verifyHandoffEventIntegrity(payload);
+  if (!integrity.valid) {
+    const cleanErr = sanitizeErrorMessage(integrity.reason);
+    await conn.query(
+      `UPDATE cache_invalidation_outbox
+          SET delivery_status = 'failed_permanent',
+              last_error = ?
+        WHERE id = ?`,
+      [cleanErr, outboxRow.id]
+    ).catch(() => {});
+    return {
+      published: false,
+      permanentCorruption: true,
+      outboxId: outboxRow.id,
+      eventId: outboxRow.event_id,
+      deliveryStatus: 'failed_permanent',
+      error: cleanErr
+    };
+  }
+
+  let handoffEmitted = false;
   try {
     const handoff = await emitInvalidationHandoff(
       {
@@ -159,6 +252,7 @@ export async function dispatchOutboxRow(conn, outboxRow, {
       },
       { handoffDir, consumer, precomputedEvent: payload }
     );
+    handoffEmitted = true;
 
     await conn.query(
       `UPDATE cache_invalidation_outbox
@@ -198,6 +292,8 @@ export async function dispatchOutboxRow(conn, outboxRow, {
 
     return {
       published: false,
+      handoffEmitted,
+      deliveryPhase: handoffEmitted ? 'db_status_update_failed' : 'handoff_emission_failed',
       outboxId: outboxRow.id,
       eventId: outboxRow.event_id,
       deliveryStatus: nextStatus,
@@ -209,9 +305,75 @@ export async function dispatchOutboxRow(conn, outboxRow, {
 }
 
 /**
- * Flushes due pending outbox events for the active target database cleanly with retry/backoff.
+ * Explicitly authorizes replay of a quarantined failed_permanent outbox event without touching live/business data.
  */
-export async function flushPendingOutbox(conn, {
+export async function replayFailedOutboxEvent(conn, {
+  operationId = null,
+  eventId = null,
+  targetDatabase = null,
+  authorized = false,
+  handoffDir = path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff'),
+  consumer = null,
+  maxAttempts = DEFAULT_OUTBOX_MAX_ATTEMPTS,
+  baseBackoffMs = DEFAULT_OUTBOX_BASE_BACKOFF_MS,
+  maxBackoffMs = DEFAULT_OUTBOX_MAX_BACKOFF_MS
+} = {}) {
+  if (authorized !== true) {
+    throw new Error('OUTBOX_REPLAY_UNAUTHORIZED: Replaying failed_permanent events requires explicit authorized=true.');
+  }
+  if (!operationId && !eventId) {
+    throw new Error('OUTBOX_REPLAY_ERROR: Either operationId or eventId is required.');
+  }
+  const whereCol = operationId ? 'operation_id = ?' : 'event_id = ?';
+  const whereVal = operationId || eventId;
+  const [rows] = await conn.query(
+    `SELECT * FROM cache_invalidation_outbox WHERE ${whereCol} LIMIT 1`,
+    [whereVal]
+  );
+  if (!rows || rows.length === 0) {
+    return { replayed: false, found: false, reason: 'NOT_FOUND' };
+  }
+  const row = rows[0];
+  if (row.delivery_status !== 'failed_permanent') {
+    return {
+      replayed: false,
+      found: true,
+      outboxId: row.id,
+      eventId: row.event_id,
+      deliveryStatus: row.delivery_status,
+      reason: 'NOT_FAILED_PERMANENT'
+    };
+  }
+  await conn.query(
+    `UPDATE cache_invalidation_outbox
+        SET delivery_status = 'pending',
+            attempt_count = 0,
+            next_retry_at = CURRENT_TIMESTAMP(3),
+            last_error = NULL
+      WHERE id = ? AND delivery_status = 'failed_permanent'`,
+    [row.id]
+  );
+  const refreshed = { ...row, delivery_status: 'pending', attempt_count: 0, last_error: null };
+  const dispatchRes = await dispatchOutboxRow(conn, refreshed, {
+    handoffDir,
+    consumer,
+    maxAttempts,
+    baseBackoffMs,
+    maxBackoffMs,
+    expectedTargetDatabase: targetDatabase || row.target_database
+  });
+  return {
+    replayed: dispatchRes.published === true,
+    found: true,
+    ...dispatchRes
+  };
+}
+
+/**
+ * Flushes due pending outbox events for the active target database cleanly with multi-worker row locking
+ * (FOR UPDATE SKIP LOCKED) and bounded retry/backoff.
+ */
+export async function flushPendingOutbox(connOrPool, {
   targetDatabase,
   handoffDir = path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff'),
   consumer = null,
@@ -223,58 +385,94 @@ export async function flushPendingOutbox(conn, {
 } = {}) {
   const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200);
   const timeClause = ignoreRetrySchedule ? '' : 'AND next_retry_at <= CURRENT_TIMESTAMP(3)';
+  const isPool = typeof connOrPool?.getConnection === 'function';
+  const workConn = isPool ? await connOrPool.getConnection() : connOrPool;
+  let startedOwnTx = false;
 
-  const [rows] = await conn.query(
-    `SELECT *
-       FROM cache_invalidation_outbox
-      WHERE delivery_status = 'pending'
-        ${timeClause}
-      ORDER BY id ASC
-      LIMIT ?`,
-    [safeLimit]
-  );
-
-  const results = [];
-  let publishedCount = 0;
-  let deferredCount = 0;
-  let permanentFailedCount = 0;
-  let foreignIgnoredCount = 0;
-
-  for (const row of rows) {
-    if (targetDatabase && row.target_database !== targetDatabase) {
-      await conn.query(
-        `UPDATE cache_invalidation_outbox
-            SET delivery_status = 'foreign_ignored',
-                last_error = ?
-          WHERE id = ?`,
-        [`Foreign targetDatabase '${row.target_database}' ignored by '${targetDatabase}'`, row.id]
-      ).catch(() => {});
-      foreignIgnoredCount += 1;
-      continue;
+  try {
+    if (typeof workConn.beginTransaction === 'function') {
+      let alreadyInTx = false;
+      try {
+        const [[txRow]] = await workConn.query('SELECT @@in_transaction AS in_tx');
+        alreadyInTx = Number(txRow?.in_tx || 0) === 1;
+      } catch {
+        alreadyInTx = false;
+      }
+      if (!alreadyInTx) {
+        await workConn.beginTransaction();
+        startedOwnTx = true;
+      }
     }
 
-    const res = await dispatchOutboxRow(conn, row, {
-      handoffDir,
-      consumer,
-      maxAttempts,
-      baseBackoffMs,
-      maxBackoffMs
-    });
-    results.push(res);
+    const [rows] = await workConn.query(
+      `SELECT *
+         FROM cache_invalidation_outbox
+        WHERE delivery_status = 'pending'
+          ${timeClause}
+        ORDER BY id ASC
+        LIMIT ?
+        FOR UPDATE SKIP LOCKED`,
+      [safeLimit]
+    );
 
-    if (res.published) publishedCount += 1;
-    else if (res.deliveryStatus === 'failed_permanent') permanentFailedCount += 1;
-    else deferredCount += 1;
+    const results = [];
+    let publishedCount = 0;
+    let deferredCount = 0;
+    let permanentFailedCount = 0;
+    let foreignIgnoredCount = 0;
+
+    for (const row of rows) {
+      if (targetDatabase && row.target_database !== targetDatabase) {
+        await workConn.query(
+          `UPDATE cache_invalidation_outbox
+              SET delivery_status = 'foreign_ignored',
+                  last_error = ?
+            WHERE id = ?`,
+          [`Foreign targetDatabase '${row.target_database}' ignored by '${targetDatabase}'`, row.id]
+        ).catch(() => {});
+        foreignIgnoredCount += 1;
+        continue;
+      }
+
+      const res = await dispatchOutboxRow(workConn, row, {
+        handoffDir,
+        consumer,
+        maxAttempts,
+        baseBackoffMs,
+        maxBackoffMs,
+        expectedTargetDatabase: targetDatabase || row.target_database
+      });
+      results.push(res);
+
+      if (res.published) publishedCount += 1;
+      else if (res.foreignIgnored) foreignIgnoredCount += 1;
+      else if (res.deliveryStatus === 'failed_permanent') permanentFailedCount += 1;
+      else deferredCount += 1;
+    }
+
+    if (startedOwnTx) {
+      await workConn.commit();
+      startedOwnTx = false;
+    }
+
+    return {
+      scannedCount: rows.length,
+      publishedCount,
+      deferredCount,
+      permanentFailedCount,
+      foreignIgnoredCount,
+      results
+    };
+  } catch (err) {
+    if (startedOwnTx) {
+      await workConn.rollback().catch(() => {});
+    }
+    throw err;
+  } finally {
+    if (isPool && typeof workConn?.release === 'function') {
+      workConn.release();
+    }
   }
-
-  return {
-    scannedCount: rows.length,
-    publishedCount,
-    deferredCount,
-    permanentFailedCount,
-    foreignIgnoredCount,
-    results
-  };
 }
 
 /**
@@ -339,48 +537,120 @@ export async function reconcileOperationOutcome(conn, {
 }
 
 /**
- * Bounded retention cleanup for expired DB outbox rows and aged ctdms-inv-*.json disk files.
+ * Bounded retention cleanup (or dry-run preview) for expired DB outbox rows and aged ctdms-inv-*.json disk files.
+ * Strictly preserves pending, failed_permanent, null-expiry, and non-expired rows.
  */
 export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   targetDatabase = null,
   handoffDir = path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff'),
   retainHistoryFiles = 100,
-  deleteExpiredDbRows = true
+  deleteExpiredDbRows = true,
+  batchSize = DEFAULT_CLEANUP_BATCH_SIZE,
+  maxBatches = DEFAULT_CLEANUP_MAX_BATCHES,
+  dryRun = false
 } = {}) {
+  const safeBatchSize = Math.min(Math.max(parseInt(batchSize, 10) || DEFAULT_CLEANUP_BATCH_SIZE, 1), 2000);
+  const safeMaxBatches = Math.min(Math.max(parseInt(maxBatches, 10) || DEFAULT_CLEANUP_MAX_BATCHES, 1), 100);
+  const dbFilter = targetDatabase ? 'AND target_database = ?' : '';
+  const baseParams = targetDatabase ? [targetDatabase] : [];
+
   let deletedDbRows = 0;
+  let wouldDeleteDbRows = 0;
+  let batchesExecuted = 0;
+  let cutoffTimestamp = null;
+  let preservedCounts = { pending: 0, failed_permanent: 0, non_expired_terminal: 0 };
+
   if (deleteExpiredDbRows && connOrNull) {
-    const dbFilter = targetDatabase ? 'AND target_database = ?' : '';
-    const params = targetDatabase ? [targetDatabase] : [];
-    const [delRes] = await connOrNull.query(
-      `DELETE FROM cache_invalidation_outbox
-        WHERE delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
-          AND expires_at IS NOT NULL
-          AND expires_at <= CURRENT_TIMESTAMP(3)
-          ${dbFilter}`,
-      params
+    const [[nowRow]] = await connOrNull.query('SELECT CURRENT_TIMESTAMP(3) AS now_ts');
+    cutoffTimestamp = nowRow?.now_ts ? new Date(nowRow.now_ts).toISOString() : new Date().toISOString();
+
+    const [[presRow]] = await connOrNull.query(
+      `SELECT
+        SUM(CASE WHEN delivery_status = 'pending' THEN 1 ELSE 0 END) AS pending_cnt,
+        SUM(CASE WHEN delivery_status = 'failed_permanent' THEN 1 ELSE 0 END) AS failed_cnt,
+        SUM(CASE WHEN delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+                  AND (expires_at IS NULL OR expires_at > CURRENT_TIMESTAMP(3)) THEN 1 ELSE 0 END) AS recent_cnt,
+        SUM(CASE WHEN delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+                  AND expires_at IS NOT NULL
+                  AND expires_at <= CURRENT_TIMESTAMP(3) THEN 1 ELSE 0 END) AS eligible_cnt
+       FROM cache_invalidation_outbox
+       WHERE 1=1 ${dbFilter}`,
+      baseParams
     );
-    deletedDbRows = Number(delRes.affectedRows || 0);
-  }
 
-  let prunedDiskFiles = 0;
-  if (handoffDir && fs.existsSync(handoffDir)) {
-    const safeKeep = Math.max(parseInt(retainHistoryFiles, 10) || 100, 0);
-    const historyFiles = fs
-      .readdirSync(handoffDir)
-      .filter((f) => f.startsWith('ctdms-inv-') && f.endsWith('.json'))
-      .map((f) => {
-        const full = path.join(handoffDir, f);
-        return { name: f, full, mtimeMs: fs.statSync(full).mtimeMs };
-      })
-      .sort((a, b) => b.mtimeMs - a.mtimeMs);
+    preservedCounts = {
+      pending: Number(presRow?.pending_cnt || 0),
+      failed_permanent: Number(presRow?.failed_cnt || 0),
+      non_expired_terminal: Number(presRow?.recent_cnt || 0)
+    };
+    wouldDeleteDbRows = Number(presRow?.eligible_cnt || 0);
 
-    for (const stale of historyFiles.slice(safeKeep)) {
-      fs.unlinkSync(stale.full);
-      prunedDiskFiles += 1;
+    if (!dryRun && wouldDeleteDbRows > 0) {
+      for (let b = 0; b < safeMaxBatches; b += 1) {
+        const [delRes] = await connOrNull.query(
+          `DELETE FROM cache_invalidation_outbox
+            WHERE delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+              AND expires_at IS NOT NULL
+              AND expires_at <= CURRENT_TIMESTAMP(3)
+              ${dbFilter}
+            ORDER BY expires_at ASC, id ASC
+            LIMIT ?`,
+          [...baseParams, safeBatchSize]
+        );
+        const affected = Number(delRes.affectedRows || 0);
+        batchesExecuted += 1;
+        deletedDbRows += affected;
+        if (affected < safeBatchSize) {
+          break;
+        }
+      }
     }
   }
 
-  return { deletedDbRows, prunedDiskFiles };
+  let prunedDiskFiles = 0;
+  let wouldPruneDiskFiles = 0;
+  const parsedKeep = Number(retainHistoryFiles);
+  const safeKeep = Number.isFinite(parsedKeep) ? Math.max(Math.trunc(parsedKeep), 0) : 100;
+
+  if (handoffDir && fs.existsSync(handoffDir)) {
+    const historyFiles = [];
+    for (const f of fs.readdirSync(handoffDir)) {
+      if (!f.startsWith('ctdms-inv-') || !f.endsWith('.json')) continue;
+      const full = path.join(handoffDir, f);
+      try {
+        const st = fs.statSync(full);
+        historyFiles.push({ name: f, full, mtimeMs: st.mtimeMs });
+      } catch {
+        // Ignore files concurrently unlinked by sibling workers.
+      }
+    }
+    historyFiles.sort((a, b) => (b.mtimeMs - a.mtimeMs) || b.name.localeCompare(a.name));
+
+    const staleFiles = historyFiles.slice(safeKeep);
+    wouldPruneDiskFiles = staleFiles.length;
+    if (!dryRun) {
+      for (const stale of staleFiles) {
+        try {
+          fs.unlinkSync(stale.full);
+          prunedDiskFiles += 1;
+        } catch {
+          // Ignore already-deleted files in concurrent cleanup.
+        }
+      }
+    }
+  }
+
+  return {
+    dryRun: Boolean(dryRun),
+    cutoffTimestamp,
+    deletedDbRows,
+    wouldDeleteDbRows,
+    batchesExecuted,
+    batchSize: safeBatchSize,
+    preservedCounts,
+    prunedDiskFiles,
+    wouldPruneDiskFiles
+  };
 }
 
 export default {
@@ -388,6 +658,7 @@ export default {
   computeRetryDelayMs,
   enqueueOutboxEvent,
   dispatchOutboxRow,
+  replayFailedOutboxEvent,
   flushPendingOutbox,
   reconcileOperationOutcome,
   cleanupOutboxAndHandoffArtifacts

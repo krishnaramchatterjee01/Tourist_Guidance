@@ -3,56 +3,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { env } from '../config/env.js';
 import { DEFAULT_ARTIFACT_DIR, writeJsonAtomic } from '../ctdms/snapshotBackup.js';
-import { INVALIDATION_CONTRACT_VERSION } from '../ctdms/cacheInvalidationHandoff.js';
+import {
+  INVALIDATION_CONTRACT_VERSION,
+  verifyHandoffEventIntegrity
+} from '../ctdms/cacheInvalidationHandoff.js';
 import readCache from './readCache.js';
 
 const DEFAULT_MAX_HISTORY = 500;
+const DEFAULT_GAP_RETENTION_MS = 60000;
+const MAX_TRACKED_GAPS = 200;
 
-export function verifyHandoffEventIntegrity(event) {
-  if (!event || typeof event !== 'object') {
-    return { valid: false, reason: 'Event payload must be a non-null JSON object' };
-  }
-  if (event.contractVersion !== INVALIDATION_CONTRACT_VERSION) {
-    return { valid: false, reason: `Unsupported contractVersion '${event.contractVersion}'` };
-  }
-  if (!event.eventId || typeof event.eventId !== 'string' || !event.eventId.startsWith('ctdms-inv-')) {
-    return { valid: false, reason: 'Invalid or missing eventId' };
-  }
-  if (!event.targetDatabase || typeof event.targetDatabase !== 'string') {
-    return { valid: false, reason: 'Missing targetDatabase' };
-  }
-  if (!event.stateSlug) {
-    return { valid: false, reason: 'Missing stateSlug' };
-  }
-  if (!Array.isArray(event.affectedApiResources)) {
-    return { valid: false, reason: 'affectedApiResources must be an array' };
-  }
-
-  const eventCore = {
-    contractVersion: event.contractVersion,
-    targetDatabase: event.targetDatabase,
-    planHash: event.planHash,
-    stateId: event.stateId,
-    stateSlug: event.stateSlug,
-    districtId: event.districtId,
-    districtSlug: event.districtSlug,
-    affectedPlaceIds: Array.isArray(event.affectedPlaceIds) ? event.affectedPlaceIds : [],
-    affectedPlaceSlugs: Array.isArray(event.affectedPlaceSlugs) ? event.affectedPlaceSlugs : [],
-    affectedAccommodationIds: Array.isArray(event.affectedAccommodationIds) ? event.affectedAccommodationIds : [],
-    affectedApiResources: event.affectedApiResources
-  };
-  if (event.operationId) {
-    eventCore.operationId = String(event.operationId);
-    eventCore.operationType = event.operationType || 'ctdms_apply';
-  }
-
-  const expectedDigest = crypto.createHash('sha256').update(JSON.stringify(eventCore)).digest('hex');
-  if (event.eventDigest !== expectedDigest || event.eventId !== `ctdms-inv-${expectedDigest.slice(0, 16)}`) {
-    return { valid: false, reason: 'Event digest verification failed (integrity mismatch)' };
-  }
-
-  return { valid: true };
-}
+export { verifyHandoffEventIntegrity };
 
 export class CtdmsInvalidationConsumer {
   constructor(options = {}) {
@@ -66,6 +27,8 @@ export class CtdmsInvalidationConsumer {
     this.maxProcessedHistory = Math.max(parseInt(options.maxProcessedHistory ?? DEFAULT_MAX_HISTORY, 10) || DEFAULT_MAX_HISTORY, 10);
     this.pollTimer = null;
     this.lastOutboxId = 0;
+    this.pendingGapIds = new Map();
+    this.gapRetentionMs = Math.max(parseInt(options.gapRetentionMs ?? DEFAULT_GAP_RETENTION_MS, 10) || DEFAULT_GAP_RETENTION_MS, 1000);
   }
 
   resolveActiveDatabase() {
@@ -265,16 +228,29 @@ export class CtdmsInvalidationConsumer {
     }
 
     const activeDb = this.resolveActiveDatabase();
+    const nowMs = Date.now();
+    // Prune stale gap IDs (e.g., permanently rolled-back transactions) and ignore IDs cleared by explicit reset.
+    for (const [gapId, seenAtMs] of this.pendingGapIds.entries()) {
+      if (gapId > this.lastOutboxId || nowMs - seenAtMs > this.gapRetentionMs) {
+        this.pendingGapIds.delete(gapId);
+      }
+    }
+    const gapIds = Array.from(this.pendingGapIds.keys());
+    const idCondition = gapIds.length > 0
+      ? `(id > ? OR id IN (${gapIds.map(() => '?').join(', ')}))`
+      : 'id > ?';
+    const queryParams = gapIds.length > 0 ? [this.lastOutboxId, ...gapIds] : [this.lastOutboxId];
+
     let rows;
     try {
       [rows] = await poolOrConn.query(
         `SELECT id, event_id, target_database, payload_json, delivery_status, created_at
            FROM cache_invalidation_outbox
-          WHERE id > ?
+          WHERE ${idCondition}
             AND delivery_status IN ('pending', 'published', 'acknowledged')
           ORDER BY id ASC
           LIMIT 200`,
-        [this.lastOutboxId]
+        queryParams
       );
     } catch (err) {
       if (err?.code === 'ER_NO_SUCH_TABLE' || err?.code === 'ER_TABLEACCESS_DENIED_ERROR') {
@@ -297,9 +273,25 @@ export class CtdmsInvalidationConsumer {
     let rejectedCount = 0;
     let invalidatedCacheEntries = 0;
     let dirtyCheckpoint = false;
+    let cursorHighWater = this.lastOutboxId;
 
     for (const row of rows) {
-      this.lastOutboxId = Math.max(this.lastOutboxId, Number(row.id) || 0);
+      const rowId = Number(row.id) || 0;
+      if (rowId > 0) {
+        if (this.pendingGapIds.has(rowId)) {
+          this.pendingGapIds.delete(rowId);
+        } else if (cursorHighWater > 0 && rowId > cursorHighWater + 1) {
+          // Record missing sequence IDs caused by concurrent uncommitted InnoDB transactions.
+          const gapSpanStart = Math.max(cursorHighWater + 1, rowId - MAX_TRACKED_GAPS);
+          for (let missingId = gapSpanStart; missingId < rowId; missingId += 1) {
+            if (!this.pendingGapIds.has(missingId) && this.pendingGapIds.size < MAX_TRACKED_GAPS) {
+              this.pendingGapIds.set(missingId, nowMs);
+            }
+          }
+        }
+        cursorHighWater = Math.max(cursorHighWater, rowId);
+      }
+
       let parsed;
       try {
         parsed = typeof row.payload_json === 'string' ? JSON.parse(row.payload_json) : row.payload_json;
@@ -349,6 +341,7 @@ export class CtdmsInvalidationConsumer {
     if (dirtyCheckpoint) {
       this.saveCheckpoint(checkpoint);
     }
+    this.lastOutboxId = Math.max(this.lastOutboxId, cursorHighWater);
 
     return {
       outboxAvailable: true,
