@@ -57,7 +57,10 @@ export function verifyHandoffEventIntegrity(event) {
 export class CtdmsInvalidationConsumer {
   constructor(options = {}) {
     this.handoffDir = options.handoffDir || process.env.CTDMS_INVALIDATION_DIR || path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff');
-    this.checkpointFile = options.checkpointFile || path.join(this.handoffDir, 'consumer-checkpoint.json');
+    const rawConsumerId = options.consumerId || process.env.CTDMS_CONSUMER_ID || '';
+    const safeConsumerId = String(rawConsumerId).replace(/[^a-zA-Z0-9._-]/g, '');
+    const defaultCheckpointName = safeConsumerId ? `consumer-checkpoint-${safeConsumerId}.json` : 'consumer-checkpoint.json';
+    this.checkpointFile = options.checkpointFile || path.join(this.handoffDir, defaultCheckpointName);
     this.cache = options.cache || readCache;
     this.targetDatabase = options.targetDatabase || null;
     this.maxProcessedHistory = Math.max(parseInt(options.maxProcessedHistory ?? DEFAULT_MAX_HISTORY, 10) || DEFAULT_MAX_HISTORY, 10);

@@ -1,0 +1,29 @@
+{
+  "stage": "CTDMS Phase 5 — Stage 2: Separated Admin Routing & End-to-End Security Verification",
+  "status": "STAGE_02_SEPARATED_ADMIN_ROUTING_VERIFIED_AWAITING_OWNER_APPROVAL",
+  "gitBranch": "mcp-and-ctdims-integration",
+  "gitCheckpointPreStage2": "1ae123b",
+  "isolatedTestDatabase": "explore_india_phase5_test",
+  "liveDatabase": "explore_india",
+  "completedSteps": [
+    "Stage 2A: Preflight & Read-Only Separated Architecture Audit",
+    "Stage 2B: Minimal Separated Vite Proxy, Origin Validation, Consumer ID & Expiry UX Fixes",
+    "Stage 2C: 18-Control Auth, Session Cookie, CSRF, Origin, Anti-Spoofing & Rate-Limit Verification",
+    "Stage 2D: Real Separated Browser End-to-End Flow & Fault-Degradation Testing",
+    "Stage 2E: Public UI, CSP Report-Only/Enforce & Full Regression Suite Verification",
+    "Stage 2F: Final Live DB Integrity Verification (EXACT_MATCH)"
+  ],
+  "verificationSummary": {
+    "backendRegression": "301/301 PASS across 54 suites",
+    "frontendUnitTests": "36/36 PASS across 5 suites",
+    "frontendBuild": "PASS (vite v6.4.6, 68 modules)",
+    "browserTopologies": [
+      "Vite Preview Proxy 15080 (CSP_MODE=report-only) -> public_api 15081 + cims_worker 15082",
+      "Prod Same-Origin Gateway 15085 (CSP_MODE=enforce, frontend/dist) -> public_api 15086 + cims_worker 15087"
+    ],
+    "liveIntegrityParity": "EXACT_MATCH (0 mutations)"
+  },
+  "liveActivationExecuted": false,
+  "stage3Started": false,
+  "phase6Started": false
+}

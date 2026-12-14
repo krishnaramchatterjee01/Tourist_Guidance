@@ -341,6 +341,15 @@ export default function AdminImages() {
         await Promise.all([loadOverview(), loadImages()]);
       }
     } catch (err) {
+      if (err.status === 403 || err.status === 401) {
+        setAuthState((prev) => ({
+          ...prev,
+          authRequired: true,
+          authenticated: false,
+          authError: err.message || 'Session expired or unauthorized. Please sign in again.'
+        }));
+        return;
+      }
       setActionNotice({ type: 'error', message: err.message || 'Failed to sync pilot images.' });
     } finally {
       setSyncing(false);
@@ -369,6 +378,15 @@ export default function AdminImages() {
       }
       await Promise.all([loadOverview(), loadImages()]);
     } catch (err) {
+      if (err.status === 403 || err.status === 401) {
+        setAuthState((prev) => ({
+          ...prev,
+          authRequired: true,
+          authenticated: false,
+          authError: err.message || 'Session expired or unauthorized. Please sign in again.'
+        }));
+        return;
+      }
       setActionNotice({ type: 'error', message: `Verification error: ${err.message}` });
     } finally {
       setVerifyingId(null);

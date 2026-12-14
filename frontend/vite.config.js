@@ -44,26 +44,31 @@ function spaRoutingPlugin() {
   };
 }
 
+const publicApiProxyTarget = process.env.PUBLIC_API_PROXY_TARGET || 'http://127.0.0.1:5000';
+const cimsApiProxyTarget = process.env.CIMS_API_PROXY_TARGET || 'http://127.0.0.1:5001';
+
+// Route /api/admin strictly before broad /api so CIMS admin requests reach cims_worker rather than public_api.
+const separatedApiProxy = {
+  '/api/admin': {
+    target: cimsApiProxyTarget,
+    changeOrigin: true
+  },
+  '/api': {
+    target: publicApiProxyTarget,
+    changeOrigin: true
+  }
+};
+
 export default defineConfig({
   plugins: [react(), spaRoutingPlugin()],
   server: {
     port: 3000,
     open: true,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: true
-      }
-    }
+    proxy: separatedApiProxy
   },
   preview: {
     port: 3000,
-    proxy: {
-      '/api': {
-        target: 'http://localhost:5000',
-        changeOrigin: true
-      }
-    }
+    proxy: separatedApiProxy
   },
   build: {
     rollupOptions: {

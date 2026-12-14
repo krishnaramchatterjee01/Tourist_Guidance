@@ -1,0 +1,54 @@
+{
+  "suite": "backend/tests/integration/separatedAdminRouting.test.js",
+  "targetDatabase": "explore_india_phase5_test",
+  "executionMode": "isolated_database_only",
+  "durationMs": 31826.7005,
+  "result": "2/2 test groups PASS (0 failed, 0 skipped)",
+  "securityAndFaultScenarios": [
+    {
+      "scenario": "Same-origin gateway precedence (/api/admin -> cims_worker, /api -> public_api) & admin HTML load",
+      "status": "PASS",
+      "httpEvidence": "GET /admin/images -> 200; /api/admin/images -> 403 unauth; direct public_api /api/admin/* -> 503 CIMS_SEPARATED_PROCESS_REQUIRED"
+    },
+    {
+      "scenario": "Production vs Development session cookie attributes & in-memory CSRF lifecycle",
+      "status": "PASS",
+      "evidence": "NODE_ENV=production issues HttpOnly, SameSite=Strict, Path=/api/admin, Secure; NODE_ENV=development omits Secure cleanly for plain HTTP dev; missing/forged x-csrf-token and cross-origin POST return 403"
+    },
+    {
+      "scenario": "Expired session & post-logout server-side revocation",
+      "status": "PASS",
+      "evidence": "Expired token rejected 403; POST /api/admin/auth/logout clears cookie (Max-Age=0) and revokes nonce (subsequent request 403)"
+    },
+    {
+      "scenario": "Anti-spoofing & rate-limiter protection behind gateway",
+      "status": "PASS",
+      "evidence": "Spoofed X-Forwarded-Host + Origin: https://evil-attacker.example rejected 403; rotating X-Forwarded-For triggered 429 adminLoginLimiter cleanly"
+    },
+    {
+      "scenario": "Public image failure report queueing & separated CIMS background processing",
+      "status": "PASS",
+      "evidence": "POST /api/images/report-failure via public_api enqueued queued image_jobs row using p5_s2_api; burst deduplication verified; separated cimsPool recovery transitioned image_jobs -> completed cleanly"
+    },
+    {
+      "scenario": "CIMS Worker unavailable degradation",
+      "status": "PASS",
+      "evidence": "/api/admin/auth/status returned 502 while /api/states/west-bengal/districts/purulia/places continued returning 200 without fallback escalation"
+    },
+    {
+      "scenario": "Misconfigured proxy sending /api/admin to public_api",
+      "status": "PASS",
+      "evidence": "public_api failed closed with 503 CIMS_SEPARATED_PROCESS_REQUIRED"
+    },
+    {
+      "scenario": "CIMS Worker restart recovery of pending outbox event",
+      "status": "PASS",
+      "evidence": "Pending cims_mutation outbox row (s2-restart-pending-1) transitioned cleanly to delivery_status='published' on worker startup"
+    },
+    {
+      "scenario": "Public API unavailable independence",
+      "status": "PASS",
+      "evidence": "Catalog endpoints returned 502 while cims_worker /api/admin/auth/status remained 200 UP"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import { test, describe } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import viteConfig from '../vite.config.js';
 import {
   applyStateFilterChange,
   applyDistrictFilterChange,
@@ -125,5 +127,17 @@ describe('Frontend AdminImages Dependent Filters, Stale Response Guard & Paginat
     });
     assert.equal(failedSync.type, 'error');
     assert.match(failedSync.message, /Sync rolled back safely/);
+  });
+
+  test('Vite dev and preview proxies prioritize /api/admin -> cims_worker (5001) before /api -> public_api (5000) without exposing secrets', () => {
+    const devKeys = Object.keys(viteConfig.server.proxy || {});
+    const previewKeys = Object.keys(viteConfig.preview.proxy || {});
+    assert.deepEqual(devKeys, ['/api/admin', '/api']);
+    assert.deepEqual(previewKeys, ['/api/admin', '/api']);
+    assert.match(viteConfig.server.proxy['/api/admin'].target, /127\.0\.0\.1:5001$/);
+    assert.match(viteConfig.server.proxy['/api'].target, /127\.0\.0\.1:5000$/);
+
+    const apiClientSrc = fs.readFileSync(new URL('../src/services/api.js', import.meta.url), 'utf8');
+    assert.doesNotMatch(apiClientSrc, /CIMS_ADMIN_KEY|DB_PASSWORD|CIMS_DB_/);
   });
 });

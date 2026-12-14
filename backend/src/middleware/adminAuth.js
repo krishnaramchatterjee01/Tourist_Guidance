@@ -149,11 +149,12 @@ export function parseCookies(cookieHeader) {
 
 function getAllowedOrigins(req) {
   const allowed = new Set();
-  if (env.FRONTEND_URL) {
+  for (const rawOrigin of [process.env.CIMS_FRONTEND_URL, process.env.FRONTEND_URL, env.FRONTEND_URL]) {
+    if (!rawOrigin) continue;
     try {
-      allowed.add(new URL(env.FRONTEND_URL).origin.toLowerCase());
+      allowed.add(new URL(rawOrigin).origin.toLowerCase());
     } catch {
-      // ignore invalid FRONTEND_URL
+      // ignore invalid FRONTEND_URL / CIMS_FRONTEND_URL
     }
   }
 

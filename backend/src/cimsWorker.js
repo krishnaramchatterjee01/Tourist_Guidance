@@ -28,8 +28,12 @@ import imageScheduler from './services/images/imageScheduler.js';
 export function createCimsWorkerApp() {
   const cimsOrigin = process.env.CIMS_FRONTEND_URL || process.env.FRONTEND_URL || env.FRONTEND_URL;
   const validatedPrimary = validateFrontendUrl(cimsOrigin, 'CIMS_FRONTEND_URL/FRONTEND_URL');
+  const validatedPublic = process.env.FRONTEND_URL
+    ? validateFrontendUrl(process.env.FRONTEND_URL, 'FRONTEND_URL')
+    : null;
   const allowedOrigins = Array.from(new Set([
     validatedPrimary,
+    ...(validatedPublic ? [validatedPublic] : []),
     'http://localhost:3000',
     'http://127.0.0.1:3000'
   ]));

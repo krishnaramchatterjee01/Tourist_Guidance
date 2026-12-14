@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
+    "start:cims": "node src/cimsWorker.js",
     "migrate": "node database/migrations/migrate.js",
     "seed": "node database/seeds/seed.js",
     "verify-data": "node scripts/verify-data.js",

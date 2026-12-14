@@ -133,7 +133,7 @@ export class ImageService {
 
     const skipBackground =
       Boolean(deps.skipBackground) ||
-      resolveCimsBackgroundRecoveryDisabled({ strict: false });
+      (!deps.forceBackground && resolveCimsBackgroundRecoveryDisabled({ strict: false }));
 
     if (!skipBackground) {
       const timer = setTimeout(async () => {
