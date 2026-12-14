@@ -4,7 +4,7 @@
 
 | Variable | Default | Purpose | Emergency Mitigation / Safe Fallback |
 |---|---|---|---|
-| `ENABLE_READ_CACHE` | `true` (outside `NODE_ENV=test`) | Enables/disables bounded in-process `readCache` | Set `ENABLE_READ_CACHE=false` to bypass cache instantly |
+| `ENABLE_READ_CACHE` | `true` (outside `NODE_ENV=test`) | Enables/disables bounded in-process `readCache` and HTTP cache validators (`ETag`/`Cache-Control: public`/`304`) | Set `ENABLE_READ_CACHE=false` and restart/reload workers to bypass internal & HTTP origin caching (`Cache-Control: no-store`, `X-Cache: BYPASS`) immediately |
 | `READ_CACHE_MAX_ENTRIES` | `500` | Maximum cached entries before LRU eviction | Lower to constrain memory further |
 | `READ_CACHE_MAX_BYTES` | `26214400` (`25 MiB`) | Total serialized payload byte cap | Lower for tight container RAM |
 | `READ_CACHE_MAX_ENTRY_BYTES` | `2097152` (`2 MiB`) | Single-entry safety ceiling | Prevents oversized list bloat |
@@ -23,3 +23,5 @@
 
 - **Database State:** Zero DDL migrations and zero live writes occurred during Phase 5. Live database `explore_india` remains identical to pre-Phase 5 snapshot `backend/database/backups/explore_india_pre_phase05_20261213.sql` (`5,995,953` bytes, SHA-256 `a9a10921ede4fd5adacbb59e12df80f56b069460dea5b209de14569aa2561c3c`).
 - **Application Code:** All changes remain uncommitted on branch `mcp-and-ctdims-integration`. Runtime features degrade safely via `ENABLE_READ_CACHE=false` and `CSP_MODE=report-only` (or `off`), and source files can be selectively reverted with `git checkout` only upon explicit project owner direction.
+- **Emergency Cache Bypass Notes & Limitations:** When `ENABLE_READ_CACHE=false`, origin responses carry `Cache-Control: no-store`, `X-Cache: BYPASS`, preserve `Vary` tokens (`Origin`, `Accept-Encoding`), and omit `ETag`/`Last-Modified` while rejecting conditional `304` revalidations. Revalidating kill-switch state before writing headers also protects in-process `ON -> OFF`, `ON -> OFF -> ON`, and `OFF -> ON` transitions (including coalesced requests), preventing stale in-flight cache repopulation and stale headers, but does **not** automatically purge previously cached external CDN or browser responses, which remain subject to their prior `max-age` (`30s`–`60s`) and `stale-while-revalidate` (`120s`–`300s`) lifetimes until CDN purge or expiry. Changing `ENABLE_READ_CACHE` in `.env` requires restarting/reloading Node workers (`public_api` / `cims_worker`).
+- **Isolated Test Credential Requirement:** Stage 3 isolated tests fail closed unless `PHASE5_TEST_DB_PASSWORD` (e.g., placeholder `<isolated_phase5_test_db_password>`) is supplied cleanly via environment configuration.

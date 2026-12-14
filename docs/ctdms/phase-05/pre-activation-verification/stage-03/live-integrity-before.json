@@ -1,0 +1,74 @@
+{
+  "capturedAt": "2026-12-14T10:52:00+05:30",
+  "stage": "Stage 3 — HTTP Cache Kill Switch & Emergency Cache Bypass",
+  "database": "explore_india",
+  "auditMethod": "mysql-readonly MCP execute_sql (mcp_readonly@127.0.0.1)",
+  "counts": {
+    "states": 36,
+    "districts": 784,
+    "tourist_places": 297,
+    "purulia_places": 56,
+    "darjeeling_places": 78,
+    "accommodations": 53,
+    "tourist_place_accommodations": 269,
+    "images": 2656,
+    "entity_images": 3151,
+    "active_entity_images": 1847,
+    "image_jobs": 20,
+    "schema_migrations": 9,
+    "purulia_directions_mismatches": 0,
+    "live_has_outbox": 0
+  },
+  "fingerprintsXorCrc32": {
+    "states_fp": 360421657,
+    "districts_fp": 2527627286,
+    "places_fp": 1925357932,
+    "acc_fp": 1772402998,
+    "tpa_fp": 3042685837,
+    "images_fp": 784206754,
+    "ei_fp": 1515948362
+  },
+  "fingerprintNote": "Computed cleanly using states.region_type, tourist_place_accommodations.place_id, entity_images COALESCE(state_id, district_id, place_id, 0), and images.status.",
+  "sentinelRecordsVerified": [
+    {
+      "id": 3,
+      "district_id": 1,
+      "slug": "jayanti-river-mahakal-cave",
+      "publication_status": "publishable",
+      "map_verification_status": "map_search_only",
+      "directions_enabled": 1
+    },
+    {
+      "id": 34,
+      "district_id": 9,
+      "slug": "murti-river-chapramari-wildlife-sanctuary",
+      "publication_status": "publishable",
+      "map_verification_status": "map_search_only",
+      "directions_enabled": 1
+    },
+    {
+      "id": 35,
+      "district_id": 9,
+      "slug": "samsing-suntalekhola",
+      "publication_status": "publishable",
+      "map_verification_status": "map_search_only",
+      "directions_enabled": 1
+    },
+    {
+      "id": 78,
+      "district_id": 21,
+      "slug": "ayodhya-hills-ajodhya-hills",
+      "publication_status": "publishable_with_advisory",
+      "map_verification_status": "verified_pin",
+      "directions_enabled": 1
+    },
+    {
+      "id": 79,
+      "district_id": 21,
+      "slug": "garhpanchkot-ruins-panchet-dam",
+      "publication_status": "publishable_with_advisory",
+      "map_verification_status": "verified_pin",
+      "directions_enabled": 1
+    }
+  ]
+}

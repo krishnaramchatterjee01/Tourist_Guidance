@@ -9,7 +9,7 @@ import { flushPendingOutbox, hasOutboxTable } from './cache/invalidationOutbox.j
 import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { apiLimiter, adminLoginLimiter } from './middleware/rateLimiter.js';
-import { setNoStoreHeaders } from './middleware/cacheHeaders.js';
+import { setNoStoreHeaders, defaultApiNoStoreHeaders } from './middleware/cacheHeaders.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import {
   requireAdminAuth,
@@ -39,7 +39,9 @@ export function createCimsWorkerApp() {
   ]));
 
   const workerApp = express();
+  workerApp.disable('etag');
   workerApp.use(securityHeadersMiddleware);
+  workerApp.use('/api', defaultApiNoStoreHeaders);
   workerApp.use(cors({
     origin: (origin, cb) => {
       if (!origin || allowedOrigins.includes(origin)) return cb(null, true);

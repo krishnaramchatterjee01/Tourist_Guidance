@@ -100,7 +100,7 @@ export function generateSelfSignedCert({ commonName = 'cims-pinning-test.example
 
   const extensions = derTag(0xa3, derSequence([basicConstraintsExt, sanExt]));
   const serial = crypto.randomBytes(8);
-  serial[0] &= 0x7f;
+  serial[0] = (serial[0] & 0x7f) || 0x01;
 
   const tbsCertificate = derSequence([
     derTag(0xa0, derInt(2)), // v3

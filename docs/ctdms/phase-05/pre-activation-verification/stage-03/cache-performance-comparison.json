@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-14T10:58:00+05:30",
+  "database": "explore_india_phase5_test",
+  "harness": "supertest(app) sequential timing average (5 cold/disabled iterations, 10 warm iterations)",
+  "routes": [
+    {
+      "route": "/api/states",
+      "enabledColdAvgMs": 64.72,
+      "enabledColdSqlQueries": 2,
+      "enabledWarmAvgMs": 63.13,
+      "enabledWarmSqlQueries": 0,
+      "disabledBypassAvgMs": 70.03,
+      "disabledBypassSqlQueries": 2
+    },
+    {
+      "route": "/api/states/west-bengal/districts/purulia/places",
+      "enabledColdAvgMs": 80.99,
+      "enabledColdSqlQueries": 3,
+      "enabledWarmAvgMs": 48.12,
+      "enabledWarmSqlQueries": 0,
+      "disabledBypassAvgMs": 77.54,
+      "disabledBypassSqlQueries": 3
+    },
+    {
+      "route": "/api/states/west-bengal/districts/purulia/places/ayodhya-hills-ajodhya-hills",
+      "enabledColdAvgMs": 44.55,
+      "enabledColdSqlQueries": 6,
+      "enabledWarmAvgMs": 45.01,
+      "enabledWarmSqlQueries": 0,
+      "disabledBypassAvgMs": 40.73,
+      "disabledBypassSqlQueries": 6
+    },
+    {
+      "route": "/api/featured",
+      "enabledColdAvgMs": 54.17,
+      "enabledColdSqlQueries": 3,
+      "enabledWarmAvgMs": 28.59,
+      "enabledWarmSqlQueries": 0,
+      "disabledBypassAvgMs": 43.19,
+      "disabledBypassSqlQueries": 3
+    }
+  ]
+}

@@ -8,15 +8,18 @@ import apiRoutes from './routes/api.js';
 import { apiLimiter } from './middleware/rateLimiter.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { defaultApiNoStoreHeaders } from './middleware/cacheHeaders.js';
 import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.disable('etag');
 
 // Security Headers & Content Security Policy
 app.use(securityHeadersMiddleware);
+app.use('/api', defaultApiNoStoreHeaders);
 
 // CORS Configuration
 const validatedFrontendOrigin = validateFrontendUrl(process.env.FRONTEND_URL || env.FRONTEND_URL, 'FRONTEND_URL');

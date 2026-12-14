@@ -25,6 +25,13 @@ export function isOverloadOrDbUnavailableError(err) {
   return false;
 }
 
+function clearCacheValidators(res) {
+  if (typeof res.removeHeader === 'function') {
+    res.removeHeader('ETag');
+    res.removeHeader('Last-Modified');
+  }
+}
+
 export function errorHandler(err, req, res, next) {
   const isDev = process.env.NODE_ENV === 'development';
 
@@ -32,6 +39,7 @@ export function errorHandler(err, req, res, next) {
     const retryAfter = Math.max(parseInt(err.retryAfterSeconds ?? process.env.RETRY_AFTER_SECONDS ?? 5, 10) || 5, 1);
     res.setHeader('Retry-After', String(retryAfter));
     res.setHeader('Cache-Control', 'no-store');
+    clearCacheValidators(res);
     return res.status(503).json({
       success: false,
       code: 'SERVICE_UNAVAILABLE',
@@ -41,6 +49,8 @@ export function errorHandler(err, req, res, next) {
   }
 
   const statusCode = err.statusCode || 500;
+  res.setHeader('Cache-Control', 'no-store');
+  clearCacheValidators(res);
   const safeMessage =
     statusCode >= 500 && !isDev
       ? 'Internal Server Error'
@@ -60,6 +70,7 @@ export function errorHandler(err, req, res, next) {
 
 export function notFoundHandler(req, res, next) {
   res.setHeader('Cache-Control', 'no-store');
+  clearCacheValidators(res);
   res.status(404).json({
     success: false,
     message: `API endpoint not found: ${req.method} ${req.originalUrl}`

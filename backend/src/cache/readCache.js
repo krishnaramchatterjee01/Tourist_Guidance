@@ -7,6 +7,8 @@ export function computeWeakEtag(payload) {
 }
 
 export class BoundedReadCache {
+  #lastObservedEnabled = null;
+
   constructor(options = {}) {
     this.maxEntries = Math.max(parseInt(options.maxEntries ?? process.env.READ_CACHE_MAX_ENTRIES ?? 500, 10) || 500, 1);
     this.maxBytes = Math.max(parseInt(options.maxBytes ?? process.env.READ_CACHE_MAX_BYTES ?? (25 * 1024 * 1024), 10) || (25 * 1024 * 1024), 1024);
@@ -15,6 +17,7 @@ export class BoundedReadCache {
     this.entries = new Map();
     this.inFlight = new Map();
     this.totalBytes = 0;
+    this.killSwitchEpoch = 0;
     this.metrics = {
       hits: 0,
       misses: 0,
@@ -27,15 +30,41 @@ export class BoundedReadCache {
     };
   }
 
+  #recordEnabledState(currentEnabled) {
+    if (!currentEnabled) {
+      if (this.#lastObservedEnabled !== false) {
+        this.#lastObservedEnabled = false;
+        this.killSwitchEpoch += 1;
+      }
+      for (const [key, flight] of this.inFlight.entries()) {
+        flight.stale = true;
+        flight.killedByDisable = true;
+        this.inFlight.delete(key);
+      }
+    } else {
+      this.#lastObservedEnabled = true;
+    }
+    return currentEnabled;
+  }
+
   isEnabled() {
-    if (typeof this.enabledOverride === 'boolean') return this.enabledOverride;
-    return String(process.env.ENABLE_READ_CACHE || '').trim().toLowerCase() === 'true';
+    const current = typeof this.enabledOverride === 'boolean'
+      ? this.enabledOverride
+      : String(process.env.ENABLE_READ_CACHE || '').trim().toLowerCase() === 'true';
+    return this.#recordEnabledState(current);
+  }
+
+  getKillSwitchEpoch() {
+    this.isEnabled();
+    return this.killSwitchEpoch;
   }
 
   setEnabled(value) {
+    const prev = this.isEnabled();
     this.enabledOverride = typeof value === 'boolean' ? value : null;
-    if (value === false) {
-      this.clear();
+    const next = this.isEnabled();
+    if (value === false || (prev && !next)) {
+      this.clear({ markKilled: true });
     }
   }
 
@@ -107,38 +136,50 @@ export class BoundedReadCache {
   }
 
   async getOrLoad(key, loaderFn, { ttlMs = 30000, tags = [], getDynamicTags = null, shouldCache = null } = {}) {
+    const enabledAtStart = this.isEnabled();
+    const startKillEpoch = this.killSwitchEpoch;
+
+    if (!enabledAtStart) {
+      const value = await loaderFn();
+      const jsonStr = JSON.stringify(value);
+      return {
+        entry: {
+          key,
+          value,
+          jsonStr,
+          etag: computeWeakEtag(jsonStr),
+          tags: new Set(tags),
+          bytes: 0
+        },
+        cacheHit: false,
+        coalesced: false,
+        bypassed: true
+      };
+    }
+
     const cached = this.get(key);
     if (cached) {
       return {
         entry: cached,
         cacheHit: true,
-        coalesced: false
-      };
-    }
-
-    if (!this.isEnabled()) {
-      const value = await loaderFn();
-      return {
-        entry: {
-          key,
-          value,
-          etag: computeWeakEtag(value),
-          tags: new Set(tags),
-          bytes: 0
-        },
-        cacheHit: false,
-        coalesced: false
+        coalesced: false,
+        bypassed: false
       };
     }
 
     const existingFlight = this.inFlight.get(key);
-    if (existingFlight && !existingFlight.stale) {
+    if (existingFlight && !existingFlight.stale && !existingFlight.killedByDisable) {
       this.metrics.coalesced += 1;
       const entry = await existingFlight.promise;
+      const bypassed =
+        Boolean(existingFlight.killedByDisable) ||
+        !this.isEnabled() ||
+        existingFlight.startKillEpoch !== this.killSwitchEpoch;
       return {
         entry,
         cacheHit: false,
-        coalesced: true
+        coalesced: !bypassed,
+        bypassed
       };
     }
 
@@ -146,6 +187,8 @@ export class BoundedReadCache {
       key,
       tags: new Set(Array.isArray(tags) ? tags.filter(Boolean) : []),
       stale: false,
+      killedByDisable: false,
+      startKillEpoch,
       promise: null
     };
 
@@ -162,8 +205,13 @@ export class BoundedReadCache {
         const jsonStr = JSON.stringify(value);
         const computedEtag = computeWeakEtag(jsonStr);
         const cacheable = typeof shouldCache === 'function' ? Boolean(shouldCache(value)) : !(value && value.__notFound);
+        const enabledAfterLoad = this.isEnabled();
+        const crossedDisable =
+          !enabledAfterLoad ||
+          flight.killedByDisable ||
+          flight.startKillEpoch !== this.killSwitchEpoch;
 
-        if (!cacheable || flight.stale || !this.isEnabled()) {
+        if (!cacheable || flight.stale || crossedDisable) {
           if (flight.stale) this.metrics.staleFlightPrevented += 1;
           return {
             key,
@@ -198,10 +246,15 @@ export class BoundedReadCache {
 
     this.inFlight.set(key, flight);
     const entry = await flight.promise;
+    const bypassed =
+      Boolean(flight.killedByDisable) ||
+      !this.isEnabled() ||
+      flight.startKillEpoch !== this.killSwitchEpoch;
     return {
       entry,
       cacheHit: false,
-      coalesced: false
+      coalesced: false,
+      bypassed
     };
   }
 
@@ -269,12 +322,15 @@ export class BoundedReadCache {
     return removed;
   }
 
-  clear() {
+  clear({ markKilled = false } = {}) {
     const prevSize = this.entries.size;
     this.entries.clear();
     this.totalBytes = 0;
     for (const [key, flight] of this.inFlight.entries()) {
       flight.stale = true;
+      if (markKilled) {
+        flight.killedByDisable = true;
+      }
       this.inFlight.delete(key);
     }
     this.metrics.invalidations += 1;

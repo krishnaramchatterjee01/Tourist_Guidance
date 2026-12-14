@@ -251,7 +251,12 @@ describe('CTDMS Phase 5 — Isolated DB Integration Suite (explore_india_phase5_
     const first = await request(app).get('/api/states');
     assert.equal(first.status, 200);
     assert.match(first.headers['cache-control'], /public, max-age=60/);
-    assert.equal(first.headers.vary, 'Accept-Encoding');
+    const varyTokens = String(first.headers.vary || '')
+      .split(',')
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
+    assert.ok(varyTokens.includes('accept-encoding'), `Expected Accept-Encoding in Vary: ${first.headers.vary}`);
+    assert.ok(varyTokens.includes('origin'), `Expected Origin preserved in Vary: ${first.headers.vary}`);
     const etag = first.headers.etag;
     assert.ok(etag);
 

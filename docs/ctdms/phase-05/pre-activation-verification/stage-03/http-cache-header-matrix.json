@@ -1,0 +1,97 @@
+{
+  "capturedAt": "2026-12-14T10:58:00+05:30",
+  "database": "explore_india_phase5_test",
+  "switchFlag": "ENABLE_READ_CACHE",
+  "routes": [
+    {
+      "route": "/api/states",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 2 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 2 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal/districts",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 2 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 2 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal/districts/purulia",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal/districts/purulia/places",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal/districts/darjeeling/places",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/states/west-bengal/districts/purulia/places/ayodhya-hills-ajodhya-hills",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 6 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 6 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/places?limit=10",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 2 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 2 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/places/78",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 4 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "MISS", "etagPresent": true, "sqlQueries": 4 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=30, stale-while-revalidate=120", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/destinations",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 1 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 1 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/top-places",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 1 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 1 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/featured",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "MISS", "etagPresent": true, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "public, max-age=60, stale-while-revalidate=300", "xCache": "HIT", "etagPresent": true, "conditional304Status": 304, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/search?q=purulia",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": "BYPASS", "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 3 },
+      "enabledCold": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "sqlQueries": 3 },
+      "enabledWarm": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "conditional304Status": null, "sqlQueries": 3 }
+    },
+    {
+      "route": "/api/health",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": null, "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 0 },
+      "enabledCold": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "sqlQueries": 0 },
+      "enabledWarm": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "conditional304Status": null, "sqlQueries": 0 }
+    },
+    {
+      "route": "/api/ready",
+      "disabled": { "status": 200, "cacheControl": "no-store", "xCache": null, "etag": null, "lastModified": null, "vary": "Accept-Encoding", "sqlQueries": 1 },
+      "enabledCold": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "sqlQueries": 1 },
+      "enabledWarm": { "status": 200, "cacheControl": "no-store", "xCache": null, "etagPresent": false, "conditional304Status": null, "sqlQueries": 1 }
+    }
+  ]
+}
