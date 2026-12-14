@@ -34,3 +34,20 @@
 - **Full Backend Regression Suite (`npm --prefix backend test`):** **`313 / 313 PASS`** across **`55` suites** (`0` failed, `0` cancelled, `0` skipped, `159,255.79 ms`).
 - **Frontend Unit Tests (`node --test frontend/tests/*.test.mjs`):** **`36 / 36 PASS`** across **`5` suites** (`1,289.43 ms`).
 - **Frontend Production Build (`npm --prefix frontend run build`):** **`PASS`** (`vite v6.4.6`, `68` modules transformed, `3.31 s`).
+
+---
+
+## 6. Final Security Remediation & Closure Pass Addendum (Credential Hardening, Startup Lock & Test 44 Determinism)
+- **Sequential Isolated Integration Run (`node --test --test-concurrency=1` across `cimsOutboxAtomicity`, `ctdmsPhase4IsolatedDb`, `ctdmsPhase5Blockers`, `ctdmsPhase5IsolatedDb`, `httpCacheKillSwitch`, `separatedAdminRouting`):** **`50 / 50 PASS`** (`0` fail, `0` cancelled, `0` skipped, `22,301.374 ms`).
+- **Full Backend Regression Suite (`npm --prefix backend test`):** **`313 / 313 PASS`** across **`55` suites** (`0` fail, `0` cancelled, `0` skipped, `73,289.1415 ms`).
+- **Frontend Unit Tests (`node --test frontend/tests/*.test.mjs`):** **`36 / 36 PASS`** across **`5` suites** (`0` fail, `0` skipped, `1,215.1777 ms`).
+- **Frontend Production Build (`npm --prefix frontend run build`):** **`PASS`** (`vite v6.4.6`, `68` modules transformed, `1.16 s`).
+
+---
+
+## 7. Post-Rotation Verification Addendum (Rotated Credentials in Gitignored `backend/.env.test.local`)
+- **Sequential Isolated Integration Run (`node --env-file-if-exists=backend/.env.test.local --test --test-concurrency=1` across 6 suites):** **`50 / 50 PASS`** (`0` fail, `0` cancelled, `0` skipped, `24,095.829 ms`).
+- **Full Backend Regression Suite (`npm --prefix backend test` via `--env-file-if-exists=.env.test.local`):** **`313 / 313 PASS`** across **`55` suites** (`0` fail, `0` cancelled, `0` skipped, `85,038.6558 ms`).
+- **Fail-Closed Direct Invocation Check (`PHASE5` / `CIMS` / `PHASE4` without env vars):** **`3 / 3 FAIL CLOSED`** (exit code `1` with `PHASE5_ISOLATED_TEST_CONFIG_ERROR`, `CIMS_ISOLATED_TEST_CONFIG_ERROR`, `CTDMS_PHASE4_CONFIG_ERROR`).
+- **Frontend Unit Tests (`node --test frontend/tests/*.test.mjs`):** **`36 / 36 PASS`** across **`5` suites** (`0` fail, `0` skipped, `452.4741 ms`).
+- **Frontend Production Build (`npm --prefix frontend run build`):** **`PASS`** (`vite v6.4.6`, `68` modules transformed, `1.70 s`).

@@ -41,6 +41,12 @@ import {
   ISOLATED_DB_NAME,
   STRICT_TEST_SQL_MODE
 } from './helpers/isolatedDb.js';
+import { createEphemeralTestAdminKey } from './helpers/isolatedTestEnv.js';
+
+const P01_READ_KEY = createEphemeralTestAdminKey('p01-read');
+const P01_MUTATION_KEY = createEphemeralTestAdminKey('p01-mutation');
+const P01_LOCK_KEY = createEphemeralTestAdminKey('p01-lock');
+const P01_SESSION_KEY = createEphemeralTestAdminKey('p01-session');
 
 function createMockConnection(handler) {
   const queries = [];
@@ -86,11 +92,11 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
   // =========================================================================
   test('Admin overview exposes nationwide metrics across all 36 States/UTs without WB-only cap', async () => {
     const prevKey = process.env.CIMS_ADMIN_KEY;
-    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    process.env.CIMS_ADMIN_KEY = P01_READ_KEY;
     try {
       const res = await request(app)
         .get('/api/admin/images/overview')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(res.status, 200);
       assert.equal(res.body.success, true);
 
@@ -110,17 +116,17 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
   test('Admin filter options return all 36 States/UTs and scoped cascading Districts & Tourist Places', async () => {
     const prevKey = process.env.CIMS_ADMIN_KEY;
-    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    process.env.CIMS_ADMIN_KEY = P01_READ_KEY;
     try {
       const allRes = await request(app)
         .get('/api/admin/images/filters')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(allRes.status, 200);
       assert.equal(allRes.body.data.states.length, 36);
 
       const rajasthanRes = await request(app)
         .get('/api/admin/images/filters?stateSlug=rajasthan')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(rajasthanRes.status, 200);
       assert.equal(rajasthanRes.body.data.districts.length, 41);
       assert.ok(rajasthanRes.body.data.districts.every((d) => d.stateSlug === 'rajasthan'));
@@ -132,11 +138,11 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
   test('Admin images endpoint supports nationwide filtering, server pagination, search, and zero duplicate rowKeys', async () => {
     const prevKey = process.env.CIMS_ADMIN_KEY;
-    process.env.CIMS_ADMIN_KEY = 'phase01-read-test-key';
+    process.env.CIMS_ADMIN_KEY = P01_READ_KEY;
     try {
       const keralaRes = await request(app)
         .get('/api/admin/images?stateSlug=kerala&page=1&limit=10')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(keralaRes.status, 200);
       assert.equal(keralaRes.body.success, true);
       assert.ok(keralaRes.body.total > 0);
@@ -157,13 +163,13 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
       const searchRes = await request(app)
         .get('/api/admin/images?search=Darjeeling&page=1&limit=5')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(searchRes.status, 200);
       assert.ok(searchRes.body.data.some((row) => /darjeeling/i.test(`${row.entityName} ${row.title}`)));
 
       const brokenRes = await request(app)
         .get('/api/admin/images?status=broken&page=1&limit=10')
-        .set('x-admin-key', 'phase01-read-test-key');
+        .set('x-admin-key', P01_READ_KEY);
       assert.equal(brokenRes.status, 200);
       assert.ok(brokenRes.body.total >= 1);
       assert.ok(brokenRes.body.data.every((row) => row.status === 'broken'));
@@ -427,7 +433,7 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
     const prevEnv = process.env.NODE_ENV;
 
     try {
-      process.env.CIMS_ADMIN_KEY = 'super-secret-cims-key';
+      process.env.CIMS_ADMIN_KEY = P01_MUTATION_KEY;
 
       const makeRes = () => {
         const state = { statusCode: 200, body: null };
@@ -456,7 +462,7 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
       const authRes = makeRes();
       requireAdminMutationAuth(
-        { ip: '127.0.0.1', get: (h) => (h.toLowerCase() === 'x-admin-key' ? 'super-secret-cims-key' : '') },
+        { ip: '127.0.0.1', get: (h) => (h.toLowerCase() === 'x-admin-key' ? P01_MUTATION_KEY : '') },
         authRes,
         () => { nextCalled = true; }
       );
@@ -763,7 +769,7 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
   test('Unauthorized HTTP requests to POST /api/admin/images mutations are rejected with 403 when CIMS_ADMIN_KEY is configured', async () => {
     const prevKey = process.env.CIMS_ADMIN_KEY;
     try {
-      process.env.CIMS_ADMIN_KEY = 'phase01-lock-key';
+      process.env.CIMS_ADMIN_KEY = P01_LOCK_KEY;
       const verifyRes = await request(app).post('/api/admin/images/1/verify');
       assert.equal(verifyRes.status, 403);
       assert.equal(verifyRes.body.success, false);
@@ -1397,11 +1403,11 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
 
       // 2. Valid key login issues HttpOnly cookie + session-bound CSRF token
       process.env.NODE_ENV = 'development';
-      process.env.CIMS_ADMIN_KEY = 'p0-session-secret-key';
+      process.env.CIMS_ADMIN_KEY = P01_SESSION_KEY;
 
       const goodLogin = await request(app)
         .post('/api/admin/auth/login')
-        .send({ adminKey: 'p0-session-secret-key' });
+        .send({ adminKey: P01_SESSION_KEY });
       assert.equal(goodLogin.status, 200);
       assert.equal(goodLogin.body.authenticated, true);
       assert.ok(goodLogin.body.csrfToken && goodLogin.body.csrfToken.length >= 32);
@@ -1415,7 +1421,7 @@ describe('Phase 01 Core Infrastructure Repair - Comprehensive Regression Suite',
       const csrfToken = goodLogin.body.csrfToken;
 
       // 3. Expired token is rejected
-      const expiredToken = createAdminSessionToken('p0-session-secret-key', -5000);
+      const expiredToken = createAdminSessionToken(P01_SESSION_KEY, -5000);
       const expiredRes = await request(app)
         .get('/api/admin/images/overview')
         .set('Cookie', `cims_admin_session=${encodeURIComponent(expiredToken)}`);

@@ -5,18 +5,12 @@ import os from 'node:os';
 import path from 'node:path';
 import mysql from 'mysql2/promise';
 import { fileURLToPath } from 'node:url';
+import { configureIsolatedCimsEnv } from './helpers/isolatedTestEnv.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-process.env.DB_HOST = '127.0.0.1';
-process.env.DB_PORT = process.env.DB_PORT || '3306';
-process.env.DB_USER = 'cims_test_user';
-process.env.DB_PASSWORD = process.env.CIMS_TEST_DB_PASSWORD || 'cims_isolated_test_pass_2026!';
-process.env.DB_NAME = 'explore_india_cims_test';
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
-process.env.NODE_ENV = 'test';
+const { ISOLATED_DB_PASSWORD } = configureIsolatedCimsEnv({ nodeEnv: 'test' });
 
 const [
   { validatePuruliaDatasets },
@@ -29,7 +23,6 @@ const [
     ISOLATED_DB_NAME,
     ISOLATED_DB_USER,
     ISOLATED_DB_HOST,
-    ISOLATED_DB_PASSWORD,
     createIsolatedTestPool,
     resetAndSeedSyntheticFixtures
   }

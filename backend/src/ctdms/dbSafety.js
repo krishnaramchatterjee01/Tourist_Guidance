@@ -9,8 +9,24 @@ export const LIVE_DATABASE_NAME = 'explore_india';
 export const ISOLATED_PHASE4_DB = 'explore_india_phase4_test';
 export const ISOLATED_PHASE4_USER = 'ctdms_phase4_test';
 export const ISOLATED_PHASE4_HOST = '127.0.0.1';
-export const ISOLATED_PHASE4_PASSWORD =
-  process.env.CTDMS_PHASE4_DB_PASSWORD || 'ctdms_phase4_isolated_pass_2026!';
+
+/**
+ * Resolves the isolated Phase 4 MySQL credential strictly from CTDMS_PHASE4_DB_PASSWORD
+ * (or an explicit non-empty override), never falling back to a hardcoded literal or live credentials.
+ */
+export function resolveIsolatedPhase4Password(explicitPassword = null) {
+  const candidate = explicitPassword !== null && explicitPassword !== undefined
+    ? String(explicitPassword).trim()
+    : typeof process.env.CTDMS_PHASE4_DB_PASSWORD === 'string'
+      ? process.env.CTDMS_PHASE4_DB_PASSWORD.trim()
+      : '';
+  if (!candidate) {
+    throw new Error(
+      `CTDMS_PHASE4_CONFIG_ERROR: CTDMS_PHASE4_DB_PASSWORD environment variable is required and must be non-empty when connecting as '${ISOLATED_PHASE4_USER}'.`
+    );
+  }
+  return candidate;
+}
 
 export const STRICT_SQL_MODE =
   'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -196,16 +212,17 @@ export async function createIsolatedPhase4Connection({
   host = env.DB_HOST,
   port = env.DB_PORT,
   user = ISOLATED_PHASE4_USER,
-  password = ISOLATED_PHASE4_PASSWORD,
+  password = null,
   database = ISOLATED_PHASE4_DB,
   multipleStatements = false
 } = {}) {
   const safeDb = assertAllowedTargetDatabaseName(database);
+  const resolvedPassword = resolveIsolatedPhase4Password(password);
   const conn = await mysql.createConnection({
     host,
     port,
     user,
-    password,
+    password: resolvedPassword,
     database: safeDb,
     multipleStatements
   });
@@ -315,13 +332,14 @@ export async function provisionPhase4IsolatedDatabase({
   targetDb = ISOLATED_PHASE4_DB,
   isolatedUser = ISOLATED_PHASE4_USER,
   isolatedHost = ISOLATED_PHASE4_HOST,
-  isolatedPassword = ISOLATED_PHASE4_PASSWORD,
+  isolatedPassword = null,
   host = env.DB_HOST,
   port = env.DB_PORT,
   adminUser = env.DB_USER,
   adminPassword = env.DB_PASSWORD
 } = {}) {
   const safeTargetDb = assertAllowedTargetDatabaseName(targetDb);
+  const resolvedIsolatedPassword = resolveIsolatedPhase4Password(isolatedPassword);
   const rawDump = fs.readFileSync(dumpFilePath, 'utf8');
   const { sql: sanitizedDump } = sanitizeSqlDumpForIsolatedDb(rawDump, safeTargetDb);
 
@@ -341,11 +359,11 @@ export async function provisionPhase4IsolatedDatabase({
 
     await adminConn.query(
       `CREATE USER IF NOT EXISTS '${isolatedUser}'@'${isolatedHost}' IDENTIFIED BY ?`,
-      [isolatedPassword]
+      [resolvedIsolatedPassword]
     );
     await adminConn.query(
       `ALTER USER '${isolatedUser}'@'${isolatedHost}' IDENTIFIED BY ?`,
-      [isolatedPassword]
+      [resolvedIsolatedPassword]
     );
     await adminConn.query(
       `REVOKE ALL PRIVILEGES, GRANT OPTION FROM '${isolatedUser}'@'${isolatedHost}'`

@@ -1,15 +1,9 @@
 import { test, describe, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import request from 'supertest';
+import { configureIsolatedCimsEnv } from './helpers/isolatedTestEnv.js';
 
-process.env.DB_HOST = '127.0.0.1';
-process.env.DB_PORT = process.env.DB_PORT || '3306';
-process.env.DB_USER = 'cims_test_user';
-process.env.DB_PASSWORD = process.env.CIMS_TEST_DB_PASSWORD || 'cims_isolated_test_pass_2026!';
-process.env.DB_NAME = 'explore_india_cims_test';
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
-process.env.NODE_ENV = 'test';
+configureIsolatedCimsEnv({ nodeEnv: 'test' });
 
 const [
   { default: app },

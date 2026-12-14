@@ -10,6 +10,7 @@ import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { apiLimiter, adminLoginLimiter } from './middleware/rateLimiter.js';
 import { setNoStoreHeaders, defaultApiNoStoreHeaders } from './middleware/cacheHeaders.js';
+import readCache from './cache/readCache.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import {
   requireAdminAuth,
@@ -108,6 +109,7 @@ const isDirectExecution = process.argv[1] && pathToFileURL(path.resolve(process.
 if (isDirectExecution) {
   process.env.APP_ROLE = 'cims_worker';
   const cfg = validateRuntimeConfiguration({ defaultRole: 'cims_worker' });
+  readCache.setEnabled(cfg.readCacheEnabled);
   const cimsPort = parseInt(process.env.CIMS_PORT || '5001', 10) || 5001;
   const workerApp = createCimsWorkerApp();
 

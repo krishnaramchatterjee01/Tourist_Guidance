@@ -46,3 +46,19 @@
 - **Kill Switch Race Fix:** Added `killSwitchEpoch` + post-load revalidation across `readCache.js`, `cacheHeaders.js`, and `searchController.js`, verified via deterministic barrier tests covering `ON -> OFF`, coalesced callers, `ON -> OFF -> ON`, `OFF -> ON`, `404`, and `/api/search` (`Group 9` PASS).
 - **Credential Hygiene:** Removed hardcoded password fallback in `httpCacheKillSwitch.test.js` (`Group 10` fail-closed PASS), verified `0` new secret findings in Stage 3 files, and documented placeholder configuration in `.env.example` and rollback guide.
 - **Final Regressions & Live Reconciliation:** Backend **`313 / 313 PASS`** (`55` suites), Frontend **`36 / 36 PASS`** (`5` suites), Vite build **`PASS`** (`3.31 s`), live `explore_india` Stage 2 SQL parity **`EXACT_MATCH`**. See [stage-03-targeted-correction-report.md](file:///C:/Desktop/coding/Tourist_guide%202.0/docs/ctdms/phase-05/pre-activation-verification/stage-03/stage-03-targeted-correction-report.md).
+
+---
+
+## 7. Final Remediation & Closure Gate Addendum (`STAGE_03_CREDENTIAL_ROTATION_APPROVAL_REQUIRED`)
+- Removed all 12+ legacy hardcoded isolated DB password fallbacks and static synthetic `CIMS_ADMIN_KEY` fixtures via `backend/tests/helpers/isolatedTestEnv.js` and `backend/src/ctdms/dbSafety.js` (`0` repo secret hits across `809` files).
+- Locked startup `ENABLE_READ_CACHE` binding in `backend/src/server.js` and `backend/src/cimsWorker.js`, and eliminated the `SELECT SLEEP(1)` `MAX_EXECUTION_TIME` race in `ctdmsPhase5IsolatedDb.test.js` Test 44.
+- Final verified runs (post-final-edit): Backend **`313 / 313 PASS`** (`55` suites, `73,289.1415 ms`), Frontend **`36 / 36 PASS`** (`5` suites, `1,215.1777 ms`), Vite build **`PASS`** (`1.16 s`), live `explore_india` parity **`EXACT_MATCH`**.
+- Held at **`STAGE_03_CREDENTIAL_ROTATION_APPROVAL_REQUIRED`** pending explicit owner authorization to rotate the 3 historically exposed isolated MySQL credentials per [isolated-credential-rotation-runbook.md](file:///C:/Desktop/coding/Tourist_guide%202.0/docs/ctdms/phase-05/pre-activation-verification/stage-03/isolated-credential-rotation-runbook.md). Full details in [stage-03-final-remediation-closure-report.md](file:///C:/Desktop/coding/Tourist_guide%202.0/docs/ctdms/phase-05/pre-activation-verification/stage-03/stage-03-final-remediation-closure-report.md).
+
+---
+
+## 8. Post-Rotation Final Verification Addendum (`STAGE_03_FINAL_VERIFICATION_PASS_AWAITING_MANUAL_GIT_CHECKPOINT`)
+- **Credential Rotation Executed & Verified (`3/3`):** Rotated `phase5_test_user@127.0.0.1`, `ctdms_phase4_test@127.0.0.1`, and `cims_test_user@127.0.0.1` with unique 32-character CSPRNG passwords stored strictly in gitignored `backend/.env.test.local` (`mode 0600`); old exposed passwords return `ER_ACCESS_DENIED_ERROR` (`errno=1045`), `User_attributes=null` (no secondary password), isolated DB auth succeeds, and live `explore_india` access remains denied (`ER_TABLEACCESS_DENIED_ERROR`, `errno=1142`).
+- **Test Runner Precedence:** `backend/package.json` `"test"` uses `node --env-file-if-exists=.env.test.local --test --test-concurrency=1 tests/**/*.test.js`, preserving explicit shell env overrides and direct fail-closed invocation.
+- **Post-Rotation Verification:** Sequential integration **`50 / 50 PASS`** (`6` suites, `24,095.829 ms`), Full Backend **`313 / 313 PASS`** (`55` suites, `85,038.6558 ms`), Frontend **`36 / 36 PASS`** (`5` suites, `452.4741 ms`), Vite build **`PASS`** (`1.70 s`), Repo secret scan **`0` hits** (`810` files), Live DB parity **`EXACT_MATCH`**.
+- **Manual Git Checkpoint Plan:** Ready in [stage-03-final-remediation-closure-report.md](file:///C:/Desktop/coding/Tourist_guide%202.0/docs/ctdms/phase-05/pre-activation-verification/stage-03/stage-03-final-remediation-closure-report.md); zero Git write actions performed by AI.

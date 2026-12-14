@@ -6,8 +6,11 @@ import path from 'node:path';
 import {
   ISOLATED_PHASE4_DB,
   ISOLATED_PHASE4_USER,
+  resolveIsolatedPhase4Password,
   createIsolatedPhase4Connection
 } from '../../src/ctdms/dbSafety.js';
+
+resolveIsolatedPhase4Password();
 import { DEFAULT_RESEARCH_ROOT, loadManifest } from '../../src/ctdms/manifestLoader.js';
 import { computeDatabaseFingerprint } from '../../src/ctdms/ctdmsRepository.js';
 import { generateDryRunPlan } from '../../src/ctdms/dryRunPlanner.js';

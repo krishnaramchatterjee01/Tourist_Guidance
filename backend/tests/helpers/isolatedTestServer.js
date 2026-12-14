@@ -1,23 +1,10 @@
 import express from 'express';
 import http from 'http';
 import https from 'https';
+import { configureIsolatedCimsEnv, createEphemeralTestAdminKey } from './isolatedTestEnv.js';
 
-const ISOLATED_DB_HOST = '127.0.0.1';
-const ISOLATED_DB_USER = 'cims_test_user';
-const ISOLATED_DB_PASSWORD = process.env.CIMS_TEST_DB_PASSWORD || 'cims_isolated_test_pass_2026!';
-const ISOLATED_DB_NAME = 'explore_india_cims_test';
-
-// Force environment variables BEFORE dynamically importing env / app / db / services
-process.env.DB_HOST = ISOLATED_DB_HOST;
-process.env.DB_PORT = process.env.DB_PORT || '3306';
-process.env.DB_USER = ISOLATED_DB_USER;
-process.env.DB_PASSWORD = ISOLATED_DB_PASSWORD;
-process.env.DB_NAME = ISOLATED_DB_NAME;
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
-
-const TEST_ADMIN_KEY = process.env.CIMS_ADMIN_KEY || 'cims-browser-verify-key-2026';
-process.env.CIMS_ADMIN_KEY = TEST_ADMIN_KEY;
+const TEST_ADMIN_KEY = process.env.CIMS_ADMIN_KEY || createEphemeralTestAdminKey('cims-verify');
+configureIsolatedCimsEnv({ nodeEnv: null, cimsAdminKey: TEST_ADMIN_KEY });
 
 const [
   { STRICT_TEST_SQL_MODE, createIsolatedTestPool, resetAndSeedSyntheticFixtures },

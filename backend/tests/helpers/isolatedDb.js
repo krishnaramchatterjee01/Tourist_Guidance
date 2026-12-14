@@ -5,6 +5,7 @@ import mysql from 'mysql2/promise';
 import { env } from '../../src/config/env.js';
 import readCache from '../../src/cache/readCache.js';
 import { resetSchemaCapabilityCache } from '../../src/config/schemaCapabilities.js';
+import { requireIsolatedTestPassword } from './isolatedTestEnv.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -12,8 +13,14 @@ const __dirname = path.dirname(__filename);
 export const ISOLATED_DB_NAME = 'explore_india_cims_test';
 export const ISOLATED_DB_USER = 'cims_test_user';
 export const ISOLATED_DB_HOST = '127.0.0.1';
-export const ISOLATED_DB_PASSWORD =
-  process.env.CIMS_TEST_DB_PASSWORD || 'cims_isolated_test_pass_2026!';
+
+export function resolveIsolatedCimsPassword() {
+  return requireIsolatedTestPassword('CIMS_TEST_DB_PASSWORD', {
+    expectedDb: ISOLATED_DB_NAME,
+    expectedUser: ISOLATED_DB_USER,
+    errorPrefix: 'CIMS_ISOLATED_TEST_CONFIG_ERROR'
+  });
+}
 
 export const STRICT_TEST_SQL_MODE =
   'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
@@ -43,6 +50,8 @@ export async function provisionIsolatedDatabase({
     throw new Error('Refusing to provision isolated test database with live DB name');
   }
 
+  const isolatedPassword = resolveIsolatedCimsPassword();
+
   const adminConn = await mysql.createConnection({
     host,
     port,
@@ -58,11 +67,11 @@ export async function provisionIsolatedDatabase({
 
     await adminConn.query(
       `CREATE USER IF NOT EXISTS '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}' IDENTIFIED BY ?`,
-      [ISOLATED_DB_PASSWORD]
+      [isolatedPassword]
     );
     await adminConn.query(
       `ALTER USER '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}' IDENTIFIED BY ?`,
-      [ISOLATED_DB_PASSWORD]
+      [isolatedPassword]
     );
     await adminConn.query(
       `REVOKE ALL PRIVILEGES, GRANT OPTION FROM '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}'`
@@ -79,7 +88,7 @@ export async function provisionIsolatedDatabase({
     host,
     port,
     user: ISOLATED_DB_USER,
-    password: ISOLATED_DB_PASSWORD,
+    password: isolatedPassword,
     database: ISOLATED_DB_NAME,
     multipleStatements: true
   });
@@ -121,11 +130,12 @@ export async function provisionIsolatedDatabase({
 }
 
 export async function createIsolatedTestPool() {
+  const isolatedPassword = resolveIsolatedCimsPassword();
   const pool = mysql.createPool({
     host: env.DB_HOST || ISOLATED_DB_HOST,
     port: env.DB_PORT || 3306,
     user: ISOLATED_DB_USER,
-    password: ISOLATED_DB_PASSWORD,
+    password: isolatedPassword,
     database: ISOLATED_DB_NAME,
     waitForConnections: true,
     connectionLimit: 5,

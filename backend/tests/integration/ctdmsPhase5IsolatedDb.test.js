@@ -5,21 +5,19 @@ import os from 'node:os';
 import path from 'node:path';
 import request from 'supertest';
 import mysql from 'mysql2/promise';
+import { configureIsolatedPhase5Env, createEphemeralTestAdminKey } from '../helpers/isolatedTestEnv.js';
 
-const ISOLATED_PHASE5_DB = 'explore_india_phase5_test';
-const ISOLATED_PHASE5_USER = 'phase5_test_user';
-const ISOLATED_PHASE5_PASS = process.env.PHASE5_TEST_DB_PASSWORD || 'phase5_isolated_test_pass_2026!';
-
-process.env.DB_HOST = '127.0.0.1';
-process.env.DB_PORT = process.env.DB_PORT || '3306';
-process.env.DB_USER = ISOLATED_PHASE5_USER;
-process.env.DB_PASSWORD = ISOLATED_PHASE5_PASS;
-process.env.DB_NAME = ISOLATED_PHASE5_DB;
-process.env.ENABLE_READ_CACHE = 'true';
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
-process.env.CSP_MODE = 'enforce';
-process.env.CIMS_ADMIN_KEY = process.env.CIMS_ADMIN_KEY || 'phase5-test-admin-key-2026';
+const ISOLATED_TEST_ADMIN_KEY = process.env.CIMS_ADMIN_KEY || createEphemeralTestAdminKey('p5-iso');
+const {
+  ISO_DB: ISOLATED_PHASE5_DB,
+  ISO_USER: ISOLATED_PHASE5_USER,
+  ISO_PASS: ISOLATED_PHASE5_PASS
+} = configureIsolatedPhase5Env({
+  enableReadCache: 'true',
+  cspMode: 'enforce',
+  nodeEnv: 'test',
+  cimsAdminKey: ISOLATED_TEST_ADMIN_KEY
+});
 
 const [
   { default: app },
@@ -366,7 +364,13 @@ describe('CTDMS Phase 5 — Isolated DB Integration Suite (explore_india_phase5_
   test('44. Real MySQL MAX_EXECUTION_TIME query timeout interrupts runaway SELECT cleanly', async () => {
     let timeoutErr = null;
     try {
-      await queryWithTimeout('SELECT SLEEP(1) AS slow_op', [], { timeoutMs: 30 });
+      // Use a multi-way Cartesian aggregation instead of SLEEP(), since MySQL SLEEP()
+      // returns 1 cleanly on MAX_EXECUTION_TIME interruption instead of raising errno 3024.
+      await queryWithTimeout(
+        'SELECT SUM(a.id + b.id + c.id) AS slow_op FROM districts a CROSS JOIN districts b CROSS JOIN districts c',
+        [],
+        { timeoutMs: 30 }
+      );
     } catch (err) {
       timeoutErr = err;
     }

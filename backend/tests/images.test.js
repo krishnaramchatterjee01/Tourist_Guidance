@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import request from 'supertest';
 import app from '../src/app.js';
 import { closePool } from '../src/config/db.js';
+import { createEphemeralTestAdminKey } from './helpers/isolatedTestEnv.js';
 
 describe('CIMS Image System - Route & Validation Tests', () => {
-  const testAdminKey = 'images-suite-temp-admin-key';
+  const testAdminKey = createEphemeralTestAdminKey('images-suite');
   let prevKey;
 
   before(() => {

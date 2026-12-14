@@ -30,6 +30,7 @@ import {
   createIsolatedTestPool,
   resetAndSeedSyntheticFixtures
 } from './helpers/isolatedDb.js';
+import { createEphemeralTestAdminKey } from './helpers/isolatedTestEnv.js';
 
 describe('SEC-01: Final HTTPS TLS, Socket Pinning & SSRF Verification Suite', () => {
   test('SEC-01.01: Production validation strictly rejects loopback, private, reserved, multicast IPs and cannot be overridden via runtime inputs', async () => {
@@ -872,7 +873,7 @@ describe('SEC-02: Isolated Strict-Mode MySQL Verification (Scenarios 01-14)', ()
 });
 
 describe('SEC-03: Individual Admin Authentication & Security Verification Suite', () => {
-  const VALID_KEY = 'sec03-individual-acceptance-key';
+  const VALID_KEY = createEphemeralTestAdminKey('sec03-individual');
   let prevKey;
   let prevEnv;
   let sharedCookie = '';

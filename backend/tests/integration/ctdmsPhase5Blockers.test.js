@@ -4,33 +4,22 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import dotenv from 'dotenv';
 import mysql from 'mysql2/promise';
+import { configureIsolatedPhase5Env, createEphemeralTestAdminKey } from '../helpers/isolatedTestEnv.js';
 
-const ISO_DB = 'explore_india_phase5_test';
-const ISO_USER = 'phase5_test_user';
-const ISO_PASS = process.env.PHASE5_TEST_DB_PASSWORD || 'phase5_isolated_test_pass_2026!';
-
-const ENV_FILE_PATH = path.resolve('backend/.env');
-const ALT_ENV_PATH = path.resolve('.env');
-const rawEnvCfg = fs.existsSync(ENV_FILE_PATH)
-  ? dotenv.parse(fs.readFileSync(ENV_FILE_PATH))
-  : fs.existsSync(ALT_ENV_PATH)
-    ? dotenv.parse(fs.readFileSync(ALT_ENV_PATH))
-    : {};
-
-// Force isolated DB configuration cleanly BEFORE importing env.js / db.js
-process.env.DB_HOST = '127.0.0.1';
-process.env.DB_PORT = String(rawEnvCfg.DB_PORT || process.env.DB_PORT || 3306);
-process.env.DB_USER = ISO_USER;
-process.env.DB_PASSWORD = ISO_PASS;
-process.env.DB_NAME = ISO_DB;
-process.env.NODE_ENV = 'test';
-process.env.ENABLE_READ_CACHE = 'true';
-process.env.CSP_MODE = 'enforce';
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
-process.env.CIMS_ADMIN_KEY = 'p5-blockers-admin-key-2026';
+const P5_BLOCKERS_ADMIN_KEY = createEphemeralTestAdminKey('p5-blockers');
+const P5_WORKER_ADMIN_KEY = createEphemeralTestAdminKey('r4-worker');
+const {
+  ISO_DB,
+  ISO_USER,
+  ISO_PASS,
+  rawEnvCfg
+} = configureIsolatedPhase5Env({
+  enableReadCache: 'true',
+  cspMode: 'enforce',
+  nodeEnv: 'test',
+  cimsAdminKey: P5_BLOCKERS_ADMIN_KEY
+});
 
 const [
   { default: app },
@@ -898,7 +887,7 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       CIMS_DB_USER: pCims,
       CIMS_DB_PASSWORD: pw,
       CIMS_DB_NAME: ISO_DB,
-      CIMS_ADMIN_KEY: 'r4-worker-secret-2026',
+      CIMS_ADMIN_KEY: P5_WORKER_ADMIN_KEY,
       FRONTEND_URL: cimsBase,
       CSP_MODE: 'enforce',
       DISABLE_CIMS_SCHEDULER: 'true',
@@ -938,7 +927,7 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       const loginRes = await fetch(`${cimsBase}/api/admin/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminKey: 'r4-worker-secret-2026' })
+        body: JSON.stringify({ adminKey: P5_WORKER_ADMIN_KEY })
       });
       assert.equal(loginRes.status, 200);
       const setCookie = loginRes.headers.get('set-cookie');

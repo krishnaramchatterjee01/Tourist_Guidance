@@ -5,42 +5,21 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import dotenv from 'dotenv';
 import request from 'supertest';
 import mysql from 'mysql2/promise';
+import { configureIsolatedPhase5Env, createEphemeralTestAdminKey } from '../helpers/isolatedTestEnv.js';
 
-const ISO_DB = 'explore_india_phase5_test';
-const ISO_USER = 'phase5_test_user';
-const ISO_PASS = typeof process.env.PHASE5_TEST_DB_PASSWORD === 'string'
-  ? process.env.PHASE5_TEST_DB_PASSWORD.trim()
-  : '';
-if (!ISO_PASS) {
-  throw new Error(
-    'PHASE5_ISOLATED_TEST_CONFIG_ERROR: PHASE5_TEST_DB_PASSWORD environment variable is required and must be non-empty before initializing Stage 3 isolated tests.'
-  );
-}
-
-const ENV_FILE_PATH = path.resolve('backend/.env');
-const ALT_ENV_PATH = path.resolve('.env');
-const rawEnvCfg = fs.existsSync(ENV_FILE_PATH)
-  ? dotenv.parse(fs.readFileSync(ENV_FILE_PATH))
-  : fs.existsSync(ALT_ENV_PATH)
-    ? dotenv.parse(fs.readFileSync(ALT_ENV_PATH))
-    : {};
-
-const DB_HOST = '127.0.0.1';
-const DB_PORT = Number(rawEnvCfg.DB_PORT || process.env.DB_PORT || 3306);
-
-process.env.DB_HOST = DB_HOST;
-process.env.DB_PORT = String(DB_PORT);
-process.env.DB_USER = ISO_USER;
-process.env.DB_PASSWORD = ISO_PASS;
-process.env.DB_NAME = ISO_DB;
-process.env.NODE_ENV = 'test';
-process.env.ENABLE_READ_CACHE = 'false';
-process.env.CSP_MODE = 'enforce';
-process.env.DISABLE_CIMS_SCHEDULER = 'true';
-process.env.DISABLE_CIMS_BACKGROUND_RECOVERY = 'true';
+const {
+  ISO_DB,
+  ISO_USER,
+  ISO_PASS,
+  DB_HOST,
+  DB_PORT
+} = configureIsolatedPhase5Env({
+  enableReadCache: 'false',
+  cspMode: 'enforce',
+  nodeEnv: 'test'
+});
 
 const [
   { default: app },
@@ -611,7 +590,7 @@ describe('CTDMS Phase 5 Stage 3 — HTTP Cache Kill Switch & Emergency Bypass', 
     const gatewayPort = 15093;
     const proxyPort = 15094;
 
-    const cimsKey = 'stage3-test-key-' + Date.now();
+    const cimsKey = createEphemeralTestAdminKey('stage3-worker');
     const commonEnv = {
       DB_HOST,
       DB_PORT: String(DB_PORT),
@@ -1476,6 +1455,16 @@ describe('CTDMS Phase 5 Stage 3 — HTTP Cache Kill Switch & Emergency Bypass', 
       assert.equal(res9f.headers.etag, undefined);
       assert.ok(parseVary(res9f.headers.vary).includes('origin'));
       assert.ok(parseVary(res9f.headers.vary).includes('accept-encoding'));
+
+      // Scenario 9G: Once runtime configuration binds setEnabled(bool), direct process.env mutations cannot bypass epoch governance
+      readCache.setEnabled(true);
+      const lockedEpoch = readCache.getKillSwitchEpoch();
+      process.env.ENABLE_READ_CACHE = 'false';
+      assert.equal(readCache.isEnabled(), true);
+      assert.equal(readCache.getKillSwitchEpoch(), lockedEpoch);
+      readCache.setEnabled(false);
+      assert.equal(readCache.isEnabled(), false);
+      assert.equal(readCache.getKillSwitchEpoch(), lockedEpoch + 1);
     } finally {
       StateModel.getAll = origGetAll;
       StateModel.getBySlug = origGetBySlug;
@@ -1513,6 +1502,29 @@ describe('CTDMS Phase 5 Stage 3 — HTTP Cache Kill Switch & Emergency Bypass', 
 
       assert.notEqual(outcome.code, 0, `Expected non-zero exit when PHASE5_TEST_DB_PASSWORD=${JSON.stringify(badVal)}`);
       assert.match(outcome.err, /PHASE5_ISOLATED_TEST_CONFIG_ERROR/);
+    }
+
+    const { assertIsolatedDbTarget, requireIsolatedTestPassword } = await import('../helpers/isolatedTestEnv.js');
+    const { resolveIsolatedPhase4Password } = await import('../../src/ctdms/dbSafety.js');
+
+    assert.throws(() => assertIsolatedDbTarget('explore_india', 'phase5_test_user'), /ISOLATED_TEST_CONFIG_ERROR/);
+    assert.throws(() => assertIsolatedDbTarget('explore_india_phase5_test', 'root'), /ISOLATED_TEST_CONFIG_ERROR/);
+
+    const prevCims = process.env.CIMS_TEST_DB_PASSWORD;
+    const prevP4 = process.env.CTDMS_PHASE4_DB_PASSWORD;
+    try {
+      delete process.env.CIMS_TEST_DB_PASSWORD;
+      assert.throws(
+        () => requireIsolatedTestPassword('CIMS_TEST_DB_PASSWORD', { expectedDb: 'explore_india_cims_test', expectedUser: 'cims_test_user', errorPrefix: 'CIMS_ISOLATED_TEST_CONFIG_ERROR' }),
+        /CIMS_ISOLATED_TEST_CONFIG_ERROR/
+      );
+      delete process.env.CTDMS_PHASE4_DB_PASSWORD;
+      assert.throws(() => resolveIsolatedPhase4Password(), /CTDMS_PHASE4_CONFIG_ERROR/);
+    } finally {
+      if (prevCims === undefined) delete process.env.CIMS_TEST_DB_PASSWORD;
+      else process.env.CIMS_TEST_DB_PASSWORD = prevCims;
+      if (prevP4 === undefined) delete process.env.CTDMS_PHASE4_DB_PASSWORD;
+      else process.env.CTDMS_PHASE4_DB_PASSWORD = prevP4;
     }
   });
 
