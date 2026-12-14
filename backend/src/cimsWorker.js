@@ -5,6 +5,7 @@ import cors from 'cors';
 import { env } from './config/env.js';
 import { validateRuntimeConfiguration, validateFrontendUrl } from './config/runtimeConfig.js';
 import { getCimsPool, testCimsConnection, closePool } from './config/db.js';
+import { flushPendingOutbox, hasOutboxTable } from './cache/invalidationOutbox.js';
 import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { apiLimiter, adminLoginLimiter } from './middleware/rateLimiter.js';
@@ -113,6 +114,14 @@ if (isDirectExecution) {
     const dbCheck = await testCimsConnection();
     if (dbCheck.connected) {
       console.log('[CIMS MySQL] Dedicated privileged CIMS pool verified.');
+      try {
+        const flushRes = await recoverPendingOutboxOnWorkerStart();
+        if (flushRes.outboxAvailable && flushRes.scannedCount > 0) {
+          console.log(`[CIMS Outbox Recovery] Scanned=${flushRes.scannedCount}, Published=${flushRes.publishedCount}`);
+        }
+      } catch (err) {
+        console.warn('[CIMS Outbox Recovery] Startup flush warning:', err.message);
+      }
       imageScheduler.start(3600000, { poolGetter: () => getCimsPool({ requireExplicit: true }) });
     } else {
       console.warn(`[CIMS MySQL Warning] Database connectivity error: ${dbCheck.error}`);
@@ -133,4 +142,27 @@ if (isDirectExecution) {
   process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
-export default { createCimsWorkerApp };
+export async function recoverPendingOutboxOnWorkerStart({
+  pool = null,
+  targetDatabase = null,
+  handoffDir = process.env.CTDMS_INVALIDATION_DIR || undefined,
+  ignoreRetrySchedule = false
+} = {}) {
+  const activePool = pool || getCimsPool({ requireExplicit: true });
+  if (!activePool || !(await hasOutboxTable(activePool))) {
+    return { outboxAvailable: false, scannedCount: 0, publishedCount: 0 };
+  }
+  let resolvedDb = targetDatabase;
+  if (!resolvedDb) {
+    const [rows] = await activePool.query('SELECT DATABASE() AS db');
+    resolvedDb = rows?.[0]?.db || process.env.CIMS_DB_NAME || process.env.DB_NAME || null;
+  }
+  const flushRes = await flushPendingOutbox(activePool, {
+    targetDatabase: resolvedDb,
+    ...(handoffDir ? { handoffDir } : {}),
+    ignoreRetrySchedule
+  });
+  return { outboxAvailable: true, targetDatabase: resolvedDb, ...flushRes };
+}
+
+export default { createCimsWorkerApp, recoverPendingOutboxOnWorkerStart };

@@ -1,10 +1,15 @@
+import crypto from 'node:crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
-import { invalidateCacheForState } from '../../cache/cimsInvalidation.js';
+import {
+  buildEntityInvalidationTags,
+  enqueueCimsOutboxInTransaction,
+  finalizeCimsPostCommit
+} from '../../cache/cimsInvalidation.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -305,7 +310,8 @@ export class ImageCollectorService {
          AND (state_id <=> ?)
          AND (district_id <=> ?)
          AND (place_id <=> ?)
-         AND image_role = ?`,
+         AND image_role = ?
+       ORDER BY is_active DESC, id DESC`,
       [entityType, stateId, districtId, placeId, role]
     );
 
@@ -313,6 +319,18 @@ export class ImageCollectorService {
       const current = existing[0];
       const needsUpdate = Number(current.image_id) !== Number(imageId) || !Boolean(current.is_active);
       if (needsUpdate) {
+        await conn.query(
+          `UPDATE entity_images
+              SET is_active = FALSE
+            WHERE entity_type = ?
+              AND (state_id <=> ?)
+              AND (district_id <=> ?)
+              AND (place_id <=> ?)
+              AND image_role = ?
+              AND id <> ?
+              AND is_active = TRUE`,
+          [entityType, stateId, districtId, placeId, role, current.id]
+        );
         await conn.query(
           'UPDATE entity_images SET image_id = ?, is_active = TRUE WHERE id = ?',
           [imageId, current.id]
@@ -330,10 +348,68 @@ export class ImageCollectorService {
     }
   }
 
+  async commitStateCollectionWithOutbox(conn, {
+    stateSlug,
+    stateId = null,
+    enqueueOutbox = true,
+    operationId = null,
+    afterMutationHook = null,
+    beforeOutboxHook = null,
+    commitHook = null
+  }) {
+    let resolvedStateId = stateId;
+    if (!resolvedStateId && stateSlug) {
+      const [sRows] = await conn.query('SELECT id FROM states WHERE slug = ? LIMIT 1', [stateSlug]);
+      resolvedStateId = sRows?.[0]?.id || null;
+    }
+
+    const tags = buildEntityInvalidationTags({ entityType: 'state', stateSlug });
+    const scopes = enqueueOutbox && stateSlug
+      ? [{ stateId: resolvedStateId, stateSlug, placeIds: [], placeSlugs: [] }]
+      : [];
+
+    const resolvedOpId = operationId || `cims-collect:${stateSlug}:${crypto.randomUUID()}`;
+    const outboxRes = await enqueueCimsOutboxInTransaction(conn, scopes, {
+      operationId: resolvedOpId,
+      operationType: 'cims_mutation',
+      planHashPrefix: 'cims-collect',
+      afterMutationHook,
+      beforeOutboxHook
+    });
+
+    try {
+      if (typeof commitHook === 'function') {
+        await commitHook(conn);
+      } else {
+        await conn.commit();
+      }
+    } catch (commitErr) {
+      commitErr.code = commitErr.code || 'COMMIT_OUTCOME_AMBIGUOUS';
+      commitErr.ambiguousCommit = true;
+      commitErr.operationId = outboxRes.operationIds?.[0] || outboxRes.baseOperationId || resolvedOpId;
+      commitErr.targetDatabase = outboxRes.targetDatabase;
+      throw commitErr;
+    }
+
+    return { tags, outboxRes };
+  }
+
   /**
    * Seeds/Collects Centralized Images for West Bengal Pilot
    */
-  async collectWestBengalPilot({ pool: injectedPool = null, forceRefresh = false } = {}) {
+  async collectWestBengalPilot({
+    pool: injectedPool = null,
+    forceRefresh = false,
+    operationId = null,
+    afterMutationHook = null,
+    beforeOutboxHook = null,
+    commitHook = null,
+    afterCommitHook = null,
+    handoffDir = undefined,
+    maxAttempts = undefined,
+    baseBackoffMs = undefined,
+    maxBackoffMs = undefined
+  } = {}) {
     const failurePayload = (message, totalDistricts = 0) => {
       const metrics = {
         districtsCovered: 0,
@@ -378,16 +454,17 @@ export class ImageCollectorService {
 
     console.log(`[CIMS] Found ${districtRows.length} West Bengal districts in database.`);
 
+    let added = 0;
+    let updated = 0;
+    let unchanged = 0;
+    let errors = 0;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
+    let wbCommitMeta = null;
+
     const conn = await pool.getConnection();
     try {
       await conn.beginTransaction();
-
-      let added = 0;
-      let updated = 0;
-      let unchanged = 0;
-      let errors = 0;
-      let districtsUpdated = 0;
-      let backupsConfigured = 0;
 
       const syncMapping = async (imgData, districtName, mappingParams) => {
         const { imageId, changed: imageChanged } = await this.upsertImageWithChangeStatus(
@@ -455,36 +532,68 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('west-bengal', { pool });
-      console.log(`[CIMS] West Bengal Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-      console.log(`  - Counts => Added: ${added}, Updated: ${updated}, Unchanged: ${unchanged}, Errors: ${errors}`);
-
-      const metrics = {
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length,
-        added,
-        updated,
-        unchanged,
-        errors
-      };
-
-      return {
-        success: true,
-        ...metrics,
-        data: metrics
-      };
+      const hasChanges = added > 0 || updated > 0 || Boolean(operationId || afterMutationHook || beforeOutboxHook);
+      wbCommitMeta = await this.commitStateCollectionWithOutbox(conn, {
+        stateSlug: 'west-bengal',
+        stateId: wbState.id,
+        enqueueOutbox: hasChanges,
+        operationId,
+        afterMutationHook,
+        beforeOutboxHook,
+        commitHook
+      });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
-      return failurePayload(err.message, districtRows.length);
+      return {
+        ...failurePayload(err.message, districtRows.length),
+        ...(err?.ambiguousCommit ? {
+          ambiguousCommit: true,
+          code: err.code || 'COMMIT_OUTCOME_AMBIGUOUS',
+          operationId: err.operationId,
+          targetDatabase: err.targetDatabase
+        } : {})
+      };
     } finally {
       conn.release();
     }
+
+    const wbDelivery = await finalizeCimsPostCommit(pool, {
+      tags: wbCommitMeta.tags,
+      pendingRows: wbCommitMeta.outboxRes.pendingRows,
+      handoffDir,
+      maxAttempts,
+      baseBackoffMs,
+      maxBackoffMs,
+      afterCommitHook
+    });
+
+    console.log(`[CIMS] West Bengal Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+    console.log(`  - Counts => Added: ${added}, Updated: ${updated}, Unchanged: ${unchanged}, Errors: ${errors}`);
+
+    const metrics = {
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length,
+      added,
+      updated,
+      unchanged,
+      errors
+    };
+
+    return {
+      success: true,
+      ...metrics,
+      data: metrics,
+      operationId: wbCommitMeta?.outboxRes?.operationIds?.[0] || wbCommitMeta?.outboxRes?.baseOperationId || null,
+      outboxCommitted: (wbCommitMeta?.outboxRes?.pendingRows?.length || 0) > 0,
+      invalidationDelivery: wbDelivery
+    };
   }
 
   /**
@@ -517,6 +626,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Andhra Pradesh districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -584,26 +696,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('andhra-pradesh', { pool });
-      console.log(`[CIMS] Andhra Pradesh Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'andhra-pradesh' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Andhra Pradesh Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -636,6 +751,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Arunachal Pradesh districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -703,26 +821,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('arunachal-pradesh', { pool });
-      console.log(`[CIMS] Arunachal Pradesh Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'arunachal-pradesh' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Arunachal Pradesh Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -754,6 +875,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Assam districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -821,26 +945,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('assam', { pool });
-      console.log(`[CIMS] Assam Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'assam' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Assam Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -872,6 +999,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Bihar districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -939,26 +1069,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('bihar', { pool });
-      console.log(`[CIMS] Bihar Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'bihar' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Bihar Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -990,6 +1123,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Chhattisgarh districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -1057,26 +1193,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('chhattisgarh', { pool });
-      console.log(`[CIMS] Chhattisgarh Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'chhattisgarh' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Chhattisgarh Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -1108,6 +1247,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Goa districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -1175,26 +1317,29 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('goa', { pool });
-      console.log(`[CIMS] Goa Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'goa' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Goa Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
@@ -1226,6 +1371,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} Gujarat districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -1293,33 +1441,46 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState('gujarat', { pool });
-      console.log(`[CIMS] Gujarat Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, { stateSlug: 'gujarat' });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error('[CIMS Collection Error]:', err.message);
       return { success: false, error: err.message };
     } finally {
       conn.release();
     }
+
+    await finalizeCimsPostCommit(pool, { tags: commitMeta.tags, pendingRows: commitMeta.outboxRes.pendingRows });
+    console.log(`[CIMS] Gujarat Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length
+    };
   }
 
   /**
    * Universal Synchronizer for Pilot States (Phase 9 to 16)
    */
-  async collectGenericStatePilot(stateSlug, stateName, dataset) {
-    const pool = getCimsServicePool();
+  async collectGenericStatePilot(stateSlug, stateName, dataset, options = {}) {
+    const {
+      pool: injectedPool = null,
+      operationId = null,
+      afterMutationHook = null,
+      beforeOutboxHook = null,
+      commitHook = null,
+      afterCommitHook = null,
+      handoffDir = undefined
+    } = options || {};
+
+    const pool = injectedPool || getCimsServicePool();
     if (!pool) return { success: false, message: 'Database connection offline' };
 
     if (!dataset) {
@@ -1342,6 +1503,9 @@ export class ImageCollectorService {
     console.log(`[CIMS] Found ${districtRows.length} ${stateName} districts in database.`);
 
     const conn = await pool.getConnection();
+    let commitMeta = null;
+    let districtsUpdated = 0;
+    let backupsConfigured = 0;
     try {
       await conn.beginTransaction();
 
@@ -1372,8 +1536,6 @@ export class ImageCollectorService {
       }
 
       // Seed Districts (Primary + Backup)
-      let districtsUpdated = 0;
-      let backupsConfigured = 0;
 
       for (const d of districtRows) {
         const distData = dataset.districts ? dataset.districts[d.slug] : null;
@@ -1409,26 +1571,53 @@ export class ImageCollectorService {
         }
       }
 
-      await conn.commit();
-      await invalidateCacheForState(stateSlug, { pool });
-      console.log(`[CIMS] ${stateName} Pilot synchronization complete:`);
-      console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
-      console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
-      console.log(`  - Districts backup images: ${backupsConfigured}`);
-
-      return {
-        success: true,
-        districtsCovered: districtsUpdated,
-        backupsConfigured,
-        totalDistricts: districtRows.length
-      };
+      commitMeta = await this.commitStateCollectionWithOutbox(conn, {
+        stateSlug,
+        stateId: stateRecord.id,
+        operationId,
+        afterMutationHook,
+        beforeOutboxHook,
+        commitHook
+      });
     } catch (err) {
-      await conn.rollback();
+      if (!err?.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
       console.error(`[CIMS ${stateName} Collection Error]:`, err.message);
-      return { success: false, error: err.message };
+      return {
+        success: false,
+        error: err.message,
+        ...(err?.ambiguousCommit ? {
+          ambiguousCommit: true,
+          code: err.code || 'COMMIT_OUTCOME_AMBIGUOUS',
+          operationId: err.operationId,
+          targetDatabase: err.targetDatabase
+        } : {})
+      };
     } finally {
       conn.release();
     }
+
+    const colDelivery = await finalizeCimsPostCommit(pool, {
+      tags: commitMeta.tags,
+      pendingRows: commitMeta.outboxRes.pendingRows,
+      handoffDir,
+      afterCommitHook
+    });
+    console.log(`[CIMS] ${stateName} Pilot synchronization complete:`);
+    console.log(`  - State Hero & Card: 100% live authentic Wikimedia URLs`);
+    console.log(`  - Districts primary images: ${districtsUpdated} / ${districtRows.length}`);
+    console.log(`  - Districts backup images: ${backupsConfigured}`);
+
+    return {
+      success: true,
+      districtsCovered: districtsUpdated,
+      backupsConfigured,
+      totalDistricts: districtRows.length,
+      operationId: commitMeta?.outboxRes?.operationIds?.[0] || commitMeta?.outboxRes?.baseOperationId || null,
+      outboxCommitted: (commitMeta?.outboxRes?.pendingRows?.length || 0) > 0,
+      invalidationDelivery: colDelivery
+    };
   }
 
   async collectHaryanaPilot(opts) { return this.collectGenericStatePilot('haryana', 'Haryana', this.getHaryanaVerifiedDataset()); }

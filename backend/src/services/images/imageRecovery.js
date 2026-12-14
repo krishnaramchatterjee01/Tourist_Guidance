@@ -1,9 +1,14 @@
+import crypto from 'node:crypto';
 import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
 import deduplicator from './imageDeduplicator.js';
 import aiQualityAssessor from './aiQualityAssessor.js';
 import { validateExternalImageUrl } from '../../utils/urlSecurity.js';
-import { invalidateCacheForCimsEntity } from '../../cache/cimsInvalidation.js';
+import {
+  resolveEntityOutboxScope,
+  enqueueCimsOutboxInTransaction,
+  finalizeCimsPostCommit
+} from '../../cache/cimsInvalidation.js';
 
 const DEFAULT_MAX_RETRIES = 2;
 const DEFAULT_BASE_RETRY_DELAY_MS = 300;
@@ -353,7 +358,16 @@ export class ImageRecoveryService {
       providerManager: injectedProviderManager = null,
       deduplicator: injectedDeduplicator = null,
       assessor: injectedAssessor = null,
-      delayFn = null
+      delayFn = null,
+      operationId = null,
+      afterMutationHook = null,
+      beforeOutboxHook = null,
+      commitHook = null,
+      afterCommitHook = null,
+      handoffDir = undefined,
+      maxAttempts = undefined,
+      baseBackoffMs = undefined,
+      maxBackoffMs = undefined
     } = options;
 
     const pool = injectedPool || getCimsServicePool();
@@ -514,22 +528,73 @@ export class ImageRecoveryService {
             );
           }
 
-          await promoConn.commit();
-          await invalidateCacheForCimsEntity(entityType, entityId, { pool });
-          return {
-            recovered: true,
-            promotedBackup: true,
-            geographicConfidence: candidateBackup.geographic_confidence || null,
-            context,
-            newImageId: candidateBackup.image_id,
-            displayUrl: candidateBackup.display_url
+          const { tags, scopes } = await resolveEntityOutboxScope(promoConn, entityType, entityId);
+          const resolvedOpId = operationId || `cims-promote:${entityType}:${entityId}:${crypto.randomUUID()}`;
+          const outboxRes = await enqueueCimsOutboxInTransaction(promoConn, scopes, {
+            operationId: resolvedOpId,
+            operationType: 'cims_mutation',
+            planHashPrefix: 'cims-promote',
+            afterMutationHook,
+            beforeOutboxHook
+          });
+
+          try {
+            if (typeof commitHook === 'function') {
+              await commitHook(promoConn);
+            } else {
+              await promoConn.commit();
+            }
+          } catch (commitErr) {
+            commitErr.code = commitErr.code || 'COMMIT_OUTCOME_AMBIGUOUS';
+            commitErr.ambiguousCommit = true;
+            commitErr.operationId = outboxRes.operationIds?.[0] || outboxRes.baseOperationId || resolvedOpId;
+            commitErr.targetDatabase = outboxRes.targetDatabase;
+            throw commitErr;
+          }
+
+          var promoCommittedMeta = {
+            tags,
+            outboxRes
           };
         } catch (err) {
-          await promoConn.rollback().catch(() => {});
-          return { recovered: false, error: err.message };
+          if (!err?.ambiguousCommit) {
+            await promoConn.rollback().catch(() => {});
+          }
+          return {
+            recovered: false,
+            error: err.message,
+            ...(err?.ambiguousCommit ? {
+              ambiguousCommit: true,
+              code: err.code || 'COMMIT_OUTCOME_AMBIGUOUS',
+              operationId: err.operationId,
+              targetDatabase: err.targetDatabase
+            } : {})
+          };
         } finally {
           promoConn.release();
         }
+
+        const promoDelivery = await finalizeCimsPostCommit(pool, {
+          tags: promoCommittedMeta.tags,
+          pendingRows: promoCommittedMeta.outboxRes.pendingRows,
+          handoffDir,
+          maxAttempts,
+          baseBackoffMs,
+          maxBackoffMs,
+          afterCommitHook
+        });
+
+        return {
+          recovered: true,
+          promotedBackup: true,
+          geographicConfidence: candidateBackup.geographic_confidence || null,
+          context,
+          newImageId: candidateBackup.image_id,
+          displayUrl: candidateBackup.display_url,
+          operationId: promoCommittedMeta.outboxRes.operationIds?.[0] || promoCommittedMeta.outboxRes.baseOperationId,
+          outboxCommitted: promoCommittedMeta.outboxRes.pendingRows.length > 0,
+          invalidationDelivery: promoDelivery
+        };
       }
     }
 
@@ -770,23 +835,75 @@ export class ImageRecoveryService {
         );
       }
 
-      await writeConn.commit();
-      await invalidateCacheForCimsEntity(entityType, entityId, { pool });
-      return {
-        recovered: true,
-        replacementFound: true,
-        newImageId,
-        geographicConfidence: computedConfidence,
-        displayUrl: cand.displayUrl,
-        context,
-        searchQueries
+      const { tags, scopes } = await resolveEntityOutboxScope(writeConn, entityType, entityId);
+      const resolvedOpId = operationId || `cims-replace:${entityType}:${entityId}:${crypto.randomUUID()}`;
+      const outboxRes = await enqueueCimsOutboxInTransaction(writeConn, scopes, {
+        operationId: resolvedOpId,
+        operationType: 'cims_mutation',
+        planHashPrefix: 'cims-replace',
+        afterMutationHook,
+        beforeOutboxHook
+      });
+
+      try {
+        if (typeof commitHook === 'function') {
+          await commitHook(writeConn);
+        } else {
+          await writeConn.commit();
+        }
+      } catch (commitErr) {
+        commitErr.code = commitErr.code || 'COMMIT_OUTCOME_AMBIGUOUS';
+        commitErr.ambiguousCommit = true;
+        commitErr.operationId = outboxRes.operationIds?.[0] || outboxRes.baseOperationId || resolvedOpId;
+        commitErr.targetDatabase = outboxRes.targetDatabase;
+        throw commitErr;
+      }
+
+      var writeCommittedMeta = {
+        tags,
+        outboxRes,
+        newImageId
       };
     } catch (err) {
-      await writeConn.rollback().catch(() => {});
-      return { recovered: false, error: err.message };
+      if (!err?.ambiguousCommit) {
+        await writeConn.rollback().catch(() => {});
+      }
+      return {
+        recovered: false,
+        error: err.message,
+        ...(err?.ambiguousCommit ? {
+          ambiguousCommit: true,
+          code: err.code || 'COMMIT_OUTCOME_AMBIGUOUS',
+          operationId: err.operationId,
+          targetDatabase: err.targetDatabase
+        } : {})
+      };
     } finally {
       writeConn.release();
     }
+
+    const writeDelivery = await finalizeCimsPostCommit(pool, {
+      tags: writeCommittedMeta.tags,
+      pendingRows: writeCommittedMeta.outboxRes.pendingRows,
+      handoffDir,
+      maxAttempts,
+      baseBackoffMs,
+      maxBackoffMs,
+      afterCommitHook
+    });
+
+    return {
+      recovered: true,
+      replacementFound: true,
+      newImageId: writeCommittedMeta.newImageId,
+      geographicConfidence: computedConfidence,
+      displayUrl: cand.displayUrl,
+      context,
+      searchQueries,
+      operationId: writeCommittedMeta.outboxRes.operationIds?.[0] || writeCommittedMeta.outboxRes.baseOperationId,
+      outboxCommitted: writeCommittedMeta.outboxRes.pendingRows.length > 0,
+      invalidationDelivery: writeDelivery
+    };
   }
 }
 

@@ -1,6 +1,12 @@
+import crypto from 'node:crypto';
 import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
-import { invalidateCacheForImageId } from '../../cache/cimsInvalidation.js';
+import {
+  invalidateCacheForImageId,
+  resolveImageOutboxScopes,
+  enqueueCimsOutboxInTransaction,
+  finalizeCimsPostCommit
+} from '../../cache/cimsInvalidation.js';
 
 export class ImageVerifier {
   /**
@@ -24,61 +30,138 @@ export class ImageVerifier {
 
     const check = await provider.verifyUrl(image.display_url);
 
-    await pool.query(
-      `INSERT INTO image_verification_logs (
-        image_id, verification_type, http_status, is_accessible, response_time_ms, error_message
-      ) VALUES (?, ?, ?, ?, ?, ?)`,
-      [
-        imageId,
-        verificationType,
-        check.status || 0,
-        check.isAccessible,
-        check.responseTimeMs || 0,
-        check.error || null
-      ]
-    );
-
     let resultingStatus = image.status;
+    let updateSql;
+    let updateParams;
 
     if (check.isAccessible) {
       resultingStatus = 'verified';
-      await pool.query(
-        `UPDATE images SET
+      updateSql = `UPDATE images SET
           status = 'verified',
           last_verified_at = CURRENT_TIMESTAMP,
           last_success_at = CURRENT_TIMESTAMP,
           consecutive_failures = 0,
           next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 24 HOUR)
-        WHERE id = ?`,
-        [imageId]
-      );
+        WHERE id = ?`;
+      updateParams = [imageId];
     } else if (check.isRateLimited || check.isTransient) {
-      // Transient HTTP 429 / 5xx / timeout: back off verification without marking permanently broken
       const backoffMinutes = check.isRateLimited ? 30 : 15;
-      await pool.query(
-        `UPDATE images SET
+      updateSql = `UPDATE images SET
           last_verified_at = CURRENT_TIMESTAMP,
           next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL ? MINUTE)
-        WHERE id = ?`,
-        [backoffMinutes, imageId]
-      );
+        WHERE id = ?`;
+      updateParams = [backoffMinutes, imageId];
     } else {
       const failures = (image.consecutive_failures || 0) + 1;
       const isSsrfBlock = check.status === 403 && String(check.error || '').includes('SSRF');
       resultingStatus = isSsrfBlock || failures >= 3 ? 'broken' : 'temporarily_unavailable';
-
-      await pool.query(
-        `UPDATE images SET
+      updateSql = `UPDATE images SET
           status = ?,
           last_verified_at = CURRENT_TIMESTAMP,
           consecutive_failures = ?,
           next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 HOUR)
-        WHERE id = ?`,
-        [resultingStatus, failures, imageId]
-      );
+        WHERE id = ?`;
+      updateParams = [resultingStatus, failures, imageId];
     }
 
-    await invalidateCacheForImageId(imageId, { pool });
+    const logParams = [
+      imageId,
+      verificationType,
+      check.status || 0,
+      check.isAccessible,
+      check.responseTimeMs || 0,
+      check.error || null
+    ];
+
+    // Lightweight unit-test mock pools without getConnection() fall back directly
+    if (typeof pool.getConnection !== 'function') {
+      await pool.query(
+        `INSERT INTO image_verification_logs (
+          image_id, verification_type, http_status, is_accessible, response_time_ms, error_message
+        ) VALUES (?, ?, ?, ?, ?, ?)`,
+        logParams
+      );
+      await pool.query(updateSql, updateParams);
+      await invalidateCacheForImageId(imageId, { pool });
+      return {
+        success: true,
+        imageId,
+        isAccessible: Boolean(check.isAccessible),
+        isRateLimited: Boolean(check.isRateLimited),
+        isTransient: Boolean(check.isTransient),
+        imageStatus: resultingStatus,
+        status: check.status,
+        responseTimeMs: check.responseTimeMs,
+        latencyMs: check.responseTimeMs || 0,
+        error: check.error || null
+      };
+    }
+
+    const baseOpId = deps.operationId || `cims-verify:${imageId}:${crypto.randomUUID()}`;
+    const conn = await pool.getConnection();
+    let committed = false;
+    let outboxRes = { outboxEnabled: false, targetDatabase: null, baseOperationId: baseOpId, operationIds: [], pendingRows: [] };
+    let tags = [];
+
+    try {
+      await conn.beginTransaction();
+
+      if (typeof deps.beforeMutationHook === 'function') {
+        await deps.beforeMutationHook(conn);
+      }
+
+      await conn.query(
+        `INSERT INTO image_verification_logs (
+          image_id, verification_type, http_status, is_accessible, response_time_ms, error_message
+        ) VALUES (?, ?, ?, ?, ?, ?)`,
+        logParams
+      );
+
+      await conn.query(updateSql, updateParams);
+
+      const resolved = await resolveImageOutboxScopes(conn, imageId);
+      tags = resolved.tags;
+      outboxRes = await enqueueCimsOutboxInTransaction(conn, resolved.scopes, {
+        operationId: baseOpId,
+        operationType: 'cims_mutation',
+        planHashPrefix: 'cims-verify',
+        afterMutationHook: deps.afterMutationHook,
+        beforeOutboxHook: deps.beforeOutboxHook
+      });
+
+      try {
+        if (typeof deps.commitHook === 'function') {
+          await deps.commitHook(conn);
+        } else {
+          await conn.commit();
+        }
+        committed = true;
+      } catch (commitErr) {
+        commitErr.code = commitErr.code || 'COMMIT_OUTCOME_AMBIGUOUS';
+        commitErr.ambiguousCommit = true;
+        commitErr.operationId = outboxRes.operationIds?.[0] || outboxRes.baseOperationId || baseOpId;
+        commitErr.operationIds = outboxRes.operationIds;
+        commitErr.targetDatabase = outboxRes.targetDatabase;
+        throw commitErr;
+      }
+    } catch (err) {
+      if (!committed && !err.ambiguousCommit) {
+        await conn.rollback().catch(() => {});
+      }
+      throw err;
+    } finally {
+      conn.release();
+    }
+
+    const invalidationDelivery = await finalizeCimsPostCommit(pool, {
+      tags,
+      pendingRows: outboxRes.pendingRows,
+      handoffDir: deps.handoffDir,
+      maxAttempts: deps.maxAttempts,
+      baseBackoffMs: deps.baseBackoffMs,
+      maxBackoffMs: deps.maxBackoffMs,
+      afterCommitHook: deps.afterCommitHook
+    });
 
     return {
       success: true,
@@ -90,7 +173,11 @@ export class ImageVerifier {
       status: check.status,
       responseTimeMs: check.responseTimeMs,
       latencyMs: check.responseTimeMs || 0,
-      error: check.error || null
+      error: check.error || null,
+      operationId: outboxRes.operationIds?.[0] || outboxRes.baseOperationId,
+      operationIds: outboxRes.operationIds,
+      outboxCommitted: outboxRes.pendingRows.length > 0,
+      invalidationDelivery
     };
   }
 

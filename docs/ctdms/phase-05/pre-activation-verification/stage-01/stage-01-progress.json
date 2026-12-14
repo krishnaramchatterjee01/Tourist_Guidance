@@ -1,0 +1,27 @@
+{
+  "stage": "CTDMS Phase 5 — Stage 1: CIMS Transactional Outbox Atomicity",
+  "status": "STAGE_01_CIMS_OUTBOX_ATOMICITY_VERIFIED_AWAITING_OWNER_APPROVAL",
+  "gitBranch": "mcp-and-ctdims-integration",
+  "gitCheckpoint": "36a26a0",
+  "isolatedTestDatabase": "explore_india_phase5_test",
+  "liveDatabase": "explore_india",
+  "rootCauseConfirmed": true,
+  "schemaChanges": 0,
+  "completedSteps": [
+    "Stage 1A: Read-Only CIMS Mutation Inventory & Outbox Atomicity Audit",
+    "Stage 1B: Atomic In-Transaction Outbox Fixes & Worker Recovery",
+    "Stage 1C: 14-Scenario Fault-Injection & Cross-Process Cache Verification",
+    "Stage 1D: Full Backend (299/299), Frontend (35/35), and Production Build (PASS) Regressions",
+    "Stage 1E: Live explore_india Integrity Before/After Parity Audit (EXACT_MATCH)"
+  ],
+  "verificationSummary": {
+    "cimsAtomicitySuite": "3/3 test groups PASS (14/14 mandatory scenarios)",
+    "backendRegression": "299/299 PASS across 53 suites",
+    "frontendUnitTests": "35/35 PASS across 5 suites",
+    "frontendBuild": "PASS (vite v6.4.6, 68 modules)",
+    "liveIntegrityParity": "EXACT_MATCH (0 mutations)"
+  },
+  "liveActivationExecuted": false,
+  "stage2Started": false,
+  "phase6Started": false
+}

@@ -1,0 +1,99 @@
+{
+  "suite": "backend/tests/integration/cimsOutboxAtomicity.test.js",
+  "targetDatabase": "explore_india_phase5_test",
+  "executionMode": "isolated_database_only",
+  "durationMs": 38957.1946,
+  "result": "3/3 composite test groups PASS (14/14 mandatory scenarios PASS, 0 failed, 0 skipped)",
+  "scenarios": [
+    {
+      "id": 1,
+      "title": "Successful CIMS mutation and outbox insertion commit together",
+      "enginesVerified": [
+        "ImageVerifier.verifyImage",
+        "ImageRecoveryService.recoverEntityImage (Phase 2 backup promotion)",
+        "ImageRecoveryService.recoverEntityImage (Phase 4B verified replacement)",
+        "ImageCollectorService.collectGenericStatePilot"
+      ],
+      "status": "PASS",
+      "evidence": "Business rows (images, entity_images, image_replacement_history, image_verification_logs) and cache_invalidation_outbox row (operation_type='cims_mutation', delivery_status='published') committed within one InnoDB transaction."
+    },
+    {
+      "id": 2,
+      "title": "Mutation failure produces no committed outbox event",
+      "status": "PASS",
+      "evidence": "Synthetic mutation failure in verifyImage triggered rollback; cache_invalidation_outbox row count for opId remained 0."
+    },
+    {
+      "id": 3,
+      "title": "Outbox insertion failure rolls back the associated CIMS mutation",
+      "status": "PASS",
+      "evidence": "SYNTHETIC_OUTBOX_INSERT_FAILURE / SYNTHETIC_PROMO_OUTBOX_FAIL / SYNTHETIC_COLLECT_OUTBOX_FAIL rolled back image updates, verification logs, entity_images primary swap, replacement history, and WB collection cleanly (0 committed rows)."
+    },
+    {
+      "id": 4,
+      "title": "Process termination before commit leaves neither mutation nor event committed",
+      "status": "PASS",
+      "evidence": "Child Node process exited with code 99 via afterMutationHook prior to commit(); MySQL rolled back uncommitted transaction (image stayed status='verified', consecutive_failures=0, outbox count=0)."
+    },
+    {
+      "id": 5,
+      "title": "Process termination immediately after commit preserves the durable outbox event",
+      "status": "PASS",
+      "evidence": "Child Node process exited with code 98 via afterCommitHook immediately after conn.commit() prior to handoff creation; image update survived and cache_invalidation_outbox kept delivery_status='pending' with handoffDir uncreated."
+    },
+    {
+      "id": 6,
+      "title": "Post-commit filesystem or publication failure does not lose the event",
+      "status": "PASS",
+      "evidence": "Pointing handoffDir to an existing regular file (blocker) caused post-commit dispatch failure without rolling back or misreporting verifyImage (success:true, outboxCommitted:true, pendingCount:1); outbox persisted delivery_status='pending', attempt_count=1, sanitized last_error."
+    },
+    {
+      "id": 7,
+      "title": "Worker restart successfully recovers pending events",
+      "status": "PASS",
+      "evidence": "recoverPendingOutboxOnWorkerStart() in cimsWorker.js scanned pending crash/delivery-failure outbox entries (publishedCount >= 2) and transitioned them to delivery_status='published'."
+    },
+    {
+      "id": 8,
+      "title": "Duplicate delivery does not corrupt data or produce incorrect cache state",
+      "status": "PASS",
+      "evidence": "Duplicate operationId rejected with CTDMS_DUPLICATE_OPERATION (uk_outbox_operation_id); repeat CtdmsInvalidationConsumer.consumeAllPending skipped duplicates cleanly (duplicateSkippedCount >= 1, processedCount=0)."
+    },
+    {
+      "id": 9,
+      "title": "Ambiguous commit outcomes are reconciled safely without blindly repeating mutations",
+      "status": "PASS",
+      "evidence": "Simulated socket hangup after commit annotated COMMIT_OUTCOME_AMBIGUOUS and reconcileOperationOutcome resolved CONFIRMED_COMMITTED (repeating 0 mutations) and published pending outbox; simulated commit rollback resolved CONFIRMED_ROLLED_BACK."
+    },
+    {
+      "id": 10,
+      "title": "Separate Public API and CIMS Worker processes correctly propagate image-related invalidation",
+      "status": "PASS",
+      "evidence": "Spawned separated public_api (port 15068) and cims_worker (port 15069); CIMS worker verification/promotion using restricted p5_s1_cims propagated invalidation across processes so public_api updated to -bkp.jpg."
+    },
+    {
+      "id": 11,
+      "title": "Affected district, tourist-place detail and relevant listing caches are invalidated",
+      "status": "PASS",
+      "evidence": "District list, Purulia district detail, Purulia places list, target Purulia place detail, place by ID, and /api/featured all transitioned to X-Cache: MISS and reloaded fresh data."
+    },
+    {
+      "id": 12,
+      "title": "Unrelated sibling district caches remain unaffected where targeted invalidation is applicable",
+      "status": "PASS",
+      "evidence": "Pre-warmed Darjeeling district detail, Darjeeling places list, and Darjeeling place detail stayed X-Cache: HIT after Purulia spot CIMS mutation and invalidation."
+    },
+    {
+      "id": 13,
+      "title": "In-flight cache requests cannot repopulate invalidated entries with stale image data",
+      "status": "PASS",
+      "evidence": "Paused getOrLoad flight reading old -pri.jpg prior to mutation was marked stale upon commit invalidation; staleFlightPrevented >= 1, cache entry stayed empty, and next load read promoted -bkp.jpg."
+    },
+    {
+      "id": 14,
+      "title": "Restricted CIMS credentials can perform the required atomic operation without elevated privileges",
+      "status": "PASS",
+      "evidence": "Restricted p5_s1_cims account (matching explore_cims_admin grants) completed atomic verifyImage and recoverEntityImage + outbox insert while UPDATE tourist_places, DELETE images, and SELECT explore_india.states failed with ER_TABLEACCESS_DENIED_ERROR."
+    }
+  ]
+}
