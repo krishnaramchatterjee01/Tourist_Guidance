@@ -9,9 +9,11 @@ import {
 } from '../ctdms/cacheInvalidationHandoff.js';
 import readCache from './readCache.js';
 
-const DEFAULT_MAX_HISTORY = 500;
+const DEFAULT_MAX_HISTORY = 2000;
 const DEFAULT_GAP_RETENTION_MS = 60000;
+const DEFAULT_LATE_GAP_RETENTION_MS = 168 * 60 * 60 * 1000; // 7 days (matches DB outbox retention)
 const MAX_TRACKED_GAPS = 200;
+const DEFAULT_RECONCILE_RANGES_PER_POLL = 10;
 
 export { verifyHandoffEventIntegrity };
 
@@ -27,8 +29,39 @@ export class CtdmsInvalidationConsumer {
     this.maxProcessedHistory = Math.max(parseInt(options.maxProcessedHistory ?? DEFAULT_MAX_HISTORY, 10) || DEFAULT_MAX_HISTORY, 10);
     this.pollTimer = null;
     this.lastOutboxId = 0;
-    this.pendingGapIds = new Map();
-    this.gapRetentionMs = Math.max(parseInt(options.gapRetentionMs ?? DEFAULT_GAP_RETENTION_MS, 10) || DEFAULT_GAP_RETENTION_MS, 1000);
+    this.pendingGapRanges = [];
+    this.lateGapRanges = [];
+    this.reconcileCursor = 0;
+
+    const parsedRetention = parseInt(options.gapRetentionMs ?? process.env.CTDMS_OUTBOX_GAP_RETENTION_MS ?? DEFAULT_GAP_RETENTION_MS, 10);
+    this.gapRetentionMs = Number.isFinite(parsedRetention) && parsedRetention >= 0 ? parsedRetention : DEFAULT_GAP_RETENTION_MS;
+
+    const parsedLateRetention = parseInt(
+      options.lateGapRetentionMs ?? process.env.CTDMS_OUTBOX_LATE_GAP_RETENTION_MS ?? DEFAULT_LATE_GAP_RETENTION_MS,
+      10
+    );
+    this.lateGapRetentionMs = Number.isFinite(parsedLateRetention) && parsedLateRetention >= this.gapRetentionMs
+      ? parsedLateRetention
+      : Math.max(DEFAULT_LATE_GAP_RETENTION_MS, this.gapRetentionMs);
+
+    const parsedRangesPerPoll = parseInt(
+      options.reconcileMaxRangesPerPoll ?? process.env.CTDMS_RECONCILE_RANGES_PER_POLL ?? DEFAULT_RECONCILE_RANGES_PER_POLL,
+      10
+    );
+    this.reconcileMaxRangesPerPoll = Number.isFinite(parsedRangesPerPoll) && parsedRangesPerPoll >= 1
+      ? Math.min(parsedRangesPerPoll, 50)
+      : DEFAULT_RECONCILE_RANGES_PER_POLL;
+
+    const consumerRef = this;
+    this.pendingGapIds = {
+      has: (id) => (
+        consumerRef.pendingGapRanges.some((r) => id >= r.startId && id <= r.endId) ||
+        consumerRef.lateGapRanges.some((r) => id >= r.startId && id <= r.endId)
+      ),
+      get size() {
+        return consumerRef.pendingGapRanges.length + consumerRef.lateGapRanges.length;
+      }
+    };
   }
 
   resolveActiveDatabase() {
@@ -42,7 +75,10 @@ export class CtdmsInvalidationConsumer {
         lastProcessedAt: null,
         processedEvents: {},
         ignoredForeignDbEvents: {},
-        rejectedFiles: {}
+        rejectedFiles: {},
+        pendingGapRanges: [],
+        lateGapRanges: [],
+        reconcileCursor: 0
       };
     }
     try {
@@ -52,7 +88,10 @@ export class CtdmsInvalidationConsumer {
         lastProcessedAt: parsed.lastProcessedAt || null,
         processedEvents: parsed.processedEvents && typeof parsed.processedEvents === 'object' ? parsed.processedEvents : {},
         ignoredForeignDbEvents: parsed.ignoredForeignDbEvents && typeof parsed.ignoredForeignDbEvents === 'object' ? parsed.ignoredForeignDbEvents : {},
-        rejectedFiles: parsed.rejectedFiles && typeof parsed.rejectedFiles === 'object' ? parsed.rejectedFiles : {}
+        rejectedFiles: parsed.rejectedFiles && typeof parsed.rejectedFiles === 'object' ? parsed.rejectedFiles : {},
+        pendingGapRanges: Array.isArray(parsed.pendingGapRanges) ? parsed.pendingGapRanges : [],
+        lateGapRanges: Array.isArray(parsed.lateGapRanges) ? parsed.lateGapRanges : [],
+        reconcileCursor: Number.isInteger(parsed.reconcileCursor) && parsed.reconcileCursor >= 0 ? parsed.reconcileCursor : 0
       };
     } catch {
       return {
@@ -60,7 +99,10 @@ export class CtdmsInvalidationConsumer {
         lastProcessedAt: null,
         processedEvents: {},
         ignoredForeignDbEvents: {},
-        rejectedFiles: { _corruptedCheckpointReset: new Date().toISOString() }
+        rejectedFiles: { _corruptedCheckpointReset: new Date().toISOString() },
+        pendingGapRanges: [],
+        lateGapRanges: [],
+        reconcileCursor: 0
       };
     }
   }
@@ -79,7 +121,10 @@ export class CtdmsInvalidationConsumer {
       lastProcessedAt: state.lastProcessedAt,
       processedEvents: this.#pruneRecordMap(state.processedEvents),
       ignoredForeignDbEvents: this.#pruneRecordMap(state.ignoredForeignDbEvents),
-      rejectedFiles: this.#pruneRecordMap(state.rejectedFiles)
+      rejectedFiles: this.#pruneRecordMap(state.rejectedFiles),
+      ...(Array.isArray(state.pendingGapRanges) ? { pendingGapRanges: state.pendingGapRanges.slice(0, MAX_TRACKED_GAPS) } : {}),
+      ...(Array.isArray(state.lateGapRanges) ? { lateGapRanges: state.lateGapRanges.slice(0, MAX_TRACKED_GAPS) } : {}),
+      ...(Number.isInteger(state.reconcileCursor) ? { reconcileCursor: state.reconcileCursor } : {})
     };
     writeJsonAtomic(this.checkpointFile, bounded);
     return bounded;
@@ -229,17 +274,51 @@ export class CtdmsInvalidationConsumer {
 
     const activeDb = this.resolveActiveDatabase();
     const nowMs = Date.now();
-    // Prune stale gap IDs (e.g., permanently rolled-back transactions) and ignore IDs cleared by explicit reset.
-    for (const [gapId, seenAtMs] of this.pendingGapIds.entries()) {
-      if (gapId > this.lastOutboxId || nowMs - seenAtMs > this.gapRetentionMs) {
-        this.pendingGapIds.delete(gapId);
+    const prevSignature = JSON.stringify([this.pendingGapRanges, this.lateGapRanges]);
+
+    // Partition existing unresolved ranges into Tier 1 (hot <= gapRetentionMs) and Tier 2 (late <= lateGapRetentionMs)
+    const activeHotRanges = [];
+    const activeLateRanges = [];
+    const clampValid = (r) => ({
+      startId: Number(r.startId) || 0,
+      endId: Math.min(Number(r.endId) || 0, this.lastOutboxId),
+      firstSeenMs: Number(r.firstSeenMs) || nowMs
+    });
+
+    for (const rawR of [...this.pendingGapRanges, ...this.lateGapRanges]) {
+      const r = clampValid(rawR);
+      if (r.startId <= 0 || r.startId > r.endId || r.endId > this.lastOutboxId) continue;
+      const ageMs = nowMs - r.firstSeenMs;
+      if (ageMs <= this.gapRetentionMs) {
+        activeHotRanges.push(r);
+      } else if (ageMs <= this.lateGapRetentionMs) {
+        activeLateRanges.push(r);
       }
+      // Older than lateGapRetentionMs (7 days default, past outbox expires_at) retires cleanly.
     }
-    const gapIds = Array.from(this.pendingGapIds.keys());
-    const idCondition = gapIds.length > 0
-      ? `(id > ? OR id IN (${gapIds.map(() => '?').join(', ')}))`
+
+    // Bounded round-robin slice over Tier 2 late-commit ranges so every aging gap is polled fairly with O(batch) cost.
+    let lateSlice = [];
+    let nextReconcileCursor = 0;
+    if (activeLateRanges.length > 0) {
+      const nLate = activeLateRanges.length;
+      const startIdx = this.reconcileCursor % nLate;
+      const count = Math.min(this.reconcileMaxRangesPerPoll, nLate);
+      for (let k = 0; k < count; k += 1) {
+        lateSlice.push(activeLateRanges[(startIdx + k) % nLate]);
+      }
+      nextReconcileCursor = (startIdx + count) % nLate;
+    }
+
+    const combinedQueryRanges = [...activeHotRanges, ...lateSlice];
+    const rangeClauses = combinedQueryRanges.map(() => '(id BETWEEN ? AND ?)').join(' OR ');
+    const idCondition = combinedQueryRanges.length > 0
+      ? `(id > ? OR ${rangeClauses})`
       : 'id > ?';
-    const queryParams = gapIds.length > 0 ? [this.lastOutboxId, ...gapIds] : [this.lastOutboxId];
+    const queryParams = [this.lastOutboxId];
+    for (const r of combinedQueryRanges) {
+      queryParams.push(r.startId, r.endId);
+    }
 
     let rows;
     try {
@@ -257,6 +336,7 @@ export class CtdmsInvalidationConsumer {
         return {
           outboxAvailable: false,
           processedCount: 0,
+          reconciledLateCount: 0,
           duplicateSkippedCount: 0,
           foreignDbSkippedCount: 0,
           rejectedCount: 0,
@@ -268,26 +348,47 @@ export class CtdmsInvalidationConsumer {
 
     const checkpoint = this.loadCheckpoint();
     let processedCount = 0;
+    let reconciledLateCount = 0;
     let duplicateSkippedCount = 0;
     let foreignDbSkippedCount = 0;
     let rejectedCount = 0;
     let invalidatedCacheEntries = 0;
     let dirtyCheckpoint = false;
     let cursorHighWater = this.lastOutboxId;
+    let workingHotRanges = activeHotRanges.map((r) => ({ ...r }));
+    let workingLateRanges = activeLateRanges.map((r) => ({ ...r }));
+
+    const excludeIdFromRanges = (ranges, targetId) => {
+      let matched = false;
+      const next = [];
+      for (const r of ranges) {
+        if (targetId < r.startId || targetId > r.endId) {
+          next.push(r);
+          continue;
+        }
+        matched = true;
+        if (r.startId < targetId) {
+          next.push({ startId: r.startId, endId: targetId - 1, firstSeenMs: r.firstSeenMs });
+        }
+        if (targetId < r.endId) {
+          next.push({ startId: targetId + 1, endId: r.endId, firstSeenMs: r.firstSeenMs });
+        }
+      }
+      return { next, matched };
+    };
 
     for (const row of rows) {
       const rowId = Number(row.id) || 0;
+      let hitLateRange = false;
       if (rowId > 0) {
-        if (this.pendingGapIds.has(rowId)) {
-          this.pendingGapIds.delete(rowId);
-        } else if (cursorHighWater > 0 && rowId > cursorHighWater + 1) {
-          // Record missing sequence IDs caused by concurrent uncommitted InnoDB transactions.
-          const gapSpanStart = Math.max(cursorHighWater + 1, rowId - MAX_TRACKED_GAPS);
-          for (let missingId = gapSpanStart; missingId < rowId; missingId += 1) {
-            if (!this.pendingGapIds.has(missingId) && this.pendingGapIds.size < MAX_TRACKED_GAPS) {
-              this.pendingGapIds.set(missingId, nowMs);
-            }
-          }
+        const hotEx = excludeIdFromRanges(workingHotRanges, rowId);
+        workingHotRanges = hotEx.next;
+        const lateEx = excludeIdFromRanges(workingLateRanges, rowId);
+        workingLateRanges = lateEx.next;
+        hitLateRange = lateEx.matched;
+
+        if (cursorHighWater > 0 && rowId > cursorHighWater + 1) {
+          workingHotRanges.push({ startId: cursorHighWater + 1, endId: rowId - 1, firstSeenMs: nowMs });
         }
         cursorHighWater = Math.max(cursorHighWater, rowId);
       }
@@ -335,18 +436,66 @@ export class CtdmsInvalidationConsumer {
       checkpoint.processedEvents[parsed.eventId] = parsed.emittedAt || new Date().toISOString();
       checkpoint.lastProcessedAt = new Date().toISOString();
       processedCount += 1;
+      if (hitLateRange) reconciledLateCount += 1;
+      dirtyCheckpoint = true;
+    }
+
+    const coalesceOneClosestPair = (ranges) => {
+      if (ranges.length < 2) return false;
+      ranges.sort((a, b) => a.startId - b.startId);
+      let bestIdx = 0;
+      let smallestSpan = Infinity;
+      for (let i = 0; i < ranges.length - 1; i += 1) {
+        const gap = ranges[i + 1].startId - ranges[i].endId;
+        if (gap < smallestSpan) {
+          smallestSpan = gap;
+          bestIdx = i;
+        }
+      }
+      const left = ranges[bestIdx];
+      const right = ranges[bestIdx + 1];
+      ranges.splice(bestIdx, 2, {
+        startId: left.startId,
+        endId: Math.max(left.endId, right.endId),
+        firstSeenMs: Math.max(left.firstSeenMs, right.firstSeenMs)
+      });
+      return true;
+    };
+
+    workingHotRanges.sort((a, b) => a.startId - b.startId);
+    workingLateRanges.sort((a, b) => a.startId - b.startId);
+    while (workingHotRanges.length + workingLateRanges.length > MAX_TRACKED_GAPS) {
+      if (workingLateRanges.length >= 2) {
+        coalesceOneClosestPair(workingLateRanges);
+      } else if (workingHotRanges.length >= 2) {
+        coalesceOneClosestPair(workingHotRanges);
+      } else {
+        break;
+      }
+    }
+
+    const nextSignature = JSON.stringify([workingHotRanges, workingLateRanges]);
+    if (nextSignature !== prevSignature) {
+      checkpoint.pendingGapRanges = workingHotRanges;
+      checkpoint.lateGapRanges = workingLateRanges;
+      checkpoint.reconcileCursor = workingLateRanges.length > 0 ? nextReconcileCursor : 0;
       dirtyCheckpoint = true;
     }
 
     if (dirtyCheckpoint) {
       this.saveCheckpoint(checkpoint);
     }
+
+    this.pendingGapRanges = workingHotRanges;
+    this.lateGapRanges = workingLateRanges;
+    this.reconcileCursor = workingLateRanges.length > 0 ? nextReconcileCursor : 0;
     this.lastOutboxId = Math.max(this.lastOutboxId, cursorHighWater);
 
     return {
       outboxAvailable: true,
       activeDatabase: activeDb,
       processedCount,
+      reconciledLateCount,
       duplicateSkippedCount,
       foreignDbSkippedCount,
       rejectedCount,

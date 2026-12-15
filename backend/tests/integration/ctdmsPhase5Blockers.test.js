@@ -70,7 +70,7 @@ const CIMS_WORKER_ENTRY = fs.existsSync(path.resolve('backend/src/cimsWorker.js'
   ? path.resolve('backend/src/cimsWorker.js')
   : path.resolve('src/cimsWorker.js');
 
-async function waitForReady(url, logs = [], timeoutMs = 12000) {
+async function waitForReady(url, logs = [], timeoutMs = 20000) {
   const start = Date.now();
   let lastDetail = 'none';
   while (Date.now() - start < timeoutMs) {
@@ -222,7 +222,9 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       [synDistrictId]
     );
     await isoConn.query('DELETE FROM tourist_places WHERE district_id = ?', [synDistrictId]);
-    await isoConn.query('DELETE FROM cache_invalidation_outbox');
+    await isoConn.query(
+      "DELETE FROM cache_invalidation_outbox WHERE operation_id LIKE 'op-%' OR district_slug = 'phase5-rem-dist' OR operation_id LIKE 'ctdms-apply:%' OR operation_id LIKE 'ctdms-rb:%'"
+    );
   }
 
   before(async () => {
@@ -245,7 +247,9 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       await isoConn.query('DELETE FROM tourist_places WHERE district_id = ?', [d.id]);
       await isoConn.query('DELETE FROM districts WHERE id = ?', [d.id]);
     }
-    await isoConn.query('DELETE FROM cache_invalidation_outbox');
+    await isoConn.query(
+      "DELETE FROM cache_invalidation_outbox WHERE operation_id LIKE 'op-%' OR district_slug = 'phase5-rem-dist' OR operation_id LIKE 'ctdms-apply:%' OR operation_id LIKE 'ctdms-rb:%'"
+    );
 
     const [[base]] = await isoConn.query(`
       SELECT
@@ -261,8 +265,8 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
     wbStateId = wbState.id;
 
     const [insDist] = await isoConn.query(
-      `INSERT INTO districts (state_id, name, slug, headquarters, division, short_description)
-       VALUES (?, 'Phase5 Remediation Dist', 'phase5-rem-dist', 'Rem HQ', 'Rem Div', 'Stage R2/R3 synthetic probe')`,
+      `INSERT INTO districts (state_id, name, slug, headquarters, division, short_description, about_description)
+       VALUES (?, 'Phase5 Remediation Dist', 'phase5-rem-dist', 'Rem HQ', 'Rem Div', 'Stage R2/R3 synthetic probe', 'Phase5 Remediation synthetic district.')`,
       [wbStateId]
     );
     synDistrictId = insDist.insertId;
@@ -398,6 +402,8 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
 
     // 1. Pre-commit business failure rolls back BOTH place AND outbox atomically
     await resetSyntheticDistrictAndOutbox();
+    const [[{ r2StartOutboxId }]] = await isoConn.query('SELECT COALESCE(MAX(id), 0) AS r2StartOutboxId FROM cache_invalidation_outbox');
+    const [[preFailTxOutbox]] = await isoConn.query('SELECT COUNT(*) AS cnt FROM cache_invalidation_outbox');
     const planFailTx = await generateDryRunPlan(isoConn, { manifestPath, targetDatabase: ISO_DB, approvedRoots: [manifestDir] });
     await assert.rejects(
       () => applyApprovedPlan(isoConn, {
@@ -414,9 +420,13 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       /INJECTED_TX_FAIL/
     );
     const [[cntAfterFailTx]] = await isoConn.query('SELECT COUNT(*) AS cnt FROM tourist_places WHERE district_id = ?', [synDistrictId]);
-    const [[outboxAfterFailTx]] = await isoConn.query('SELECT COUNT(*) AS cnt FROM cache_invalidation_outbox');
+    const [[scopedOutboxAfterFailTx]] = await isoConn.query(
+      "SELECT COUNT(*) AS cnt FROM cache_invalidation_outbox WHERE district_slug = 'phase5-rem-dist' OR operation_id LIKE 'ctdms-apply:%'"
+    );
+    const [[totalOutboxAfterFailTx]] = await isoConn.query('SELECT COUNT(*) AS cnt FROM cache_invalidation_outbox');
     assert.equal(Number(cntAfterFailTx.cnt), 0);
-    assert.equal(Number(outboxAfterFailTx.cnt), 0);
+    assert.equal(Number(scopedOutboxAfterFailTx.cnt), 0);
+    assert.equal(Number(totalOutboxAfterFailTx.cnt), Number(preFailTxOutbox.cnt));
 
     // 2. Outbox insert failure before commit rolls back catalog insert atomically too
     const planFailOutbox = await generateDryRunPlan(isoConn, { manifestPath, targetDatabase: ISO_DB, approvedRoots: [manifestDir] });
@@ -576,6 +586,7 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       cache,
       targetDatabase: ISO_DB
     });
+    consumer.lastOutboxId = Number(r2StartOutboxId || 0);
     const consOut = await consumer.consumePendingOutbox(isoConn);
     assert.equal(consOut.processedCount, 1);
     assert.equal(consOut.foreignDbSkippedCount, 1);
@@ -584,7 +595,7 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
     assert.ok(cache.get(CACHE_KEYS.districtPlaces('west-bengal', 'darjeeling')), 'Unrelated district & tampered event must stay intact');
 
     // Duplicate replay yields 0 processed, 1 duplicateSkipped
-    consumer.lastOutboxId = 0;
+    consumer.lastOutboxId = Number(r2StartOutboxId || 0);
     const replayOut = await consumer.consumePendingOutbox(isoConn);
     assert.equal(replayOut.processedCount, 0);
     assert.equal(replayOut.duplicateSkippedCount, 1);
@@ -654,6 +665,7 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
     });
     const fileStatsAck = consAck.consumePending();
     assert.ok(fileStatsAck.processedCount >= 1);
+    consAck.lastOutboxId = Number(r2StartOutboxId || 0);
     const dbStatsAck = await consAck.consumePendingOutbox(isoConn);
     assert.equal(dbStatsAck.processedCount, 0);
     assert.ok(dbStatsAck.duplicateSkippedCount >= 1);
@@ -1029,6 +1041,9 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
       await isoConn.query('DELETE FROM entity_images WHERE entity_type = "tourist_place" AND place_id = ?', [probePlaceId]);
       await isoConn.query('DELETE FROM tourist_places WHERE id = ?', [probePlaceId]);
       await isoConn.query('DELETE FROM images WHERE id IN (?, ?)', [oldImgId, bkpImgId]);
+      await isoConn.query(
+        "DELETE FROM cache_invalidation_outbox WHERE payload_json LIKE '%stage-r4-cims-probe%' OR district_slug = 'phase5-rem-dist' OR operation_id LIKE 'ctdms-apply:%' OR operation_id LIKE 'ctdms-rb:%'"
+      );
     }
   });
 });

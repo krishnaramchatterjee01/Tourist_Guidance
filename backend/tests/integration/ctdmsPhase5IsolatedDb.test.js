@@ -277,10 +277,14 @@ describe('CTDMS Phase 5 — Isolated DB Integration Suite (explore_india_phase5_
     const hit1 = await request(app).get('/api/states/west-bengal/districts/purulia/places/ayodhya-hills-ajodhya-hills');
     assert.equal(hit1.headers['x-cache'], 'HIT');
 
+    const test40OpId = `p5-iso-test40-${imgId}`;
+    const test40HandoffDir = fs.mkdtempSync(path.join(os.tmpdir(), 'p5-iso-t40-'));
     const [[beforeImg]] = await pool.query('SELECT status, consecutive_failures, next_verification_at FROM images WHERE id = ?', [imgId]);
     try {
       await imageVerifier.verifyImage(imgId, 'manual', {
         pool,
+        operationId: test40OpId,
+        handoffDir: test40HandoffDir,
         providerManager: {
           trackUsage: async () => {},
           getProvider: () => ({
@@ -296,6 +300,8 @@ describe('CTDMS Phase 5 — Isolated DB Integration Suite (explore_india_phase5_
         [beforeImg.status, beforeImg.consecutive_failures, beforeImg.next_verification_at, imgId]
       );
       await pool.query('DELETE FROM image_verification_logs WHERE image_id = ? AND verification_type = "manual" ORDER BY id DESC LIMIT 1', [imgId]);
+      await pool.query('DELETE FROM cache_invalidation_outbox WHERE operation_id = ?', [test40OpId]);
+      fs.rmSync(test40HandoffDir, { recursive: true, force: true });
     }
   });
 

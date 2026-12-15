@@ -1,33 +1,59 @@
-# Stage 04 Final Report — Outbox Recovery, Retry Reliability, Idempotency, Retention & Verification
+# Stage 04 Final Consolidated Report — Outbox Recovery, Retry Reliability, Idempotency, Concurrency & Bounded Retention
 
-**Verdict:** `STAGE_04_FINAL_VERIFICATION_PASS_AWAITING_MANUAL_GIT_CHECKPOINT`  
-**Branch / Verified Base:** `mcp-and-ctdims-integration` @ `b471fe72779d335c02b3cb6cb86f9a79d0ef73cf` (`0` Git writes performed by AI)  
-**Live Database (`explore_india`):** `EXACT_MATCH` (strictly read-only via `mysql-readonly` MCP)
+**Verdict:** `STAGE_04_FINAL_CONSOLIDATED_VERIFICATION_PASS_AWAITING_OWNER_APPROVAL_AND_MANUAL_GIT_CHECKPOINT`  
+**Branch / Verified Base:** `mcp-and-ctdims-integration` (Owner Pre-Verification Commit `69201d7328d1cf286dcf5ccba5f22508ba3ed4d2`; Stage 03 Base `b471fe72779d335c02b3cb6cb86f9a79d0ef73cf`; `0` Git writes performed by AI)  
+**Live Database (`explore_india`):** `EXACT_MATCH` (strictly read-only via `mysql-readonly` MCP, `mcp_readonly@127.0.0.1`)
 
 ---
 
 ## 1. Executive Summary & Scope Confirmation
-Reviewed the authoritative Phase 5 documentation (`transactional-outbox-architecture.md`, `blk-02-remediation-report.md`, `Migration 010`, and Stages 01–03 reports) and verified that Stage 04 aligns strictly with Outbox Recovery, Retry Reliability, Duplicate/Concurrency Safety, and Bounded Retention without introducing schema changes or live writes.
+Completed the final consolidated correction, deep audit, repeatability verification, and documentation synchronization for CTDMS Phase 5 Stage 04 (Outbox Recovery, Retry Reliability, Idempotency, Concurrency Safety, and Bounded Retention) without schema migrations, live database mutations, Batch 01 imports, or Git writes.
 
-## 2. Targeted Issues Resolved
-1. **Concurrent Multi-Worker Race (`flushPendingOutbox`):** Replaced unlocked `SELECT` with checked-out transaction + InnoDB `FOR UPDATE SKIP LOCKED`, eliminating concurrent duplicate dispatch and update clobbering across independent pools (`6/6` emitted once across 2 workers).
-2. **Skipped Out-of-Order Auto-Increment Commits (`consumePendingOutbox`):** Added bounded `pendingGapIds` (`60s` window, max `200` IDs) so lower IDs committed after higher IDs are recovered on subsequent polls without inflating `duplicateSkippedCount`.
-3. **Permanent Quarantine & Tamper Guards (`dispatchOutboxRow`):** Enforced pre-disk SHA-256 `verifyHandoffEventIntegrity()` verification, refused automatic replay of `'failed_permanent'` rows, made `'published'`/`'acknowledged'` calls idempotent, added explicit `authorized=true` `replayFailedOutboxEvent()`, and distinguished `deliveryPhase='db_status_update_failed'`.
-4. **Unbounded Retention `DELETE` & `retainHistoryFiles: 0` Bug (`cleanupOutboxAndHandoffArtifacts`):** Switched to bounded `ORDER BY expires_at ASC, id ASC LIMIT ?` batching (`batchSize=500`, `maxBatches=20`), added `dryRun` preview with preserved active/failed telemetry, and fixed numeric zero parsing for `retainHistoryFiles`.
-5. **Safe Worker Retry Poller (`cimsWorker.js`):** Added `startOutboxRecoveryPoller()` / `stopOutboxRecoveryPoller()` strictly disabled under safe startup defaults and `NODE_ENV=test`.
+---
 
-## 3. Empirical Verification Summary
-- **Stage 04 Suite:** `6 / 6 PASS` (`2,581.1622 ms`).
-- **Sequential Isolated Integration (`7` suites):** `56 / 56 PASS` (`24,997.7072 ms`).
-- **Full Backend Regression (`npm --prefix backend test`):** `319 / 319 PASS` (`56` suites, `158,889.7667 ms`).
-- **Frontend Regression & Build:** `36 / 36 PASS` (`5` suites, `329.5742 ms`), `vite build PASS` (`1.15 s`).
-- **Performance (Isolated `explore_india_phase5_test`):** 50-event flush in `1,195.2 ms`; 50-row bounded cleanup (3 batches of 20) in `176.36 ms`.
-- **Security & DB Parity:** `secretHits: []` (`811` files scanned), `openPorts: []`, isolated schema denial (`ER_TABLEACCESS_DENIED_ERROR`), live `explore_india` `EXACT_MATCH` (`614005512 / 532641950 / 2875715394 / 187783795 / 1265831998 / 2592114722 / 59970218`, `purulia_directions_mismatches=23`), isolated DBs clean at pre-Stage-04 baseline (`stage04-%` remaining `= 0`).
+## 2. Historical & Final Consolidated Fixes (`S4-FIX-01..07`)
+1. **Tier-1 / Tier-2 Late Out-of-Order Commit Recovery (`invalidationConsumer.js`, `S4-FIX-01` & `S4-FIX-06`):**
+   - Replaced discrete IDs (`pendingGapIds`) and `60s` permanent gap drop with two-tier bounded interval reconciliation: Tier 1 (`pendingGapRanges`, `<= 60,000 ms`, env `CTDMS_OUTBOX_GAP_RETENTION_MS`) scanned every poll; Tier 2 (`lateGapRanges`, `60,000 ms..168h`, env `CTDMS_OUTBOX_LATE_GAP_RETENTION_MS`) scanned round-robin via `reconcileCursor` up to `reconcileMaxRangesPerPoll = 10` (`CTDMS_RECONCILE_RANGES_PER_POLL`, max `50`) per poll via `PRIMARY KEY` `BETWEEN`.
+   - Bounded by `MAX_TRACKED_GAPS = 200` (nearest-pair coalescing) and `DEFAULT_MAX_HISTORY = 2000`; advances in-memory `lastOutboxId`, `pendingGapRanges`, `lateGapRanges`, and `reconcileCursor` strictly after atomic `saveCheckpoint()`; clamps only upper `endId` in `clampValid` so `startId > this.lastOutboxId` is cleanly skipped.
+   - Proved on a single continuously running consumer (and independent consumer B) across **`1 hour` (`3,600,000 ms >> 60,000 ms`)**, `520+` sustained forward rows, reverse late commits (`late2 -> late1`), DB `ECONNRESET`, and overlapping retention cleanup without restart or manual replay (`Checkpoint B` & `Checkpoint C` PASS).
+2. **MySQL 8.0 Outer Transaction & Multi-Worker `FOR UPDATE SKIP LOCKED` (`invalidationOutbox.js`, `S4-FIX-02`):**
+   - Replaced MariaDB `SELECT @@in_transaction` with portable `SAVEPOINT`/`RELEASE SAVEPOINT` probe `isConnectionInTransaction(conn)`, preserving outer-transaction rollback cleanly alongside pool-safe `FOR UPDATE SKIP LOCKED` claiming (`6/6` emitted once across 2 concurrent pools).
+3. **Quarantine, Tamper & Internal-Only Manual Replay (`invalidationOutbox.js`, `S4-FIX-03`):**
+   - Verified pre-disk JSON + SHA-256 `verifyHandoffEventIntegrity()`, `[REDACTED]` error scrubbing, `'failed_permanent'` quarantine, idempotent `'published'`/`'acknowledged'` skip, `deliveryPhase='db_status_update_failed'`, and fail-closed `replayFailedOutboxEvent({ authorized: true })` locking with `FOR UPDATE` + `affectedRows === 1` (no HTTP replay endpoint exposed).
+4. **Bounded Retention Cleanup & Disk Artifact Safety (`invalidationOutbox.js`, `S4-FIX-04`):**
+   - Bounded `DELETE ... ORDER BY expires_at ASC, id ASC LIMIT ?` (`batchSize=500`, `maxBatches=20`), `dryRun: true` preview, `retainHistoryFiles = 0` fix, `resolvePositiveBoundedInt()` config normalization, and `protectedDiskFilesSkipped` protection for pending/failed/unexpired DB events.
+5. **Single-Flight Worker Poller & Shutdown Drain (`cimsWorker.js`, `S4-FIX-05`):**
+   - Guarded `startOutboxRecoveryPoller()` with `outboxRecoveryInFlight`, disabled cleanly under safe defaults / `NODE_ENV=test`, and drained via `await stopOutboxRecoveryPoller({ waitForInFlight: true })` before `closePool()`.
+6. **Isolated Test Fixture Drift & Repeatability (`S4-FIX-07`):**
+   - Preserved `images.id=3081` & `outbox.id=2444` across repeat runs by scoping `Stage R2` (`r2StartOutboxId`), initializing `phase5-rem-dist.about_description` + `waitForReady` `20s`, sweeping `cims-verify:<id>:%`/`cims-recover:<id>:%` in `cimsOutboxAtomicity.test.js`, scoping `Test 40` in `ctdmsPhase5IsolatedDb.test.js`, and priming `Checkpoint B` at `preMaxId`.
+
+---
+
+## 3. Empirical Verification Summary (Post-Final-Edit)
+- **Dedicated Stage 04 Suite (`stage04OutboxReliability.test.js`):** **`10 / 10 PASS`** (`5,637.7706 ms`).
+- **Sequential Isolated Integration (`7` suites, `--test-concurrency=1`):** **`60 / 60 PASS`** (`43,878.4154 ms`).
+- **Repeatability Run #2 (`4` isolated suites back-to-back):** **`42 / 42 PASS`** (`24,381.8768 ms`) with exact fixture preservation (`outbox=1`, `id=2444`, `images=2657`, `id=3081`, `stage04Remaining=0`).
+- **Full Backend Regression (`npm --prefix backend test`):** **`323 / 323 PASS`** across **`56` suites** (`209,062.2635 ms`, exit `0`).
+- **Frontend Regression & Build:** **`36 / 36 PASS`** (`5` suites, `3,883.7308 ms`), `vite build PASS` (`68` modules, `2.71 s`).
+- **Fail-Closed Startup (`PHASE5_TEST_DB_PASSWORD=""`):** Exit **`1`**, `PHASE5_ISOLATED_TEST_CONFIG_ERROR`.
+- **Benchmarks (`explore_india_phase5_test`):** `50/50` flush in `760.64 ms`; `50` cleanup (`3` batches of 20) in `178.11 ms`; sparse late (`500` forward `201.92 ms`, `120s` late commit recovery `4.46 ms`).
+- **Security & DB Parity:** Secret scan `0` hits across tracked + untracked committable files; `openPorts: []`; all 3 isolated DB accounts denied `explore_india.states` (`ER_TABLEACCESS_DENIED_ERROR`); live `explore_india` **`EXACT_MATCH`** (`36/784/297/53/269/2656/3151/1847`, `9` migrations, `23` Purulia mismatches, `live_has_outbox=0`).
+
+---
 
 ## 4. Changed Files & Manual Git Checkpoint Plan
-- **Modified (`4`):** `backend/src/ctdms/cacheInvalidationHandoff.js`, `backend/src/cache/invalidationConsumer.js`, `backend/src/cache/invalidationOutbox.js`, `backend/src/cimsWorker.js`.
-- **Untracked (`9`):** `backend/tests/integration/stage04OutboxReliability.test.js`, plus the `8` files under `docs/ctdms/phase-05/pre-activation-verification/stage-04/`.
-- **Excluded (Gitignored):** `backend/.env`, `backend/.env.test.local`, `backend/database/backups/`, `frontend/dist/`, logs.
-- **Recommended Commit Message:** `fix: harden CTDMS Phase 5 Stage 4 outbox recovery, concurrency, retry and bounded retention`
-- **Recommended Tag:** `ctdms-phase5-stage04-verified` (on new verified commit after manual push).
-- **Stage 05 Readiness:** **READY** once owner completes manual Git checkpoint.
+- **Modified Source & Tests (`7`):**
+  - `backend/src/cache/invalidationConsumer.js`
+  - `backend/src/cache/invalidationOutbox.js`
+  - `backend/src/cimsWorker.js`
+  - `backend/tests/integration/cimsOutboxAtomicity.test.js`
+  - `backend/tests/integration/ctdmsPhase5Blockers.test.js`
+  - `backend/tests/integration/ctdmsPhase5IsolatedDb.test.js`
+  - `backend/tests/integration/stage04OutboxReliability.test.js`
+- **Stage 04 Documentation (`10` files under `docs/ctdms/phase-05/pre-activation-verification/stage-04/`):**
+  - Modified (`8`): `stage-04-requirements-and-acceptance.md`, `implementation-change-report.md`, `outbox-recovery-and-retry-verification.md`, `retention-and-cleanup-verification.md`, `regression-and-integrity-results.md`, `outbox-recovery-and-operations-runbook.md`, `stage-04-final-report.md`, `stage-04-progress.json`
+  - Untracked (`2`): `stage-04-targeted-correction-report.md`, `stage-04-targeted-final-verification.md`
+- **Excluded (Gitignored / Untracked Local):** `backend/.env`, `backend/.env.test.local`, `backend/database/backups/`, `frontend/dist/`, logs.
+- **Recommended Owner Commit Message:** `fix: finalize CTDMS Phase 5 Stage 4 late-commit outbox recovery, fixture isolation and verification`
+- **Recommended Tag (After Manual Commit & Push):** `ctdms-phase5-stage04-verified`
+- **Stage 05 Readiness:** **READY** once owner completes manual Git checkpoint and issues separate Stage 05 authorization.

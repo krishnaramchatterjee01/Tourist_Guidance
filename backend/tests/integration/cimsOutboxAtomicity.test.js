@@ -216,6 +216,12 @@ describe('CTDMS Phase 5 Stage 1 — CIMS Transactional Outbox Atomicity (Isolate
       for (const opPrefix of createdOutboxOpPrefixes) {
         await isoConn.query('DELETE FROM cache_invalidation_outbox WHERE operation_id LIKE ?', [`${opPrefix}%`]).catch(() => {});
       }
+      for (const imgId of createdImageIds) {
+        await isoConn.query('DELETE FROM cache_invalidation_outbox WHERE operation_id LIKE ? OR operation_id LIKE ?', [
+          `cims-verify:${imgId}:%`,
+          `cims-recover:${imgId}:%`
+        ]).catch(() => {});
+      }
       if (createdPlaceIds.length > 0) {
         const ph = createdPlaceIds.map(() => '?').join(',');
         await isoConn.query(`DELETE FROM image_replacement_history WHERE entity_type = 'tourist_place' AND entity_id IN (${ph})`, createdPlaceIds).catch(() => {});

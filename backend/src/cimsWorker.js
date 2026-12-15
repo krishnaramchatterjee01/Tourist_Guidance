@@ -142,9 +142,9 @@ if (isDirectExecution) {
 
   const shutdown = (signal) => {
     console.log(`\nReceived ${signal}. Gracefully shutting down CIMS worker...`);
-    stopOutboxRecoveryPoller();
     imageScheduler.stop();
     workerServer.close(async () => {
+      await stopOutboxRecoveryPoller({ waitForInFlight: true });
       await closePool().catch(() => {});
       process.exit(0);
     });
@@ -179,39 +179,64 @@ export async function recoverPendingOutboxOnWorkerStart({
 }
 
 let outboxRecoveryTimer = null;
+let outboxRecoveryInFlight = null;
+let outboxRecoveryStopping = false;
 
 /**
  * Starts bounded periodic due-retry recovery strictly when background recovery is explicitly enabled.
+ * Prevents overlapping ticks and coordinates clean shutdown with any in-flight recovery pass.
  */
 export function startOutboxRecoveryPoller(
   intervalMs = 15000,
-  { poolGetter = () => getCimsPool({ requireExplicit: true }), handoffDir = process.env.CTDMS_INVALIDATION_DIR || undefined } = {}
+  {
+    poolGetter = () => getCimsPool({ requireExplicit: true }),
+    handoffDir = process.env.CTDMS_INVALIDATION_DIR || undefined,
+    runner = recoverPendingOutboxOnWorkerStart
+  } = {}
 ) {
   if (resolveCimsBackgroundRecoveryDisabled({ strict: false, role: 'cims_worker' })) {
     return false;
   }
   if (outboxRecoveryTimer) return false;
-  const safeMs = Math.max(parseInt(intervalMs, 10) || 15000, 1000);
-  outboxRecoveryTimer = setInterval(async () => {
-    try {
-      const pool = typeof poolGetter === 'function' ? poolGetter() : poolGetter;
-      if (!pool) return;
-      await recoverPendingOutboxOnWorkerStart({ pool, handoffDir });
-    } catch (err) {
-      console.warn('[CIMS Outbox Recovery] Periodic flush warning:', err.message);
+  outboxRecoveryStopping = false;
+  const safeMs = Math.max(parseInt(intervalMs, 10) || 15000, 50);
+
+  outboxRecoveryTimer = setInterval(() => {
+    if (outboxRecoveryStopping || outboxRecoveryInFlight) {
+      return;
     }
+    outboxRecoveryInFlight = (async () => {
+      try {
+        const pool = typeof poolGetter === 'function' ? poolGetter() : poolGetter;
+        if (!pool) return;
+        await runner({ pool, handoffDir });
+      } catch (err) {
+        console.warn('[CIMS Outbox Recovery] Periodic flush warning:', err.message);
+      } finally {
+        outboxRecoveryInFlight = null;
+      }
+    })();
   }, safeMs);
+
   if (typeof outboxRecoveryTimer.unref === 'function') {
     outboxRecoveryTimer.unref();
   }
   return true;
 }
 
-export function stopOutboxRecoveryPoller() {
+export async function stopOutboxRecoveryPoller({ waitForInFlight = true } = {}) {
+  outboxRecoveryStopping = true;
   if (outboxRecoveryTimer) {
     clearInterval(outboxRecoveryTimer);
     outboxRecoveryTimer = null;
   }
+  if (waitForInFlight && outboxRecoveryInFlight) {
+    await outboxRecoveryInFlight.catch(() => {});
+  }
+}
+
+export function isOutboxRecoveryPollerRunning() {
+  return Boolean(outboxRecoveryTimer);
 }
 
 export default { createCimsWorkerApp, recoverPendingOutboxOnWorkerStart };

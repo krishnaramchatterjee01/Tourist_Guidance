@@ -21,6 +21,17 @@ function sanitizeErrorMessage(err) {
   return msg.slice(0, 480);
 }
 
+async function isConnectionInTransaction(conn) {
+  if (!conn || typeof conn.query !== 'function') return false;
+  try {
+    await conn.query('SAVEPOINT __ctdms_outbox_tx_probe');
+    await conn.query('RELEASE SAVEPOINT __ctdms_outbox_tx_probe');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Checks whether Migration 010's cache_invalidation_outbox table exists on the active schema.
  */
@@ -306,8 +317,9 @@ export async function dispatchOutboxRow(conn, outboxRow, {
 
 /**
  * Explicitly authorizes replay of a quarantined failed_permanent outbox event without touching live/business data.
+ * Internal operator/maintenance helper only (no HTTP endpoint exposed); enforces atomic row claim and payload integrity.
  */
-export async function replayFailedOutboxEvent(conn, {
+export async function replayFailedOutboxEvent(connOrPool, {
   operationId = null,
   eventId = null,
   targetDatabase = null,
@@ -326,47 +338,134 @@ export async function replayFailedOutboxEvent(conn, {
   }
   const whereCol = operationId ? 'operation_id = ?' : 'event_id = ?';
   const whereVal = operationId || eventId;
-  const [rows] = await conn.query(
-    `SELECT * FROM cache_invalidation_outbox WHERE ${whereCol} LIMIT 1`,
-    [whereVal]
-  );
-  if (!rows || rows.length === 0) {
-    return { replayed: false, found: false, reason: 'NOT_FOUND' };
-  }
-  const row = rows[0];
-  if (row.delivery_status !== 'failed_permanent') {
+  const isPool = typeof connOrPool?.getConnection === 'function';
+  const workConn = isPool ? await connOrPool.getConnection() : connOrPool;
+  let startedOwnTx = false;
+
+  try {
+    if (typeof workConn.beginTransaction === 'function') {
+      const alreadyInTx = await isConnectionInTransaction(workConn);
+      if (!alreadyInTx) {
+        await workConn.beginTransaction();
+        startedOwnTx = true;
+      }
+    }
+
+    const [rows] = await workConn.query(
+      `SELECT * FROM cache_invalidation_outbox WHERE ${whereCol} LIMIT 1 FOR UPDATE`,
+      [whereVal]
+    );
+    if (!rows || rows.length === 0) {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return { replayed: false, found: false, reason: 'NOT_FOUND' };
+    }
+    const row = rows[0];
+    if (row.delivery_status !== 'failed_permanent') {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return {
+        replayed: false,
+        found: true,
+        outboxId: row.id,
+        eventId: row.event_id,
+        deliveryStatus: row.delivery_status,
+        reason: 'NOT_FAILED_PERMANENT'
+      };
+    }
+    if (targetDatabase && row.target_database !== targetDatabase) {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return {
+        replayed: false,
+        found: true,
+        foreignIgnored: true,
+        outboxId: row.id,
+        eventId: row.event_id,
+        deliveryStatus: row.delivery_status,
+        reason: 'FOREIGN_DATABASE_MISMATCH'
+      };
+    }
+
+    // Validate JSON and SHA-256 payload integrity BEFORE resetting status/attempt metadata.
+    let parsedPayload;
+    try {
+      parsedPayload = typeof row.payload_json === 'string' ? JSON.parse(row.payload_json) : row.payload_json;
+    } catch (parseErr) {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return {
+        replayed: false,
+        found: true,
+        permanentCorruption: true,
+        outboxId: row.id,
+        eventId: row.event_id,
+        deliveryStatus: row.delivery_status,
+        reason: 'CORRUPT_PAYLOAD',
+        error: sanitizeErrorMessage(parseErr)
+      };
+    }
+    const integrity = verifyHandoffEventIntegrity(parsedPayload);
+    if (!integrity.valid || (targetDatabase && parsedPayload.targetDatabase !== targetDatabase)) {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return {
+        replayed: false,
+        found: true,
+        permanentCorruption: !integrity.valid,
+        foreignIgnored: integrity.valid && Boolean(targetDatabase && parsedPayload.targetDatabase !== targetDatabase),
+        outboxId: row.id,
+        eventId: row.event_id,
+        deliveryStatus: row.delivery_status,
+        reason: integrity.valid ? 'FOREIGN_DATABASE_MISMATCH' : 'INTEGRITY_CHECK_FAILED',
+        error: integrity.reason || 'Foreign targetDatabase mismatch'
+      };
+    }
+
+    const [resetRes] = await workConn.query(
+      `UPDATE cache_invalidation_outbox
+          SET delivery_status = 'pending',
+              attempt_count = 0,
+              next_retry_at = CURRENT_TIMESTAMP(3),
+              last_error = NULL
+        WHERE id = ? AND delivery_status = 'failed_permanent'`,
+      [row.id]
+    );
+    if (Number(resetRes?.affectedRows || 0) === 0) {
+      if (startedOwnTx) { await workConn.commit(); startedOwnTx = false; }
+      return {
+        replayed: false,
+        concurrentReplayConflict: true,
+        found: true,
+        outboxId: row.id,
+        eventId: row.event_id,
+        reason: 'ALREADY_CLAIMED_FOR_REPLAY'
+      };
+    }
+
+    const refreshed = { ...row, delivery_status: 'pending', attempt_count: 0, last_error: null };
+    const dispatchRes = await dispatchOutboxRow(workConn, refreshed, {
+      handoffDir,
+      consumer,
+      maxAttempts,
+      baseBackoffMs,
+      maxBackoffMs,
+      expectedTargetDatabase: targetDatabase || row.target_database
+    });
+    if (startedOwnTx) {
+      await workConn.commit();
+      startedOwnTx = false;
+    }
     return {
-      replayed: false,
+      replayed: dispatchRes.published === true,
       found: true,
-      outboxId: row.id,
-      eventId: row.event_id,
-      deliveryStatus: row.delivery_status,
-      reason: 'NOT_FAILED_PERMANENT'
+      ...dispatchRes
     };
+  } catch (err) {
+    if (startedOwnTx) {
+      await workConn.rollback().catch(() => {});
+    }
+    throw err;
+  } finally {
+    if (isPool && typeof workConn?.release === 'function') {
+      workConn.release();
+    }
   }
-  await conn.query(
-    `UPDATE cache_invalidation_outbox
-        SET delivery_status = 'pending',
-            attempt_count = 0,
-            next_retry_at = CURRENT_TIMESTAMP(3),
-            last_error = NULL
-      WHERE id = ? AND delivery_status = 'failed_permanent'`,
-    [row.id]
-  );
-  const refreshed = { ...row, delivery_status: 'pending', attempt_count: 0, last_error: null };
-  const dispatchRes = await dispatchOutboxRow(conn, refreshed, {
-    handoffDir,
-    consumer,
-    maxAttempts,
-    baseBackoffMs,
-    maxBackoffMs,
-    expectedTargetDatabase: targetDatabase || row.target_database
-  });
-  return {
-    replayed: dispatchRes.published === true,
-    found: true,
-    ...dispatchRes
-  };
 }
 
 /**
@@ -391,13 +490,7 @@ export async function flushPendingOutbox(connOrPool, {
 
   try {
     if (typeof workConn.beginTransaction === 'function') {
-      let alreadyInTx = false;
-      try {
-        const [[txRow]] = await workConn.query('SELECT @@in_transaction AS in_tx');
-        alreadyInTx = Number(txRow?.in_tx || 0) === 1;
-      } catch {
-        alreadyInTx = false;
-      }
+      const alreadyInTx = await isConnectionInTransaction(workConn);
       if (!alreadyInTx) {
         await workConn.beginTransaction();
         startedOwnTx = true;
@@ -536,9 +629,20 @@ export async function reconcileOperationOutcome(conn, {
   };
 }
 
+function resolvePositiveBoundedInt(rawValue, fallback, min, max) {
+  if (rawValue === undefined || rawValue === null || rawValue === '' || typeof rawValue === 'boolean') {
+    return fallback;
+  }
+  const num = Number(rawValue);
+  if (!Number.isFinite(num)) return fallback;
+  const trunc = Math.trunc(num);
+  if (trunc <= 0) return fallback;
+  return Math.min(Math.max(trunc, min), max);
+}
+
 /**
  * Bounded retention cleanup (or dry-run preview) for expired DB outbox rows and aged ctdms-inv-*.json disk files.
- * Strictly preserves pending, failed_permanent, null-expiry, and non-expired rows.
+ * Strictly preserves pending, failed_permanent, null-expiry, non-expired rows, and handoff files still referenced in DB.
  */
 export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   targetDatabase = null,
@@ -549,8 +653,8 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   maxBatches = DEFAULT_CLEANUP_MAX_BATCHES,
   dryRun = false
 } = {}) {
-  const safeBatchSize = Math.min(Math.max(parseInt(batchSize, 10) || DEFAULT_CLEANUP_BATCH_SIZE, 1), 2000);
-  const safeMaxBatches = Math.min(Math.max(parseInt(maxBatches, 10) || DEFAULT_CLEANUP_MAX_BATCHES, 1), 100);
+  const safeBatchSize = resolvePositiveBoundedInt(batchSize, DEFAULT_CLEANUP_BATCH_SIZE, 1, 2000);
+  const safeMaxBatches = resolvePositiveBoundedInt(maxBatches, DEFAULT_CLEANUP_MAX_BATCHES, 1, 100);
   const dbFilter = targetDatabase ? 'AND target_database = ?' : '';
   const baseParams = targetDatabase ? [targetDatabase] : [];
 
@@ -607,10 +711,34 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
     }
   }
 
+  // Query DB for event_ids that must never have their disk handoff files deleted prematurely.
+  const protectedEventIds = new Set();
+  if (connOrNull) {
+    try {
+      const [protRows] = await connOrNull.query(
+        `SELECT DISTINCT event_id
+           FROM cache_invalidation_outbox
+          WHERE (delivery_status IN ('pending', 'failed_permanent')
+                 OR expires_at IS NULL
+                 OR expires_at > CURRENT_TIMESTAMP(3))
+            ${dbFilter}`,
+        baseParams
+      );
+      for (const r of protRows || []) {
+        if (r?.event_id) protectedEventIds.add(r.event_id);
+      }
+    } catch {
+      // If table unavailable (e.g., pre-migration disk-only test), skip DB protection lookup.
+    }
+  }
+
   let prunedDiskFiles = 0;
   let wouldPruneDiskFiles = 0;
-  const parsedKeep = Number(retainHistoryFiles);
-  const safeKeep = Number.isFinite(parsedKeep) ? Math.max(Math.trunc(parsedKeep), 0) : 100;
+  let protectedDiskFilesSkipped = 0;
+  const parsedKeep = typeof retainHistoryFiles === 'boolean' || retainHistoryFiles === null || retainHistoryFiles === undefined || retainHistoryFiles === ''
+    ? 100
+    : Number(retainHistoryFiles);
+  const safeKeep = Number.isFinite(parsedKeep) && parsedKeep >= 0 ? Math.trunc(parsedKeep) : 100;
 
   if (handoffDir && fs.existsSync(handoffDir)) {
     const historyFiles = [];
@@ -619,17 +747,26 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
       const full = path.join(handoffDir, f);
       try {
         const st = fs.statSync(full);
-        historyFiles.push({ name: f, full, mtimeMs: st.mtimeMs });
+        const evId = f.slice(0, -'.json'.length);
+        historyFiles.push({ name: f, eventId: evId, full, mtimeMs: st.mtimeMs });
       } catch {
         // Ignore files concurrently unlinked by sibling workers.
       }
     }
     historyFiles.sort((a, b) => (b.mtimeMs - a.mtimeMs) || b.name.localeCompare(a.name));
 
-    const staleFiles = historyFiles.slice(safeKeep);
-    wouldPruneDiskFiles = staleFiles.length;
+    const prunable = [];
+    for (const candidate of historyFiles.slice(safeKeep)) {
+      if (protectedEventIds.has(candidate.eventId)) {
+        protectedDiskFilesSkipped += 1;
+        continue;
+      }
+      prunable.push(candidate);
+    }
+
+    wouldPruneDiskFiles = prunable.length;
     if (!dryRun) {
-      for (const stale of staleFiles) {
+      for (const stale of prunable) {
         try {
           fs.unlinkSync(stale.full);
           prunedDiskFiles += 1;
@@ -647,9 +784,11 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
     wouldDeleteDbRows,
     batchesExecuted,
     batchSize: safeBatchSize,
+    maxBatches: safeMaxBatches,
     preservedCounts,
     prunedDiskFiles,
-    wouldPruneDiskFiles
+    wouldPruneDiskFiles,
+    protectedDiskFilesSkipped
   };
 }
 
