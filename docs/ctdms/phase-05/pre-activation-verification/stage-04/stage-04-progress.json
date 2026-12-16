@@ -1,11 +1,14 @@
 {
   "stage": "Stage 04 — Outbox Recovery, Retry Reliability, Idempotency, Retention & Verification",
-  "status": "STAGE_04_FINAL_CONSOLIDATED_VERIFICATION_PASS_AWAITING_OWNER_APPROVAL_AND_MANUAL_GIT_CHECKPOINT",
+  "status": "STAGE_04_FINAL_CORRECTION_BLOCKED",
   "startedAt": "2026-12-14T15:47:40+05:30",
-  "completedAt": "2026-12-14T14:40:00Z",
+  "completedAt": "2026-12-16T12:10:00Z",
   "branch": "mcp-and-ctdims-integration",
-  "gitHead": "69201d7328d1cf286dcf5ccba5f22508ba3ed4d2",
-  "stage03Baseline": "b471fe72779d335c02b3cb6cb86f9a79d0ef73cf",
+  "gitHead": "c4d1657eb22f22725c90856e8491d203a7ab27e8",
+  "priorCheckpoints": [
+    "69201d7328d1cf286dcf5ccba5f22508ba3ed4d2",
+    "b471fe72779d335c02b3cb6cb86f9a79d0ef73cf"
+  ],
   "checkpoints": {
     "4A_roadmap_and_code_audit": "DONE",
     "4B_pre_stage04_baseline_capture": "DONE",
@@ -14,7 +17,9 @@
     "4E_full_regressions_and_live_db_parity": "DONE",
     "4F_docs_and_manual_git_checkpoint_plan": "DONE",
     "4G_targeted_final_verification_and_corrections": "DONE",
-    "4H_final_consolidated_late_gap_and_fixture_closure": "DONE"
+    "4H_final_consolidated_late_gap_and_fixture_closure": "DONE",
+    "4I_hardening_s4fix08_to_s4fix13_application_layer": "DONE",
+    "4J_owner_schema_decision_migration_011": "BLOCKED_AWAITING_OWNER_DECISION"
   },
-  "verdict": "STAGE_04_FINAL_CONSOLIDATED_VERIFICATION_PASS_AWAITING_OWNER_APPROVAL_AND_MANUAL_GIT_CHECKPOINT"
+  "verdict": "STAGE_04_FINAL_CORRECTION_BLOCKED"
 }

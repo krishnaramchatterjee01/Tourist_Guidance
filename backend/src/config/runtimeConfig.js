@@ -129,6 +129,8 @@ export function validateRuntimeConfiguration({ defaultRole = null } = {}) {
     ? validateFrontendUrl(process.env.CIMS_FRONTEND_URL, 'CIMS_FRONTEND_URL')
     : null;
 
+  resolveOutboxOperationalConfig({ strict: true });
+
   if (role === 'cims_worker') {
     const missing = [];
     if (!process.env.CIMS_DB_USER || !String(process.env.CIMS_DB_USER).trim()) missing.push('CIMS_DB_USER');
@@ -155,6 +157,151 @@ export function validateRuntimeConfiguration({ defaultRole = null } = {}) {
   };
 }
 
+function parseStrictBoundedInt(rawValue, name, defaultValue, min, max, strict = true) {
+  if (rawValue === undefined || rawValue === null || String(rawValue).trim() === '') {
+    return defaultValue;
+  }
+  const clean = String(rawValue).trim();
+  if (!/^-?\d+$/.test(clean)) {
+    if (strict) {
+      throw new Error(`CONFIG_VALIDATION_ERROR: Invalid integer value '${rawValue}' for ${name}.`);
+    }
+    return defaultValue;
+  }
+  const num = Number(clean);
+  if (!Number.isSafeInteger(num) || num < min || num > max) {
+    if (strict) {
+      throw new Error(
+        `CONFIG_VALIDATION_ERROR: Value '${rawValue}' for ${name} must be an integer between ${min} and ${max}.`
+      );
+    }
+    return Math.min(Math.max(Number.isFinite(num) ? num : defaultValue, min), max);
+  }
+  return num;
+}
+
+/**
+ * Validates and resolves CTDMS outbox recovery, gap retention, polling, and cleanup configuration.
+ * Enforces cross-parameter compatibility invariants before runtime pollers or retention workers activate.
+ */
+export function resolveOutboxOperationalConfig({ strict = true } = {}) {
+  const outboxRetentionHours = parseStrictBoundedInt(
+    process.env.CTDMS_OUTBOX_RETENTION_HOURS,
+    'CTDMS_OUTBOX_RETENTION_HOURS',
+    168,
+    1,
+    8760,
+    strict
+  );
+  const gapRetentionMs = parseStrictBoundedInt(
+    process.env.CTDMS_OUTBOX_GAP_RETENTION_MS,
+    'CTDMS_OUTBOX_GAP_RETENTION_MS',
+    60000,
+    0,
+    86_400_000,
+    strict
+  );
+  const maxLateMs = outboxRetentionHours * 3_600_000;
+  const defaultLateMs = Math.max(gapRetentionMs, Math.min(168 * 3_600_000, maxLateMs));
+  const lateGapRetentionMs = parseStrictBoundedInt(
+    process.env.CTDMS_OUTBOX_LATE_GAP_RETENTION_MS,
+    'CTDMS_OUTBOX_LATE_GAP_RETENTION_MS',
+    defaultLateMs,
+    0,
+    8760 * 3_600_000,
+    strict
+  );
+  if (lateGapRetentionMs < gapRetentionMs) {
+    if (strict) {
+      throw new Error(
+        `CONFIG_VALIDATION_ERROR: CTDMS_OUTBOX_LATE_GAP_RETENTION_MS (${lateGapRetentionMs}) must be >= CTDMS_OUTBOX_GAP_RETENTION_MS (${gapRetentionMs}).`
+      );
+    }
+  }
+  if (lateGapRetentionMs > maxLateMs) {
+    if (strict) {
+      throw new Error(
+        `CONFIG_VALIDATION_ERROR: CTDMS_OUTBOX_LATE_GAP_RETENTION_MS (${lateGapRetentionMs}) exceeds CTDMS_OUTBOX_RETENTION_HOURS window (${maxLateMs} ms).`
+      );
+    }
+  }
+  const reconcileRangesPerPoll = parseStrictBoundedInt(
+    process.env.CTDMS_RECONCILE_RANGES_PER_POLL,
+    'CTDMS_RECONCILE_RANGES_PER_POLL',
+    10,
+    1,
+    50,
+    strict
+  );
+  const maxProcessedHistory = parseStrictBoundedInt(
+    process.env.OUTBOX_MAX_HISTORY,
+    'OUTBOX_MAX_HISTORY',
+    2000,
+    10,
+    50_000,
+    strict
+  );
+  const outboxQueryLimit = parseStrictBoundedInt(
+    process.env.CTDMS_OUTBOX_QUERY_LIMIT,
+    'CTDMS_OUTBOX_QUERY_LIMIT',
+    200,
+    1,
+    200,
+    strict
+  );
+  const pollIntervalMs = parseStrictBoundedInt(
+    process.env.CTDMS_POLL_INTERVAL_MS,
+    'CTDMS_POLL_INTERVAL_MS',
+    2000,
+    50,
+    3_600_000,
+    strict
+  );
+  const effectiveLateMs = Math.min(Math.max(lateGapRetentionMs, gapRetentionMs), maxLateMs);
+  if (effectiveLateMs > 0 && pollIntervalMs > effectiveLateMs && strict) {
+    throw new Error(
+      `CONFIG_VALIDATION_ERROR: CTDMS_POLL_INTERVAL_MS (${pollIntervalMs}) exceeds effective late gap retention window (${effectiveLateMs} ms).`
+    );
+  }
+  const outboxRecoveryIntervalMs = parseStrictBoundedInt(
+    process.env.OUTBOX_RECOVERY_INTERVAL_MS,
+    'OUTBOX_RECOVERY_INTERVAL_MS',
+    15000,
+    50,
+    3_600_000,
+    strict
+  );
+  const cleanupBatchSize = parseStrictBoundedInt(
+    process.env.CTDMS_CLEANUP_BATCH_SIZE,
+    'CTDMS_CLEANUP_BATCH_SIZE',
+    500,
+    1,
+    2000,
+    strict
+  );
+  const cleanupMaxBatches = parseStrictBoundedInt(
+    process.env.CTDMS_CLEANUP_MAX_BATCHES,
+    'CTDMS_CLEANUP_MAX_BATCHES',
+    20,
+    1,
+    100,
+    strict
+  );
+
+  return {
+    outboxRetentionHours,
+    gapRetentionMs,
+    lateGapRetentionMs: effectiveLateMs,
+    reconcileRangesPerPoll,
+    maxProcessedHistory,
+    outboxQueryLimit,
+    pollIntervalMs,
+    outboxRecoveryIntervalMs,
+    cleanupBatchSize,
+    cleanupMaxBatches
+  };
+}
+
 export default {
   resolveAppRole,
   isCimsPrivilegeAllowed,
@@ -163,5 +310,6 @@ export default {
   resolveCimsSchedulerDisabled,
   resolveCimsBackgroundRecoveryDisabled,
   validateFrontendUrl,
-  validateRuntimeConfiguration
+  validateRuntimeConfiguration,
+  resolveOutboxOperationalConfig
 };

@@ -13,11 +13,35 @@ export const DEFAULT_ARTIFACT_DIR = path.resolve(
   '../../database/backups/ctdms-artifacts'
 );
 
+let atomicTempSeq = 0;
+
 export function writeJsonAtomic(filePath, payload) {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
-  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.tmp`;
-  fs.writeFileSync(tmpPath, JSON.stringify(payload, null, 2), 'utf8');
-  fs.renameSync(tmpPath, filePath);
+  atomicTempSeq = (atomicTempSeq + 1) % 1_000_000;
+  const nonce = crypto.randomBytes(6).toString('hex');
+  const tmpPath = `${filePath}.${process.pid}.${Date.now()}.${atomicTempSeq}.${nonce}.tmp`;
+  const serialized = JSON.stringify(payload, null, 2);
+  let fd = null;
+  try {
+    fd = fs.openSync(tmpPath, 'w');
+    fs.writeSync(fd, serialized, null, 'utf8');
+    try {
+      fs.fsyncSync(fd);
+    } catch {
+      // Some virtual/tmp filesystems do not support fsync on regular descriptors; close and rename safely.
+    }
+    fs.closeSync(fd);
+    fd = null;
+    fs.renameSync(tmpPath, filePath);
+  } catch (err) {
+    if (fd !== null) {
+      try { fs.closeSync(fd); } catch {}
+    }
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {}
+    throw err;
+  }
 }
 
 /**

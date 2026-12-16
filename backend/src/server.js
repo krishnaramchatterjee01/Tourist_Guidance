@@ -1,7 +1,7 @@
 import app from './app.js';
 import { env } from './config/env.js';
 import { testConnection, closePool, getPublicPool, getCimsServicePool } from './config/db.js';
-import { validateRuntimeConfiguration, isCimsPrivilegeAllowed } from './config/runtimeConfig.js';
+import { validateRuntimeConfiguration, isCimsPrivilegeAllowed, resolveOutboxOperationalConfig } from './config/runtimeConfig.js';
 import readCache from './cache/readCache.js';
 import imageScheduler from './services/images/imageScheduler.js';
 import invalidationConsumer from './cache/invalidationConsumer.js';
@@ -10,9 +10,10 @@ if (!process.env.APP_ROLE) {
   process.env.APP_ROLE = 'public_api';
 }
 const runtimeConfig = validateRuntimeConfiguration({ defaultRole: 'public_api' });
+const outboxConfig = resolveOutboxOperationalConfig({ strict: true });
 readCache.setEnabled(runtimeConfig.readCacheEnabled);
 const PORT = env.PORT || 5000;
-const POLL_INTERVAL_MS = parseInt(process.env.CTDMS_POLL_INTERVAL_MS || '2000', 10) || 2000;
+const POLL_INTERVAL_MS = outboxConfig.pollIntervalMs;
 
 const server = app.listen(PORT, async () => {
   console.log('====================================================');

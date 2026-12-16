@@ -607,7 +607,8 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
     const cleaned = await cleanupOutboxAndHandoffArtifacts(isoConn, {
       targetDatabase: ISO_DB,
       handoffDir,
-      retainHistoryFiles: 1
+      retainHistoryFiles: 1,
+      consumerCheckpoints: [consumer.checkpointFile]
     });
     assert.equal(cleaned.deletedDbRows, 1);
     assert.ok(cleaned.prunedDiskFiles >= 2);

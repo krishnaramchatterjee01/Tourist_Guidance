@@ -49,7 +49,12 @@ const [
     startOutboxRecoveryPoller,
     stopOutboxRecoveryPoller,
     isOutboxRecoveryPollerRunning
-  }
+  },
+  {
+    validateRuntimeConfiguration,
+    resolveOutboxOperationalConfig
+  },
+  { writeJsonAtomic }
 ] = await Promise.all([
   import('../../src/app.js'),
   import('../../src/config/db.js'),
@@ -57,7 +62,9 @@ const [
   import('../../src/cache/invalidationConsumer.js'),
   import('../../src/ctdms/cacheInvalidationHandoff.js'),
   import('../../src/cache/invalidationOutbox.js'),
-  import('../../src/cimsWorker.js')
+  import('../../src/cimsWorker.js'),
+  import('../../src/config/runtimeConfig.js'),
+  import('../../src/ctdms/snapshotBackup.js')
 ]);
 
 async function createIsolatedPool(connectionLimit = 4) {
@@ -539,13 +546,25 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
       [eFail.outboxId]
     );
 
-    // Dry-run preview mutates zero DB rows and zero files
+    // Default without verified consumer checkpoints or explicit time-retention override fails closed
+    const failClosedDefault = await cleanupOutboxAndHandoffArtifacts(poolA, {
+      targetDatabase: ISO_DB,
+      handoffDir: cleanDir,
+      retainHistoryFiles: 0,
+      batchSize: 5
+    });
+    assert.equal(failClosedDefault.blockedByUnverifiedConsumerCoverage, true);
+    assert.equal(failClosedDefault.deletedDbRows, 0);
+    assert.equal(failClosedDefault.prunedDiskFiles, 0);
+
+    // Dry-run preview with explicit time-retention authorization mutates zero DB rows and zero files
     const preview = await cleanupOutboxAndHandoffArtifacts(poolA, {
       targetDatabase: ISO_DB,
       handoffDir: cleanDir,
       retainHistoryFiles: 0,
       batchSize: 5,
-      dryRun: true
+      dryRun: true,
+      allowUnverifiedTimeRetention: true
     });
     assert.equal(preview.dryRun, true);
     assert.equal(preview.deletedDbRows, 0);
@@ -561,7 +580,8 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
       targetDatabase: ISO_DB,
       handoffDir: cleanDir,
       retainHistoryFiles: 0,
-      batchSize: 5
+      batchSize: 5,
+      allowUnverifiedTimeRetention: true
     });
     assert.equal(cleaned.dryRun, false);
     assert.equal(cleaned.deletedDbRows, 14);
@@ -743,7 +763,7 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
       assert.equal(consumer.pendingGapIds.has(e1.outboxId), false);
       assert.equal(consumer.pendingGapIds.has(e2.outboxId), true);
 
-      // Simulate consumer restart BEFORE e2 commits -> fresh instance restarts from 0, deduplicates e1/e3, catches e2 when committed
+      // Simulate consumer restart BEFORE e2 commits -> fresh instance hydrates durable cursor + unresolved gap from ckpt.json & recovers e2 immediately!
       await c2.commit();
       const restartedConsumer = new CtdmsInvalidationConsumer({
         handoffDir: ckptDir,
@@ -753,8 +773,14 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
       });
       const pollRestart = await restartedConsumer.consumePendingOutbox(poolA);
       assert.equal(pollRestart.processedCount, 1);
-      assert.ok(pollRestart.duplicateSkippedCount >= 2);
+      assert.equal(pollRestart.duplicateSkippedCount, 0);
       assert.equal(cache.get(CACHE_KEYS.districtPlaces('west-bengal', 'bankura')), null);
+
+      // Replaying from before e1 still deduplicates all 3 committed events cleanly
+      restartedConsumer.lastOutboxId = Number(e1.outboxId) - 1;
+      const pollReplayDup = await restartedConsumer.consumePendingOutbox(poolA);
+      assert.equal(pollReplayDup.processedCount, 0);
+      assert.ok(pollReplayDup.duplicateSkippedCount >= 3);
 
       // 2. Deterministic gapRetentionMs boundary: exactly at boundary (kept), past boundary (pruned), plus >200 range coalescing
       const realNow = Date.now;
@@ -1031,14 +1057,16 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
         handoffDir: protDir,
         retainHistoryFiles: 0,
         batchSize: -5,
-        maxBatches: 'invalid'
+        maxBatches: 'invalid',
+        allowUnverifiedTimeRetention: true
       }),
       cleanupOutboxAndHandoffArtifacts(poolB, {
         targetDatabase: ISO_DB,
         handoffDir: protDir,
         retainHistoryFiles: 0,
         batchSize: 99999,
-        maxBatches: -2
+        maxBatches: -2,
+        allowUnverifiedTimeRetention: true
       })
     ]);
 
@@ -1286,6 +1314,429 @@ describe('CTDMS Phase 5 Stage 04 — Outbox Recovery, Retry Reliability, Idempot
       await cLate1.end().catch(() => {});
       await cLate2.end().catch(() => {});
       await cFast.end().catch(() => {});
+    }
+  });
+
+  test('Checkpoint I (S4-FIX-08): Exact 7d boundaries, 3-range round-robin final reconciliation, mid-sweep & post-boundary commits, LIMIT pagination & anti-starvation', async () => {
+    const dirI = path.join(tmpDir, 'ckpt-i-s4fix08');
+    fs.mkdirSync(dirI, { recursive: true });
+    const realNow = Date.now;
+    let fakeNow = 40_000_000;
+    Date.now = () => fakeNow;
+
+    const conns = [];
+    const openTx = async () => {
+      const c = await mysql.createConnection({ host: DB_HOST, port: DB_PORT, user: ISO_USER, password: ISO_PASS, database: ISO_DB });
+      conns.push(c);
+      return c;
+    };
+
+    try {
+      const c11 = await openTx();
+      const c13 = await openTx();
+      const c15 = await openTx();
+      const cPost = await openTx();
+      const cMain = await openTx();
+
+      const [[{ maxId: startId }]] = await poolA.query('SELECT COALESCE(MAX(id), 0) AS maxId FROM cache_invalidation_outbox');
+      const cacheRR = new BoundedReadCache({ enabled: true });
+      cacheRR.set(CACHE_KEYS.districtPlaces('west-bengal', 'purulia'), { v: 1 }, { ttlMs: 800_000_000, tags: ['district_places:west-bengal:purulia'] });
+      cacheRR.set(CACHE_KEYS.districtPlaces('west-bengal', 'bankura'), { v: 1 }, { ttlMs: 800_000_000, tags: ['district_places:west-bengal:bankura'] });
+
+      const rrConsumer = new CtdmsInvalidationConsumer({
+        handoffDir: dirI,
+        checkpointFile: path.join(dirI, 'rr-ckpt.json'),
+        cache: cacheRR,
+        targetDatabase: ISO_DB,
+        reconcileMaxRangesPerPoll: 1,
+        queryLimit: 5
+      });
+
+      // Seed baseline anchor a0 at current AUTO_INCREMENT head so pre-test holes do not enter gap list
+      const a0 = await enqueueOutboxEvent(cMain, { operationId: 'stage04-i-a0', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'i0', stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+      rrConsumer.lastOutboxId = Number(a0.outboxId);
+      await c11.beginTransaction();
+      await enqueueOutboxEvent(c11, { operationId: 'stage04-i-g1', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'ig1', stateSlug: 'west-bengal', districtSlug: 'nadia' });
+      await enqueueOutboxEvent(cMain, { operationId: 'stage04-i-a1', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'i1', stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+      await c13.beginTransaction();
+      await enqueueOutboxEvent(c13, { operationId: 'stage04-i-g2', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'ig2', stateSlug: 'west-bengal', districtSlug: 'bankura' });
+      await enqueueOutboxEvent(cMain, { operationId: 'stage04-i-a2', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'i2', stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+      await c15.beginTransaction();
+      await enqueueOutboxEvent(c15, { operationId: 'stage04-i-g3', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'ig3', stateSlug: 'west-bengal', districtSlug: 'purulia' });
+      await enqueueOutboxEvent(cMain, { operationId: 'stage04-i-a3', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'i3', stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+
+      await rrConsumer.consumePendingOutbox(poolA);
+      assert.equal(rrConsumer.pendingGapRanges.length, 3);
+
+      // 604,799,999ms: commit g3 (Event 15 equivalent) right before 7d deadline while budget=1 only scans g1 first
+      fakeNow = 40_000_000 + 604_799_999;
+      await c15.commit();
+      const pollAt7dMinus1 = await rrConsumer.consumePendingOutbox(poolA);
+      assert.equal(pollAt7dMinus1.processedCount, 0);
+      assert.equal(rrConsumer.lateGapRanges.length, 3);
+
+      // Exact 604,800,000ms boundary: still in Tier 2
+      fakeNow = 40_000_000 + 604_800_000;
+      await rrConsumer.consumePendingOutbox(poolA);
+      assert.equal(rrConsumer.lateGapRanges.length, 3);
+
+      // Past 604,800,001ms: ranges enter bounded expiringGapRanges (NOT silently discarded!); g2 commits mid-final-reconciliation!
+      fakeNow = 40_000_000 + 604_800_001;
+      const pollExp1 = await rrConsumer.consumePendingOutbox(poolA);
+      await c13.commit();
+      assert.equal(rrConsumer.expiringGapRanges.length, 2, 'Unscanned aging ranges MUST stay queued for final reconciliation');
+
+      cacheRR.set(CACHE_KEYS.districtPlaces('west-bengal', 'purulia'), { v: 2 }, { ttlMs: 800_000_000, tags: ['district_places:west-bengal:purulia'] });
+      cacheRR.set(CACHE_KEYS.districtPlaces('west-bengal', 'bankura'), { v: 2 }, { ttlMs: 800_000_000, tags: ['district_places:west-bengal:bankura'] });
+
+      // Restart during incomplete final reconciliation -> new consumer resumes from checkpoint and recovers g2 & g3 cleanly!
+      const rrRestarted = new CtdmsInvalidationConsumer({
+        handoffDir: dirI,
+        checkpointFile: path.join(dirI, 'rr-ckpt.json'),
+        cache: cacheRR,
+        targetDatabase: ISO_DB,
+        reconcileMaxRangesPerPoll: 1,
+        queryLimit: 5
+      });
+      const pollExp2 = await rrRestarted.consumePendingOutbox(poolA);
+      const pollExp3 = await rrRestarted.consumePendingOutbox(poolA);
+      assert.equal(pollExp2.processedCount, 1);
+      assert.equal(pollExp2.reconciledLateCount, 1);
+      assert.equal(pollExp3.processedCount, 1);
+      assert.equal(pollExp3.reconciledLateCount, 1);
+      assert.equal(rrRestarted.expiringGapRanges.length, 0);
+      assert.equal(cacheRR.get(CACHE_KEYS.districtPlaces('west-bengal', 'bankura')), null);
+      assert.equal(cacheRR.get(CACHE_KEYS.districtPlaces('west-bengal', 'purulia')), null);
+      assert.ok(pollExp1.expiredUnresolvedGapRetiredCount >= 1);
+
+      await c11.rollback();
+
+      // 2. Post-boundary TX (>7d open) + Sustained forward >queryLimit anti-starvation + >LIMIT gap rows
+      const cLateStarve = await openTx();
+      const cacheLimit = new BoundedReadCache({ enabled: true });
+      const limConsumer = new CtdmsInvalidationConsumer({
+        handoffDir: dirI,
+        checkpointFile: path.join(dirI, 'lim-ckpt.json'),
+        cache: cacheLimit,
+        targetDatabase: ISO_DB,
+        reconcileMaxRangesPerPoll: 2,
+        queryLimit: 4
+      });
+      const [[{ limStart }]] = await poolA.query('SELECT COALESCE(MAX(id), 0) AS limStart FROM cache_invalidation_outbox');
+      limConsumer.lastOutboxId = Number(limStart || 0);
+
+      await cLateStarve.beginTransaction();
+      for (let i = 0; i < 8; i += 1) {
+        await enqueueOutboxEvent(cLateStarve, { operationId: `stage04-i-bulk-${i}`, operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: `ib-${i}`, stateSlug: 'west-bengal', districtSlug: 'birbhum' });
+      }
+      await cPost.beginTransaction();
+      await enqueueOutboxEvent(cPost, { operationId: 'stage04-i-over7d', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'over7', stateSlug: 'west-bengal', districtSlug: 'malda' });
+      for (let f = 0; f < 10; f += 1) {
+        await enqueueOutboxEvent(cMain, { operationId: `stage04-i-fwd-${f}`, operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: `if-${f}`, stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+      }
+      let fwdSum = 0;
+      for (let p = 0; p < 3; p += 1) {
+        fwdSum += (await limConsumer.consumePendingOutbox(poolA)).processedCount;
+      }
+      assert.equal(fwdSum, 10);
+
+      fakeNow += 120_000;
+      await cLateStarve.commit();
+      for (let f = 10; f < 16; f += 1) {
+        await enqueueOutboxEvent(cMain, { operationId: `stage04-i-fwd-${f}`, operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: `if-${f}`, stateSlug: 'west-bengal', districtSlug: 'hooghly' });
+      }
+      const gapDrain1 = await limConsumer.consumePendingOutbox(poolA);
+      const gapDrain2 = await limConsumer.consumePendingOutbox(poolA);
+      assert.equal(gapDrain1.reconciledLateCount, 4);
+      assert.equal(gapDrain2.reconciledLateCount, 4);
+
+      fakeNow += 604_800_005;
+      cacheLimit.set(CACHE_KEYS.districtPlaces('west-bengal', 'malda'), { v: 1 }, { ttlMs: 800_000_000, tags: ['district_places:west-bengal:malda'] });
+      const retiredOver7d = await limConsumer.consumePendingOutbox(poolA);
+      assert.equal(retiredOver7d.expiredUnresolvedGapRetiredCount, 1);
+      assert.equal(cacheLimit.get(CACHE_KEYS.districtPlaces('west-bengal', 'malda')), null);
+      await cPost.commit();
+    } finally {
+      Date.now = realNow;
+      for (const c of conns) {
+        await c.rollback().catch(() => {});
+        await c.end().catch(() => {});
+      }
+    }
+  });
+
+  test('Checkpoint J (S4-FIX-09): Consumer-aware fail-closed retention, pre-commit publish expiry repair & bounded dryRun parity', async () => {
+    const dirJ = path.join(tmpDir, 'ckpt-j-ret');
+    fs.mkdirSync(dirJ, { recursive: true });
+
+    const ePreCommit = await enqueueOutboxEvent(isoConn, {
+      operationId: 'stage04-j-precommit-stale',
+      operationType: 'ctdms_apply',
+      targetDatabase: ISO_DB,
+      planHash: 'j-stale',
+      stateSlug: 'west-bengal',
+      districtSlug: 'purulia',
+      retentionHours: 168
+    });
+    await isoConn.query("UPDATE cache_invalidation_outbox SET expires_at = DATE_ADD(CURRENT_TIMESTAMP(3), INTERVAL 1 HOUR) WHERE id = ?", [ePreCommit.outboxId]);
+    const [[rowPre]] = await isoConn.query('SELECT * FROM cache_invalidation_outbox WHERE id = ?', [ePreCommit.outboxId]);
+    await dispatchOutboxRow(isoConn, rowPre, { handoffDir: dirJ, expectedTargetDatabase: ISO_DB, retentionHours: 168 });
+    const [[rowPostDispatch]] = await isoConn.query('SELECT TIMESTAMPDIFF(HOUR, CURRENT_TIMESTAMP(3), expires_at) AS rem_hours FROM cache_invalidation_outbox WHERE id = ?', [ePreCommit.outboxId]);
+    assert.ok(Number(rowPostDispatch.rem_hours) >= 167);
+
+    const ids = [];
+    for (let i = 0; i < 4; i += 1) {
+      const e = await enqueueOutboxEvent(isoConn, { operationId: `stage04-j-exp-${i}`, operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: `je-${i}`, stateSlug: 'west-bengal', districtSlug: 'purulia' });
+      await isoConn.query("UPDATE cache_invalidation_outbox SET delivery_status='published', expires_at=DATE_SUB(CURRENT_TIMESTAMP(3), INTERVAL 2 HOUR) WHERE id=?", [e.outboxId]);
+      fs.writeFileSync(path.join(dirJ, `${e.event.eventId}.json`), JSON.stringify(e.event));
+      ids.push(e);
+    }
+
+    const bareRes = await cleanupOutboxAndHandoffArtifacts(poolA, { targetDatabase: ISO_DB, handoffDir: dirJ, retainHistoryFiles: 0 });
+    assert.equal(bareRes.blockedByUnverifiedConsumerCoverage, true);
+    assert.equal(bareRes.deletedDbRows, 0);
+    assert.equal(bareRes.prunedDiskFiles, 0);
+
+    const ckA = { lastOutboxId: ids[3].outboxId, pendingGapRanges: [] };
+    const ckB = { lastOutboxId: ids[1].outboxId, pendingGapRanges: [{ startId: ids[0].outboxId, endId: ids[0].outboxId }] };
+    const wmPreview = await cleanupOutboxAndHandoffArtifacts(poolA, {
+      targetDatabase: ISO_DB,
+      handoffDir: dirJ,
+      retainHistoryFiles: 0,
+      batchSize: 1,
+      maxBatches: 1,
+      dryRun: true,
+      consumerCheckpoints: [ckA, ckB]
+    });
+    const wmExec = await cleanupOutboxAndHandoffArtifacts(poolA, {
+      targetDatabase: ISO_DB,
+      handoffDir: dirJ,
+      retainHistoryFiles: 0,
+      batchSize: 1,
+      maxBatches: 1,
+      dryRun: false,
+      consumerCheckpoints: [ckA, ckB]
+    });
+    assert.equal(wmPreview.wouldDeleteDbRows, 1);
+    assert.equal(wmExec.deletedDbRows, 1);
+    assert.ok(wmExec.protectedByConsumerWatermarkCount >= 3);
+    assert.equal(fs.existsSync(path.join(dirJ, `${ids[0].event.eventId}.json`)), true);
+    assert.equal(fs.existsSync(path.join(dirJ, `${ids[2].event.eventId}.json`)), true);
+
+    const corruptSupply = await cleanupOutboxAndHandoffArtifacts(poolA, {
+      targetDatabase: ISO_DB,
+      handoffDir: dirJ,
+      retainHistoryFiles: 0,
+      consumerCheckpoints: [path.join(dirJ, 'missing-consumer.json')]
+    });
+    assert.equal(corruptSupply.blockedByUnverifiedConsumerCoverage, true);
+    assert.equal(corruptSupply.deletedDbRows, 0);
+  });
+
+  test('Checkpoint K (S4-FIX-10): Offline recovery <7d vs >=7d pruned history cache resync, independent consumers & stale in-flight barrier', async () => {
+    const dirK = path.join(tmpDir, 'ckpt-k-offline');
+    fs.mkdirSync(dirK, { recursive: true });
+    const realNow = Date.now;
+    let fakeNow = 60_000_000;
+    Date.now = () => fakeNow;
+
+    try {
+      const cacheA = new BoundedReadCache({ enabled: true });
+      const cacheB = new BoundedReadCache({ enabled: true });
+
+      const consA = new CtdmsInvalidationConsumer({ handoffDir: dirK, checkpointFile: path.join(dirK, 'cons-a.json'), cache: cacheA, targetDatabase: ISO_DB });
+      const consB = new CtdmsInvalidationConsumer({ handoffDir: dirK, checkpointFile: path.join(dirK, 'cons-b.json'), cache: cacheB, targetDatabase: ISO_DB });
+
+      const [[{ maxBase }]] = await poolA.query('SELECT COALESCE(MAX(id), 0) AS maxBase FROM cache_invalidation_outbox');
+      consA.lastOutboxId = Number(maxBase || 0);
+      consB.lastOutboxId = Number(maxBase || 0);
+      await consA.consumePendingOutbox(poolA);
+
+      fakeNow += 3 * 24 * 3600 * 1000;
+      await enqueueOutboxEvent(isoConn, { operationId: 'stage04-k-3d', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'k3d', stateSlug: 'west-bengal', districtSlug: 'purulia' });
+      cacheA.set(CACHE_KEYS.districtPlaces('west-bengal', 'purulia'), { v: 1 }, { ttlMs: 900_000_000, tags: ['district_places:west-bengal:purulia'] });
+      const res3d = await consA.consumePendingOutbox(poolA);
+      assert.equal(res3d.processedCount, 1);
+      assert.equal(res3d.historicalReplayComplete, true);
+      assert.equal(res3d.unrecoverableHistoricalEventsDetected, false);
+      assert.equal(cacheA.get(CACHE_KEYS.districtPlaces('west-bengal', 'purulia')), null);
+
+      const eDel = await enqueueOutboxEvent(isoConn, { operationId: 'stage04-k-purged', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'kpg', stateSlug: 'west-bengal', districtSlug: 'darjeeling' });
+      const eSurv = await enqueueOutboxEvent(isoConn, { operationId: 'stage04-k-survive', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'ksv', stateSlug: 'west-bengal', districtSlug: 'bankura' });
+      await isoConn.query("UPDATE cache_invalidation_outbox SET delivery_status='published', expires_at=DATE_SUB(CURRENT_TIMESTAMP(3), INTERVAL 1 HOUR) WHERE id = ?", [eDel.outboxId]);
+
+      cacheA.set(CACHE_KEYS.districtPlaces('west-bengal', 'darjeeling'), { stale: true }, { ttlMs: 900_000_000, tags: ['district_places:west-bengal:darjeeling'] });
+      cacheA.set(CACHE_KEYS.districtPlaces('west-bengal', 'bankura'), { stale: true }, { ttlMs: 900_000_000, tags: ['district_places:west-bengal:bankura'] });
+
+      let releaseFlight;
+      const gate = new Promise((r) => { releaseFlight = r; });
+      const inFlight = cacheA.getOrLoad(CACHE_KEYS.districtPlaces('west-bengal', 'birbhum'), async () => {
+        await gate;
+        return { staleInFlight: true };
+      }, { ttlMs: 60000 });
+
+      await cleanupOutboxAndHandoffArtifacts(poolA, { targetDatabase: ISO_DB, handoffDir: dirK, retainHistoryFiles: 0, allowUnverifiedTimeRetention: true });
+      fakeNow += 8 * 24 * 3600 * 1000;
+
+      const offlineBoundsPool = {
+        supportsBoundsProbe: true,
+        async query(sql, params) {
+          if (sql.includes('MIN(id)')) {
+            return [[{ minId: eSurv.outboxId, maxId: eSurv.outboxId }]];
+          }
+          return poolA.query(sql, params);
+        }
+      };
+      const resOffline = await consA.consumePendingOutbox(offlineBoundsPool);
+      assert.equal(resOffline.unrecoverableHistoricalEventsDetected, true);
+      assert.equal(resOffline.historicalReplayComplete, false);
+      assert.equal(resOffline.cacheResynchronized, true);
+      assert.equal(resOffline.eventDeliveryOutcome, 'HISTORICAL_REPLAY_UNRECOVERABLE_RESYNCED');
+      assert.equal(resOffline.processedCount, 1);
+      assert.equal(cacheA.get(CACHE_KEYS.districtPlaces('west-bengal', 'darjeeling')), null);
+      assert.equal(cacheA.get(CACHE_KEYS.districtPlaces('west-bengal', 'bankura')), null);
+
+      releaseFlight();
+      await inFlight;
+      assert.equal(cacheA.get(CACHE_KEYS.districtPlaces('west-bengal', 'birbhum')), null);
+
+      await consB.consumePendingOutbox(poolA);
+      assert.equal(fs.existsSync(path.join(dirK, 'cons-a.json')), true);
+      assert.equal(fs.existsSync(path.join(dirK, 'cons-b.json')), true);
+    } finally {
+      Date.now = realNow;
+    }
+  });
+
+  test('Checkpoint L (S4-FIX-11): Corrupt/missing/truncated checkpoints, atomic replace cleanup, DB timeout/degraded bypass, invalidateTags fail & concurrent poll+cleanup', async () => {
+    const dirL = path.join(tmpDir, 'ckpt-l-dur');
+    fs.mkdirSync(dirL, { recursive: true });
+
+    const targetFile = path.join(dirL, 'atomic-test.json');
+    writeJsonAtomic(targetFile, { ok: 1 });
+    assert.deepEqual(JSON.parse(fs.readFileSync(targetFile, 'utf8')), { ok: 1 });
+    assert.equal(fs.readdirSync(dirL).filter((f) => f.endsWith('.tmp')).length, 0);
+
+    // Atomic replacement failure when destination is a directory cleans up temp file without orphan .tmp
+    const dirCollision = path.join(dirL, 'dest-is-dir');
+    fs.mkdirSync(dirCollision, { recursive: true });
+    assert.throws(() => writeJsonAtomic(dirCollision, { fail: true }));
+    assert.equal(fs.readdirSync(dirL).filter((f) => f.endsWith('.tmp')).length, 0);
+
+    // Corrupt checkpoint clears warm cache + marks resync
+    const ckptCor = path.join(dirL, 'corrupt.json');
+    fs.writeFileSync(ckptCor, '{"version":"1.0.0","processedEvents":{"broken');
+    const cacheL = new BoundedReadCache({ enabled: true });
+    cacheL.set(CACHE_KEYS.districtPlaces('west-bengal', 'purulia'), { stale: true }, { ttlMs: 60000, tags: ['district_places:west-bengal:purulia'] });
+    const [[{ baseL }]] = await poolA.query('SELECT COALESCE(MAX(id), 0) AS baseL FROM cache_invalidation_outbox');
+    const consCor = new CtdmsInvalidationConsumer({ handoffDir: dirL, checkpointFile: ckptCor, cache: cacheL, targetDatabase: ISO_DB });
+    const corOut = await consCor.consumePendingOutbox({ async query() { return [[]]; } });
+    assert.equal(corOut.corruptCheckpointDetected, true);
+    assert.equal(corOut.cacheResynchronized, true);
+    assert.equal(cacheL.get(CACHE_KEYS.districtPlaces('west-bengal', 'purulia')), null);
+
+    // DB timeout activates cache.setRecoveryDegraded(true) -> bypasses cache; clears on recovery
+    const cacheDeg = new BoundedReadCache({ enabled: true });
+    cacheDeg.set(CACHE_KEYS.districtPlaces('west-bengal', 'darjeeling'), { stale: true }, { ttlMs: 60000, tags: ['district_places:west-bengal:darjeeling'] });
+    const consDeg = new CtdmsInvalidationConsumer({ handoffDir: dirL, checkpointFile: path.join(dirL, 'deg.json'), cache: cacheDeg, targetDatabase: ISO_DB });
+    consDeg.lastOutboxId = Number(baseL || 0);
+    await assert.rejects(
+      () => consDeg.consumePendingOutbox({
+        async query() {
+          const err = new Error('Query execution was interrupted, maximum statement execution time exceeded');
+          err.code = 'ER_QUERY_INTERRUPTED';
+          throw err;
+        }
+      }),
+      /interrupted/
+    );
+    assert.equal(cacheDeg.getStats().recoveryDegraded, true);
+    assert.equal(cacheDeg.isEnabled(), false);
+    await consDeg.consumePendingOutbox(poolA);
+    assert.equal(cacheDeg.getStats().recoveryDegraded, false);
+    assert.equal(cacheDeg.isEnabled(), true);
+
+    // Failed invalidateTags prevents advancing lastOutboxId or saving processedEvents
+    const evThrow = await enqueueOutboxEvent(isoConn, { operationId: 'stage04-l-invfail', operationType: 'ctdms_apply', targetDatabase: ISO_DB, planHash: 'lif', stateSlug: 'west-bengal', districtSlug: 'purulia' });
+    const failingCache = {
+      invalidateTags() { throw new Error('INJECTED_CACHE_INVALIDATE_FAIL'); },
+      clear() {},
+      setRecoveryDegraded() {},
+      getStats() { return { size: 0 }; }
+    };
+    const ckptFail = path.join(dirL, 'invfail.json');
+    const consInvFail = new CtdmsInvalidationConsumer({ handoffDir: dirL, checkpointFile: ckptFail, cache: failingCache, targetDatabase: ISO_DB });
+    consInvFail.lastOutboxId = Number(evThrow.outboxId) - 1;
+    await assert.rejects(() => consInvFail.consumePendingOutbox(poolA), /INJECTED_CACHE_INVALIDATE_FAIL/);
+    assert.equal(consInvFail.lastOutboxId, Number(evThrow.outboxId) - 1);
+    assert.equal(fs.existsSync(ckptFail), false);
+
+    // Concurrent consumePendingOutbox + cleanupOutboxAndHandoffArtifacts safely
+    await isoConn.query("UPDATE cache_invalidation_outbox SET delivery_status='published', expires_at=DATE_SUB(CURRENT_TIMESTAMP(3), INTERVAL 1 HOUR) WHERE id=?", [evThrow.outboxId]);
+    const consConc = new CtdmsInvalidationConsumer({ handoffDir: dirL, checkpointFile: path.join(dirL, 'conc.json'), cache: new BoundedReadCache({ enabled: true }), targetDatabase: ISO_DB });
+    consConc.lastOutboxId = Number(evThrow.outboxId) - 1;
+    await Promise.all([
+      consConc.consumePendingOutbox(poolA),
+      cleanupOutboxAndHandoffArtifacts(poolB, { targetDatabase: ISO_DB, handoffDir: dirL, retainHistoryFiles: 0, allowUnverifiedTimeRetention: true })
+    ]);
+  });
+
+  test('Checkpoint M (S4-FIX-12): Operational configuration validation rejects invalid, overflowing & incompatible settings while preserving safe defaults', async () => {
+    const saved = {
+      APP_ROLE: process.env.APP_ROLE,
+      CTDMS_OUTBOX_RETENTION_HOURS: process.env.CTDMS_OUTBOX_RETENTION_HOURS,
+      CTDMS_OUTBOX_GAP_RETENTION_MS: process.env.CTDMS_OUTBOX_GAP_RETENTION_MS,
+      CTDMS_OUTBOX_LATE_GAP_RETENTION_MS: process.env.CTDMS_OUTBOX_LATE_GAP_RETENTION_MS,
+      CTDMS_RECONCILE_RANGES_PER_POLL: process.env.CTDMS_RECONCILE_RANGES_PER_POLL,
+      CTDMS_OUTBOX_QUERY_LIMIT: process.env.CTDMS_OUTBOX_QUERY_LIMIT,
+      CTDMS_POLL_INTERVAL_MS: process.env.CTDMS_POLL_INTERVAL_MS,
+      OUTBOX_RECOVERY_INTERVAL_MS: process.env.OUTBOX_RECOVERY_INTERVAL_MS
+    };
+    try {
+      for (const k of Object.keys(saved)) delete process.env[k];
+      const def = resolveOutboxOperationalConfig({ strict: true });
+      assert.equal(def.outboxRetentionHours, 168);
+      assert.equal(def.gapRetentionMs, 60000);
+      assert.equal(def.lateGapRetentionMs, 168 * 3_600_000);
+      assert.equal(def.reconcileRangesPerPoll, 10);
+      assert.equal(def.outboxQueryLimit, 200);
+      assert.equal(def.pollIntervalMs, 2000);
+
+      process.env.CTDMS_POLL_INTERVAL_MS = '-10';
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+      process.env.CTDMS_POLL_INTERVAL_MS = 'abc';
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+      process.env.CTDMS_POLL_INTERVAL_MS = '2000';
+
+      process.env.CTDMS_RECONCILE_RANGES_PER_POLL = '0';
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+      delete process.env.CTDMS_RECONCILE_RANGES_PER_POLL;
+
+      process.env.CTDMS_OUTBOX_QUERY_LIMIT = '201';
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+      delete process.env.CTDMS_OUTBOX_QUERY_LIMIT;
+
+      process.env.CTDMS_OUTBOX_GAP_RETENTION_MS = '60000';
+      process.env.CTDMS_OUTBOX_LATE_GAP_RETENTION_MS = '30000';
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+
+      process.env.CTDMS_OUTBOX_RETENTION_HOURS = '1';
+      process.env.CTDMS_OUTBOX_LATE_GAP_RETENTION_MS = String(2 * 3_600_000);
+      assert.throws(() => validateRuntimeConfiguration(), /CONFIG_VALIDATION_ERROR/);
+
+      assert.throws(() => new CtdmsInvalidationConsumer({ handoffDir: tmpDir, gapRetentionMs: -1 }), /OUTBOX_CONFIG_ERROR/);
+      assert.throws(() => new CtdmsInvalidationConsumer({ handoffDir: tmpDir, gapRetentionMs: 60000, lateGapRetentionMs: 1000 }), /OUTBOX_CONFIG_ERROR/);
+      assert.throws(() => new CtdmsInvalidationConsumer({ handoffDir: tmpDir, reconcileMaxRangesPerPoll: 99 }), /OUTBOX_CONFIG_ERROR/);
+      assert.throws(() => new CtdmsInvalidationConsumer({ handoffDir: tmpDir, queryLimit: 500 }), /OUTBOX_CONFIG_ERROR/);
+      await assert.rejects(
+        () => enqueueOutboxEvent(isoConn, { operationId: 'stage04-m-bad', targetDatabase: ISO_DB, retentionHours: 0 }),
+        /OUTBOX_CONFIG_ERROR/
+      );
+    } finally {
+      for (const [k, v] of Object.entries(saved)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
     }
   });
 

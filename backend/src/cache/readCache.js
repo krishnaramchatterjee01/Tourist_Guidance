@@ -8,6 +8,8 @@ export function computeWeakEtag(payload) {
 
 export class BoundedReadCache {
   #lastObservedEnabled = null;
+  #recoveryDegraded = false;
+  #recoveryDegradedReason = null;
 
   constructor(options = {}) {
     this.maxEntries = Math.max(parseInt(options.maxEntries ?? process.env.READ_CACHE_MAX_ENTRIES ?? 500, 10) || 500, 1);
@@ -48,10 +50,29 @@ export class BoundedReadCache {
   }
 
   isEnabled() {
+    if (this.#recoveryDegraded) {
+      return this.#recordEnabledState(false);
+    }
     const current = typeof this.enabledOverride === 'boolean'
       ? this.enabledOverride
       : String(process.env.ENABLE_READ_CACHE || '').trim().toLowerCase() === 'true';
     return this.#recordEnabledState(current);
+  }
+
+  setRecoveryDegraded(degraded, reason = null) {
+    const next = Boolean(degraded);
+    if (next) {
+      this.#recoveryDegraded = true;
+      this.#recoveryDegradedReason = reason ? String(reason).slice(0, 240) : 'OUTBOX_RECOVERY_DEGRADED';
+      this.killSwitchEpoch += 1;
+      this.clear({ markKilled: true });
+      this.#recordEnabledState(false);
+    } else {
+      this.#recoveryDegraded = false;
+      this.#recoveryDegradedReason = null;
+      this.isEnabled();
+    }
+    return this.#recoveryDegraded;
   }
 
   getKillSwitchEpoch() {
@@ -340,6 +361,8 @@ export class BoundedReadCache {
   getStats() {
     return {
       enabled: this.isEnabled(),
+      recoveryDegraded: this.#recoveryDegraded,
+      recoveryDegradedReason: this.#recoveryDegradedReason,
       size: this.entries.size,
       maxEntries: this.maxEntries,
       totalBytes: this.totalBytes,

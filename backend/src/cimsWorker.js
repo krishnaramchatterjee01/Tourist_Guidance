@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
-import { validateRuntimeConfiguration, validateFrontendUrl, resolveCimsBackgroundRecoveryDisabled } from './config/runtimeConfig.js';
+import { validateRuntimeConfiguration, validateFrontendUrl, resolveCimsBackgroundRecoveryDisabled, resolveOutboxOperationalConfig } from './config/runtimeConfig.js';
 import { getCimsPool, testCimsConnection, closePool } from './config/db.js';
 import { flushPendingOutbox, hasOutboxTable } from './cache/invalidationOutbox.js';
 import { securityHeadersMiddleware } from './middleware/securityHeaders.js';
@@ -130,9 +130,10 @@ if (isDirectExecution) {
       } catch (err) {
         console.warn('[CIMS Outbox Recovery] Startup flush warning:', err.message);
       }
+      const outboxCfg = resolveOutboxOperationalConfig({ strict: true });
       imageScheduler.start(3600000, { poolGetter: () => getCimsPool({ requireExplicit: true }) });
       startOutboxRecoveryPoller(
-        parseInt(process.env.OUTBOX_RECOVERY_INTERVAL_MS || '15000', 10) || 15000,
+        outboxCfg.outboxRecoveryIntervalMs,
         { poolGetter: () => getCimsPool({ requireExplicit: true }) }
       );
     } else {

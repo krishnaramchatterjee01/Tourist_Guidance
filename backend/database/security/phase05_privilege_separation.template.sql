@@ -36,7 +36,9 @@ GRANT SELECT, INSERT ON explore_india.image_quality_assessments TO 'explore_cims
 GRANT SELECT, INSERT ON explore_india.image_replacement_history TO 'explore_cims_admin'@'127.0.0.1';
 GRANT SELECT, INSERT ON explore_india.image_verification_logs TO 'explore_cims_admin'@'127.0.0.1';
 GRANT SELECT, INSERT, UPDATE ON explore_india.image_provider_usage TO 'explore_cims_admin'@'127.0.0.1';
-GRANT SELECT, INSERT, UPDATE, DELETE ON explore_india.cache_invalidation_outbox TO 'explore_cims_admin'@'127.0.0.1';
+GRANT SELECT, INSERT (event_id,operation_id,operation_type,target_database,event_digest,contract_version,state_slug,district_slug,payload_json,delivery_status,attempt_count,next_retry_at,expires_at),
+  UPDATE (delivery_status,attempt_count,next_retry_at,last_error,published_at,expires_at)
+  ON explore_india.cache_invalidation_outbox TO 'explore_cims_admin'@'127.0.0.1';
 
 -- 3. CTDMS CLI Integration Account (Offline Transactional District Sync; NO DROP/ALTER/GRANT/DELETE)
 CREATE USER IF NOT EXISTS 'explore_ctdms_importer'@'127.0.0.1' IDENTIFIED BY '<SET_STRONG_IMPORTER_PASSWORD>';
@@ -51,7 +53,9 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON explore_india.tourist_place_sources TO '
 GRANT SELECT, INSERT, UPDATE ON explore_india.images TO 'explore_ctdms_importer'@'127.0.0.1';
 GRANT SELECT, INSERT, UPDATE ON explore_india.entity_images TO 'explore_ctdms_importer'@'127.0.0.1';
 GRANT SELECT, INSERT ON explore_india.image_replacement_history TO 'explore_ctdms_importer'@'127.0.0.1';
-GRANT SELECT, INSERT, UPDATE ON explore_india.cache_invalidation_outbox TO 'explore_ctdms_importer'@'127.0.0.1';
+GRANT SELECT, INSERT (event_id,operation_id,operation_type,target_database,event_digest,contract_version,state_slug,district_slug,payload_json,delivery_status,attempt_count,next_retry_at,expires_at),
+  UPDATE (delivery_status,attempt_count,next_retry_at,last_error,published_at,expires_at)
+  ON explore_india.cache_invalidation_outbox TO 'explore_ctdms_importer'@'127.0.0.1';
 
 -- 4. Scoped CTDMS Rollback Operator Account (Separates DELETE capability to emergency/rollback windows)
 CREATE USER IF NOT EXISTS 'explore_ctdms_rollback'@'127.0.0.1' IDENTIFIED BY '<SET_STRONG_ROLLBACK_PASSWORD>';
@@ -64,7 +68,9 @@ GRANT SELECT, UPDATE, DELETE ON explore_india.accommodations TO 'explore_ctdms_r
 GRANT SELECT ON explore_india.states TO 'explore_ctdms_rollback'@'127.0.0.1';
 GRANT SELECT ON explore_india.districts TO 'explore_ctdms_rollback'@'127.0.0.1';
 GRANT SELECT, UPDATE ON explore_india.images TO 'explore_ctdms_rollback'@'127.0.0.1';
-GRANT SELECT, INSERT, UPDATE ON explore_india.cache_invalidation_outbox TO 'explore_ctdms_rollback'@'127.0.0.1';
+GRANT SELECT, INSERT (event_id,operation_id,operation_type,target_database,event_digest,contract_version,state_slug,district_slug,payload_json,delivery_status,attempt_count,next_retry_at,expires_at),
+  UPDATE (delivery_status,attempt_count,next_retry_at,last_error,published_at,expires_at)
+  ON explore_india.cache_invalidation_outbox TO 'explore_ctdms_rollback'@'127.0.0.1';
 
 -- 5. Schema Migration Account (Authorized DDL Windows Only)
 CREATE USER IF NOT EXISTS 'explore_migrator'@'127.0.0.1' IDENTIFIED BY '<SET_STRONG_MIGRATOR_PASSWORD>';

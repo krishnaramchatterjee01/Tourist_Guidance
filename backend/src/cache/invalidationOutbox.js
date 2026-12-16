@@ -105,7 +105,16 @@ export async function enqueueOutboxEvent(conn, {
     operationType
   });
 
-  const safeRetentionHrs = Math.max(parseInt(retentionHours, 10) || DEFAULT_OUTBOX_RETENTION_HOURS, 1);
+  const retentionHoursNum = Number(retentionHours);
+  if (
+    retentionHours !== DEFAULT_OUTBOX_RETENTION_HOURS &&
+    (!Number.isInteger(retentionHoursNum) || retentionHoursNum < 1 || retentionHoursNum > 8760)
+  ) {
+    throw new Error(
+      `OUTBOX_CONFIG_ERROR: Invalid retentionHours '${retentionHours}'. Expected integer between 1 and 8760.`
+    );
+  }
+  const safeRetentionHrs = Math.min(Math.max(parseInt(retentionHours, 10) || DEFAULT_OUTBOX_RETENTION_HOURS, 1), 8760);
   const sql = `
     INSERT ${ignoreDuplicateOperation ? 'IGNORE ' : ''}INTO cache_invalidation_outbox (
       event_id, operation_id, operation_type, target_database, event_digest, contract_version,
@@ -154,6 +163,7 @@ export async function dispatchOutboxRow(conn, outboxRow, {
   maxAttempts = DEFAULT_OUTBOX_MAX_ATTEMPTS,
   baseBackoffMs = DEFAULT_OUTBOX_BASE_BACKOFF_MS,
   maxBackoffMs = DEFAULT_OUTBOX_MAX_BACKOFF_MS,
+  retentionHours = DEFAULT_OUTBOX_RETENTION_HOURS,
   expectedTargetDatabase = null,
   allowPermanentReplay = false,
   forceRedispatch = false
@@ -264,15 +274,20 @@ export async function dispatchOutboxRow(conn, outboxRow, {
       { handoffDir, consumer, precomputedEvent: payload }
     );
     handoffEmitted = true;
+    const safePublishRetentionHrs = resolvePositiveBoundedInt(retentionHours, DEFAULT_OUTBOX_RETENTION_HOURS, 1, 8760);
 
     await conn.query(
       `UPDATE cache_invalidation_outbox
           SET delivery_status = 'published',
               attempt_count = attempt_count + 1,
               published_at = CURRENT_TIMESTAMP(3),
+              expires_at = CASE
+                WHEN expires_at IS NULL THEN DATE_ADD(CURRENT_TIMESTAMP(3), INTERVAL ? HOUR)
+                ELSE GREATEST(expires_at, DATE_ADD(CURRENT_TIMESTAMP(3), INTERVAL ? HOUR))
+              END,
               last_error = NULL
         WHERE id = ?`,
-      [outboxRow.id]
+      [safePublishRetentionHrs, safePublishRetentionHrs, outboxRow.id]
     );
 
     return {
@@ -640,9 +655,111 @@ function resolvePositiveBoundedInt(rawValue, fallback, min, max) {
   return Math.min(Math.max(trunc, min), max);
 }
 
+function evaluateConsumerCheckpointWatermarks(consumerCheckpoints) {
+  if (!Array.isArray(consumerCheckpoints) || consumerCheckpoints.length === 0) {
+    return {
+      supplied: false,
+      valid: false,
+      reason: 'MIGRATION_010_NO_DURABLE_GLOBAL_CONSUMER_ACK',
+      minWatermarkId: null,
+      protectedGapRanges: []
+    };
+  }
+  let minWatermarkId = Infinity;
+  const protectedGapRanges = [];
+
+  for (const entry of consumerCheckpoints) {
+    let state = entry;
+    if (typeof entry === 'string') {
+      try {
+        if (!fs.existsSync(entry)) {
+          return {
+            supplied: true,
+            valid: false,
+            reason: 'CONSUMER_CHECKPOINT_MISSING',
+            minWatermarkId: null,
+            protectedGapRanges: []
+          };
+        }
+        state = JSON.parse(fs.readFileSync(entry, 'utf8'));
+      } catch (err) {
+        return {
+          supplied: true,
+          valid: false,
+          reason: `CONSUMER_CHECKPOINT_UNREADABLE: ${err.message}`,
+          minWatermarkId: null,
+          protectedGapRanges: []
+        };
+      }
+    } else if (entry && typeof entry === 'object' && typeof entry.checkpointFile === 'string') {
+      try {
+        if (!fs.existsSync(entry.checkpointFile)) {
+          return {
+            supplied: true,
+            valid: false,
+            reason: 'CONSUMER_CHECKPOINT_MISSING',
+            minWatermarkId: null,
+            protectedGapRanges: []
+          };
+        }
+        state = JSON.parse(fs.readFileSync(entry.checkpointFile, 'utf8'));
+      } catch (err) {
+        return {
+          supplied: true,
+          valid: false,
+          reason: `CONSUMER_CHECKPOINT_UNREADABLE: ${err.message}`,
+          minWatermarkId: null,
+          protectedGapRanges: []
+        };
+      }
+    }
+
+    if (!state || typeof state !== 'object' || Array.isArray(state)) {
+      return {
+        supplied: true,
+        valid: false,
+        reason: 'CONSUMER_CHECKPOINT_INVALID_SHAPE',
+        minWatermarkId: null,
+        protectedGapRanges: []
+      };
+    }
+
+    const wm = Number(state.lastOutboxId);
+    if (!Number.isSafeInteger(wm) || wm < 0) {
+      return {
+        supplied: true,
+        valid: false,
+        reason: 'CONSUMER_CHECKPOINT_MISSING_WATERMARK',
+        minWatermarkId: null,
+        protectedGapRanges: []
+      };
+    }
+    minWatermarkId = Math.min(minWatermarkId, wm);
+
+    for (const key of ['pendingGapRanges', 'lateGapRanges', 'expiringGapRanges']) {
+      for (const r of state[key] || []) {
+        const s = Number(r?.startId);
+        const e = Number(r?.endId);
+        if (Number.isSafeInteger(s) && Number.isSafeInteger(e) && s > 0 && e >= s) {
+          protectedGapRanges.push({ startId: s, endId: e });
+        }
+      }
+    }
+  }
+
+  return {
+    supplied: true,
+    valid: Number.isFinite(minWatermarkId),
+    reason: null,
+    minWatermarkId: Number.isFinite(minWatermarkId) ? minWatermarkId : 0,
+    protectedGapRanges
+  };
+}
+
 /**
  * Bounded retention cleanup (or dry-run preview) for expired DB outbox rows and aged ctdms-inv-*.json disk files.
- * Strictly preserves pending, failed_permanent, null-expiry, non-expired rows, and handoff files still referenced in DB.
+ * Fails closed unless consumer watermarks are explicitly supplied OR allowUnverifiedTimeRetention is explicitly enabled.
+ * Strictly preserves pending, failed_permanent, null-expiry, non-expired rows, unconsumed consumer watermarks, and DB-referenced files.
  */
 export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   targetDatabase = null,
@@ -651,18 +768,31 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   deleteExpiredDbRows = true,
   batchSize = DEFAULT_CLEANUP_BATCH_SIZE,
   maxBatches = DEFAULT_CLEANUP_MAX_BATCHES,
-  dryRun = false
+  dryRun = false,
+  consumerCheckpoints = null,
+  allowUnverifiedTimeRetention = false
 } = {}) {
   const safeBatchSize = resolvePositiveBoundedInt(batchSize, DEFAULT_CLEANUP_BATCH_SIZE, 1, 2000);
   const safeMaxBatches = resolvePositiveBoundedInt(maxBatches, DEFAULT_CLEANUP_MAX_BATCHES, 1, 100);
+  const maxBoundedDelete = safeBatchSize * safeMaxBatches;
   const dbFilter = targetDatabase ? 'AND target_database = ?' : '';
   const baseParams = targetDatabase ? [targetDatabase] : [];
 
+  const consumerEval = evaluateConsumerCheckpointWatermarks(consumerCheckpoints);
+  const hasVerifiedWatermarks = consumerEval.supplied && consumerEval.valid;
+  const consumerCoverageFailed = consumerEval.supplied && !consumerEval.valid;
+  const canAuthorizeDbDeletion = allowUnverifiedTimeRetention === true || hasVerifiedWatermarks;
+
   let deletedDbRows = 0;
   let wouldDeleteDbRows = 0;
+  let totalExpiredTerminalRows = 0;
+  let protectedByConsumerWatermarkCount = 0;
+  let blockedByUnverifiedConsumerCoverage = false;
+  let blockerReason = null;
   let batchesExecuted = 0;
   let cutoffTimestamp = null;
   let preservedCounts = { pending: 0, failed_permanent: 0, non_expired_terminal: 0 };
+  const blockedEventIds = new Set();
 
   if (deleteExpiredDbRows && connOrNull) {
     const [[nowRow]] = await connOrNull.query('SELECT CURRENT_TIMESTAMP(3) AS now_ts');
@@ -687,32 +817,96 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
       failed_permanent: Number(presRow?.failed_cnt || 0),
       non_expired_terminal: Number(presRow?.recent_cnt || 0)
     };
-    wouldDeleteDbRows = Number(presRow?.eligible_cnt || 0);
+    totalExpiredTerminalRows = Number(presRow?.eligible_cnt || 0);
 
-    if (!dryRun && wouldDeleteDbRows > 0) {
-      for (let b = 0; b < safeMaxBatches; b += 1) {
-        const [delRes] = await connOrNull.query(
-          `DELETE FROM cache_invalidation_outbox
-            WHERE delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+    if (consumerCoverageFailed || (!canAuthorizeDbDeletion && totalExpiredTerminalRows > 0)) {
+      blockedByUnverifiedConsumerCoverage = true;
+      blockerReason = consumerEval.reason || 'MIGRATION_010_NO_DURABLE_GLOBAL_CONSUMER_ACK';
+      const [allTerminal] = await connOrNull.query(
+        `SELECT DISTINCT event_id
+           FROM cache_invalidation_outbox
+          WHERE delivery_status IN ('published', 'acknowledged')
+            ${dbFilter}`,
+        baseParams
+      );
+      for (const r of allTerminal || []) {
+        if (r?.event_id) blockedEventIds.add(r.event_id);
+      }
+    } else if (totalExpiredTerminalRows > 0 && canAuthorizeDbDeletion) {
+      let consumerAllowedSql = '';
+      const consumerAllowedParams = [];
+      if (hasVerifiedWatermarks) {
+        const gapExclusions = consumerEval.protectedGapRanges
+          .map(() => 'AND NOT (id BETWEEN ? AND ?)')
+          .join(' ');
+        consumerAllowedSql = ` AND (delivery_status = 'foreign_ignored' OR (id <= ? ${gapExclusions}))`;
+        consumerAllowedParams.push(consumerEval.minWatermarkId);
+        for (const g of consumerEval.protectedGapRanges) {
+          consumerAllowedParams.push(g.startId, g.endId);
+        }
+
+        const gapProt = consumerEval.protectedGapRanges.length > 0
+          ? `OR ${consumerEval.protectedGapRanges.map(() => '(id BETWEEN ? AND ?)').join(' OR ')}`
+          : '';
+        const protParams = [consumerEval.minWatermarkId];
+        for (const g of consumerEval.protectedGapRanges) protParams.push(g.startId, g.endId);
+
+        const [wmProtectedRows] = await connOrNull.query(
+          `SELECT id, event_id
+             FROM cache_invalidation_outbox
+            WHERE delivery_status IN ('published', 'acknowledged')
               AND expires_at IS NOT NULL
               AND expires_at <= CURRENT_TIMESTAMP(3)
               ${dbFilter}
-            ORDER BY expires_at ASC, id ASC
-            LIMIT ?`,
-          [...baseParams, safeBatchSize]
+              AND (id > ? ${gapProt})`,
+          [...baseParams, ...protParams]
         );
-        const affected = Number(delRes.affectedRows || 0);
-        batchesExecuted += 1;
-        deletedDbRows += affected;
-        if (affected < safeBatchSize) {
-          break;
+        protectedByConsumerWatermarkCount = (wmProtectedRows || []).length;
+        for (const r of wmProtectedRows || []) {
+          if (r?.event_id) blockedEventIds.add(r.event_id);
+        }
+      }
+
+      // Inspect exact candidate set within bounded cleanup cap using deterministic ordering matching DELETE
+      const [candidateRows] = await connOrNull.query(
+        `SELECT id, event_id, delivery_status
+           FROM cache_invalidation_outbox
+          WHERE delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+            AND expires_at IS NOT NULL
+            AND expires_at <= CURRENT_TIMESTAMP(3)
+            ${dbFilter}
+            ${consumerAllowedSql}
+          ORDER BY expires_at ASC, id ASC
+          LIMIT ?`,
+        [...baseParams, ...consumerAllowedParams, maxBoundedDelete]
+      );
+
+      const eligibleIds = (candidateRows || []).map((row) => Number(row.id) || 0).filter((id) => id > 0);
+      wouldDeleteDbRows = eligibleIds.length;
+
+      if (!dryRun && eligibleIds.length > 0) {
+        for (let offset = 0; offset < eligibleIds.length && batchesExecuted < safeMaxBatches; offset += safeBatchSize) {
+          const chunk = eligibleIds.slice(offset, offset + safeBatchSize);
+          const ph = chunk.map(() => '?').join(', ');
+          const [delRes] = await connOrNull.query(
+            `DELETE FROM cache_invalidation_outbox
+              WHERE id IN (${ph})
+                AND delivery_status IN ('published', 'acknowledged', 'foreign_ignored')
+                AND expires_at IS NOT NULL
+                AND expires_at <= CURRENT_TIMESTAMP(3)
+                ${dbFilter}`,
+            [...chunk, ...baseParams]
+          );
+          const affected = Number(delRes.affectedRows || 0);
+          batchesExecuted += 1;
+          deletedDbRows += affected;
         }
       }
     }
   }
 
   // Query DB for event_ids that must never have their disk handoff files deleted prematurely.
-  const protectedEventIds = new Set();
+  const protectedEventIds = new Set(blockedEventIds);
   if (connOrNull) {
     try {
       const [protRows] = await connOrNull.query(
@@ -757,7 +951,7 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
 
     const prunable = [];
     for (const candidate of historyFiles.slice(safeKeep)) {
-      if (protectedEventIds.has(candidate.eventId)) {
+      if (protectedEventIds.has(candidate.eventId) || blockedByUnverifiedConsumerCoverage) {
         protectedDiskFilesSkipped += 1;
         continue;
       }
@@ -782,6 +976,18 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
     cutoffTimestamp,
     deletedDbRows,
     wouldDeleteDbRows,
+    totalExpiredTerminalRows,
+    boundedDeleteCap: maxBoundedDelete,
+    blockedByUnverifiedConsumerCoverage,
+    blockerReason,
+    consumerVerificationStatus: hasVerifiedWatermarks
+      ? 'SUPPLIED_CHECKPOINTS_VERIFIED'
+      : consumerCoverageFailed
+        ? 'SUPPLIED_CHECKPOINTS_INVALID'
+        : allowUnverifiedTimeRetention
+          ? 'TIME_WINDOW_ONLY_OVERRIDE'
+          : 'UNVERIFIED_FAIL_CLOSED',
+    protectedByConsumerWatermarkCount,
     batchesExecuted,
     batchSize: safeBatchSize,
     maxBatches: safeMaxBatches,
