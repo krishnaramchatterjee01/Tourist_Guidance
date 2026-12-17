@@ -1,9 +1,4 @@
-import crypto from 'node:crypto';
 import fs from 'node:fs';
-import path from 'node:path';
-import { spawnSync } from 'node:child_process';
-import mysql from 'mysql2/promise';
-import { env } from '../config/env.js';
 
 export const LIVE_DATABASE_NAME = 'explore_india';
 export const ISOLATED_PHASE4_DB = 'explore_india_phase4_test';
@@ -204,37 +199,9 @@ export async function verifyConnectionDatabase(conn, expectedDb) {
   return actualDb;
 }
 
-/**
- * Creates a safe read/write connection strictly bound to an isolated test database.
- * Uses dedicated isolated credentials when connecting as ISOLATED_PHASE4_USER.
- */
-export async function createIsolatedPhase4Connection({
-  host = env.DB_HOST,
-  port = env.DB_PORT,
-  user = ISOLATED_PHASE4_USER,
-  password = null,
-  database = ISOLATED_PHASE4_DB,
-  multipleStatements = false
-} = {}) {
-  const safeDb = assertAllowedTargetDatabaseName(database);
-  const resolvedPassword = resolveIsolatedPhase4Password(password);
-  const conn = await mysql.createConnection({
-    host,
-    port,
-    user,
-    password: resolvedPassword,
-    database: safeDb,
-    multipleStatements
-  });
-
-  try {
-    await verifyConnectionDatabase(conn, safeDb);
-    await conn.query(`SET SESSION sql_mode = '${STRICT_SQL_MODE}'`);
-    return conn;
-  } catch (err) {
-    await conn.end().catch(() => {});
-    throw err;
-  }
+// The historical Phase 4 endpoint cannot meet the independent server identity gate.
+export async function createIsolatedPhase4Connection() {
+  throw new Error('DB_POLICY: historical Phase 4 connections disabled');
 }
 
 /**
@@ -266,147 +233,14 @@ export function resolveMysqldumpBinary() {
   return 'mysqldump';
 }
 
-/**
- * Captures a read-only logical dump of `explore_india` cleanly using MYSQL_PWD env injection
- * (never exposing credentials on CLI args), verifies exit status, size, and SHA-256.
- */
-export function createVerifiedLiveSnapshotDump(outputPath, {
-  host = env.DB_HOST,
-  port = env.DB_PORT,
-  user = env.DB_USER,
-  password = env.DB_PASSWORD,
-  sourceDb = LIVE_DATABASE_NAME
-} = {}) {
-  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-  const exe = resolveMysqldumpBinary();
-  const args = [
-    `--host=${host}`,
-    `--port=${port}`,
-    `--user=${user}`,
-    '--single-transaction',
-    '--routines',
-    '--triggers',
-    '--events',
-    '--hex-blob',
-    '--set-gtid-purged=OFF',
-    `--result-file=${outputPath}`,
-    sourceDb
-  ];
-
-  const res = spawnSync(exe, args, {
-    env: { ...process.env, MYSQL_PWD: password },
-    encoding: 'utf8'
-  });
-
-  if (res.status !== 0) {
-    throw new Error(`mysqldump failed with status ${res.status}: ${res.stderr || 'unknown error'}`);
-  }
-
-  const content = fs.readFileSync(outputPath);
-  const sha256 = crypto.createHash('sha256').update(content).digest('hex');
-  const tail = content.slice(Math.max(0, content.length - 512)).toString('utf8');
-  const hasDumpCompleted = tail.includes('-- Dump completed');
-  const tableCreates = (content.toString('utf8').match(/^CREATE TABLE `/gm) || []).length;
-
-  if (!hasDumpCompleted || content.length < 1000000 || tableCreates < 10) {
-    throw new Error('Logical backup failed structural integrity validation.');
-  }
-
-  return {
-    filePath: outputPath,
-    bytes: content.length,
-    sha256,
-    exitCode: res.status,
-    tableCreates,
-    hasDumpCompleted
-  };
+// A live snapshot and an automatic administrator connection are separate
+// authorities. Neither may be inferred from application credentials.
+export function createVerifiedLiveSnapshotDump() {
+  throw new Error('DB_POLICY: live snapshot authority unavailable');
 }
 
-/**
- * Clones post-Phase-3 structure + data strictly into an isolated test database
- * (`explore_india_phase4_test`) and provisions restricted schema-only credentials
- * (`ctdms_phase4_test@127.0.0.1` with ZERO access to live `explore_india`).
- */
-export async function provisionPhase4IsolatedDatabase({
-  dumpFilePath,
-  targetDb = ISOLATED_PHASE4_DB,
-  isolatedUser = ISOLATED_PHASE4_USER,
-  isolatedHost = ISOLATED_PHASE4_HOST,
-  isolatedPassword = null,
-  host = env.DB_HOST,
-  port = env.DB_PORT,
-  adminUser = env.DB_USER,
-  adminPassword = env.DB_PASSWORD
-} = {}) {
-  const safeTargetDb = assertAllowedTargetDatabaseName(targetDb);
-  const resolvedIsolatedPassword = resolveIsolatedPhase4Password(isolatedPassword);
-  const rawDump = fs.readFileSync(dumpFilePath, 'utf8');
-  const { sql: sanitizedDump } = sanitizeSqlDumpForIsolatedDb(rawDump, safeTargetDb);
-
-  const adminConn = await mysql.createConnection({
-    host,
-    port,
-    user: adminUser,
-    password: adminPassword,
-    multipleStatements: true
-  });
-
-  try {
-    await adminConn.query(`DROP DATABASE IF EXISTS \`${safeTargetDb}\``);
-    await adminConn.query(
-      `CREATE DATABASE \`${safeTargetDb}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    );
-
-    await adminConn.query(
-      `CREATE USER IF NOT EXISTS '${isolatedUser}'@'${isolatedHost}' IDENTIFIED BY ?`,
-      [resolvedIsolatedPassword]
-    );
-    await adminConn.query(
-      `ALTER USER '${isolatedUser}'@'${isolatedHost}' IDENTIFIED BY ?`,
-      [resolvedIsolatedPassword]
-    );
-    await adminConn.query(
-      `REVOKE ALL PRIVILEGES, GRANT OPTION FROM '${isolatedUser}'@'${isolatedHost}'`
-    );
-    await adminConn.query(
-      `GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES, LOCK TABLES ON \`${safeTargetDb}\`.* TO '${isolatedUser}'@'${isolatedHost}'`
-    );
-    await adminConn.query('FLUSH PRIVILEGES');
-  } finally {
-    await adminConn.end();
-  }
-
-  // Execute sanitized dump purely through the isolated schema-restricted user!
-  const loadConn = await mysql.createConnection({
-    host,
-    port,
-    user: isolatedUser,
-    password: isolatedPassword,
-    database: safeTargetDb,
-    multipleStatements: true
-  });
-
-  try {
-    await verifyConnectionDatabase(loadConn, safeTargetDb);
-    await loadConn.query(sanitizedDump);
-
-    const [[counts]] = await loadConn.query(
-      `SELECT
-        DATABASE() AS db,
-        (SELECT COUNT(*) FROM schema_migrations) AS schema_migrations,
-        (SELECT COUNT(*) FROM states) AS states,
-        (SELECT COUNT(*) FROM districts) AS districts,
-        (SELECT COUNT(*) FROM tourist_places) AS tourist_places,
-        (SELECT COUNT(*) FROM accommodations) AS accommodations,
-        (SELECT COUNT(*) FROM tourist_place_accommodations) AS tourist_place_accommodations,
-        (SELECT COUNT(*) FROM images) AS images,
-        (SELECT COUNT(*) FROM entity_images) AS entity_images,
-        (SELECT COUNT(*) FROM entity_images WHERE is_active = 1) AS active_entity_images`
-    );
-    return counts;
-  } finally {
-    await loadConn.end();
-  }
+export async function provisionPhase4IsolatedDatabase() {
+  throw new Error('DB_POLICY: automatic Phase 4 provisioning disabled');
 }
 
 export default {

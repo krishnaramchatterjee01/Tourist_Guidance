@@ -1,3 +1,5 @@
+import { runtimeProfile } from './databasePolicy.js';
+
 const VALID_APP_ROLES = new Set(['public_api', 'cims_worker', 'combined']);
 const VALID_CSP_MODES = new Set([
   'off',
@@ -34,7 +36,7 @@ export function resolveAppRole({ defaultRole = null, strict = true } = {}) {
   if (!VALID_APP_ROLES.has(clean)) {
     if (strict) {
       throw new Error(
-        `CONFIG_VALIDATION_ERROR: Invalid APP_ROLE '${raw}'. Supported roles: public_api, cims_worker, combined.`
+        'CONFIG_VALIDATION_ERROR: Invalid APP_ROLE. Supported roles: public_api, cims_worker, combined.'
       );
     }
     return 'public_api';
@@ -131,19 +133,10 @@ export function validateRuntimeConfiguration({ defaultRole = null } = {}) {
 
   resolveOutboxOperationalConfig({ strict: true });
 
-  if (role === 'cims_worker') {
-    const missing = [];
-    if (!process.env.CIMS_DB_USER || !String(process.env.CIMS_DB_USER).trim()) missing.push('CIMS_DB_USER');
-    if (process.env.CIMS_DB_PASSWORD === undefined || String(process.env.CIMS_DB_PASSWORD) === '') {
-      missing.push('CIMS_DB_PASSWORD');
-    }
-    if (!process.env.CIMS_DB_NAME || !String(process.env.CIMS_DB_NAME).trim()) missing.push('CIMS_DB_NAME');
-    if (!process.env.CIMS_ADMIN_KEY || !String(process.env.CIMS_ADMIN_KEY).trim()) missing.push('CIMS_ADMIN_KEY');
-    if (missing.length > 0) {
-      throw new Error(
-        `CIMS_CONFIG_ERROR: Dedicated privileged CIMS credentials required for APP_ROLE='cims_worker' (missing: ${missing.join(', ')}). Silent fallback to public DB credentials is forbidden.`
-      );
-    }
+  if (role !== 'cims_worker') runtimeProfile('public_api', process.env);
+  if (isCimsPrivilegeAllowed(role)) runtimeProfile('cims_worker', process.env);
+  if (role === 'cims_worker' && !process.env.CIMS_ADMIN_KEY?.trim()) {
+    throw new Error('CIMS_CONFIG_ERROR: CIMS_ADMIN_KEY required');
   }
 
   return {

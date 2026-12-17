@@ -1,14 +1,6 @@
-import fs from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import mysql from 'mysql2/promise';
-import { env } from '../../src/config/env.js';
 import readCache from '../../src/cache/readCache.js';
 import { resetSchemaCapabilityCache } from '../../src/config/schemaCapabilities.js';
 import { requireIsolatedTestPassword } from './isolatedTestEnv.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 export const ISOLATED_DB_NAME = 'explore_india_cims_test';
 export const ISOLATED_DB_USER = 'cims_test_user';
@@ -25,135 +17,14 @@ export function resolveIsolatedCimsPassword() {
 export const STRICT_TEST_SQL_MODE =
   'ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,STRICT_ALL_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION';
 
-const MIGRATION_FILES = [
-  '001_initial_schema.sql',
-  '002_centralized_image_system.sql',
-  '003_ai_enhanced_cims.sql',
-  '004_cims_phase5_ai_generation.sql'
-];
-
-function stripLiveDatabaseSwitch(sqlText) {
-  return sqlText.replace(/^\s*USE\s+explore_india\s*;\s*$/gim, '');
-}
-
-/**
- * Provisions the isolated CIMS test database and restricted MySQL user.
- * Never executes any DDL or DML against the live `explore_india` database.
- */
-export async function provisionIsolatedDatabase({
-  host = env.DB_HOST,
-  port = env.DB_PORT,
-  adminUser = env.DB_USER,
-  adminPassword = env.DB_PASSWORD
-} = {}) {
-  if (ISOLATED_DB_NAME === 'explore_india') {
-    throw new Error('Refusing to provision isolated test database with live DB name');
-  }
-
-  const isolatedPassword = resolveIsolatedCimsPassword();
-
-  const adminConn = await mysql.createConnection({
-    host,
-    port,
-    user: adminUser,
-    password: adminPassword,
-    multipleStatements: true
-  });
-
-  try {
-    await adminConn.query(
-      `CREATE DATABASE IF NOT EXISTS \`${ISOLATED_DB_NAME}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    );
-
-    await adminConn.query(
-      `CREATE USER IF NOT EXISTS '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}' IDENTIFIED BY ?`,
-      [isolatedPassword]
-    );
-    await adminConn.query(
-      `ALTER USER '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}' IDENTIFIED BY ?`,
-      [isolatedPassword]
-    );
-    await adminConn.query(
-      `REVOKE ALL PRIVILEGES, GRANT OPTION FROM '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}'`
-    );
-    await adminConn.query(
-      `GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, DROP, ALTER, INDEX, REFERENCES ON \`${ISOLATED_DB_NAME}\`.* TO '${ISOLATED_DB_USER}'@'${ISOLATED_DB_HOST}'`
-    );
-    await adminConn.query('FLUSH PRIVILEGES');
-  } finally {
-    await adminConn.end();
-  }
-
-  const isolatedConn = await mysql.createConnection({
-    host,
-    port,
-    user: ISOLATED_DB_USER,
-    password: isolatedPassword,
-    database: ISOLATED_DB_NAME,
-    multipleStatements: true
-  });
-
-  try {
-    await isolatedConn.query(`SET SESSION sql_mode = '${STRICT_TEST_SQL_MODE}'`);
-
-    const migrationsDir = path.resolve(__dirname, '../../database/migrations');
-    for (const fileName of MIGRATION_FILES) {
-      const rawSql = await fs.readFile(path.join(migrationsDir, fileName), 'utf8');
-      const safeSql = stripLiveDatabaseSwitch(rawSql);
-
-      if (fileName === '001_initial_schema.sql') {
-        await isolatedConn.query(safeSql);
-        await isolatedConn.query(
-          'INSERT IGNORE INTO schema_migrations (version) VALUES (?)',
-          [fileName]
-        );
-        continue;
-      }
-
-      const [existing] = await isolatedConn.query(
-        'SELECT version FROM schema_migrations WHERE version = ? LIMIT 1',
-        [fileName]
-      );
-      if (existing.length > 0) {
-        continue;
-      }
-
-      await isolatedConn.query(safeSql);
-      await isolatedConn.query(
-        'INSERT INTO schema_migrations (version) VALUES (?)',
-        [fileName]
-      );
-    }
-  } finally {
-    await isolatedConn.end();
-  }
+// The legacy CIMS fixture bootstrap used application credentials for DDL,
+// account changes and multi-statement migrations on a shared server.
+export async function provisionIsolatedDatabase() {
+  throw new Error('DB_POLICY: automatic test provisioning disabled');
 }
 
 export async function createIsolatedTestPool() {
-  const isolatedPassword = resolveIsolatedCimsPassword();
-  const pool = mysql.createPool({
-    host: env.DB_HOST || ISOLATED_DB_HOST,
-    port: env.DB_PORT || 3306,
-    user: ISOLATED_DB_USER,
-    password: isolatedPassword,
-    database: ISOLATED_DB_NAME,
-    waitForConnections: true,
-    connectionLimit: 5,
-    multipleStatements: false
-  });
-
-  const conn = await pool.getConnection();
-  try {
-    const [dbRows] = await conn.query('SELECT DATABASE() AS db, CURRENT_USER() AS usr');
-    if (dbRows[0]?.db !== ISOLATED_DB_NAME) {
-      throw new Error(`Expected isolated database ${ISOLATED_DB_NAME}, got ${dbRows[0]?.db}`);
-    }
-    await conn.query(`SET SESSION sql_mode = '${STRICT_TEST_SQL_MODE}'`);
-  } finally {
-    conn.release();
-  }
-
-  return pool;
+  throw new Error('DB_POLICY: historical CIMS test pool disabled');
 }
 
 export async function resetAndSeedSyntheticFixtures(pool) {
