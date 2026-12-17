@@ -1,96 +1,63 @@
-import mysql from 'mysql2/promise';
-import fs from 'fs';
-import path from 'path';
-import { fileURLToPath } from 'url';
-import { env } from '../../src/config/env.js';
+import fs from 'node:fs';
+import path from 'node:path';
+import { inspectInputs, previewTarget, validateInventory, validateRequest } from './controlled/migrationPolicy.js';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const migrationsDir = import.meta.dirname;
+const controlledDir = path.join(migrationsDir, 'controlled');
 
-async function runMigrations() {
-  console.log('--- Starting Database Migrations ---');
-  console.log(`Connecting to MySQL host: ${env.DB_HOST}:${env.DB_PORT} as user: ${env.DB_USER}`);
-
-  // 1. Initial connection without database to ensure DB exists
-  let rootConn;
-  try {
-    rootConn = await mysql.createConnection({
-      host: env.DB_HOST,
-      port: env.DB_PORT,
-      user: env.DB_USER,
-      password: env.DB_PASSWORD,
-      multipleStatements: true
-    });
-  } catch (err) {
-    console.error('[Migration Error] Could not connect to MySQL server:', err.message);
-    console.error('Please verify MySQL service is running and credentials in backend/.env are correct.');
-    process.exit(1);
+function verifyPath(io, file, directory = false) {
+  const stat = io.lstatSync(file, { bigint: true });
+  if (stat.isSymbolicLink() || (directory ? !stat.isDirectory() : !stat.isFile() || stat.nlink !== 1n) ||
+      io.realpathSync.native(file) !== file) {
+    throw new Error('MIGRATION_POLICY: redirected or non-regular input');
   }
+  return stat;
+}
 
+function readPinnedFile(io, relative) {
+  const file = path.join(migrationsDir, relative);
+  const expected = verifyPath(io, file);
+  const fd = io.openSync(file, 'r');
   try {
-    console.log(`Ensuring database '${env.DB_NAME}' exists...`);
-    await rootConn.query(`
-      CREATE DATABASE IF NOT EXISTS \`${env.DB_NAME}\`
-      DEFAULT CHARACTER SET utf8mb4
-      DEFAULT COLLATE utf8mb4_unicode_ci
-    `);
-    await rootConn.end();
-
-    // 2. Connect to the specific database
-    const dbConn = await mysql.createConnection({
-      host: env.DB_HOST,
-      port: env.DB_PORT,
-      user: env.DB_USER,
-      password: env.DB_PASSWORD,
-      database: env.DB_NAME,
-      multipleStatements: true
-    });
-
-    // 3. Ensure migrations table exists
-    await dbConn.query(`
-      CREATE TABLE IF NOT EXISTS schema_migrations (
-        id INT AUTO_INCREMENT PRIMARY KEY,
-        version VARCHAR(100) NOT NULL UNIQUE,
-        applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-    `);
-
-    // 4. Get applied migrations
-    const [appliedRows] = await dbConn.query('SELECT version FROM schema_migrations');
-    const appliedVersions = new Set(appliedRows.map(r => r.version));
-
-    // 5. Read all .sql files in migrations dir
-    const migrationsDir = __dirname;
-    const files = fs.readdirSync(migrationsDir)
-      .filter(f => f.endsWith('.sql'))
-      .sort();
-
-    console.log(`Found ${files.length} migration file(s).`);
-
-    for (const file of files) {
-      if (appliedVersions.has(file)) {
-        console.log(`  ✓ Skipping already applied migration: ${file}`);
-        continue;
-      }
-
-      console.log(`  -> Applying migration: ${file}...`);
-      const filePath = path.join(migrationsDir, file);
-      const sqlContent = fs.readFileSync(filePath, 'utf8');
-
-      // Execute migration statements
-      await dbConn.query(sqlContent);
-
-      // Record applied migration
-      await dbConn.query('INSERT INTO schema_migrations (version) VALUES (?)', [file]);
-      console.log(`  ✓ Successfully applied: ${file}`);
+    const actual = io.fstatSync(fd, { bigint: true });
+    if (!actual.isFile() || actual.nlink !== 1n || actual.dev !== expected.dev || actual.ino !== expected.ino) {
+      throw new Error('MIGRATION_POLICY: input changed while opening');
     }
-
-    await dbConn.end();
-    console.log('--- All Database Migrations Completed Successfully ---');
-  } catch (err) {
-    console.error('[Migration Error] Failed during migration execution:', err);
-    process.exit(1);
+    return io.readFileSync(fd);
+  } finally {
+    io.closeSync(fd);
   }
 }
 
-runMigrations();
+// Planning only. No driver, environment loader, executable SQL or connection factory.
+// A future executor needs separate authorization and independent server identity checks.
+export function runMigrations(request, io = fs) {
+  const installedCount = validateRequest(request);
+  verifyPath(io, migrationsDir, true);
+  verifyPath(io, controlledDir, true);
+  validateInventory(io.readdirSync(migrationsDir), false);
+  validateInventory(io.readdirSync(controlledDir), true);
+  const steps = inspectInputs(relative => readPinnedFile(io, relative), installedCount);
+  return Object.freeze({
+    mode: 'inspect', executionAuthorized: false, executionClass: 'A', target: previewTarget,
+    historySource: 'supplied offline', installedCount, steps
+  });
+}
+
+// The CLI previews a fresh baseline. It never reads actual installation history.
+export function inspectCommand(args) {
+  if (args.length !== 5 || args[0] !== '--inspect' || args[3] !== String(previewTarget.port)) {
+    throw new Error('MIGRATION_POLICY: expected --inspect A <host> <port> <database>. Execution is disabled.');
+  }
+  const [, executionClass, host, port, database] = args;
+  return runMigrations({ mode: 'inspect', executionClass, target: { host, port: Number(port), database }, history: [] });
+}
+
+if (import.meta.main) {
+  try {
+    console.log(JSON.stringify(inspectCommand(process.argv.slice(2)), null, 2));
+  } catch (error) {
+    console.error(error.message?.startsWith('MIGRATION_POLICY:') ? error.message : 'Migration inspection failed.');
+    process.exitCode = 1;
+  }
+}
