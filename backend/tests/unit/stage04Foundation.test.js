@@ -263,8 +263,8 @@ const digest = hash(JSON.stringify(core));
 const event = { ...core, eventDigest: digest, eventId: 'ctdms-inv-' + digest.slice(0, 16) };
 const row = { target_database: db, operation_type: core.operationType, operation_id: core.operationId,
   payload_json: event, delivery_status: 'published', event_id: event.eventId, event_digest: digest,
-  contract_version: core.contractVersion, outbox_id: id };
-const receipt = { digest, outboxId: id };
+  contract_version: core.contractVersion, outbox_id: id, state_slug:core.stateSlug, district_slug:null };
+const receipt = { digest, outboxId: id, eventId:event.eventId };
 
 test('exact unsigned identities and event binding', () => {
   assert.equal(exactId(id), id);
@@ -302,15 +302,17 @@ function brokerDouble() {
       if (sql.startsWith('SELECT activated_at')) return [[{ members: '1', activated_at: 1, integrity_hold: 0, cleanup_enabled: 0, ...this.state }]];
       if (sql.startsWith('SELECT CAST(owner_epoch')) {
         assert.equal(args[3].toString('hex'), hash(certificate.raw));
-        return [[{ epoch: owner.epoch, owner_token_hash: Buffer.from(hash(Buffer.from(capability, 'hex')), 'hex') }]];
+        const stored = createHash('sha256').update(JSON.stringify(['s4-owner',db,member.consumerId,member.generation,owner.epoch]))
+          .update(Buffer.from(capability,'hex')).digest();
+        return [[{ epoch: owner.epoch, owner_token_hash:stored }]];
       }
       if (sql.includes('FROM cache_invalidation_outbox')) return [[row]];
-      if (sql.includes('FROM cache_invalidation_commits')) return [[{ ...row, event_digest: Buffer.from(digest, 'hex') }]];
+      if (sql.includes('FROM cache_invalidation_commits')) return [[{ ...row, evidence_source:'COMMIT', event_digest: Buffer.from(digest, 'hex') }]];
       if (sql.includes('FROM cache_invalidation_purges')) return [this.purged ? [{}] : []];
       if (sql.includes('FROM cache_invalidation_consumer_acks')) return [this.prior || []];
       if (sql.startsWith('SELECT 1 FROM')) return [this.expired ? [] : [{}]];
       if (sql.startsWith('SELECT CAST(registration_generation')) return [[]];
-      if (sql.startsWith('INSERT') || sql.startsWith('UPDATE')) return [{ affectedRows: this.denyChange ? 0 : 1 }];
+      if (sql.startsWith('INSERT') || sql.startsWith('UPDATE')) return [{ affectedRows: this.denyChange ? 0 : 1,warningStatus:0 }];
       assert.fail('unrecognized statement');
     }
   };

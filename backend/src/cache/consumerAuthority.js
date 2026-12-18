@@ -1,4 +1,4 @@
-// Private broker primitives. No HTTP surface, global pool, caller-supplied principal or activation API.
+// Private broker primitives. Only the controlled mTLS adapter supplies the peer.
 import { createHash, randomBytes, timingSafeEqual, X509Certificate } from 'node:crypto';
 import { TLSSocket } from 'node:tls';
 import { verifyHandoffEventIntegrity, ALLOWED_OPERATION_TYPES } from '../ctdms/cacheInvalidationIntegrity.js';
@@ -6,6 +6,8 @@ import { verifyHandoffEventIntegrity, ALLOWED_OPERATION_TYPES } from '../ctdms/c
 const memberKey = 'target_database=? AND consumer_id=? AND registration_generation=CAST(? AS UNSIGNED)';
 const maxId = 18446744073709551615n;
 const sha = bytes => createHash('sha256').update(bytes).digest();
+const tokenHash = (key, epoch, token) => createHash('sha256')
+  .update(JSON.stringify(['s4-owner', ...key, epoch])).update(token).digest();
 
 function requireValid(condition) {
   if (!condition) throw new Error('CTDMS_CONSUMER_AUTHORITY_DENIED');
@@ -31,6 +33,7 @@ function peer(socket) {
   const raw = socket.getPeerCertificate()?.raw;
   requireValid(Buffer.isBuffer(raw));
   const cert = new X509Certificate(raw);
+  requireValid(cert.raw.equals(raw));
   const now = Date.now();
   requireValid(now >= Date.parse(cert.validFrom) && now < Date.parse(cert.validTo));
   return sha(raw);
@@ -44,31 +47,36 @@ async function readOne(conn, sql, args = []) {
 
 async function change(conn, sql, args) {
   const [result] = await conn.execute(sql, args);
-  requireValid(result.affectedRows === 1);
+  requireValid(result.affectedRows === 1 && result.warningStatus === 0);
 }
 
 async function transaction(pool, target, admin, work) {
   requireValid(typeof target === 'string' && /^[a-zA-Z0-9_]{1,64}$/.test(target));
   const conn = await pool.getConnection();
+  let started = false;
   try {
+    // The dedicated adapter verifies physical identity and idle status before BEGIN.
+    await conn.beginTransaction();
+    started = true;
     const session = await readOne(conn, 'SELECT DATABASE() AS db, @@session.time_zone AS tz, ' +
       '@@session.foreign_key_checks AS fk, ' +
       '@@session.unique_checks AS uq, @@session.sql_mode AS modes');
     requireValid(session.db === target && session.tz === '+00:00' &&
       [session.fk, session.uq].every(v => Number(v) === 1) && /STRICT_(ALL|TRANS)_TABLES/.test(session.modes));
-    await conn.beginTransaction();
     const state = await readOne(conn,
       'SELECT activated_at, integrity_hold, cleanup_enabled, CAST(protected_count AS CHAR) AS members ' +
       'FROM cache_invalidation_retention_state WHERE target_database=? ' + (admin ? 'FOR UPDATE' : 'FOR SHARE'), [target]);
     if (admin) requireValid(Number(state.cleanup_enabled) === 0);
     else requireValid(state.activated_at && Number(state.integrity_hold) === 0 && exactId(state.members));
     const value = await work(conn);
+    started = false;
     await conn.commit();
     conn.release();
     return value;
   } catch (error) {
-    try { await conn.rollback(); } catch { /* Never reuse an uncertain session. */ }
-    conn.destroy();
+    try {
+      if (started) await conn.rollback();
+    } finally { conn.destroy(); }
     throw error;
   }
 }
@@ -124,13 +132,24 @@ export function membershipAuthority({ pool, target, administratorFingerprint }) 
   };
 }
 
+// The legacy verifier treats missing/non-array lists as empty. Durable
+// receipts and commit reconciliation require the actual signed lists.
+export function validEvidenceEvent(event) {
+  return verifyHandoffEventIntegrity(event).valid &&
+    [event.affectedPlaceIds, event.affectedAccommodationIds].every(list =>
+      Array.isArray(list) && list.every(id => Number.isSafeInteger(id) && id > 0)) &&
+    [event.affectedPlaceSlugs, event.affectedApiResources].every(list =>
+      Array.isArray(list) && list.every(s => typeof s === 'string' && s.length > 0));
+}
+
 export function validateReceipt(row, target, receipt) {
   const digest = bytes32(receipt.digest);
   const event = typeof row.payload_json === 'string' ? JSON.parse(row.payload_json) : row.payload_json;
   requireValid(exactId(row.outbox_id) === exactId(receipt.outboxId) && row.target_database === target &&
     ['pending', 'published', 'acknowledged'].includes(row.delivery_status) &&
-    verifyHandoffEventIntegrity(event).valid && event.targetDatabase === target &&
-    event.contractVersion === row.contract_version && event.eventId === row.event_id &&
+    validEvidenceEvent(event) && event.targetDatabase === target &&
+    event.contractVersion === row.contract_version && event.eventId === row.event_id && event.eventId === receipt.eventId &&
+    event.stateSlug === row.state_slug && event.districtSlug === row.district_slug &&
     event.eventDigest === receipt.digest && row.event_digest === receipt.digest &&
     typeof event.operationId === 'string' && event.operationId.length > 0 &&
     event.operationId === row.operation_id && ALLOWED_OPERATION_TYPES.has(event.operationType) &&
@@ -142,12 +161,13 @@ async function acknowledge(conn, key, epoch, receipt, verifyLease) {
   const id = exactId(receipt.outboxId);
   const eventKey = [key[0], id];
   const row = await readOne(conn, 'SELECT CAST(id AS CHAR) AS outbox_id, event_id, event_digest, ' +
-    'operation_id, operation_type, target_database, contract_version, payload_json, delivery_status ' +
+    'operation_id, operation_type, target_database, contract_version, payload_json, delivery_status, state_slug, district_slug ' +
     'FROM cache_invalidation_outbox WHERE CAST(target_database AS BINARY)=? AND id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
   const digest = validateReceipt(row, key[0], receipt);
-  const evidence = await readOne(conn, 'SELECT event_id, event_digest, operation_id, operation_type ' +
+  const evidence = await readOne(conn, 'SELECT event_id, event_digest, operation_id, operation_type, evidence_source ' +
     'FROM cache_invalidation_commits WHERE target_database=? AND outbox_id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
-  requireValid(evidence.event_id === row.event_id && evidence.operation_id === row.operation_id &&
+  requireValid(['COMMIT','BASELINE'].includes(evidence.evidence_source) &&
+    evidence.event_id === row.event_id && evidence.operation_id === row.operation_id &&
     evidence.operation_type === row.operation_type && digest.equals(evidence.event_digest));
   const [purged] = await conn.execute('SELECT 1 FROM cache_invalidation_purges ' +
     'WHERE target_database=? AND outbox_id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
@@ -187,17 +207,18 @@ export function consumerAuthority({ pool, target, leaseSeconds }) {
         await change(conn, "UPDATE cache_invalidation_consumers SET lifecycle='ACTIVE', owner_epoch=owner_epoch+1, " +
           'owner_token_hash=?, last_heartbeat_at=UTC_TIMESTAMP(3), lease_expires_at=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL ? SECOND) ' +
           'WHERE ' + memberKey + ' AND (lease_expires_at IS NULL OR lease_expires_at<=UTC_TIMESTAMP(3))',
-          [sha(token), leaseSeconds, ...key]);
+          [tokenHash(key, nextEpoch, token), leaseSeconds, ...key]);
         return { epoch: nextEpoch, capability: token.toString('hex'), leaseSeconds };
       }
       requireValid(member.epoch === exactId(epoch) && Buffer.isBuffer(member.owner_token_hash) &&
-        timingSafeEqual(member.owner_token_hash, sha(bytes32(capability))));
+        member.owner_token_hash.length === 32 &&
+        timingSafeEqual(member.owner_token_hash, tokenHash(key, epoch, bytes32(capability))));
       const current = memberKey + " AND lifecycle='ACTIVE' AND owner_epoch=CAST(? AS UNSIGNED) AND lease_expires_at>UTC_TIMESTAMP(3)";
       const verifyLease = () => readOne(conn, 'SELECT 1 FROM cache_invalidation_consumers WHERE ' +
         current + ' FOR UPDATE', [...key, epoch]);
       if (action === 'HEARTBEAT') {
         await verifyLease();
-        await conn.execute('UPDATE cache_invalidation_consumers SET last_heartbeat_at=UTC_TIMESTAMP(3), ' +
+        await change(conn, 'UPDATE cache_invalidation_consumers SET last_heartbeat_at=UTC_TIMESTAMP(3), ' +
           'lease_expires_at=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL ? SECOND) WHERE ' + current, [leaseSeconds, ...key, epoch]);
         await verifyLease();
         return { epoch, leaseSeconds };

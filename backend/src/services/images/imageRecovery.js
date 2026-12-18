@@ -1,3 +1,4 @@
+import { promoteImage, replaceImage } from '../../cache/controlled/imageChanges.js';
 import crypto from 'node:crypto';
 import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
@@ -499,34 +500,7 @@ export class ImageRecoveryService {
             return { recovered: false, skipped: true, message: 'Concurrent primary update detected' };
           }
 
-          // Deactivate broken primary cleanly rather than demoting broken image to backup
-          await promoConn.query(
-            `UPDATE entity_images SET is_active = FALSE
-             WHERE entity_type = ? AND ${idField} = ? AND image_role = 'primary' AND is_active = TRUE`,
-            [entityType, entityId]
-          );
-
-          if (oldImageId) {
-            await promoConn.query(
-              `UPDATE images SET status = 'replaced' WHERE id = ? AND status IN ('broken', 'temporarily_unavailable')`,
-              [oldImageId]
-            );
-          }
-
-          await promoConn.query(
-            `UPDATE entity_images SET image_role = 'primary' WHERE id = ? AND is_active = TRUE`,
-            [candidateBackup.id]
-          );
-
-          const resolvedOldImageId = oldImageId || lockedPrimary[0]?.image_id || null;
-          if (resolvedOldImageId) {
-            await promoConn.query(
-              `INSERT INTO image_replacement_history (
-                entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
-              ) VALUES (?, ?, ?, ?, ?, 'auto_backup_promoter')`,
-              [entityType, entityId, resolvedOldImageId, candidateBackup.image_id, `Promoted backup: ${reason}`]
-            );
-          }
+          await promoteImage(promoConn, { entityType, entityId, idField, oldImageId, reason, lockedPrimary, candidateBackup });
 
           const { tags, scopes } = await resolveEntityOutboxScope(promoConn, entityType, entityId);
           const resolvedOpId = operationId || `cims-promote:${entityType}:${entityId}:${crypto.randomUUID()}`;
@@ -764,76 +738,7 @@ export class ImageRecoveryService {
         };
       }
 
-      const [insertRes] = await writeConn.query(
-        `INSERT INTO images (
-          provider_name, provider_image_id, original_url, display_url, thumbnail_url,
-          source_page_url, title, description, alt_text, photographer_name,
-          license_name, license_url, attribution_text, width, height, format,
-          country, state, district, geographic_confidence, geographic_evidence,
-          status, review_status
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified', 'auto_approved')`,
-        [
-          cand.providerName || 'wikimedia',
-          cand.providerImageId,
-          cand.originalUrl,
-          cand.displayUrl,
-          cand.thumbnailUrl,
-          cand.sourcePageUrl,
-          cand.title,
-          cand.description,
-          cand.altText,
-          cand.photographerName,
-          cand.licenseName,
-          cand.licenseUrl,
-          cand.attributionText,
-          cand.width || null,
-          cand.height || null,
-          cand.format || null,
-          context.country,
-          context.stateName || null,
-          context.districtName || null,
-          computedConfidence,
-          `Matched ${context.entityName}${context.stateName ? ` (${context.stateName})` : ''}`
-        ]
-      );
-
-      const newImageId = insertRes.insertId;
-
-      await writeConn.query(
-        `UPDATE entity_images SET is_active = FALSE
-         WHERE entity_type = ? AND ${idField} = ? AND image_role = 'primary' AND is_active = TRUE`,
-        [entityType, entityId]
-      );
-
-      if (oldImageId) {
-        await writeConn.query(
-          `UPDATE images SET status = 'replaced' WHERE id = ? AND status IN ('broken', 'temporarily_unavailable')`,
-          [oldImageId]
-        );
-      }
-
-      await writeConn.query(
-        `INSERT INTO entity_images (
-          entity_type, ${idField}, image_id, image_role, is_active
-        ) VALUES (?, ?, ?, 'primary', TRUE)`,
-        [entityType, entityId, newImageId]
-      );
-
-      const resolvedOldImageId = oldImageId || lockedPrimary[0]?.image_id || null;
-      if (resolvedOldImageId) {
-        await writeConn.query(
-          `INSERT INTO image_replacement_history (
-            entity_type, entity_id, old_image_id, new_image_id, reason, replaced_by
-          ) VALUES (?, ?, ?, ?, ?, 'auto_provider_search')`,
-          [
-            entityType,
-            entityId,
-            resolvedOldImageId,
-            newImageId,
-            `Self-healed (${context.stateName || context.entityName}): ${reason}`
-          ]
-        );
-      }
+      const newImageId = await replaceImage(writeConn, { entityType, entityId, idField, oldImageId, reason, lockedPrimary, cand, context, computedConfidence });
 
       const { tags, scopes } = await resolveEntityOutboxScope(writeConn, entityType, entityId);
       const resolvedOpId = operationId || `cims-replace:${entityType}:${entityId}:${crypto.randomUUID()}`;

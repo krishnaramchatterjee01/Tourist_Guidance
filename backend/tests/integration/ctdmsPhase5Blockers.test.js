@@ -531,22 +531,24 @@ describe('CTDMS Phase 5 — Blocker Remediation Verification (BLK-02, GAP-S6-01,
     });
     assert.equal(recFlush.publishedCount, 1);
 
-    // 6. Ambiguous commit reconciliation (exists in outbox vs absent in outbox)
+    // 6. Neither legacy 010 observation proves a producer outcome without independent evidence.
     const recCommitted = await reconcileOperationOutcome(isoConn, {
       operationId: opId3,
       targetDatabase: ISO_DB,
       handoffDir
     });
-    assert.equal(recCommitted.committedInDb, true);
-    assert.equal(recCommitted.outcome, 'CONFIRMED_COMMITTED');
+    assert.equal(recCommitted.committedInDb, null);
+    assert.equal(recCommitted.reconciled, false);
+    assert.equal(recCommitted.outcome, 'OUTCOME_UNKNOWN');
 
     const recRolledBack = await reconcileOperationOutcome(isoConn, {
       operationId: 'op-never-committed-999',
       targetDatabase: ISO_DB,
       handoffDir
     });
-    assert.equal(recRolledBack.committedInDb, false);
-    assert.equal(recRolledBack.outcome, 'CONFIRMED_ROLLED_BACK');
+    assert.equal(recRolledBack.committedInDb, null);
+    assert.equal(recRolledBack.reconciled, false);
+    assert.equal(recRolledBack.outcome, 'OUTCOME_UNKNOWN');
 
     // 7. Consumer outbox consumption, foreign DB rejection, duplicate skip & tampered digest rejection
     const cache = new BoundedReadCache({ enabled: true });

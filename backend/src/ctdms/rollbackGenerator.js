@@ -1,3 +1,4 @@
+import { controlledOperation } from '../cache/controlled/session.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -125,9 +126,10 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
   outboxRetryBaseMs = 1000
 } = {}) {
   const safeDb = assertAllowedTargetDatabaseName(rollbackArtifact?.targetDatabase);
+  const staged = controlledOperation(conn, safeDb, 'rollback');
   await verifyConnectionDatabase(conn, safeDb);
 
-  const outboxEnabled = await hasOutboxTable(conn);
+  const outboxEnabled = !staged && await hasOutboxTable(conn);
   if (requireOutbox && !outboxEnabled) {
     throw new Error('CTDMS_OUTBOX_MISSING: cache_invalidation_outbox table does not exist on target database.');
   }
@@ -200,8 +202,8 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
   let outboxEntry = null;
   let inTransaction = false;
 
-  await conn.beginTransaction();
-  inTransaction = true;
+  if (!staged) await conn.beginTransaction();
+  inTransaction = !staged;
   try {
     // 1. Staleness / conflict detection on updated rows before mutating anything
     if (!forceStale) {
@@ -320,6 +322,10 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
       await beforeCommitHook(conn);
     }
 
+    if (staged) return { scopes: [{ stateId: resolvedStateId, stateSlug: resolvedStateSlug,
+      districtId: rollbackArtifact.districtId, districtSlug: resolvedDistrictSlug,
+      placeIds: [...affectedPlaceIdsSet], placeSlugs: [...affectedPlaceSlugsSet],
+      accommodationIds: [...affectedAccIdsSet] }] };
     if (outboxEnabled) {
       outboxEntry = await enqueueOutboxEvent(conn, {
         operationId: resolvedOperationId,
@@ -337,11 +343,19 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
       });
     }
 
-    await conn.commit();
     inTransaction = false;
+    try {
+      await conn.commit();
+    } catch {
+      const error = new Error('CTDMS_ROLLBACK_COMMIT_UNCONFIRMED');
+      Object.assign(error, { ambiguousCommit:true, operationId:resolvedOperationId, outcome:'OUTCOME_UNKNOWN' });
+      throw error;
+    }
   } catch (err) {
     if (inTransaction) {
-      await conn.rollback().catch(() => {});
+      try { await conn.rollback(); }
+      catch { throw Object.assign(new Error('CTDMS_ROLLBACK_UNCONFIRMED'),
+        { operationId:resolvedOperationId, outcome:'OUTCOME_UNKNOWN' }); }
     }
     throw err;
   }

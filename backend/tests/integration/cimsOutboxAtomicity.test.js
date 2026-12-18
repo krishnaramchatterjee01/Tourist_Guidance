@@ -663,9 +663,13 @@ describe('CTDMS Phase 5 Stage 1 — CIMS Transactional Outbox Atomicity (Isolate
       targetDatabase: ISO_DB,
       handoffDir: postCrashDir
     });
-    assert.equal(reconA.outcome, 'CONFIRMED_COMMITTED');
-    assert.equal(reconA.committedInDb, true);
-    assert.equal(reconA.dispatchResult?.published, true);
+    assert.equal(reconA.outcome, 'OUTCOME_UNKNOWN');
+    assert.equal(reconA.committedInDb, null);
+    assert.equal(reconA.dispatchResult, null);
+    // The fixture independently observed COMMIT. Exercise publication separately.
+    await flushPendingOutbox(isoConn, { targetDatabase:ISO_DB, handoffDir:postCrashDir, ignoreRetrySchedule:true });
+    const [delivered] = await isoConn.query('SELECT delivery_status FROM cache_invalidation_outbox WHERE operation_id=?',[opAmbigCommitted]);
+    assert.deepEqual(delivered.map(r => r.delivery_status), ['published']);
     // Notice consecutive_failures stayed 1 (reconciled without repeating verification!)
     const [[f9aImg]] = await isoConn.query('SELECT consecutive_failures FROM images WHERE id = ?', [f9a.primaryImgId]);
     assert.equal(Number(f9aImg.consecutive_failures), 1);
@@ -696,8 +700,10 @@ describe('CTDMS Phase 5 Stage 1 — CIMS Transactional Outbox Atomicity (Isolate
       targetDatabase: ISO_DB,
       handoffDir: postCrashDir
     });
-    assert.equal(reconB.outcome, 'CONFIRMED_ROLLED_BACK');
-    assert.equal(reconB.committedInDb, false);
+    assert.equal(reconB.outcome, 'OUTCOME_UNKNOWN');
+    assert.equal(reconB.committedInDb, null);
+    const [remaining] = await isoConn.query('SELECT id FROM cache_invalidation_outbox WHERE operation_id=?',[opAmbigRb]);
+    assert.equal(remaining.length,0);
   });
 
   test('Scenarios 10-14: Separate Public API + CIMS Worker cross-process invalidation, targeted vs sibling Darjeeling isolation, in-flight anti-stale protection & restricted CIMS credentials', async () => {

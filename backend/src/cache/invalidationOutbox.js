@@ -1,3 +1,4 @@
+import { independent, unresolved } from './controlled/reconcile.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -583,65 +584,12 @@ export async function flushPendingOutbox(connOrPool, {
   }
 }
 
-/**
- * Reconciles an ambiguous commit outcome using its durable operationId in cache_invalidation_outbox.
- * Guarantees deterministic distinction between committed-with-pending-delivery vs rolled-back transactions.
- */
-export async function reconcileOperationOutcome(conn, {
-  operationId,
-  targetDatabase,
-  handoffDir = path.join(DEFAULT_ARTIFACT_DIR, 'invalidation-handoff'),
-  consumer = null
-}) {
-  if (!operationId) {
-    throw new Error('OUTBOX_RECONCILE_ERROR: operationId is required.');
-  }
-
-  const [rows] = await conn.query(
-    `SELECT *
-       FROM cache_invalidation_outbox
-      WHERE operation_id = ?
-      LIMIT 1`,
-    [operationId]
-  );
-
-  if (!rows || rows.length === 0) {
-    return {
-      reconciled: true,
-      operationId,
-      committedInDb: false,
-      outcome: 'CONFIRMED_ROLLED_BACK',
-      dispatchResult: null
-    };
-  }
-
-  const row = rows[0];
-  if (targetDatabase && row.target_database !== targetDatabase) {
-    return {
-      reconciled: false,
-      operationId,
-      committedInDb: true,
-      outcome: 'FOREIGN_DATABASE_MISMATCH',
-      targetDatabaseFound: row.target_database
-    };
-  }
-
-  let dispatchResult = null;
-  if (row.delivery_status === 'pending') {
-    dispatchResult = await dispatchOutboxRow(conn, row, { handoffDir, consumer });
-  }
-
-  return {
-    reconciled: true,
-    operationId,
-    committedInDb: true,
-    outcome: 'CONFIRMED_COMMITTED',
-    outboxId: row.id,
-    eventId: row.event_id,
-    operationType: row.operation_type,
-    priorDeliveryStatus: row.delivery_status,
-    dispatchResult
-  };
+// A legacy connection or operation ID cannot establish an independent outcome.
+// Preserve the call shape and tri-state result. Reconciliation never dispatches.
+export async function reconcileOperationOutcome(authority, options) {
+  if (!options?.operationId) throw new Error('OUTBOX_RECONCILE_ERROR: operationId is required.');
+  if (!independent(authority)) return unresolved(options.operationId,'INDEPENDENT_VERIFIER_REQUIRED');
+  return authority(options);
 }
 
 function resolvePositiveBoundedInt(rawValue, fallback, min, max) {

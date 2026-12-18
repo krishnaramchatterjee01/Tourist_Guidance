@@ -1,3 +1,4 @@
+import { verificationChange } from '../../cache/controlled/imageChanges.js';
 import crypto from 'node:crypto';
 import { getCimsServicePool } from '../../config/db.js';
 import providerManager from './imageProviderManager.js';
@@ -30,48 +31,7 @@ export class ImageVerifier {
 
     const check = await provider.verifyUrl(image.display_url);
 
-    let resultingStatus = image.status;
-    let updateSql;
-    let updateParams;
-
-    if (check.isAccessible) {
-      resultingStatus = 'verified';
-      updateSql = `UPDATE images SET
-          status = 'verified',
-          last_verified_at = CURRENT_TIMESTAMP,
-          last_success_at = CURRENT_TIMESTAMP,
-          consecutive_failures = 0,
-          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 24 HOUR)
-        WHERE id = ?`;
-      updateParams = [imageId];
-    } else if (check.isRateLimited || check.isTransient) {
-      const backoffMinutes = check.isRateLimited ? 30 : 15;
-      updateSql = `UPDATE images SET
-          last_verified_at = CURRENT_TIMESTAMP,
-          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL ? MINUTE)
-        WHERE id = ?`;
-      updateParams = [backoffMinutes, imageId];
-    } else {
-      const failures = (image.consecutive_failures || 0) + 1;
-      const isSsrfBlock = check.status === 403 && String(check.error || '').includes('SSRF');
-      resultingStatus = isSsrfBlock || failures >= 3 ? 'broken' : 'temporarily_unavailable';
-      updateSql = `UPDATE images SET
-          status = ?,
-          last_verified_at = CURRENT_TIMESTAMP,
-          consecutive_failures = ?,
-          next_verification_at = DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 HOUR)
-        WHERE id = ?`;
-      updateParams = [resultingStatus, failures, imageId];
-    }
-
-    const logParams = [
-      imageId,
-      verificationType,
-      check.status || 0,
-      check.isAccessible,
-      check.responseTimeMs || 0,
-      check.error || null
-    ];
+    const { resultingStatus, updateSql, updateParams, logParams } = verificationChange(image, imageId, verificationType, check);
 
     // Lightweight unit-test mock pools without getConnection() fall back directly
     if (typeof pool.getConnection !== 'function') {

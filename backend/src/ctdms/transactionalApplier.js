@@ -1,3 +1,4 @@
+import { controlledOperation } from '../cache/controlled/session.js';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -167,6 +168,7 @@ export async function applyApprovedPlan(conn, {
   outboxRetryBaseMs = 1000
 } = {}) {
   const safeTargetDb = assertAllowedTargetDatabaseName(targetDatabase);
+  const staged = controlledOperation(conn, safeTargetDb, 'apply');
   await verifyConnectionDatabase(conn, safeTargetDb);
 
   const approvedPlan = loadAndVerifyPlan(plan, planFilePath, approvalHash, confirmApproval);
@@ -187,7 +189,7 @@ export async function applyApprovedPlan(conn, {
   const runId = `${approvedPlan.districtSlug}-${approvedPlan.planHash.slice(0, 10)}-${Date.now()}`;
   const resolvedOperationId =
     operationId || `ctdms-apply:${approvedPlan.planHash.slice(0, 16)}:${crypto.randomUUID()}`;
-  const outboxEnabled = await hasOutboxTable(conn);
+  const outboxEnabled = !staged && await hasOutboxTable(conn);
   if (requireOutbox && !outboxEnabled) {
     throw new Error('CTDMS_OUTBOX_MISSING: cache_invalidation_outbox table does not exist on target database.');
   }
@@ -253,8 +255,8 @@ export async function applyApprovedPlan(conn, {
     let placesUpdated = 0;
     let placesUnchanged = 0;
 
-    await conn.beginTransaction();
-    let inTransaction = true;
+    if (!staged) await conn.beginTransaction();
+    let inTransaction = !staged;
     let dbCommitted = false;
     let rollbackArtifact = null;
     let outboxEntry = null;
@@ -292,6 +294,7 @@ export async function applyApprovedPlan(conn, {
           accAdded += 1;
         } else if (accOp.operation === 'UPDATED') {
           const changedCols = Object.keys(accOp.diffs);
+          if (changedCols.some(c => !ACC_COLUMNS.includes(c))) throw new Error("Unapproved column");
           if (changedCols.length > 0) {
             const setSql = changedCols.map((c) => `${c} = ?`).join(', ');
             const updateSql = `UPDATE accommodations SET ${setSql} WHERE id = ?`;
@@ -341,6 +344,7 @@ export async function applyApprovedPlan(conn, {
           placesAdded += 1;
         } else if (pOp.operation === 'UPDATED') {
           const changedCols = Object.keys(pOp.diffs || {});
+          if (changedCols.some(c => !PLACE_COLUMNS.includes(c))) throw new Error("Unapproved column");
           if (changedCols.length > 0) {
             const setSql = changedCols.map((c) => `${c} = ?`).join(', ');
             const updateSql = `UPDATE tourist_places SET ${setSql} WHERE id = ?`;
@@ -433,6 +437,9 @@ export async function applyApprovedPlan(conn, {
         updatedAccPostExpectations
       });
 
+      if (staged) return { rollbackArtifact, scopes: [{ stateId, stateSlug: approvedPlan.stateSlug,
+        districtId: approvedPlan.districtId, districtSlug: approvedPlan.districtSlug,
+        placeIds: affectedPlaceIds, placeSlugs: affectedPlaceSlugs, accommodationIds: affectedAccommodationIds }] };
       if (outboxEnabled) {
         outboxEntry = await enqueueOutboxEvent(conn, {
           operationId: resolvedOperationId,
@@ -460,7 +467,7 @@ export async function applyApprovedPlan(conn, {
           'COMMIT_OUTCOME_AMBIGUOUS',
           {
             errorCode: commitErr.code || null,
-            message: commitErr.message,
+            message: 'Commit response unconfirmed',
             planHash: approvedPlan.planHash,
             operationId: resolvedOperationId,
             stateSlug: approvedPlan.stateSlug,
@@ -470,7 +477,7 @@ export async function applyApprovedPlan(conn, {
           { auditDir: path.join(artifactDir, 'audit-logs'), runId }
         );
         const ambErr = new Error(
-          `CTDMS_COMMIT_AMBIGUOUS: ${commitErr.message}. Inspect outbox operationId='${resolvedOperationId}' via reconcileOperationOutcome() before retrying.`
+          'CTDMS_COMMIT_AMBIGUOUS: require independent commit evidence. Do not replay.'
         );
         ambErr.code = 'CTDMS_COMMIT_AMBIGUOUS';
         ambErr.ambiguousCommit = true;
@@ -479,9 +486,11 @@ export async function applyApprovedPlan(conn, {
       }
     } catch (txErr) {
       if (inTransaction) {
-        await conn.rollback().catch(() => {});
+        try { await conn.rollback(); }
+        catch { throw Object.assign(new Error('CTDMS_ROLLBACK_UNCONFIRMED'),
+          { operationId:resolvedOperationId, outcome:'OUTCOME_UNKNOWN' }); }
       }
-      if (!txErr?.ambiguousCommit) {
+      if (!staged && !txErr?.ambiguousCommit) {
         writeAuditEvent(
           'APPLY_ROLLED_BACK',
           {
@@ -615,7 +624,8 @@ export async function applyApprovedPlan(conn, {
 
     return executionResult;
   } finally {
-    await releaseDistrictAdvisoryLock(conn, lockName);
+    // The dedicated outer session retains the lock until disconnect after COMMIT or ROLLBACK.
+    if (!staged) await releaseDistrictAdvisoryLock(conn, lockName);
   }
 }
 
