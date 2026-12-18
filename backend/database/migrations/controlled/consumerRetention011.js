@@ -1,6 +1,7 @@
 // Passive controlled installer. No connection factory, CLI, environment loading or automatic invocation.
 // Caller owns a fresh dedicated mysql2 connection and must close it even on lock or DDL failure.
 import { readFileSync } from 'node:fs';
+import { stage04History } from '../../stage04/urlEvolution.js';
 
 const isolatedSchema = 'explore_india_phase5_test';
 const dependency = '010_ctdms_cache_invalidation_outbox.sql';
@@ -30,9 +31,24 @@ const tables = statements.map((ddl, i) => {
 
 // Strict subset of SHOW CREATE for the pinned migration files. Unknown rendering blocks installation.
 // Preserve literal case, column order, key names/order within indexes, expression grouping and table options.
-function canonicalLine(line) {
-  let normalized = line.trim().replace(/,$/, '').replace(/DEFAULT '(\d+)'/gi, 'DEFAULT $1')
-    .replace(/_utf8mb4'/gi, "'").replace(/_utf8mb3'/gi, "'")
+export function canonicalLine(line) {
+  // Mask complete SQL literals before any metadata rewrites. The approved
+  // subset uses doubled quotes only. Reserve a single non-SQL placeholder.
+  require011(!/[\x00\x01\\\r\n]/.test(line), 'Unsupported DDL escaping');
+  const literals = [];
+  let masked = line.replace(/'(?:''|[^'])*'/g, literal => {
+    literals.push(literal);
+    return '\x01';
+  });
+  require011(!/['"]/.test(masked), 'Malformed or unsupported DDL quote');
+  masked = masked.replace(/\b_utf8mb[34](?=\x01)/gi, '');
+  require011(!/\w\x01|\x01\w/.test(masked), 'Unsupported literal boundary');
+  // Only the approved text types may inherit this exact table default.
+  // Preserve any differing collation, character set, type or default.
+  const normalized = masked.trim().replace(/,$/, '')
+    .replace(/^(\x60?\w+\x60? (?:varchar\(\d+\)|char\(\d+\)|enum\([^)]+\)))(?: CHARACTER SET utf8mb4)? COLLATE utf8mb4_unicode_ci\b/i, '$1')
+    .replace(/^(\x60?\w+\x60? (?:tinyint|bigint|int)(?:\(\d+\))? unsigned not null default) \x01$/i,
+      (all, prefix) => /^'\d+'$/.test(literals[0]) ? prefix + ' ' + literals.shift().slice(1,-1) : all)
     .replace(/\bOCTET_LENGTH\(/gi, 'length(')
     .replace(/\b(DATETIME\(3\)|VARCHAR\(\d+\)) NULL$/i, '$1 DEFAULT NULL')
     .replace(/\b(tinyint|bigint|int)\(\d+\)/gi, '$1')
@@ -49,8 +65,11 @@ function canonicalLine(line) {
       }
       return 'CHECK (' + expr + ')';
     });
-  return normalized.split(/('[^']*')/).map((part, i) => i % 2 ? part :
-    part.toLowerCase().replace(/[\s\x60]/g, '')).join('');
+  // Keep token boundaries so altered names cannot absorb a type or keyword.
+  const tokens = normalized.match(/\x60\w+\x60|\w+|<>|>=|<=|\S/g);
+  require011(tokens && !tokens.includes('\x60') && tokens.filter(t => t === '\x01').length === literals.length,
+    'Unsupported DDL tokens');
+  return tokens.map(t => t === '\x01' ? literals.shift() : t.replace(/^\x60(\w+)\x60$/, '$1').toLowerCase());
 }
 
 function signature(ddl) {
@@ -59,10 +78,15 @@ function signature(ddl) {
   const options = canonicalLine(lines.pop().replace(/\sAUTO_INCREMENT=\d+\b/i, ''));
   const columns = [], keys = [];
   for (const line of lines) {
+    if (/^\s*id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,$/.test(line)) {
+      columns.push(canonicalLine('id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT'));
+      keys.push(canonicalLine('PRIMARY KEY (id)'));
+      continue;
+    }
     const dest = /^\s*(?:PRIMARY KEY|UNIQUE KEY|KEY |CONSTRAINT )/i.test(line) ? keys : columns;
     dest.push(canonicalLine(line));
   }
-  return JSON.stringify([header, columns, keys.sort(), options]);
+  return JSON.stringify([header, columns, keys.map(key => JSON.stringify(key)).sort(), options]);
 }
 
 async function structure(conn, name, ddl) {
@@ -73,11 +97,10 @@ async function structure(conn, name, ddl) {
 }
 
 async function inspectLocked(conn) {
-  const [versions] = await conn.query('SELECT version FROM schema_migrations ORDER BY version');
+  const [versions] = await conn.query('SELECT version FROM schema_migrations ORDER BY id');
   const names = versions.map(r => r.version);
-  require011(names.includes(dependency) && names.filter(v => v.startsWith('010')).length === 1,
-    'Missing or conflicting Migration 010');
-  require011(names.every(v => /^00[1-9]_/.test(v) || v === dependency || v === version011),
+  require011((names.length === 11 || names.length === 12) &&
+    stage04History.slice(0, names.length).every((v,i) => v === names[i]),
     'Unrecognized migration history');
   const recorded = names.includes(version011);
   await structure(conn, 'cache_invalidation_outbox', original);
@@ -125,7 +148,8 @@ export async function consumerRetention011(conn, mode = 'inspect') {
   const mysql = /^8\.(0|4)\.(\d+)/.exec(session.server_version);
   require011(session.db === isolatedSchema && mysql && (mysql[1] === '4' || Number(mysql[2]) >= 22) &&
     [session.ac, session.fk, session.uq].every(v => Number(v) === 1) &&
-    session.tz === '+00:00' && /STRICT_(TRANS|ALL)_TABLES/.test(session.modes), 'Unsupported schema, MySQL version or session');
+    session.tz === '+00:00' && /(^|,)STRICT_(TRANS|ALL)_TABLES(,|$)/.test(session.modes) &&
+    !/NO_BACKSLASH_ESCAPES|ANSI_QUOTES/.test(session.modes), 'Unsupported schema, MySQL version or session');
   const [[lock]] = await conn.execute('SELECT GET_LOCK(?, 0) AS acquired', [lockName]);
   require011(Number(lock.acquired) === 1, 'Schema lock unavailable');
   try {

@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash, X509Certificate } from 'node:crypto';
 import { TLSSocket, rootCertificates } from 'node:tls';
-import { consumerRetention011, version011 } from '../../database/migrations/controlled/consumerRetention011.js';
+import { canonicalLine, consumerRetention011, version011 } from '../../database/migrations/controlled/consumerRetention011.js';
+import { stage04History } from '../../database/stage04/urlEvolution.js';
 import { exactId, consumerAuthority, membershipAuthority, validateReceipt } from '../../src/cache/consumerAuthority.js';
 
 const read = path => readFileSync(new URL('../../database/' + path, import.meta.url), 'utf8');
@@ -14,14 +15,54 @@ const db = 'explore_india_phase5_test';
 const session = { db, server_version: '8.0.42', modes: 'STRICT_TRANS_TABLES', tz: '+00:00', ac: 1, fk: 1, uq: 1 };
 const outbox = 'cache_invalidation_outbox';
 
+test('B08 preserves each quoted literal as one exact token including empty and escaped values',()=>{
+  assert.deepEqual(canonicalLine("ENUM('A','B''s','','''')"),['enum','(',"'A'",',',"'B''s'",',',"''",',',"''''",')']);
+  assert.notDeepEqual(canonicalLine("'A''B'"),canonicalLine("'A' 'B'"));
+  assert.notDeepEqual(canonicalLine("'Foo''Bar'"),canonicalLine("'foo''bar'"));
+  assert.deepEqual(canonicalLine("DEFAULT 'OCTET_LENGTH(int(5))''_utf8mb4'"),['default',"'OCTET_LENGTH(int(5))''_utf8mb4'"]);
+  assert.notDeepEqual(canonicalLine("DEFAULT 'int(5)'"),canonicalLine("DEFAULT 'int'"));
+});
+
+test('B08 preserves only reviewed MySQL literal representations and token boundaries',()=>{
+  for(const prefix of ['_utf8mb4','_utf8mb3']) {
+    assert.deepEqual(canonicalLine("CHECK ((name = "+prefix+"'a)''b'))"),canonicalLine("CHECK (name = 'a)''b')"));
+  }
+  assert.deepEqual(canonicalLine("\x60n\x60 int(11) unsigned NOT NULL DEFAULT '0',"),
+    canonicalLine("n INT UNSIGNED NOT NULL DEFAULT 0"));
+  assert.notDeepEqual(canonicalLine("n varchar(3) DEFAULT '0'"),canonicalLine("n varchar(3) DEFAULT 0"));
+  assert.notDeepEqual(canonicalLine("n INT UNSIGNED NOT NULL DEFAULT '0''1'"),canonicalLine("n INT UNSIGNED NOT NULL DEFAULT 0"));
+  for(const line of ["'","'a''","DEFAULT 'a","'x'bad","_latin1'x'",'"str"',"'a\\'b'","\x01","\x60bad"]) {
+    assert.throws(()=>canonicalLine(line),/CTDMS_011/);
+  }
+});
+
+test('unsupported SQL modes and malformed or changed literals cannot authorize installation',async()=>{
+  for(const mode of ['NO_BACKSLASH_ESCAPES','ANSI_QUOTES']) {
+    const conn=installerDouble();
+    conn.session={...session,modes:session.modes+','+mode};
+    await assert.rejects(consumerRetention011(conn,'install'),/Unsupported schema/);
+    assert.deepEqual(conn.writes,[]);
+  }
+  for(const changed of ["'pend''ing'","'pending","'pending' 'other'","'pending''","'pending''_utf8mb4'"]) {
+    const conn=installerDouble();
+    conn.schemas.set(outbox,conn.schemas.get(outbox).replace("'pending'",changed));
+    await assert.rejects(consumerRetention011(conn,'install'),/CTDMS_011/);
+    assert.deepEqual(conn.writes,[]);
+    assert.equal(conn.locked,false);
+  }
+});
+
 function installerDouble() {
   const schemas = new Map([[outbox, 'CREATE TABLE ' + original.replace(/(VARCHAR\(\d+\)|DATETIME\(3\)) NULL/g, '$1 DEFAULT NULL')
     .replace('ENGINE=InnoDB', 'ENGINE=InnoDB AUTO_INCREMENT=53')]]);
   const fixture = {
-    versions: [dependency], state: [], writes: [], schemas, session, locked: false,
+    versions: stage04History.slice(0,11), state: [], writes: [], schemas, session, locked: false,
     async query(sql) {
       if (sql.startsWith('SELECT DATABASE')) return [[this.session]];
-      if (sql.startsWith('SELECT version')) return [this.versions.map(version => ({ version }))];
+      if (sql.startsWith('SELECT version')) {
+        assert.equal(sql,'SELECT version FROM schema_migrations ORDER BY id');
+        return [this.versions.map(version => ({ version }))];
+      }
       if (sql.startsWith('SHOW CREATE TABLE')) return [[{ 'Create Table': schemas.get(sql.split(' ').at(-1)) }]];
       if (sql.includes('information_schema.tables')) return [[...schemas.keys()].map(name => ({ name }))];
       if (sql.includes('information_schema.triggers')) return [[]];
@@ -122,6 +163,74 @@ test('unrecorded data, unsafe bootstrap state and damaged constraints block resu
     await assert.rejects(consumerRetention011(conn, 'resume'), /CTDMS_011/);
     assert.equal(conn.writes.length, 7);
     assert.equal(conn.locked, false);
+  }
+});
+
+// B07 MySQL 8.0.46 SHOW CREATE, including the advanced counter after rollback.
+const native010 = [
+  'CREATE TABLE ~cache_invalidation_outbox~ (',
+  '  ~id~ bigint unsigned NOT NULL AUTO_INCREMENT,',
+  '  ~event_id~ varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,',
+  '  ~operation_id~ varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,',
+  "  ~operation_type~ enum('ctdms_apply','ctdms_rollback','cims_mutation') COLLATE utf8mb4_unicode_ci NOT NULL,",
+  '  ~target_database~ varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,',
+  '  ~event_digest~ char(64) COLLATE utf8mb4_unicode_ci NOT NULL,',
+  "  ~contract_version~ varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '1.0.0',",
+  '  ~state_slug~ varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,',
+  '  ~district_slug~ varchar(150) COLLATE utf8mb4_unicode_ci DEFAULT NULL,',
+  '  ~payload_json~ json NOT NULL,',
+  "  ~delivery_status~ enum('pending','published','acknowledged','failed_permanent','foreign_ignored') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',",
+  "  ~attempt_count~ int unsigned NOT NULL DEFAULT '0',",
+  '  ~next_retry_at~ datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),',
+  '  ~last_error~ varchar(500) COLLATE utf8mb4_unicode_ci DEFAULT NULL,',
+  '  ~published_at~ datetime(3) DEFAULT NULL,',
+  '  ~acknowledged_at~ datetime(3) DEFAULT NULL,',
+  '  ~expires_at~ datetime(3) DEFAULT NULL,',
+  '  ~created_at~ datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),',
+  '  ~updated_at~ datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),',
+  '  PRIMARY KEY (~id~),',
+  '  UNIQUE KEY ~uk_outbox_event_id~ (~event_id~),',
+  '  UNIQUE KEY ~uk_outbox_operation_id~ (~operation_id~),',
+  '  KEY ~idx_outbox_poll~ (~delivery_status~,~next_retry_at~,~id~),',
+  '  KEY ~idx_outbox_db_created~ (~target_database~,~created_at~),',
+  '  KEY ~idx_outbox_expires~ (~delivery_status~,~expires_at~)',
+  ') ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci'
+].join('\n').replaceAll('~','\x60');
+
+test('B08 native rendering accepted, each structural drift independently rejected', async () => {
+  const conn=installerDouble();
+  conn.schemas.set(outbox,native010);
+  assert.equal((await consumerRetention011(conn)).phase,'absent');
+  for (const [match,change] of [
+    [/^.*payload_json.*\n/m,''],['bigint','int'],[' unsigned',''],[' NOT NULL',''],
+    ["DEFAULT '0'","DEFAULT '1'"],['datetime(3)','datetime(6)'],[' AUTO_INCREMENT,',','],
+    [/^.*PRIMARY KEY.*\n/m,''],['UNIQUE KEY','KEY'],[/^.*idx_outbox_poll.*\n/m,''],
+    ['\x60next_retry_at\x60,\x60id\x60','\x60id\x60,\x60next_retry_at\x60'],
+    ['InnoDB','MyISAM'],['utf8mb4_unicode_ci','utf8mb4_bin'],["'pending'","'PENDING'"]
+  ]) {
+    const altered=native010.replace(match,change);
+    assert.notEqual(altered,native010);
+    conn.schemas.set(outbox,altered);
+    await assert.rejects(consumerRetention011(conn,'install'),/Structure mismatch/);
+  }
+  assert.deepEqual(conn.writes,[]);
+});
+
+test('B08 rejects changed FK relationship, partial order and unauthorized history',async()=>{
+  const c=installerDouble();
+  c.stop=6;
+  await assert.rejects(consumerRetention011(c,'install'),/interruption/);
+  const acks='cache_invalidation_consumer_acks';
+  c.schemas.set(acks,c.schemas.get(acks).replace('outbox (id)','outbox (event_id)'));
+  await assert.rejects(consumerRetention011(c,'resume'),/Structure mismatch/);
+  c.schemas.delete(acks);
+  await assert.rejects(consumerRetention011(c,'resume'),/Non-prefix/);
+  for(const change of [v=>v.reverse(),v=>v.splice(9,1),v=>v.splice(0,1,'001_forged.sql'),
+    v=>v.push(dependency),v=>v.push(version011,version011)]) {
+    const d=installerDouble();
+    change(d.versions);
+    await assert.rejects(consumerRetention011(d,'install'),/history/);
+    assert.deepEqual(d.writes,[]);
   }
 });
 
