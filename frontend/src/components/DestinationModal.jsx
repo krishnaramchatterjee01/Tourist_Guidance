@@ -1,6 +1,9 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
+import RestrictionBadge from './common/RestrictionBadge';
+import { formatAccessWarningSummary } from '../utils/districtPlaces';
+import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
 
 export default function DestinationModal({ item, onClose, type = 'explore' }) {
   useEffect(() => {
@@ -29,13 +32,20 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
   const highlights = item.highlights ? item.highlights.split(',').map((h) => h.trim()) : [];
   
   const exploreLink =
-    item.name === 'Darjeeling' || item.name === 'West Bengal'
+    item.spotUrl ||
+    (item.name === 'Darjeeling' || item.name === 'West Bengal'
       ? '/district/darjeeling?state=west-bengal'
-      : `/coming-soon?title=${encodeURIComponent(item.name)}`;
+      : `/coming-soon?title=${encodeURIComponent(item.name)}`);
 
-  const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    item.mapQuery || `${item.name}, ${item.location || ''}`
-  )}`;
+  const isSearchOnlyMap =
+    item.directionsEnabled === false ||
+    item.mapVerificationStatus === 'map_search_only';
+  const mapsLink =
+    buildGoogleMapsDestinationUrl(item, item.location || '', '') ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      item.mapQuery || `${item.name}, ${item.location || ''}`
+    )}`;
+  const accessSummary = formatAccessWarningSummary(item);
 
   return (
     <div
@@ -81,6 +91,8 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
           </span>
           <p className="detail-modal-desc" id="modal-desc">{item.desc}</p>
 
+          {accessSummary && <RestrictionBadge warning={accessSummary} id="destination-restriction-note" />}
+
           {isExplore && (
             <div className="detail-modal-meta">
               {highlights.length > 0 && (
@@ -114,8 +126,9 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
                 rel="noopener noreferrer"
                 className="btn btn-primary"
                 id="modal-maps-link"
+                data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
               >
-                Open in Google Maps &rarr;
+                {isSearchOnlyMap ? 'Search on Google Maps →' : 'Open in Google Maps →'}
               </a>
             )}
             <button

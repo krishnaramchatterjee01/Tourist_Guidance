@@ -1,0 +1,7 @@
+Step 3 final review. Baseline be1abe7c3b0f22776cc06e264412090c168f3918 matched. 37/37 Step 3B payloads plus pinned manifest and technical inventory references matched. Next verify final data, application and test 23 offline. No database, runtime, Git writes or Step 4. STAGE_04_VERIFICATION_DEFERRED.
+Test 23 live profile rejection reproduced, offline profile passed unchanged. Technical 10, frontend 18 passed. No SQLite executed. 10 thumbnails inspected. Next validate final records, evidence and app paths.
+Final dataset checks saved in checks.json. Modal warning prop corrected in both components. Next test rendering and finalize evidence.
+Reconciled two distinct inactive labels using separate exact assertions. No changes to Step 3B files.
+Synthetic DTO to UI checks {"details":95,"safety":60,"hours":["dr-grahams-homes","bengal-safari-park"],"fees":[],"warnings":27,"unsafe":[],"unknownShown":[],"embedded":0,"unverifiedCards":0}
+Payload set matched using native Windows separators. Modal render harness passed all three states. Six Commons additions and three OSM nodes checked. Next record owner handoff and staging register.
+BATCH_01_STEP3_FINAL_PARTIAL. REPORT.md contains the mandatory matrix, tests, handoff and blockers. Owner review next. Do not import. No pending executions. Review files plus two modal edits identified in inventory.json. Preserve all prior work. STAGE_04_VERIFICATION_DEFERRED.

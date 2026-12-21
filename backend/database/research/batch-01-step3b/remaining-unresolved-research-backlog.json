@@ -1,0 +1,345 @@
+{
+  "generatedAt": "2026-12-21",
+  "missingVerifiedImagesCount": 42,
+  "unconfirmedEntranceFeesCount": 94,
+  "unconfirmedOpeningHoursCount": 93,
+  "unknownDistancesCount": 121,
+  "imageBacklogEntries": [
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "lepcha-museum",
+      "name": "Lepcha Museum",
+      "reason": "File:Statue of Sonam Tshering Lepcha - 1.jpg depicts only a close-up gold statue portrait against a wall rather than the Lepcha Heritage Museum exterior or gallery.",
+      "fallbackPolicy": "Demoted from Step 2 staged candidates during Step 3B visual inspection; safe neutral placeholder preserved."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "damsang-fort",
+      "name": "Damsang Fort",
+      "reason": "File:Damsang Lepcha Fort - Walk From Sillery Gaon To Damsang Fort 09.jpg shows distant misty valley hills from the walking trail rather than historic fort walls/ruins.",
+      "fallbackPolicy": "Demoted from Step 2 staged candidates during Step 3B visual inspection; safe neutral placeholder preserved."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "yelbong",
+      "name": "Yelbong (Yelbong Canyon)",
+      "reason": "File:Yelbong (43785).jpg shows a red-roofed modern concrete homestay cottage with blue water tank rather than Yelbong River Canyon or trek waterfalls.",
+      "fallbackPolicy": "Demoted from Step 2 staged candidates during Step 3B visual inspection; safe neutral placeholder preserved."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "kalimpong-science-centre",
+      "name": "Kalimpong Science Centre",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "hanuman-mandir-kalimpong",
+      "name": "Hanuman Mandir (Hanuman Tok, Deolo)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "dipankara-shanti-stupa",
+      "name": "Dipankara Shanti Stupa",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "pedong",
+      "name": "Pedong",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "sangchen-dorjee-monastery",
+      "name": "Sangchen Dorjee Monastery",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "cross-hill-pedong",
+      "name": "Cross Hill, Pedong",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "st-theresa-church-pedong",
+      "name": "St. Theresa's Catholic Church, Pedong",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "icchey-gaon",
+      "name": "Icchey Gaon (Icche Gaon)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "ramdhura",
+      "name": "Ramdhura",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "kolakham",
+      "name": "Kolakham",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "nimbong",
+      "name": "Nimbong",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "chuikhim",
+      "name": "Chuikhim",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "gorubathan",
+      "name": "Gorubathan",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "paren",
+      "name": "Paren",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "dalgaon",
+      "name": "Dalgaon",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "chisang",
+      "name": "Chisang",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "rishikhola",
+      "name": "Rishikhola (Reshi Khola)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "samthar-plateau",
+      "name": "Samthar Plateau",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "mouchuki",
+      "name": "Mouchuki",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "kumai",
+      "name": "Kumai",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "suntalekhola",
+      "name": "Suntalekhola",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "kalimpong",
+      "slug": "todey-tangta",
+      "name": "Todey & Tangta",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "dhupjhora",
+      "name": "Dhupjhora Elephant Camp & Riverside",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "ramsai",
+      "name": "Ramsai (Kalipur Eco Village)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "khuttimari-forest",
+      "name": "Khuttimari Forest",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "bodaganj-bhramari-devi",
+      "name": "Bodaganj (Bhramari Devi Shakti Peeth)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "name": "Pakhibitan Wildlife Sanctuary",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "jatileshwar-temple",
+      "name": "Jatileshwar Temple",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "jubilee-park-jalpaiguri",
+      "name": "Jubilee Park, Jalpaiguri",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "teesta-udyan-jalpaiguri",
+      "name": "Teesta Udyan, Jalpaiguri",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "name": "Jogomaya Kalibari, Jalpaiguri",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "jalpaiguri",
+      "slug": "shikarpur-tea-garden",
+      "name": "Shikarpur Tea Estate Heritage",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "bhutan-ghat",
+      "name": "Bhutan Ghat",
+      "reason": "File:Sounak in Bhutanghat.jpg shows a black-and-white close-up tourist selfie wearing sunglasses rather than the Bhutan Ghat riverbed/hills landscape.",
+      "fallbackPolicy": "Demoted from Step 2 staged candidates during Step 3B visual inspection; safe neutral placeholder preserved."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "kunjanagar-eco-park",
+      "name": "Kunjanagar Eco Park",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "lepchakha",
+      "name": "Lepchakha",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "sikiajhora",
+      "name": "Sikiajhora",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "pokhri-lake",
+      "name": "Pokhri Lake (Pokhri Hill)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    },
+    {
+      "type": "missing_verified_cims_image",
+      "districtSlug": "alipurduar",
+      "slug": "bakla-beel",
+      "name": "Bakla Beel (Buxa Wetlands)",
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "fallbackPolicy": "Safe neutral placeholder preserved cleanly in frontend/backend."
+    }
+  ]
+}

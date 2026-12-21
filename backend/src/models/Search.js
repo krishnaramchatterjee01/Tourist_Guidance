@@ -107,10 +107,30 @@ export class SearchModel {
     });
 
     // 3. Search Tourist Places (CIMS-aware)
+    let hasRichMetadata = false;
     const [places] = await withSchemaRetry(async () => {
-      const { enrichedColumns } = await getSchemaCapabilities();
+      const { enrichedColumns, hasPublicAccessStatus } = await getSchemaCapabilities();
+      hasRichMetadata = Boolean(hasPublicAccessStatus);
       const visibility = enrichedColumns
-        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
+        : '';
+      const richSelectCols = hasPublicAccessStatus
+        ? `,
+              p.slug AS place_slug,
+              d.slug AS district_slug,
+              s.slug AS state_slug,
+              p.public_access_status,
+              p.travel_advisory_status,
+              p.physical_accessibility,
+              p.publication_status,
+              p.map_verification_status,
+              p.directions_enabled,
+              p.map_query,
+              p.map_url`
+        : '';
+      const richJoins = hasPublicAccessStatus
+        ? `LEFT JOIN districts d ON p.district_id = d.id
+       LEFT JOIN states s ON p.state_id = s.id`
         : '';
       return queryWithTimeout(
         `SELECT p.id, p.name, p.category, p.location, p.badge, p.description,
@@ -125,7 +145,9 @@ export class SearchModel {
               COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
               ib.photographer_name AS backup_image_photographer, ib.license_name AS backup_image_license,
               ib.attribution_text AS backup_image_attribution, ib.source_page_url AS backup_image_source_url
+              ${richSelectCols}
        FROM tourist_places p
+       ${richJoins}
        LEFT JOIN entity_images ei ON (ei.entity_type = 'tourist_place' AND ei.place_id = p.id AND ei.image_role = 'primary' AND ei.is_active = TRUE)
        LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
        LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
@@ -138,12 +160,16 @@ export class SearchModel {
 
     places.forEach((p) => {
       const imgContract = resolveEntityImageContract(p);
-      results.push({
+      const canonicalUrl = p.place_slug && p.district_slug && p.state_slug
+        ? `/state/${p.state_slug}/${p.district_slug}/places/${p.place_slug}`
+        : (p.place_slug ? `/places/${p.place_slug}` : '/top-places.html');
+
+      const entry = {
         id: `place-${p.id}`,
         name: p.name,
         type: p.badge || p.category || 'Tourist Attraction',
         subtitle: p.location || p.category || 'Scenic Landmark',
-        url: `/top-places.html`,
+        url: canonicalUrl,
         image: imgContract.image,
         thumbnailUrl: imgContract.thumbnailUrl,
         backupImage: imgContract.backupImage,
@@ -152,7 +178,21 @@ export class SearchModel {
         license: imgContract.license,
         attribution: imgContract.attribution,
         sourcePageUrl: imgContract.sourcePageUrl
-      });
+      };
+
+      if (hasRichMetadata) {
+        entry.slug = p.place_slug || null;
+        entry.districtSlug = p.district_slug || null;
+        entry.stateSlug = p.state_slug || null;
+        entry.publicationStatus = p.publication_status || 'publishable';
+        entry.publicAccessStatus = p.public_access_status || 'unconfirmed';
+        entry.travelAdvisoryStatus = p.travel_advisory_status || 'insufficient_info';
+        entry.physicalAccessibility = p.physical_accessibility || 'unknown';
+        entry.mapVerificationStatus = p.map_verification_status || 'map_search_only';
+        entry.directionsEnabled = p.directions_enabled === undefined ? true : Boolean(p.directions_enabled);
+      }
+
+      results.push(entry);
     });
 
     return results.slice(0, safeLimit);

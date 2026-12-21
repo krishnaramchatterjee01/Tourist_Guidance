@@ -1,0 +1,26 @@
+{
+  "step": "Batch 01 — Step 3B: Research, Location, Routing and Image Evidence Remediation",
+  "verdict": "BATCH_01_STEP3B_COMPLETE",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "currentPriority": "ALL_PRIORITIES_1_TO_5_COMPLETE",
+  "baselineBranch": "mcp-and-ctdims-integration",
+  "baselineCommit": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "codexTechnicalInventorySha256": "440cf6b52f9157b52fa58cb7a7051ffbde0b043c42b1e5bc78757f2c47bd3aee",
+  "completedDistricts": [
+    "kalimpong",
+    "jalpaiguri",
+    "alipurduar"
+  ],
+  "remainingMandatoryBlockers": [],
+  "outstandingOutsideScopeItems": [
+    "Step 3A ctdmsPhase5Unit.test.js test #23 (.env live explore_india vs NODE_ENV=test databasePolicy guard) preserved for future Codex review"
+  ],
+  "exactNextAction": "Wait for owner review and independent Codex Step 3B verification before authorizing Step 4 isolated DB identity reconciliation and dry-run planning.",
+  "remainingAuthorizationBoundaries": [
+    "No DB connection or SQL execution",
+    "No Step 4 apply or migration execution",
+    "No CIMS activation or image upload",
+    "No Git commit or push",
+    "Preserve STAGE_04_VERIFICATION_DEFERRED"
+  ]
+}

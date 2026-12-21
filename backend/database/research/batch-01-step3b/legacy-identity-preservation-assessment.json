@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-12-21",
+  "step3aReference": "backend/database/research/batch-01-step3a/legacy-identity-reconciliation-plan.json",
+  "protectedAnchorsFencedByDefault": [
+    3,
+    34,
+    35
+  ],
+  "totalLegacyReferencesPreserved": 12,
+  "perDistrictResults": {
+    "kalimpong": {
+      "fencedLegacyBlocks": [],
+      "syntheticUnblockedMatched": [
+        41,
+        43,
+        42,
+        44
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "jalpaiguri": {
+      "fencedLegacyBlocks": [
+        34,
+        35
+      ],
+      "syntheticUnblockedMatched": [
+        33,
+        34,
+        36,
+        35
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "alipurduar": {
+      "fencedLegacyBlocks": [
+        3
+      ],
+      "syntheticUnblockedMatched": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "syntheticBlockedCount": 0
+    }
+  }
+}

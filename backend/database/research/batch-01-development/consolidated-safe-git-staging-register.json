@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-21",
+  "gitWritesExecutedByAgent": false,
+  "batch01DevelopmentPackage": [
+    "backend/database/research/batch-01-development/"
+  ],
+  "developmentCodeAndTestChanges": [
+    "backend/src/ctdms/dryRunPlanner.js",
+    "frontend/src/utils/spotDetailViewModel.js",
+    "frontend/tests/spotDetailViewModel.test.mjs"
+  ],
+  "priorAuthorizedChangesPreserved": [
+    "backend/scripts/validateBatch01Datasets.js",
+    "backend/src/services/images/aiQualityAssessor.js",
+    "backend/src/ctdms/schemaValidator.js",
+    "backend/src/cache/readCache.js",
+    "backend/src/config/schemaCapabilities.js",
+    "backend/src/controllers/districtController.js",
+    "backend/src/models/Collection.js",
+    "backend/src/models/District.js",
+    "backend/src/models/Place.js",
+    "backend/src/models/Search.js",
+    "backend/src/utils/serializer.js",
+    "backend/tests/unit/stage04Search.test.js",
+    "backend/tests/unit/batch01Technical.test.js",
+    "backend/tests/unit/batch01Step3a.test.js",
+    "frontend/districts.css",
+    "frontend/src/components/AttractionModal.jsx",
+    "frontend/src/components/DestinationModal.jsx",
+    "frontend/src/pages/DistrictDetail.jsx",
+    "frontend/src/pages/DistrictPlaces.jsx",
+    "frontend/src/services/api.js",
+    "frontend/src/utils/districtPlaces.js",
+    "frontend/tests/districtPlaces.test.mjs"
+  ],
+  "immutableResearchAndReviewArchives": [
+    "backend/database/research/batch-01/",
+    "backend/database/research/batch-01-reconciled/",
+    "backend/database/research/batch-01-technical/",
+    "backend/database/research/batch-01-step3a/",
+    "backend/database/research/batch-01-step3b/",
+    "backend/database/research/batch-01-final-acceptance/",
+    "backend/database/research/batch-01-step3-remediation/",
+    "backend/database/research/batch-01-final-delta/"
+  ]
+}

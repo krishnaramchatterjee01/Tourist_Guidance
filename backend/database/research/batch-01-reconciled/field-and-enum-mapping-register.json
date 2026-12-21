@@ -1,0 +1,2173 @@
+{
+  "generatedAt": "2026-12-21",
+  "validatorContractSource": "backend/src/ctdms/schemaValidator.js",
+  "totalStrictErrorsResolved": 818,
+  "enumerationMappings": {
+    "publicationStatus": {
+      "contractAllowed": [
+        "publishable",
+        "publishable_with_advisory",
+        "informational_only",
+        "pending_verification",
+        "rejected_merged"
+      ],
+      "rawValuesObserved": {
+        "approved_research_staged": 95
+      },
+      "reconciledRule": "Evidence-based classification using publicAccessStatus, travelAdvisoryStatus, permit/seasonal restrictions, safety notes, and site verification completeness (zero blind bulk promotion).",
+      "reconciledDistribution": {
+        "publishable": 35,
+        "publishable_with_advisory": 57,
+        "informational_only": 3
+      }
+    },
+    "publicAccessStatus": {
+      "contractAllowed": [
+        "open",
+        "permission_required",
+        "seasonal",
+        "temporarily_closed",
+        "restricted",
+        "unconfirmed"
+      ],
+      "rawValuesObserved": [
+        "open_public",
+        "open_with_restrictions",
+        "restricted_hours_or_permission",
+        "permit_required",
+        "ticketed"
+      ],
+      "reconciledMapping": {
+        "permit_required": "permission_required",
+        "restricted_hours_or_permission": "permission_required",
+        "ticketed": "open",
+        "open_public": "open (or unconfirmed where public site access/infrastructure is unverified: bakla-beel)",
+        "open_with_restrictions": "seasonal (yelbong flash-flood closure) | restricted (border/DFO/VCBC/sensitive cultural zones: bindu, todey-tangta, khuttimari-forest, baikunthapur-forest, rajabhatkhawa, totopara) | open with advisory (tea estate/public grounds with private factory interiors)"
+      }
+    },
+    "travelAdvisoryStatus": {
+      "contractAllowed": [
+        "none_identified",
+        "precautions_required",
+        "significant_hazards",
+        "visit_not_recommended",
+        "insufficient_info"
+      ],
+      "rawValuesObserved": [
+        "normal",
+        "caution",
+        "restricted"
+      ],
+      "reconciledMapping": {
+        "restricted_plus_flashflood_wildlife_hazards": "significant_hazards (protected reserves with elephant/rhino/leopard corridors + canyon/cave flash floods)",
+        "caution_or_verified_safety_seasonal_border_precautions": "precautions_required",
+        "verified_open_no_hazards_identified": "none_identified",
+        "unconfirmed_site_infrastructure": "insufficient_info (bakla-beel)"
+      }
+    },
+    "mapVerificationStatus": {
+      "contractAllowed": [
+        "verified_pin",
+        "verified_entrance",
+        "map_search_only",
+        "unverified"
+      ],
+      "rawValuesObserved": [
+        "osm_verified",
+        "official_verified",
+        "map_search_only"
+      ],
+      "reconciledMapping": {
+        "osm_verified": "verified_pin",
+        "official_verified": "verified_pin",
+        "newlyVerifiedFromPrimarySources": "verified_pin (bengal-safari-park, chilapata-forest, buxa-fort-tiger-reserve)",
+        "map_search_only": "map_search_only (latitude=null, longitude=null, directionsEnabled=false)"
+      }
+    },
+    "physicalAccessibility": {
+      "contractAllowed": [
+        "easy",
+        "moderate",
+        "difficult",
+        "unknown"
+      ],
+      "rawValuesObserved": [
+        "moderate",
+        "challenging"
+      ],
+      "reconciledMapping": {
+        "challenging": "difficult",
+        "moderate": "moderate"
+      }
+    },
+    "accommodationsZoneName": {
+      "requiredField": "zoneName (non-empty string)",
+      "missingInRaw": 26,
+      "cascadingRefErrorsInRaw": 454,
+      "resolution": "Derived deterministically from each accommodation's verified location, address block, and district metadata (zero invented locations)."
+    }
+  },
+  "destinationDeltas": [
+    {
+      "districtSlug": "kalimpong",
+      "slug": "deolo-hill",
+      "sourceId": "west-bengal-kalimpong-deolo-hill",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "morgan-house",
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "restricted_hours_or_permission",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mangal-dham",
+      "sourceId": "west-bengal-kalimpong-mangal-dham",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "pine-view-cactus-nursery",
+      "sourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dr-grahams-homes",
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "restricted_hours_or_permission",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "kalimpong-science-centre",
+      "sourceId": "west-bengal-kalimpong-kalimpong-science-centre",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "macfarlane-memorial-church",
+      "sourceId": "west-bengal-kalimpong-macfarlane-memorial-church",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lava",
+      "sourceId": "west-bengal-kalimpong-lava",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lava-monastery",
+      "sourceId": "west-bengal-kalimpong-lava-monastery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "loleygaon",
+      "sourceId": "west-bengal-kalimpong-loleygaon",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rishop",
+      "sourceId": "west-bengal-kalimpong-rishop",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "neora-valley-national-park",
+      "sourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "changey-waterfall",
+      "sourceId": "west-bengal-kalimpong-changey-waterfall",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "jhalong",
+      "sourceId": "west-bengal-kalimpong-jhalong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "bindu",
+      "sourceId": "west-bengal-kalimpong-bindu",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "thongsa-gumba",
+      "sourceId": "west-bengal-kalimpong-thongsa-gumba",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tharpa-choling-monastery",
+      "sourceId": "west-bengal-kalimpong-tharpa-choling-monastery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "hanuman-mandir-kalimpong",
+      "sourceId": "west-bengal-kalimpong-hanuman-mandir-kalimpong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lepcha-museum",
+      "sourceId": "west-bengal-kalimpong-lepcha-museum",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dipankara-shanti-stupa",
+      "sourceId": "west-bengal-kalimpong-dipankara-shanti-stupa",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "pedong",
+      "sourceId": "west-bengal-kalimpong-pedong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "sangchen-dorjee-monastery",
+      "sourceId": "west-bengal-kalimpong-sangchen-dorjee-monastery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "cross-hill-pedong",
+      "sourceId": "west-bengal-kalimpong-cross-hill-pedong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "st-theresa-church-pedong",
+      "sourceId": "west-bengal-kalimpong-st-theresa-church-pedong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "damsang-fort",
+      "sourceId": "west-bengal-kalimpong-damsang-fort",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "sillery-gaon",
+      "sourceId": "west-bengal-kalimpong-sillery-gaon",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "icchey-gaon",
+      "sourceId": "west-bengal-kalimpong-icchey-gaon",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "ramdhura",
+      "sourceId": "west-bengal-kalimpong-ramdhura",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "kolakham",
+      "sourceId": "west-bengal-kalimpong-kolakham",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "charkhole",
+      "sourceId": "west-bengal-kalimpong-charkhole",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "jhandi",
+      "sourceId": "west-bengal-kalimpong-jhandi",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rikkisum",
+      "sourceId": "west-bengal-kalimpong-rikkisum",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "nimbong",
+      "sourceId": "west-bengal-kalimpong-nimbong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "relli-valley",
+      "sourceId": "west-bengal-kalimpong-relli-valley",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tiffin-dara-viewpoint",
+      "sourceId": "west-bengal-kalimpong-tiffin-dara-viewpoint",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "munsong",
+      "sourceId": "west-bengal-kalimpong-munsong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "yelbong",
+      "sourceId": "west-bengal-kalimpong-yelbong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "seasonal"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "significant_hazards"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "chuikhim",
+      "sourceId": "west-bengal-kalimpong-chuikhim",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dalim-fort",
+      "sourceId": "west-bengal-kalimpong-dalim-fort",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "gorubathan",
+      "sourceId": "west-bengal-kalimpong-gorubathan",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "paren",
+      "sourceId": "west-bengal-kalimpong-paren",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "panbu-viewpoint",
+      "sourceId": "west-bengal-kalimpong-panbu-viewpoint",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dalgaon",
+      "sourceId": "west-bengal-kalimpong-dalgaon",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "chisang",
+      "sourceId": "west-bengal-kalimpong-chisang",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mongpong",
+      "sourceId": "west-bengal-kalimpong-mongpong",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rishikhola",
+      "sourceId": "west-bengal-kalimpong-rishikhola",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "samthar-plateau",
+      "sourceId": "west-bengal-kalimpong-samthar-plateau",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mouchuki",
+      "sourceId": "west-bengal-kalimpong-mouchuki",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "informational_only"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "kumai",
+      "sourceId": "west-bengal-kalimpong-kumai",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rocky-island",
+      "sourceId": "west-bengal-kalimpong-rocky-island",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "suntalekhola",
+      "sourceId": "west-bengal-kalimpong-suntalekhola",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "todey-tangta",
+      "sourceId": "west-bengal-kalimpong-todey-tangta",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "informational_only"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gorumara-national-park",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "chapramari-wildlife-sanctuary",
+      "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "lataguri",
+      "sourceId": "west-bengal-jalpaiguri-lataguri",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "murti-river",
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gajoldoba",
+      "sourceId": "west-bengal-jalpaiguri-gajoldoba",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bengal-safari-park",
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "ticketed",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "map_search_only",
+          "to": "verified_pin"
+        },
+        "latitude": {
+          "from": null,
+          "to": 26.79
+        },
+        "longitude": {
+          "from": null,
+          "to": 88.445
+        },
+        "directionsEnabled": {
+          "from": false,
+          "to": true
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "salugara-monastery",
+      "sourceId": "west-bengal-jalpaiguri-salugara-monastery",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "iskcon-temple-siliguri",
+      "sourceId": "west-bengal-jalpaiguri-iskcon-temple-siliguri",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jalpesh-temple",
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "samsing",
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "dhupjhora",
+      "sourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "ramsai",
+      "sourceId": "west-bengal-jalpaiguri-ramsai",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "khuttimari-forest",
+      "sourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bodaganj-bhramari-devi",
+      "sourceId": "west-bengal-jalpaiguri-bodaganj-bhramari-devi",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "baikunthapur-forest",
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "sourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jalpaiguri-rajbari",
+      "sourceId": "west-bengal-jalpaiguri-jalpaiguri-rajbari",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jatileshwar-temple",
+      "sourceId": "west-bengal-jalpaiguri-jatileshwar-temple",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "devi-chaudhurani-temple",
+      "sourceId": "west-bengal-jalpaiguri-devi-chaudhurani-temple",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jubilee-park-jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-jubilee-park-jalpaiguri",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "chalsa",
+      "sourceId": "west-bengal-jalpaiguri-chalsa",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bagrakote",
+      "sourceId": "west-bengal-jalpaiguri-bagrakote",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "teesta-udyan-jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-teesta-udyan-jalpaiguri",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jogomaya-kalibari-jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-jogomaya-kalibari-jalpaiguri",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        }
+      }
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "shikarpur-tea-garden",
+      "sourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jaldapara-national-park",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-tiger-reserve",
+      "sourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-fort-tiger-reserve",
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "map_search_only",
+          "to": "verified_pin"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        },
+        "latitude": {
+          "from": null,
+          "to": 26.7551
+        },
+        "longitude": {
+          "from": null,
+          "to": 89.5803
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jayanti-river-mahakal-cave",
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "chilapata-forest",
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "mapVerificationStatus": {
+          "from": "map_search_only",
+          "to": "verified_pin"
+        },
+        "latitude": {
+          "from": null,
+          "to": 26.550556
+        },
+        "longitude": {
+          "from": null,
+          "to": 89.379722
+        },
+        "directionsEnabled": {
+          "from": false,
+          "to": true
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "rajabhatkhawa",
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "kunjanagar-eco-park",
+      "sourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "none_identified"
+        },
+        "mapVerificationStatus": {
+          "from": "osm_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "totopara",
+      "sourceId": "west-bengal-alipurduar-totopara",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "open_with_restrictions",
+          "to": "restricted"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "mapVerificationStatus": {
+          "from": "official_verified",
+          "to": "verified_pin"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "raymatang",
+      "sourceId": "west-bengal-alipurduar-raymatang",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "lepchakha",
+      "sourceId": "west-bengal-alipurduar-lepchakha",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "sikiajhora",
+      "sourceId": "west-bengal-alipurduar-sikiajhora",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "nalraja-garh",
+      "sourceId": "west-bengal-alipurduar-nalraja-garh",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "mahakal-cave",
+      "sourceId": "west-bengal-alipurduar-mahakal-cave",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "significant_hazards"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "pokhri-lake",
+      "sourceId": "west-bengal-alipurduar-pokhri-lake",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "caution",
+          "to": "precautions_required"
+        },
+        "physicalAccessibility": {
+          "from": "challenging",
+          "to": "difficult"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "bhutan-ghat",
+      "sourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "permit_required",
+          "to": "permission_required"
+        },
+        "travelAdvisoryStatus": {
+          "from": "restricted",
+          "to": "significant_hazards"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "south-khayerbari",
+      "sourceId": "west-bengal-alipurduar-south-khayerbari",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "publishable_with_advisory"
+        },
+        "publicAccessStatus": {
+          "from": "ticketed",
+          "to": "open"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "precautions_required"
+        }
+      }
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "bakla-beel",
+      "sourceId": "west-bengal-alipurduar-bakla-beel",
+      "changes": {
+        "publicationStatus": {
+          "from": "approved_research_staged",
+          "to": "informational_only"
+        },
+        "publicAccessStatus": {
+          "from": "open_public",
+          "to": "unconfirmed"
+        },
+        "travelAdvisoryStatus": {
+          "from": "normal",
+          "to": "insufficient_info"
+        }
+      }
+    }
+  ]
+}

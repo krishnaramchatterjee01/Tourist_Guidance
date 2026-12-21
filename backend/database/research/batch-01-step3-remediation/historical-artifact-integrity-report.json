@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-21",
+  "purpose": "Preservation verification of upstream historical artifacts & Codex acceptance review artifacts.",
+  "gitHead": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "branch": "mcp-and-ctdims-integration",
+  "preservedBaselines": {
+    "batch01TechnicalInventory": {
+      "path": "backend/database/research/batch-01-technical/inventory.json",
+      "expectedSha256": "440cf6b52f9157b52fa58cb7a7051ffbde0b043c42b1e5bc78757f2c47bd3aee",
+      "verified": true
+    },
+    "batch01Step3bManifest": {
+      "path": "backend/database/research/batch-01-step3b/sha256-output-manifest.json",
+      "expectedSha256": "05722401866fe4ec063df362b561e021ec400d049eb4ce115fa59378056835b9",
+      "verified": true
+    },
+    "codexFinalAcceptanceCheckpoint": {
+      "path": "backend/database/research/batch-01-final-acceptance/checkpoint.md",
+      "expectedSha256": "0C1D85962C418225442C3167EFDE59DCC97D6F37B54E93A2886AB196844AD3D0",
+      "verified": true
+    },
+    "codexModalEdits": {
+      "AttractionModalSha256": "00CEC99AB99611B1BADEC4D737383522BA1EEB4E3B09BFF7CA92C9679EEF45E3",
+      "DestinationModalSha256": "7AA0711D9C7F3C8BB2DD586C9F23012CFF843AC410DD31E8FEF8CBA7ABDE8F9E",
+      "preservedUntouched": true
+    }
+  }
+}

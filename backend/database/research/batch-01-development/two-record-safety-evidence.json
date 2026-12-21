@@ -1,0 +1,52 @@
+{
+  "generatedAt": "2026-12-21",
+  "blockerClosed": "Task A — Lepchakha & Raymatang Forest Guide/Escort Qualification",
+  "corrections": [
+    {
+      "slug": "raymatang",
+      "sourceId": "west-bengal-alipurduar-raymatang",
+      "before": {
+        "requiredPermissions": "BTR forest checkpoint entry permit & local escort.",
+        "safetyNotes": "Forest village inside western Buxa Tiger Reserve requiring Forest Department entry registration/permit at checkpost counters (e.g., Rajabhatkhawa) and original photo ID; unpaved riverbed crossings are unsafe/closed during monsoon (typically mid-June to mid-September).",
+        "sourceIds": [
+          "src_apd_gov",
+          "src_wiki_commons"
+        ]
+      },
+      "after": {
+        "requiredPermissions": "Buxa Tiger Reserve forest entry permit required at designated checkposts (such as Rajabhatkhawa); confirm current local escort requirements directly with the Forest Department before travel.",
+        "safetyNotes": "Forest village inside western Buxa Tiger Reserve requiring Forest Department entry registration/permit at checkpost counters (such as Rajabhatkhawa) and original photo ID; confirm any escort requirements directly with the Forest Department before travel, and note that unpaved riverbed crossings are unsafe or impassable during monsoon (typically mid-June to mid-September).",
+        "sourceIds": [
+          "src_apd_gov",
+          "src_wiki_commons",
+          "src-batch01-dev-alipurduar-buxa-permits"
+        ]
+      },
+      "evidence": "https://alipurduar.gov.in/tourist-place/rajabhatkhawa/ + Forest Department confirmation policy (2026-12-21)",
+      "rationale": "Replaced unsupported compulsory local escort assertion with qualified confirmation with the Forest Department while keeping permit, monsoon, significant_hazards, and disabled directions."
+    },
+    {
+      "slug": "lepchakha",
+      "sourceId": "west-bengal-alipurduar-lepchakha",
+      "before": {
+        "requiredPermissions": "Mandatory BTR entry permit & guide from Santalabari gate.",
+        "safetyNotes": "Steep hill trek village inside Buxa Tiger Reserve starting from Santalabari; Forest Department trekking permit (issued at Rajabhatkhawa / Santalabari check-point) and original photo ID are mandatory, and trails are restricted during monsoon (typically mid-June to mid-September).",
+        "sourceIds": [
+          "src_apd_gov",
+          "src_wiki_commons"
+        ]
+      },
+      "after": {
+        "requiredPermissions": "Buxa Tiger Reserve forest entry permit required via Santalabari / Rajabhatkhawa checkpost; confirm current trekking-guide requirements directly with the Forest Department before travel.",
+        "safetyNotes": "Steep hill trek village inside Buxa Tiger Reserve starting from Santalabari; Forest Department entry permit (checkpost at Rajabhatkhawa / Santalabari) and original photo ID are required; confirm current trekking-guide requirements directly with the Forest Department before travel, and avoid monsoon trails (typically mid-June to mid-September) due to slippery gradients and leeches.",
+        "sourceIds": [
+          "src_apd_gov",
+          "src_wiki_commons",
+          "src-batch01-dev-alipurduar-buxa-permits"
+        ]
+      },
+      "evidence": "https://alipurduar.gov.in/tourist-place/rajabhatkhawa/ + Forest Department confirmation policy (2026-12-21)",
+      "rationale": "Replaced unsupported compulsory trekking guide mandate from Santalabari with qualified confirmation with the Forest Department while retaining trek difficulty, permits, monsoon closure warnings, and disabled directions."
+    }
+  ]
+}

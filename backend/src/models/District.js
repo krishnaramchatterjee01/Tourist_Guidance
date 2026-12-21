@@ -12,7 +12,9 @@ const PLACE_SUMMARY_ENRICHED_COLS = `
   p.name, p.bengali_name, p.alternative_names, p.slug, p.category, p.secondary_categories,
   p.location, p.description,
   p.map_query, p.map_url, p.latitude, p.longitude, p.map_verification_status,
-  p.directions_enabled, p.highlights, p.best_time_to_visit, p.badge,
+  p.directions_enabled, p.physical_accessibility, p.public_access_status,
+  p.travel_advisory_status, p.publication_status,
+  p.highlights, p.best_time_to_visit, p.badge,
   p.is_popular, p.is_offbeat, p.is_top_rated,
   p.rating_value, p.rating_scale, p.rating_review_count,
   p.display_order
@@ -92,7 +94,7 @@ export class DistrictModel {
     return withSchemaRetry(async () => {
       const enriched = await this.hasEnrichmentColumns(pool);
       const statusClause = enriched
-        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
         : '';
       const [rows] = await queryWithTimeout(
         `SELECT COUNT(*) AS cnt
@@ -105,7 +107,7 @@ export class DistrictModel {
     });
   }
 
-  static async getAttractionsFiltered(districtId, { search = '', fields = 'summary' } = {}) {
+  static async getAttractionsFiltered(districtId, { search = '', fields = 'summary', publicationStatuses = null } = {}) {
     if (!districtId) return [];
     const pool = getPool();
     return withSchemaRetry(async () => {
@@ -116,7 +118,13 @@ export class DistrictModel {
       let searchClause = '';
 
       if (enriched) {
-        statusClause = " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')";
+        const allowedStatuses = Array.isArray(publicationStatuses) && publicationStatuses.length > 0
+          ? publicationStatuses.filter((s) => ['publishable', 'publishable_with_advisory', 'informational_only'].includes(s))
+          : ['publishable', 'publishable_with_advisory'];
+        if (allowedStatuses.length === 0) return [];
+        const placeholders = allowedStatuses.map(() => '?').join(', ');
+        statusClause = ` AND COALESCE(p.publication_status, 'publishable') IN (${placeholders})`;
+        params.push(...allowedStatuses);
       }
 
       if (cleanSearch) {

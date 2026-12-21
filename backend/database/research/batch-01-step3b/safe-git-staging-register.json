@@ -1,0 +1,39 @@
+{
+  "generatedAt": "2026-12-21",
+  "purpose": "Safe owner Git staging classification distinguishing Step 2, Step 3, Step 3A, and Step 3B deliverables.",
+  "gitWritesExecutedByAgent": false,
+  "step3bDirectoryOnly": [
+    "backend/database/research/batch-01-step3b/"
+  ],
+  "preservedStep3aOwnedFiles": [
+    "backend/src/config/schemaCapabilities.js",
+    "backend/src/cache/readCache.js",
+    "backend/src/models/Place.js",
+    "backend/src/models/District.js",
+    "backend/src/models/Collection.js",
+    "backend/src/models/Search.js",
+    "backend/src/utils/serializer.js",
+    "backend/src/controllers/districtController.js",
+    "frontend/districts.css",
+    "frontend/src/services/api.js",
+    "frontend/src/utils/districtPlaces.js",
+    "frontend/src/utils/spotDetailViewModel.js",
+    "frontend/src/pages/DistrictPlaces.jsx",
+    "frontend/src/pages/DistrictDetail.jsx",
+    "frontend/src/components/AttractionModal.jsx",
+    "frontend/src/components/DestinationModal.jsx",
+    "backend/tests/unit/batch01Step3a.test.js",
+    "backend/tests/unit/stage04Search.test.js",
+    "frontend/tests/districtPlaces.test.mjs",
+    "frontend/tests/spotDetailViewModel.test.mjs",
+    "backend/database/research/batch-01-step3a/"
+  ],
+  "untouchedUpstreamDirectories": [
+    "backend/database/research/batch-01/",
+    "backend/database/research/batch-01-reconciled/",
+    "backend/database/research/batch-01-technical/"
+  ],
+  "doNotCommitScratch": [
+    ".playwright-mcp/"
+  ]
+}

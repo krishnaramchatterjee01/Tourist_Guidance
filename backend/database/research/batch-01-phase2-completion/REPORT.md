@@ -1,0 +1,17 @@
+# Batch 01 — Final Phase 2 Offline Remediation & Preparation Report
+
+**Verdict:** `BATCH_01_PHASE2_OFFLINE_COMPLETE_AWAITING_AUTHORIZATION`  
+**Stage 4 Status Preserved:** `STAGE_04_VERIFICATION_DEFERRED`  
+**Branch / Committed HEAD:** `mcp-and-ctdims-integration` / `be1abe7c3b0f22776cc06e264412090c168f3918`  
+**Upstream Acceptance Pin:** `backend/database/research/batch-01-development-acceptance/checkpoint.md` (`d2874b154711b5d1ef7029c86177ccf1259c6f557b6686216c7413a540736162`)
+
+## 1. Authorized Offline Scope Completed (Tasks A–D + Task F Handoff)
+- **Task A — Mandatory Rollback Remediation:** Fixed child-only mutation omission in [transactionalApplier.js](../../../src/ctdms/transactionalApplier.js) and [rollbackGenerator.js](../../../src/ctdms/rollbackGenerator.js). Pre-existing destinations with zero parent scalar diffs that mutate `tourist_place_accommodations` and/or `tourist_place_sources` (including empty preimages) are now tracked independently, digest-checked under `!forceStale`, deleted/restored cleanly on rollback, and included in cache-invalidation scopes ([rollback-remediation-evidence.json](rollback-remediation-evidence.json)).
+- **Task B — Existing Data Preservation:** Fixed the `rating_value: null` blind overwrite bug and hardened all `tourist_places`, `accommodations`, stay-link, and citation fields in [dryRunPlanner.js](../../../src/ctdms/dryRunPlanner.js), preserving existing `4.5` ratings, verified coordinates, descriptions, images, metadata, and child records while emitting structured `lossReport` entries and blocking conflicts where unsafe ([existing-data-preservation-report.json](existing-data-preservation-report.json)).
+- **Task C — Identity & Collision Protection:** Fixed `GLOBAL_SLUG_COLLISION` suppression in [reconciliationEngine.js](../../../src/ctdms/reconciliationEngine.js) when both local and foreign slug matches exist, added local duplicate slug & `source_id` overwrite hijack protection plus accommodation duplicate blocking, resolved `parent_place_slug` via `retainedSlugs`, and kept protected anchors `[3, 34, 35]` fenced by default ([identity-and-collision-report.json](identity-and-collision-report.json)).
+- **Task D — Corrected Offline Integration Planning:** Retired all superseded hashes without modifying historical archives, regenerated deterministic synthetic offline plans and rollback simulations for Kalimpong (`53/11/126`), Jalpaiguri (`25/9/61`), and Alipurduar (`17/6/40`), verified Purulia (`56/21`) and Darjeeling (`78/32`) compatibility, and passed all offline verification suites and the frontend Vite build ([corrected-offline-plan-register.json](corrected-offline-plan-register.json), [requirement-based-test-results.json](requirement-based-test-results.json)).
+
+## 2. Gated Tasks (Not Executed — Awaiting Review & Authorization)
+- **Task E (`AWAITING_AUTHORIZATION`):** Read-only target reconciliation (requires pinned endpoint, UUID/`@@datadir`, verified TLS, and dedicated existing read-only principal).
+- **Task F (`HANDOFF_PREPARED`):** Independent Codex critical review ([CODEX-CRITICAL-REVIEW-HANDOFF.md](CODEX-CRITICAL-REVIEW-HANDOFF.md)) and target safety acceptance ([integration-prerequisites-matrix.json](integration-prerequisites-matrix.json)).
+- **Tasks G & H (`NOT_STARTED_BLOCKED`):** Controlled database integration, native target-specific isolated verification, restorable backup, target-bound dry run, and final Phase 2 completion verification remain strictly blocked ([authorization-register.json](authorization-register.json)).

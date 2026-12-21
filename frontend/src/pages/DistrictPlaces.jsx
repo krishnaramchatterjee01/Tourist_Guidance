@@ -11,8 +11,10 @@ import {
   buildDistrictLandingPath,
   buildDistrictPlacesUrl,
   buildDistrictSpotDetailUrl,
-  getDistrictListingHeading
+  getDistrictListingHeading,
+  partitionDistrictPlacesByVisibility
 } from '../utils/districtPlaces';
+import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
 
 export default function DistrictPlaces() {
   const { stateSlug: paramStateSlug, districtSlug: paramDistrictSlug } = useParams();
@@ -55,6 +57,7 @@ export default function DistrictPlaces() {
       getDistrictPlaces(stateHint, districtSlug, {
         category: queryCategory || undefined,
         search: trimmedSearch || undefined,
+        includeInformational: !queryCategory || queryCategory === 'all',
         signal
       })
         .then((data) => {
@@ -118,7 +121,10 @@ export default function DistrictPlaces() {
     }
   }, [district, heading, stateName, loading]);
 
-  const places = payload?.places || [];
+  const { visitablePlaces: places, informationalPlaces } = partitionDistrictPlacesByVisibility(
+    payload?.places || [],
+    (!categoryState.category || categoryState.category === 'all') ? (payload?.informationalPlaces || []) : []
+  );
   const classificationAvailable = payload?.classificationAvailable !== false;
   const unavailableReason = payload?.unavailableReason || '';
 
@@ -366,8 +372,11 @@ export default function DistrictPlaces() {
         {categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && places.length > 0 && (
           <div className="attractions-grid dpl-spots-grid" id="dpl-spots-grid">
             {places.map((spot, idx) => {
+              const isSearchOnlyMap =
+                spot.directionsEnabled === false ||
+                spot.mapVerificationStatus === 'map_search_only';
               const googleMapsUrl =
-                spot.mapUrl ||
+                buildGoogleMapsDestinationUrl(spot, district.name, stateName) ||
                 `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
                   spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
                 )}`;
@@ -416,7 +425,8 @@ export default function DistrictPlaces() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-maps"
-                        aria-label={`View ${spot.name} on Google Maps`}
+                        data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
+                        aria-label={isSearchOnlyMap ? `Search ${spot.name} on Google Maps` : `View ${spot.name} on Google Maps`}
                       >
                         Google Maps
                       </a>
@@ -444,6 +454,41 @@ export default function DistrictPlaces() {
               );
             })}
           </div>
+        )}
+
+        {categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && informationalPlaces.length > 0 && (
+          <aside className="dpl-informational-section" id="dpl-informational-references" aria-label="Informational reference entries">
+            <h2 className="dpl-informational-heading">Informational &amp; Access-Restricted References</h2>
+            <p className="dpl-informational-subtitle">
+              These documented sites in {district.name} are listed strictly for informational awareness and are excluded from ordinary tourist recommendations due to unconfirmed, seasonal, or restricted public access.
+            </p>
+            <ul className="dpl-informational-list">
+              {informationalPlaces.map((infoSpot, idx) => {
+                const infoDetailUrl = infoSpot.slug
+                  ? buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, infoSpot.slug)
+                  : null;
+                const accessStatusLabel =
+                  infoSpot.publicAccessStatus === 'restricted'
+                    ? 'Public access restricted'
+                    : infoSpot.publicAccessStatus === 'permission_required'
+                      ? 'Prior permit required'
+                      : 'Public access unconfirmed';
+                return (
+                  <li key={infoSpot.id || `${infoSpot.slug || infoSpot.name}-info-${idx}`} className="dpl-informational-item">
+                    <div>
+                      <strong>{infoSpot.name}</strong>
+                      <span className="dpl-informational-note"> — {accessStatusLabel}</span>
+                    </div>
+                    {infoDetailUrl && (
+                      <Link to={infoDetailUrl} className="btn btn-outline dpl-informational-link">
+                        View Advisory Details
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </aside>
         )}
       </section>
 

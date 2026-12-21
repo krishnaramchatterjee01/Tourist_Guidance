@@ -1,0 +1,1213 @@
+{
+  "head": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "staging": "Owner only. Review combined diffs. Preserve pinned packages intact. Synthetic plans excluded from execution. No broad staging.",
+  "newSelfExcludedFromHash": "backend/database/research/batch-01-development-acceptance/inventory.json",
+  "files": [
+    {
+      "path": "backend/scripts/validateBatch01Datasets.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "666bb90840f055422891f7c9340aca7572dedce659086e097897c2520af4199e"
+    },
+    {
+      "path": "backend/src/cache/readCache.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "a275fc19ec9ca4137624d6c232f776e3c3df0f10245232577a6cd60fa369c256"
+    },
+    {
+      "path": "backend/src/config/schemaCapabilities.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "81160f6d6cb6ee3c59cc8f7bde56305c4362bf3b286c0af116fc713a7d14057b"
+    },
+    {
+      "path": "backend/src/controllers/districtController.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "f620976769a15701ea518350767c6f2c50f10b87de9ea5651f552d5f3cc973f7"
+    },
+    {
+      "path": "backend/src/ctdms/dryRunPlanner.js",
+      "status": "modified",
+      "group": "combined reviewed code and tests",
+      "sha256": "5d966dd73abbc8aa256fa4b2a955a29faced12158c4aa3e30b27688accd15b9c"
+    },
+    {
+      "path": "backend/src/ctdms/schemaValidator.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "33482fbd39ed87a2f74d92bcbdb3c403e014a4594c04397ad0c2b3f0df357da0"
+    },
+    {
+      "path": "backend/src/models/Collection.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "623c48a8e2a924a97f902e6de505e388079fa6a1cd22ff0fa89689b91e9617d7"
+    },
+    {
+      "path": "backend/src/models/District.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "75eab5bfc10fccc8afa7b1d15952a0ac287b05567fa3fb49629c4937279252bd"
+    },
+    {
+      "path": "backend/src/models/Place.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "872557f6709c50fb16598d77c2b33479861e5e49857664f2c41c149adab767fe"
+    },
+    {
+      "path": "backend/src/models/Search.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "0846b0b077a987f380ce5e6ea79d1e4e7144b077a3cba4a875b7fc03de612fee"
+    },
+    {
+      "path": "backend/src/services/images/aiQualityAssessor.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "24699cadb510f796ad3b012cc277cbf8e21367111ffaed4c045fb46106cb276e"
+    },
+    {
+      "path": "backend/src/utils/serializer.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "dddc0a4511c4535da8e45b7702f0512191cd16af337a948c080b7469d082e020"
+    },
+    {
+      "path": "backend/tests/unit/stage04Search.test.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "ae171030b3c7a714574697aa3525bd2fdbbcd2d93fbca454c0d5bafdc53a6dbf"
+    },
+    {
+      "path": "frontend/districts.css",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "aaef61b12da4001aa7e6437140346493943e01ecf2e77b81e574b2589a6a8703"
+    },
+    {
+      "path": "frontend/src/components/AttractionModal.jsx",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "00cec99ab99611b1badec4d737383522ba1eeb4e3b09bff7ca92c9679eef45e3"
+    },
+    {
+      "path": "frontend/src/components/DestinationModal.jsx",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "7aa0711d9c7f3c8bb2dd586c9f23012cff843ac410dd31e8fef8cba7abde8f9e"
+    },
+    {
+      "path": "frontend/src/pages/DistrictDetail.jsx",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "d5fbcd78b6040db585586e7bd330d79d4a008b4fffe4430f9c0449e6c2024801"
+    },
+    {
+      "path": "frontend/src/pages/DistrictPlaces.jsx",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "08d18ba6d6271a65c69d802f95bc644d655bc9030ffc114a0a55e99f13b0fedc"
+    },
+    {
+      "path": "frontend/src/services/api.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "ca01eb8ca7c137b8af95d8d068427b22c4e79c97ddf9c1f0abdcc9414cac1b22"
+    },
+    {
+      "path": "frontend/src/utils/districtPlaces.js",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "f9dd6e9453435ead8cd81f7a3782c5fc259038d2d9c804f5a6cc8a9394cf59e9"
+    },
+    {
+      "path": "frontend/src/utils/spotDetailViewModel.js",
+      "status": "modified",
+      "group": "combined reviewed code and tests",
+      "sha256": "294b043d74d45a0f1a1a11650b4de5936e304e1c17bd2a37daf2b42d5018823c"
+    },
+    {
+      "path": "frontend/tests/districtPlaces.test.mjs",
+      "status": "modified",
+      "group": "prior owner review",
+      "sha256": "f4d6353751f52b3fe1ec4a6faf321c61526c4c9cff20e7c75d33c977545345f3"
+    },
+    {
+      "path": "frontend/tests/spotDetailViewModel.test.mjs",
+      "status": "modified",
+      "group": "combined reviewed code and tests",
+      "sha256": "69b98c0b5a4a2d042e28f6eadd580709cfeb4e8189be4e6ef009c864375c01ad"
+    },
+    {
+      "path": "backend/database/research/batch-01-development-acceptance/REPORT.md",
+      "status": "new",
+      "group": "review evidence",
+      "sha256": "05c381ef80afae9d5515fb24f1734a579d270b6e90ff207f221d1a3bff91e2fe"
+    },
+    {
+      "path": "backend/database/research/batch-01-development-acceptance/checkpoint.md",
+      "status": "new",
+      "group": "review evidence",
+      "sha256": "d2874b154711b5d1ef7029c86177ccf1259c6f557b6686216c7413a540736162"
+    },
+    {
+      "path": "backend/database/research/batch-01-development-acceptance/planner.test.cjs",
+      "status": "new",
+      "group": "review evidence",
+      "sha256": "5951aff85642ebc360b1f25b37de61c5f1c7c056c704d4b2aef915d2d52196b1"
+    },
+    {
+      "path": "backend/database/research/batch-01-development-acceptance/synthetic-checks.json",
+      "status": "new",
+      "group": "review evidence",
+      "sha256": "5cbe7af2eea236ea1592ccd5d4b61f40476e8855def391b65eb9f7567d4c9b11"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/CODEX-CRITICAL-REVIEW-HANDOFF.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "7734c10f68dfd53bfb5ec5ef38d3381012aa59f532433064af9414e8226baaf9"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/REPORT.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "41a5c22279ee0b5e45efb6f9ba538d7f9415bfa560f392f3b025d3ebf718799e"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-accommodations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "655bfb3e79bfd8b2fc141acf4e15e41f90033e4ac071034d0a4b4f865648fd94"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-destinations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "180f49ac7d6e2b3542caca28ab4ee2d3dd27eaf3f0dfd13af675a2956b656334"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-distances.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "daa361940981bee7ba8cdd1918ac9a32df9847a1df58f8305c45a5052f65eb98"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-image-backlog.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "7db0fec46a0f0d54bc4ef8b6c60d571864eaf097762898e745e4091d9b9f1ea2"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-image-candidates.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "53df5a34a5b376d6f5be51f0ffecc4e425a6086c46077ee1481cec14f07b9708"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-offline-dry-run-plan.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "e189e1b6e5b6f8b640f1a974db315dc1738e047d8e95ad886b760b1323c3f1b7"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar-source-register.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "2988a097beef56a189be4fa0af1d7f615f87aee8a6fd7fd5cfa650a289c87a7e"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/alipurduar/alipurduar.development-manifest.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "25cf600ebd2c3c4a3c36e99383555819201ebcdb4a5041f6b432baf783451eb1"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/consolidated-safe-git-staging-register.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "653edb7aa97a2b271c6b28a4f242c360d6e7a4c8a060be9e0b49ec7b57d57692"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/darjeeling-purulia-compatibility-assessment.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "2e46bd5339bc91d4d73436ee362f5b4b5bad7cc0567f3f1793120217d1a9a13d"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/development-checkpoint.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "25856f86c9cf7cd5800290386b3731c95015ab4b9cb7c152a5d13b46e0a77add"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/import-and-rollback-preparation.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "d3136a052c89ceea7e3f70b6023859bbab20d040abb742eafce6688fe0788b8e"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-accommodations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "55a3433d1caff9af455d2049ca5e309f69a962c42c993a99fb5ad6d1d3d810c6"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-destinations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "e93845492f763faa8052116a83202d6f501f8ab661b7bb0757aa6eade497e814"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-distances.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "b8e7d422e7c0602866c97282f8732988d27da7ee6da7be69553932c162a0d6a3"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-image-backlog.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "7da7e35f7c03f9dc36ed53227fd1fb96fea857ae50235bbafa32f580d4d2d9b2"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-image-candidates.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "235a6d624db323deb0f82ea754bdc174da8b49a2c7c18affeec60ffe6faac714"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-offline-dry-run-plan.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "bd7ad0dabc75134d041869e369378fd4de9da54a1d52bd3ccaf607b32916907f"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri-source-register.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "e81b4f1ab7d6545165f776ba3f1a43437a5fa6c6aba46f63d7e7f58c26debd97"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri.development-manifest.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "c3bed64cd98bb6afce5c3c2b42c6b20e151970a626d2ca6126ce04878a546fc4"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-accommodations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "4eb11be7bcaec95ca713620fd7fdd33d6bce7e4485e78cc3c87ee98de76d1f77"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-destinations.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "83bbbdc08f9c28aba157d756f333d938cf3d4dbb88cf2ea55badcc9f8c7c2b16"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-distances.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "f12db9f0ea7e94e4cfe1f012071a56946c7d65e5c8a41ed936dbe43a7a110dd2"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-image-backlog.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "4f0767e88bb54c7207f16a906dd55e1ca0a7426ca1f3b65a41912067e939105e"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-image-candidates.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "22be9532fa2842fb8e78a3761c06eb4e465dc9d83b4a1959a6334d0c0b05d564"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-offline-dry-run-plan.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "0dde71903cb427834c7e8ab40927442aa8323cd5b7b7956d1928cce37ae393bb"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong-source-register.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "9127fb1363dcbf69d3ccecc617d3100bf6484e5849f88a295cd89467c7e1b188"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/kalimpong/kalimpong.development-manifest.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "89b95349cce73eef43188648b70c8193193ee5810d6e13af893c8ff5929b54eb"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/necessary-development-changes.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "457aff291e9fdc5b570758f0a76fe4a5c73a207e6928ea120ccab9240861b7b5"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/offline-dry-run-and-rollback-summary.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "d72056a74b37d2d30a8c59699ba92f462901edd8f1de5aeff1be65f01145f0e7"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/output-file-inventory.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "753bab512d52efd376b556809357c26881e6750e1f9122887b93026838faed19"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/remaining-integration-prerequisites.md",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "7aac47f65377e7c4748851f9b5696ddb1c8b1d4e31b1130867a74e7634f52919"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/requirement-based-test-results.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "d6e01ec073c0bbeb47f1fbd76a1460843e71c6f7a9f70b78403b94115c7e394f"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/sha256-artifact-manifest.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "2091757328e6fb3cba54e63b0b2b509ad654e9d39e4a4ed66ac4966d845dfab7"
+    },
+    {
+      "path": "backend/database/research/batch-01-development/two-record-safety-evidence.json",
+      "status": "new",
+      "group": "development handoff - historical plans only",
+      "sha256": "be8c1a0461ae5eb6ef31b46479da5eea22c1e9ab8e9b11f53c5ed5d8d7903ad5"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-acceptance/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b01429a71fbd009aef240b1abfaed0ce3749634446c7793c31f5b7e332d31b0e"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-acceptance/checkpoint.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0c1d85962c418225442c3167efde59dcc97d6f37b54e93a2886ab196844ad3d0"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-acceptance/checks.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0941384f69f16b7a50884b9bbc347c8669308d2674a3a617c76f1a92b954c1c7"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-acceptance/inventory.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "a70ceeeb5482c7f43ee63cd47f08529d867c47973214a61b10048e3c311163d6"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-acceptance/modal-render.cjs",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0ed5a0ca9eb86a051f17d6bddf10c34e339d59919e9dc5e09d0a6830e32679b3"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-delta/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f92787ddaa04793b8d52301c543f864cec136da7fc79b90f4218ce2d23e02887"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-delta/checkpoint.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5f1ff3a16bd201d79a5e53c36410becdf1fce6258484df7f8ba96ece203bd760"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-delta/inventory.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "75524ebd07e34f055030835e09638c58ee09cc535cf1eebe97e9d17c7ff4916c"
+    },
+    {
+      "path": "backend/database/research/batch-01-final-delta/verification.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "aa1afa36b2c7706950f6d991f22753d57121a6d7abb3415441936715113d15de"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/BATCH-01-CODEX-HANDOFF-REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "dd5e26584ad0d400b350becb2e74c73d078f97f49d92b2f5b0445ae95482309a"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/accommodation-reconciliation-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "26e4b04013dccfefc105ecf5191f1d00e136fbb6a2a250188669c4db234a9dae"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "71fbc8edd4312c0a7f581fa3e4a27e7c517cbd2e1bade4ed4f240a58aadcc49b"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0e913ca800bd05d7c082a8e9cb8c75a849493c29626d1b0a62699d2bf783941c"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "153ffb8b4fcd591d35ef10c1ba87ac63fd277d0714373060d96cd7647e896c24"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-excluded-entries.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6fb73c198a16e392f495e7c21e12ae8754992f2c2bd8b95dfb33146c013f1a37"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e4b3172d958c772524a0f6249779e7672760229a6dcc929792f47118f7029925"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5143f4779246e45bf0628784b9c666f5a6a2645622ec65c82d62df777d451763"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-pending-verification.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "1080527cca2e31df90f6c710bb96a28da37c0968a77f8efc8a8a7ace1632910f"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "67a87db2f11182e181e43a7693974bf366ea1d73c23ebb7e5577fec5a3f0a932"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar.reconciled-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4cb595f7cbd17eeda3f044b1f436497894608116007675a0c28fc95bcf767dd7"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/batch-01-cross-district-reconciliation.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4a623a4a9b141fa7e622dcdc6ac37a5147ea4203ee93b2fdc12f36316a6528ff"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/batch-01-source-verification-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "2fbce5284249c32581d04c535022230a03d9d373bc96048ef7239824b883d4ac"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/dataset-change-and-count-reconciliation.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f5db4da22a67cbf3fe12652dc2eacc1e7ae2008d2881221651d3e8edab00d36a"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/existing-destination-identity-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0c8624b114012cb78ceb258feccdff2ef92ec827cf99466cc4a7a4e957da89c0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/field-and-enum-mapping-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e7f7c3e4bcbf9d920639f13b1ead21550b1e1cacbb0cf9faad239ed6c97fee67"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/image-candidate-and-licensing-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "becba111f239d7b9c3f0824ef6c9952159526ccb9c50adbe6ad001fdcde7950e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6c81895715bd17ce5c983c29d800597998ba06b92699d7077a9f7373ee241e5b"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "34eb7010c0bf855f0da2819e0087e56cca5cfdbdff3bd9818ffb2d93576880f0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "544566a8a05e4d07f370fefd16365f0c757113a04b580c78161c78dd7d1a1b9c"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-excluded-entries.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "39265d15556f2460c30159ec54f42df9c2e5e2cca42c1c2da172569b0d321a4e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "cb9483066a2a0280744c04e0b58ab568644b1c9470b0bf57490ed11f03b0a535"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "178af6c131139aee62eef67d43d91664720601b60be056ab0387517b34e5b983"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-pending-verification.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5d8a75cebfcc65d7ba9e855c70518b70bca7a7b55ec0395ae8240dc74b76dfd3"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "2fb6875b2d1f45e387b861e1d616a9e33072476c6addedfa476e46fe9d2b2400"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri.reconciled-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5c37f4506d60f3d103b5e525f9c123bbda16ca61f6a962c33dd01a90d5f3ed82"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b5d7ca3e5358a9bc284ebf8ecfb0ee2c07e5a02a1fe07e53eec865c5ede2bd1e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "58fa39d59c23b824ceaaaa6f1793e0809ed4ad0971adbd3beca0db8209ee60bd"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "470fea9d7d1d06786f4a7cb32b4dae7fd69bf5e9402c85deb79119bc9ef4404e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-excluded-entries.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b455dab3ef6c6c06566cec1411f1f14e0b996de36a09c95d2f4627fdb92d8cbd"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b1adadf1ced1a9c6bc7b1b4bd8e732f601e15ebe576dc05c751946cfe104aac0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "052b53b8264fd1e164ef24a5cfe6c4357689f4bf3e1b41c1763f52af8cc9366e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-pending-verification.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4011cc69f1e42c9789118d9db1de6c7c781d2783685034017c265208c364cdeb"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "897a3b1deca5a89288df09e24f80695521b015780231e3d4ff18d014165ff60d"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong.reconciled-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6806fb5b6a4b0bc2b868fa7e97a64562119a3d27c11583adf6b9a566110ee9b6"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/reconciliation-progress.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "8582da54ebeb50ebc3609900b7242e94c6790546e1c5672594a1667c13725798"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/sha256-output-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "cf1d7e557abc57dc083a1b7814fdba827365e7b7cf4102ecc34fa666c67fc37d"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/unresolved-research-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f66218008d0839336a09d4ed58871d5d6df8569b2ade28a2a3ec1311a049dd3f"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/CODEX-FINAL-REVIEW-HANDOFF.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b36bef34c3641c276cb4a451245f5b246c4cb461d174abbc8f6cca94107a22b0"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "87bd690196db18ca809c12f67a5215613632165231550f36aec2b78e3ab3c679"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "1037015ba8bf01e9897b417d34251bf78dff1f8bba65446218867303d6cb2a08"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "151f9f3baff1314e90298e1c100048a87442a2fe3dac1cb8253105411e9253a4"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "db69c63894dad94984c742ac03293688e5c382188158867831653c66eb5b2d4f"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "9b8dc7042fc28a639b166fe95c7721443befd682cab27b52f00b96ae14511521"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "349b647ea84219c1512ebbe13901bcc678b6277ad0a536ed601bcc560bbda052"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "57fbde6309edbf875fb6e249f84fdc39f07eefe3b15779637a253cf395657409"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar.step3-remediation-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "31185522447d3819352c72251a186edd5ddb1620a64912dfb83e8940d5431732"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/application-correction-report.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "92d9dd86981517f83bf983465d225162e3c00ab2a27eafc42385e5a70ecbb318"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/eight-blocker-remediation-matrix.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "60f6bee1db199fd5bb1bf78da9537f517acebb1a8353df5848fd2e551b7e3cb6"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/evidence-backed-correction-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0f80721b53c82dc30c28d76753cbdb239988b91c27ffe05ea04dd53e2ceee626"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/historical-artifact-integrity-report.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "65c20711e3821ee648af3fcd0e078c0d33a09cb489b50fb08289b7ffa47dc8dd"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "cce89f1a02806249b6c5951e55d910ace61a2d8495d0cad7de7896f81d8f922d"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "d29c9eb2e0b51ba0f65630f8dad4b0741cf9419557e945fe9464c34182af326a"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "fe452a552c8b78096d5501cd4912c4be948e03e3f1e125b701cd2da62680b969"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "a4ff1c169170c7262fea6caa41fe5d1f50708385e7b46ff41c0e456c6efe86a1"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b1fad487783429c44168fbcce1b597b98244bbd3f4fa95caa358a6db2cecc75b"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e81b4f1ab7d6545165f776ba3f1a43437a5fa6c6aba46f63d7e7f58c26debd97"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri.step3-remediation-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "9e9d08e4756d624628d11c0a35414922328e3adac2026c8f6fc08937642631d1"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4c08458a4b47407888452a825a658e25ac30fccd2fa73f59e01b2319fcc21432"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "d6552dbbf13e70ab97197628192d1b61f180d7806bb0d02020f772501683045d"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "73abbc96fc4d4d79990d7995e5db13fe03ac8661d6fffc1e4c5afd387ac0fa8d"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "acf1728c31b60717a37767f980477553a17c8da700320860fe152a333e7e67c9"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "21c6851941d41329344a91e361ca7141b7a6db729202756b05681df254bb6e86"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "9127fb1363dcbf69d3ccecc617d3100bf6484e5849f88a295cd89467c7e1b188"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong.step3-remediation-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "bb303b0ab9c4ebab5608f5796bf812c819bd4a7a6b7cbb64d28d632eb4ac7001"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/location-and-entrance-verification-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "ea8ccf9a092e19b4a9f1b79191ed394e4c86ffef2b17d8b529849e97e15ac0ad"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/output-file-inventory.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5abda88b496780189a9e9cd6652f172809117ad11975e12b55e68553d78f06a9"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/requirement-based-test-results.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "2380b44a8a3eddf36adc4e68ac598b478d0dda4a6040ea75f45ed7ae4e6b3ddc"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/safe-git-staging-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5bab6b111b780a377f7186b4933cc9faf53e65fdf5491d52ee985eec5f7bb416"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/sha256-output-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "2f3294b5dca337e520ead4e4356bd7115843b7e83d8a7cc0374a47b5f53e81df"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/step3-remediation-checkpoint.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "17c17a6c00bdf6ca1dbfceab00ece18e33718a447acdf3b82027edff8da57e56"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3-remediation/updated-dataset-count-reconciliation.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "51f0cd7a1979aad28b77bad964d4ab0c92028c8d27260107022fb0167c49f059"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3a/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "99ad720758e7c9c4f9b3a65c92cb17cef68ee4350085f436cd8de5dfeee884d3"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3a/checkpoint.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f36850d7053c4c889193c460ebddc3fdb1be14c7e3e38e778a3b532fa21564c6"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3a/legacy-identity-reconciliation-plan.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6d50d5f322bbdc7cec7e5295ae233f7497c99c3468a9a44788e5af0cde78b8c0"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/CODEX-HANDOFF.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "90212f2ea38a31f0b6356b8eb0c77e5e258aa91107e4f154702af41d06ddb19e"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "c62d68cb10e0c461547f73965ed2368c193e7765095d9f6a6d67b172eedc4f71"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/accommodation-operational-safety-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "ddb206abcc0670149bb7a6fdc764a7defda7419000a7f71d4e2dc4c78266345d"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "569bbf051185738634cc9b2297a3206345db811bb61f580ae53616f19654add4"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "71fcd89952229e8061f3a7cc2b283060a25c4430c7d4db02ca9b96ee70940f26"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "2a81a6840940611593f3f8829c7df3777e6de29ad8f43fe748fd344d8dccd8e3"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "b27afb06dcb72621d43cb2565cbd13e3c1b50880e053dda702c69174e922c5b1"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e32aeb620a1f92edeccccf18ca2d6c947aa7eef81e1a9a4c4ff32ecdc6601f3c"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4f88d87d8f97fb42a45318205d32644ef5228e4422e3082add61664685ba2a68"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/alipurduar/alipurduar.step3b-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "a2a5d02fc11bbce463ddab68494e2b466d5b003c0ece4af9af72cc2968aca4bf"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/dataset-count-and-change-reconciliation.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "7cb0b62b85e0f596f3a95a5a4b3781c10e9b996d35160d49e214603ab83b3067"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/image-licensing-and-attribution-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5e262c172a697c75b89b5df0d07fcba797396a7bc30421bdab21fce40f5421bb"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/image-visual-verification-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "a3c04b5094b9bda0f62da914e4b6264b45f7ef26971604925141557d77a632e1"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "ed5bb247cbf9f7191e087395f7aa021aa902f7bd848527f96fa2d5ee99dfba4e"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "ea5c06ed074961e3d57281a228be75e16bd09ff438ae85a7500b650895ba6041"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5453a7d88ce5b6629bbc3911a4538e4a3e418389ed5fa6f1e1050d8cd11e29de"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "134d42672b00eedd8f4e0fab584ee374bbfc739c4305606edf125b3824b29751"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "db9318ebd758a55451ec490d75e82321e4ae24f62998b0f9e6f74628d747ea7a"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6eec44bdd04a7a4e1006c11c6e84808c423e9b2aa833818cedb5d155729ec362"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri.step3b-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "07d531a3d63f666e460808e7de546d57f1e91228039742fc3db100e1b924c7f3"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "c8a46cbf42f1c35869a2a2f590cdf821dbf2f5b72f88726e2bc29b77f011551a"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "3237682a544cbcfa6de541f2a584b07504e086a210bf1760b4fce405a744eaad"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-distances.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0efebee4618cc31925dbc2f907288203729fea6bd702ca68e3e54525e5cc2b56"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-image-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "5cbf1493223a65da0d326155c6fe7525c214330d38c56ffa8f661a77070ac6b5"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-image-candidates.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "c1347cc1185b5fa427dbd4de817347d3c349605f6cec2245fe2a4b652b610c8a"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong-source-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "d00a651fee04d897e065e09d082d22f8f1c208fa44d2c9e76a7868e8b03f57af"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/kalimpong/kalimpong.step3b-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "cb79492a4f8d497cd3819bb4c798bcb416e54b6483e2d8128735ed3d47b17d4c"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/legacy-identity-preservation-assessment.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6cc3f6a8c74b5df6f016139b6f063dbaebf27e50f1b94ba4016a17f1d86d8682"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/location-and-entrance-verification-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f129a077f7b49eb2e821d667a2cfc95a79abdd16d57552d8e70b93a4021b9b69"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/offline-validation-results.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "7c21539ac0982537151e87d907a03e949ef435228a5b6afe2e5fc94543fc41b9"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/output-file-inventory.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e46ce5ca1e1d9384c1a65d644d35004439950fa8559700d18a515132f34d95a0"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/publication-and-advisory-change-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6057632c1a56bc2cc9dcc9cc102bb67167c00e74aaa685e78b2041b637034abc"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/remaining-unresolved-research-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "7def0c17a7d1545894d3089481baa46757b0d05d178940cdc09cd915ab879ea0"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/routing-and-distance-correction-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "54ed33853e1b5a1fab82b5dc52e23497f77e5c58da266926fbbc164a4eba1237"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/safe-git-staging-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "acfe76b9e69fa33691f6cc3239a2e9798344a25c7898e19d3acb64bff0ed155c"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/sha256-output-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "05722401866fe4ec063df362b561e021ec400d049eb4ce115fa59378056835b9"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/step3b-checkpoint.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "15e7d2f31cb28ab906b9f589b4e069f8a095db0e81cf0fa7f36fb03ff44ef88d"
+    },
+    {
+      "path": "backend/database/research/batch-01-step3b/visitor-information-evidence-register.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6c14f85840004845bde63938dec602aeb5ecc54880a480c06265396287f72379"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/REPORT.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "c1d90ef62844222fb6b931ca5688c4f69a84c9dfdc94daea2746a7d230d732de"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar-accommodations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "ea8fee0c4a31cd25087a551a6e121c469868cc2dbc30d29690753cdcb7606ddb"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "f0847e75b5f23f6c5a0b134b2e50c8fdf6e048f2693ff7f01d8baa9a83db2ef1"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar.technical-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "80ce2ee0da0836949c772a08b8c4b15102b5fcc8f94064254c859f3f670ca1eb"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/boundary-rules.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/checkpoint.md",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "0611dc90a54257df999e4e9cd9a612218d5d4136e1a23781979cbd6f09ab9d77"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/inventory.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "440cf6b52f9157b52fa58cb7a7051ffbde0b043c42b1e5bc78757f2c47bd3aee"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/jalpaiguri-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6f45f5821224fa6551bf99c369d222b6c9e857d5f9b124a8bd36a5ab6b70ca0e"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/jalpaiguri.technical-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "234b22cee1a134a446900ef5e131bc0da231f7962103f3567d1d6764eea19a6e"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/kalimpong-destinations.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6b2098ebf2b4a6cba030663bcc98f6728b2c148dc5238f1bce2cd2fb968326d5"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/kalimpong.technical-manifest.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "8f687948f2ff7f3f676427fab36e9eda1bfc8aba19bbc7ca246456ca21cf26a9"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/osrm-backlog.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "a79b9a35a037d479dc6d49d7c5fb6ec0ba1c22c45fbe95d64b0c70c71f771730"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/review.json",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "9300b96f70b0353ed60a101ae84a7f53d38af7e4ab80d3ebfb613239c082a1cf"
+    },
+    {
+      "path": "backend/tests/unit/batch01Step3a.test.js",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "6129c25e8f318bb98bb19a960f27a2ef5485ae5e98c06aa7ab10b56272f28d64"
+    },
+    {
+      "path": "backend/tests/unit/batch01Technical.test.js",
+      "status": "new",
+      "group": "prior owner review",
+      "sha256": "4822a5b06f8dac36f9c333eb1f71180492f6096da8d3103294ee91a127a64e25"
+    }
+  ]
+}

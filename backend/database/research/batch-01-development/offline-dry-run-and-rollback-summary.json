@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-21",
+  "databaseExecuted": false,
+  "dryRunResults": {
+    "kalimpong": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "cimsFailures": 0,
+      "fencedBlockedIds": [],
+      "deterministicHashMatch": true,
+      "planHash": "83c2688cf6000169f8abab6c61746999bd3593d583936efb1ffae89df814b36a",
+      "canApply": true,
+      "summaryCounts": {
+        "addedPlaces": 49,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 11,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 28,
+        "districtAboutUpdates": 1
+      },
+      "humanReport": "CTDMS DRY-RUN PLAN REPORT\nTarget Database : explore_india_offline_dry_run_test\nDistrict        : west-bengal / kalimpong (id=11)\nInput Checksum  : 25c77ce037aa92c053aa1ee486d61b155b66d24f7d45eb1908a56d4883f60092\nBaseline Hash   : SYNTHETIC_OFFLINE_FINGERPRINT_11\nPlan Hash       : 83c2688cf6000169f8abab6c61746999bd3593d583936efb1ffae89df814b36a\nValidation Pass : true\nCan Apply       : true\nPlaces          : ADDED=49, UPDATED=4, UNCHANGED=0, REJECTED=0, BLOCKED=0\nAccommodations  : ADDED=11, UPDATED=0, UNCHANGED=0, BLOCKED=0\nCIMS Staged     : 28 (staged_only_no_mutation)"
+    },
+    "jalpaiguri": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "cimsFailures": 0,
+      "fencedBlockedIds": [
+        34,
+        35
+      ],
+      "deterministicHashMatch": true,
+      "planHash": "f8bb10c23716e4238fe27ab9b328d5728be4e0fde0dd366e0227a01fb648b17e",
+      "canApply": true,
+      "summaryCounts": {
+        "addedPlaces": 21,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 9,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 14,
+        "districtAboutUpdates": 1
+      },
+      "humanReport": "CTDMS DRY-RUN PLAN REPORT\nTarget Database : explore_india_offline_dry_run_test\nDistrict        : west-bengal / jalpaiguri (id=9)\nInput Checksum  : d4865f41d18041ea26b0de8acb7a6ddcbff4bdc5168c3677ca008303e991fc36\nBaseline Hash   : SYNTHETIC_OFFLINE_FINGERPRINT_9\nPlan Hash       : f8bb10c23716e4238fe27ab9b328d5728be4e0fde0dd366e0227a01fb648b17e\nValidation Pass : true\nCan Apply       : true\nPlaces          : ADDED=21, UPDATED=4, UNCHANGED=0, REJECTED=0, BLOCKED=0\nAccommodations  : ADDED=9, UPDATED=0, UNCHANGED=0, BLOCKED=0\nCIMS Staged     : 14 (staged_only_no_mutation)"
+    },
+    "alipurduar": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "cimsFailures": 0,
+      "fencedBlockedIds": [
+        3
+      ],
+      "deterministicHashMatch": true,
+      "planHash": "c59d1831344482860109fd4ba7d167001392115ebb333c8ca5879939b6c1747c",
+      "canApply": true,
+      "summaryCounts": {
+        "addedPlaces": 13,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 6,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 11,
+        "districtAboutUpdates": 1
+      },
+      "humanReport": "CTDMS DRY-RUN PLAN REPORT\nTarget Database : explore_india_offline_dry_run_test\nDistrict        : west-bengal / alipurduar (id=1)\nInput Checksum  : 9fcf363b45c2c2c8537f7f284e6b38608a93e239f10c55ecd39e232a10582243\nBaseline Hash   : SYNTHETIC_OFFLINE_FINGERPRINT_1\nPlan Hash       : c59d1831344482860109fd4ba7d167001392115ebb333c8ca5879939b6c1747c\nValidation Pass : true\nCan Apply       : true\nPlaces          : ADDED=13, UPDATED=4, UNCHANGED=0, REJECTED=0, BLOCKED=0\nAccommodations  : ADDED=6, UPDATED=0, UNCHANGED=0, BLOCKED=0\nCIMS Staged     : 11 (staged_only_no_mutation)"
+    }
+  },
+  "rollbackSimulations": {
+    "kalimpong": {
+      "rollbackSha256": "f5305138dc19770a225076805a36b0e40f5e1d6633ce6e1bb71b2af41acd981a",
+      "createdPlaceIdsCount": 49,
+      "createdAccIdsCount": 11,
+      "updatedProtectedRowsRestorable": [
+        41,
+        43,
+        42,
+        44
+      ]
+    },
+    "jalpaiguri": {
+      "rollbackSha256": "ed535eab559abf3fec614a41835cdd20085888fbfb91e30d2435f7f694293ebf",
+      "createdPlaceIdsCount": 21,
+      "createdAccIdsCount": 9,
+      "updatedProtectedRowsRestorable": [
+        33,
+        34,
+        36,
+        35
+      ]
+    },
+    "alipurduar": {
+      "rollbackSha256": "c34c1e501678e690d0e763b0273a6f93e2f5b3c9b339172fe2342f12a35c51b2",
+      "createdPlaceIdsCount": 13,
+      "createdAccIdsCount": 6,
+      "updatedProtectedRowsRestorable": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+}

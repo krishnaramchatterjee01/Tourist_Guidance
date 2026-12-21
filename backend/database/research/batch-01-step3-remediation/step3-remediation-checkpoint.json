@@ -1,0 +1,34 @@
+{
+  "phase": "Batch 01 — Step 3 Final Acceptance Blocker Remediation",
+  "verdict": "BATCH_01_STEP3_REMEDIATION_COMPLETE",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "resolvedBlockers": [
+    "Blocker 1 (RESOLVED_WITH_EVIDENCE)",
+    "Blocker 2 (RESOLVED_WITH_EVIDENCE)",
+    "Blocker 3 (RESOLVED_WITH_EVIDENCE)",
+    "Blocker 4 (RESOLVED_WITH_SAFE_FALLBACK)",
+    "Blocker 5 (RESOLVED_WITH_EVIDENCE)",
+    "Blocker 6 (RESOLVED_WITH_SAFE_FALLBACK)",
+    "Blocker 7 (RESOLVED_WITH_EVIDENCE)",
+    "Blocker 8 (RESOLVED_WITH_EVIDENCE)"
+  ],
+  "remainingBlockers": [],
+  "modifiedCodeAndTestFiles": [
+    "backend/src/ctdms/schemaValidator.js",
+    "frontend/src/utils/spotDetailViewModel.js",
+    "frontend/tests/spotDetailViewModel.test.mjs"
+  ],
+  "successorManifests": [
+    "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong.step3-remediation-manifest.json",
+    "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri.step3-remediation-manifest.json",
+    "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar.step3-remediation-manifest.json"
+  ],
+  "exactNextAction": "Wait for owner review and focused independent Codex re-verification of the successor artifacts under backend/database/research/batch-01-step3-remediation/ before any Step 4 approval.",
+  "restrictionsObserved": [
+    "Zero DB connections or SQL",
+    "Zero Step 4/Stage 4/Stage 5 execution",
+    "Zero CIMS activation or image uploads",
+    "Zero historical artifact overwrites",
+    "Zero Git writes"
+  ]
+}

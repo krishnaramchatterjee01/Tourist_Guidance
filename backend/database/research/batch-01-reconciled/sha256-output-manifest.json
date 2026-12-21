@@ -1,0 +1,251 @@
+{
+  "generatedAt": "2026-12-21T07:50:52.047Z",
+  "baselineHead": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "root": "backend/database/research/batch-01-reconciled",
+  "fileCount": 37,
+  "strictValidationSummary": {
+    "kalimpong": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "counts": {
+        "destinations": 53,
+        "accommodations": 11,
+        "distances": 126,
+        "imageCandidates": 28,
+        "sources": 6
+      },
+      "compositeInputChecksum": "855d138d1068ffb344ecd8d3286b45b96af422022bce1bb4401abc259319227f",
+      "cimsPass": 27,
+      "cimsTotal": 28,
+      "cimsFailures": [
+        {
+          "slug": "mangal-dham",
+          "action": "REJECTED_AI_ELIGIBILITY",
+          "errors": [
+            "Non-photorealistic style detected: 'manga'. Only photorealistic cinematic travel imagery is accepted."
+          ]
+        }
+      ]
+    },
+    "jalpaiguri": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "counts": {
+        "destinations": 25,
+        "accommodations": 9,
+        "distances": 61,
+        "imageCandidates": 13,
+        "sources": 8
+      },
+      "compositeInputChecksum": "d8fde4d62049ae7bd7064ddb0aca8702a2b6ca272b6f3606a5a5ce0d4cbc0439",
+      "cimsPass": 13,
+      "cimsTotal": 13,
+      "cimsFailures": []
+    },
+    "alipurduar": {
+      "valid": true,
+      "errors": 0,
+      "warnings": 0,
+      "counts": {
+        "destinations": 17,
+        "accommodations": 6,
+        "distances": 40,
+        "imageCandidates": 10,
+        "sources": 9
+      },
+      "compositeInputChecksum": "133600723b23414a6cbe12580d405fbf41147648fc56d146fe9bf3c64127cd57",
+      "cimsPass": 10,
+      "cimsTotal": 10,
+      "cimsFailures": []
+    }
+  },
+  "files": [
+    {
+      "relativePath": "BATCH-01-CODEX-HANDOFF-REPORT.md",
+      "bytes": 12675,
+      "sha256": "dd5e26584ad0d400b350becb2e74c73d078f97f49d92b2f5b0445ae95482309a"
+    },
+    {
+      "relativePath": "accommodation-reconciliation-register.json",
+      "bytes": 14695,
+      "sha256": "26e4b04013dccfefc105ecf5191f1d00e136fbb6a2a250188669c4db234a9dae"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-accommodations.json",
+      "bytes": 7250,
+      "sha256": "71fbc8edd4312c0a7f581fa3e4a27e7c517cbd2e1bade4ed4f240a58aadcc49b"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-destinations.json",
+      "bytes": 72147,
+      "sha256": "0e913ca800bd05d7c082a8e9cb8c75a849493c29626d1b0a62699d2bf783941c"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-distances.json",
+      "bytes": 31897,
+      "sha256": "153ffb8b4fcd591d35ef10c1ba87ac63fd277d0714373060d96cd7647e896c24"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-excluded-entries.json",
+      "bytes": 2287,
+      "sha256": "6fb73c198a16e392f495e7c21e12ae8754992f2c2bd8b95dfb33146c013f1a37"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-image-backlog.json",
+      "bytes": 4634,
+      "sha256": "e4b3172d958c772524a0f6249779e7672760229a6dcc929792f47118f7029925"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-image-candidates.json",
+      "bytes": 9182,
+      "sha256": "5143f4779246e45bf0628784b9c666f5a6a2645622ec65c82d62df777d451763"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-pending-verification.json",
+      "bytes": 401,
+      "sha256": "1080527cca2e31df90f6c710bb96a28da37c0968a77f8efc8a8a7ace1632910f"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar-source-register.json",
+      "bytes": 2328,
+      "sha256": "67a87db2f11182e181e43a7693974bf366ea1d73c23ebb7e5577fec5a3f0a932"
+    },
+    {
+      "relativePath": "alipurduar/alipurduar.reconciled-manifest.json",
+      "bytes": 1747,
+      "sha256": "4cb595f7cbd17eeda3f044b1f436497894608116007675a0c28fc95bcf767dd7"
+    },
+    {
+      "relativePath": "batch-01-cross-district-reconciliation.json",
+      "bytes": 1992,
+      "sha256": "4a623a4a9b141fa7e622dcdc6ac37a5147ea4203ee93b2fdc12f36316a6528ff"
+    },
+    {
+      "relativePath": "batch-01-source-verification-register.json",
+      "bytes": 5148,
+      "sha256": "2fbce5284249c32581d04c535022230a03d9d373bc96048ef7239824b883d4ac"
+    },
+    {
+      "relativePath": "dataset-change-and-count-reconciliation.json",
+      "bytes": 4526,
+      "sha256": "f5db4da22a67cbf3fe12652dc2eacc1e7ae2008d2881221651d3e8edab00d36a"
+    },
+    {
+      "relativePath": "existing-destination-identity-register.json",
+      "bytes": 8600,
+      "sha256": "0c8624b114012cb78ceb258feccdff2ef92ec827cf99466cc4a7a4e957da89c0"
+    },
+    {
+      "relativePath": "field-and-enum-mapping-register.json",
+      "bytes": 59067,
+      "sha256": "e7f7c3e4bcbf9d920639f13b1ead21550b1e1cacbb0cf9faad239ed6c97fee67"
+    },
+    {
+      "relativePath": "image-candidate-and-licensing-register.json",
+      "bytes": 67440,
+      "sha256": "becba111f239d7b9c3f0824ef6c9952159526ccb9c50adbe6ad001fdcde7950e"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-accommodations.json",
+      "bytes": 10167,
+      "sha256": "6c81895715bd17ce5c983c29d800597998ba06b92699d7077a9f7373ee241e5b"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-destinations.json",
+      "bytes": 100288,
+      "sha256": "34eb7010c0bf855f0da2819e0087e56cca5cfdbdff3bd9818ffb2d93576880f0"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-distances.json",
+      "bytes": 48847,
+      "sha256": "544566a8a05e4d07f370fefd16365f0c757113a04b580c78161c78dd7d1a1b9c"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-excluded-entries.json",
+      "bytes": 2970,
+      "sha256": "39265d15556f2460c30159ec54f42df9c2e5e2cca42c1c2da172569b0d321a4e"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-image-backlog.json",
+      "bytes": 5811,
+      "sha256": "cb9483066a2a0280744c04e0b58ab568644b1c9470b0bf57490ed11f03b0a535"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-image-candidates.json",
+      "bytes": 12148,
+      "sha256": "178af6c131139aee62eef67d43d91664720601b60be056ab0387517b34e5b983"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-pending-verification.json",
+      "bytes": 342,
+      "sha256": "5d8a75cebfcc65d7ba9e855c70518b70bca7a7b55ec0395ae8240dc74b76dfd3"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri-source-register.json",
+      "bytes": 2082,
+      "sha256": "2fb6875b2d1f45e387b861e1d616a9e33072476c6addedfa476e46fe9d2b2400"
+    },
+    {
+      "relativePath": "jalpaiguri/jalpaiguri.reconciled-manifest.json",
+      "bytes": 1712,
+      "sha256": "5c37f4506d60f3d103b5e525f9c123bbda16ca61f6a962c33dd01a90d5f3ed82"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-accommodations.json",
+      "bytes": 12844,
+      "sha256": "b5d7ca3e5358a9bc284ebf8ecfb0ee2c07e5a02a1fe07e53eec865c5ede2bd1e"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-destinations.json",
+      "bytes": 208540,
+      "sha256": "58fa39d59c23b824ceaaaa6f1793e0809ed4ad0971adbd3beca0db8209ee60bd"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-distances.json",
+      "bytes": 96437,
+      "sha256": "470fea9d7d1d06786f4a7cb32b4dae7fd69bf5e9402c85deb79119bc9ef4404e"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-excluded-entries.json",
+      "bytes": 1237,
+      "sha256": "b455dab3ef6c6c06566cec1411f1f14e0b996de36a09c95d2f4627fdb92d8cbd"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-image-backlog.json",
+      "bytes": 11831,
+      "sha256": "b1adadf1ced1a9c6bc7b1b4bd8e732f601e15ebe576dc05c751946cfe104aac0"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-image-candidates.json",
+      "bytes": 27719,
+      "sha256": "052b53b8264fd1e164ef24a5cfe6c4357689f4bf3e1b41c1763f52af8cc9366e"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-pending-verification.json",
+      "bytes": 973,
+      "sha256": "4011cc69f1e42c9789118d9db1de6c7c781d2783685034017c265208c364cdeb"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong-source-register.json",
+      "bytes": 1551,
+      "sha256": "897a3b1deca5a89288df09e24f80695521b015780231e3d4ff18d014165ff60d"
+    },
+    {
+      "relativePath": "kalimpong/kalimpong.reconciled-manifest.json",
+      "bytes": 1760,
+      "sha256": "6806fb5b6a4b0bc2b868fa7e97a64562119a3d27c11583adf6b9a566110ee9b6"
+    },
+    {
+      "relativePath": "reconciliation-progress.json",
+      "bytes": 3375,
+      "sha256": "8582da54ebeb50ebc3609900b7242e94c6790546e1c5672594a1667c13725798"
+    },
+    {
+      "relativePath": "unresolved-research-backlog.json",
+      "bytes": 10868,
+      "sha256": "f66218008d0839336a09d4ed58871d5d6df8569b2ade28a2a3ec1311a049dd3f"
+    }
+  ]
+}

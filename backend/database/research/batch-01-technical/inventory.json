@@ -1,0 +1,221 @@
+{
+  "modified": [
+    {
+      "path": "backend/scripts/validateBatch01Datasets.js",
+      "sha256": "666bb90840f055422891f7c9340aca7572dedce659086e097897c2520af4199e"
+    },
+    {
+      "path": "backend/src/services/images/aiQualityAssessor.js",
+      "sha256": "24699cadb510f796ad3b012cc277cbf8e21367111ffaed4c045fb46106cb276e"
+    }
+  ],
+  "created": [
+    {
+      "path": "backend/tests/unit/batch01Technical.test.js",
+      "sha256": "4822a5b06f8dac36f9c333eb1f71180492f6096da8d3103294ee91a127a64e25"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/REPORT.md",
+      "sha256": "c1d90ef62844222fb6b931ca5688c4f69a84c9dfdc94daea2746a7d230d732de"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar-accommodations.json",
+      "sha256": "ea8fee0c4a31cd25087a551a6e121c469868cc2dbc30d29690753cdcb7606ddb"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar-destinations.json",
+      "sha256": "f0847e75b5f23f6c5a0b134b2e50c8fdf6e048f2693ff7f01d8baa9a83db2ef1"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/alipurduar.technical-manifest.json",
+      "sha256": "80ce2ee0da0836949c772a08b8c4b15102b5fcc8f94064254c859f3f670ca1eb"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/boundary-rules.json",
+      "sha256": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/checkpoint.md",
+      "sha256": "0611dc90a54257df999e4e9cd9a612218d5d4136e1a23781979cbd6f09ab9d77"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/jalpaiguri-destinations.json",
+      "sha256": "6f45f5821224fa6551bf99c369d222b6c9e857d5f9b124a8bd36a5ab6b70ca0e"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/jalpaiguri.technical-manifest.json",
+      "sha256": "234b22cee1a134a446900ef5e131bc0da231f7962103f3567d1d6764eea19a6e"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/kalimpong-destinations.json",
+      "sha256": "6b2098ebf2b4a6cba030663bcc98f6728b2c148dc5238f1bce2cd2fb968326d5"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/kalimpong.technical-manifest.json",
+      "sha256": "8f687948f2ff7f3f676427fab36e9eda1bfc8aba19bbc7ca246456ca21cf26a9"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/osrm-backlog.json",
+      "sha256": "a79b9a35a037d479dc6d49d7c5fb6ec0ba1c22c45fbe95d64b0c70c71f771730"
+    },
+    {
+      "path": "backend/database/research/batch-01-technical/review.json",
+      "sha256": "9300b96f70b0353ed60a101ae84a7f53d38af7e4ab80d3ebfb613239c082a1cf"
+    }
+  ],
+  "createdSelfWithoutRecursiveHash": "backend/database/research/batch-01-technical/inventory.json",
+  "separateStep2Dependencies": [
+    {
+      "path": "backend/database/research/batch-01-reconciled/BATCH-01-CODEX-HANDOFF-REPORT.md",
+      "sha256": "dd5e26584ad0d400b350becb2e74c73d078f97f49d92b2f5b0445ae95482309a"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/accommodation-reconciliation-register.json",
+      "sha256": "26e4b04013dccfefc105ecf5191f1d00e136fbb6a2a250188669c4db234a9dae"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-accommodations.json",
+      "sha256": "71fbc8edd4312c0a7f581fa3e4a27e7c517cbd2e1bade4ed4f240a58aadcc49b"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-destinations.json",
+      "sha256": "0e913ca800bd05d7c082a8e9cb8c75a849493c29626d1b0a62699d2bf783941c"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-distances.json",
+      "sha256": "153ffb8b4fcd591d35ef10c1ba87ac63fd277d0714373060d96cd7647e896c24"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-excluded-entries.json",
+      "sha256": "6fb73c198a16e392f495e7c21e12ae8754992f2c2bd8b95dfb33146c013f1a37"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-image-backlog.json",
+      "sha256": "e4b3172d958c772524a0f6249779e7672760229a6dcc929792f47118f7029925"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-image-candidates.json",
+      "sha256": "5143f4779246e45bf0628784b9c666f5a6a2645622ec65c82d62df777d451763"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-pending-verification.json",
+      "sha256": "1080527cca2e31df90f6c710bb96a28da37c0968a77f8efc8a8a7ace1632910f"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar-source-register.json",
+      "sha256": "67a87db2f11182e181e43a7693974bf366ea1d73c23ebb7e5577fec5a3f0a932"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/alipurduar/alipurduar.reconciled-manifest.json",
+      "sha256": "4cb595f7cbd17eeda3f044b1f436497894608116007675a0c28fc95bcf767dd7"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/batch-01-cross-district-reconciliation.json",
+      "sha256": "4a623a4a9b141fa7e622dcdc6ac37a5147ea4203ee93b2fdc12f36316a6528ff"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/batch-01-source-verification-register.json",
+      "sha256": "2fbce5284249c32581d04c535022230a03d9d373bc96048ef7239824b883d4ac"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/dataset-change-and-count-reconciliation.json",
+      "sha256": "f5db4da22a67cbf3fe12652dc2eacc1e7ae2008d2881221651d3e8edab00d36a"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/existing-destination-identity-register.json",
+      "sha256": "0c8624b114012cb78ceb258feccdff2ef92ec827cf99466cc4a7a4e957da89c0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/field-and-enum-mapping-register.json",
+      "sha256": "e7f7c3e4bcbf9d920639f13b1ead21550b1e1cacbb0cf9faad239ed6c97fee67"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/image-candidate-and-licensing-register.json",
+      "sha256": "becba111f239d7b9c3f0824ef6c9952159526ccb9c50adbe6ad001fdcde7950e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-accommodations.json",
+      "sha256": "6c81895715bd17ce5c983c29d800597998ba06b92699d7077a9f7373ee241e5b"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-destinations.json",
+      "sha256": "34eb7010c0bf855f0da2819e0087e56cca5cfdbdff3bd9818ffb2d93576880f0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-distances.json",
+      "sha256": "544566a8a05e4d07f370fefd16365f0c757113a04b580c78161c78dd7d1a1b9c"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-excluded-entries.json",
+      "sha256": "39265d15556f2460c30159ec54f42df9c2e5e2cca42c1c2da172569b0d321a4e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-image-backlog.json",
+      "sha256": "cb9483066a2a0280744c04e0b58ab568644b1c9470b0bf57490ed11f03b0a535"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-image-candidates.json",
+      "sha256": "178af6c131139aee62eef67d43d91664720601b60be056ab0387517b34e5b983"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-pending-verification.json",
+      "sha256": "5d8a75cebfcc65d7ba9e855c70518b70bca7a7b55ec0395ae8240dc74b76dfd3"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri-source-register.json",
+      "sha256": "2fb6875b2d1f45e387b861e1d616a9e33072476c6addedfa476e46fe9d2b2400"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri.reconciled-manifest.json",
+      "sha256": "5c37f4506d60f3d103b5e525f9c123bbda16ca61f6a962c33dd01a90d5f3ed82"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-accommodations.json",
+      "sha256": "b5d7ca3e5358a9bc284ebf8ecfb0ee2c07e5a02a1fe07e53eec865c5ede2bd1e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-destinations.json",
+      "sha256": "58fa39d59c23b824ceaaaa6f1793e0809ed4ad0971adbd3beca0db8209ee60bd"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-distances.json",
+      "sha256": "470fea9d7d1d06786f4a7cb32b4dae7fd69bf5e9402c85deb79119bc9ef4404e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-excluded-entries.json",
+      "sha256": "b455dab3ef6c6c06566cec1411f1f14e0b996de36a09c95d2f4627fdb92d8cbd"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-image-backlog.json",
+      "sha256": "b1adadf1ced1a9c6bc7b1b4bd8e732f601e15ebe576dc05c751946cfe104aac0"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-image-candidates.json",
+      "sha256": "052b53b8264fd1e164ef24a5cfe6c4357689f4bf3e1b41c1763f52af8cc9366e"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-pending-verification.json",
+      "sha256": "4011cc69f1e42c9789118d9db1de6c7c781d2783685034017c265208c364cdeb"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong-source-register.json",
+      "sha256": "897a3b1deca5a89288df09e24f80695521b015780231e3d4ff18d014165ff60d"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/kalimpong/kalimpong.reconciled-manifest.json",
+      "sha256": "6806fb5b6a4b0bc2b868fa7e97a64562119a3d27c11583adf6b9a566110ee9b6"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/reconciliation-progress.json",
+      "sha256": "8582da54ebeb50ebc3609900b7242e94c6790546e1c5672594a1667c13725798"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/sha256-output-manifest.json",
+      "sha256": "cf1d7e557abc57dc083a1b7814fdba827365e7b7cf4102ecc34fa666c67fc37d"
+    },
+    {
+      "path": "backend/database/research/batch-01-reconciled/unresolved-research-backlog.json",
+      "sha256": "f66218008d0839336a09d4ed58871d5d6df8569b2ade28a2a3ec1311a049dd3f"
+    }
+  ]
+}

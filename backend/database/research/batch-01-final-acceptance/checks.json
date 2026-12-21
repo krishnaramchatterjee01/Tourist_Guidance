@@ -1,0 +1,162 @@
+{
+  "kalimpong": {
+    "valid": true,
+    "errors": 0,
+    "warnings": 0,
+    "legacy": [
+      41,
+      43,
+      42,
+      44
+    ],
+    "blocked": [],
+    "counts": [
+      53,
+      11,
+      126,
+      28
+    ]
+  },
+  "jalpaiguri": {
+    "valid": true,
+    "errors": 0,
+    "warnings": 0,
+    "legacy": [
+      33,
+      34,
+      36,
+      35
+    ],
+    "blocked": [
+      "murti-river",
+      "samsing"
+    ],
+    "counts": [
+      25,
+      9,
+      61,
+      14
+    ]
+  },
+  "alipurduar": {
+    "valid": true,
+    "errors": 0,
+    "warnings": 0,
+    "legacy": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "blocked": [
+      "jayanti-river-mahakal-cave"
+    ],
+    "counts": [
+      17,
+      6,
+      40,
+      11
+    ]
+  },
+  "classifications": {
+    "true,false": 31,
+    "false,true": 64
+  },
+  "publication": {
+    "publishable_with_advisory": 57,
+    "publishable": 35,
+    "informational_only": 3
+  },
+  "pins": {
+    "verified_pin": 36,
+    "map_search_only": 56,
+    "verified_entrance": 3
+  },
+  "stayPins": {
+    "verified_pin,verified_pin": 20,
+    "map_search_only,map_search_only": 5,
+    "map_search_only,verified_pin": 1
+  },
+  "directions": {
+    "true": 32,
+    "false": 63
+  },
+  "routes": {
+    "driving": 94,
+    "unknown": 121,
+    "trek_only_final_segment": 12
+  },
+  "zeros": {
+    "0": 2,
+    "null": 14
+  },
+  "retained": [
+    "deolo-hill|acc-kal-deolo-lodge",
+    "morgan-house|acc-kal-morgan-house"
+  ],
+  "staleRadius": [
+    "lava|acc-kal-lava-wbfdc",
+    "loleygaon|acc-kal-loleygaon-wbfdc",
+    "neora-valley-national-park|acc-kal-jhalong-wbfdc",
+    "neora-valley-national-park|acc-kal-paren-wbfdc",
+    "jhalong|acc-kal-jhalong-wbfdc",
+    "paren|acc-kal-paren-wbfdc",
+    "mongpong|acc-kal-mongpong-wbfdc",
+    "lataguri|acc-jal-hornbill-lataguri",
+    "murti-river|acc-jal-banani-murti",
+    "gajoldoba|acc-jal-bhorer-alo",
+    "dhupjhora|acc-jal-dhupjhora-wbfdc",
+    "ramsai|acc-jal-kalipur-wbfdc",
+    "ramsai|acc-jal-rhino-camp-ramsai",
+    "baikunthapur-forest|acc-jal-bhorer-alo",
+    "chalsa|acc-jal-tilabari",
+    "buxa-tiger-reserve|acc-apd-rajabhatkhawa-wbfdc",
+    "buxa-tiger-reserve|acc-apd-jayanti-wbfdc",
+    "jayanti-river-mahakal-cave|acc-apd-jayanti-wbfdc",
+    "rajabhatkhawa|acc-apd-rajabhatkhawa-wbfdc"
+  ],
+  "badDistance": [],
+  "hollongLinks": 0,
+  "badLinks": [],
+  "distinctLinks": 227,
+  "identityDrift": [],
+  "newNotes": 29,
+  "missingAdvisories": [],
+  "downgrades": [
+    "neora-valley-national-park",
+    "baikunthapur-forest",
+    "buxa-tiger-reserve",
+    "chilapata-forest"
+  ],
+  "unsafeSearch": [],
+  "fee": {
+    "unconfirmed": 94,
+    "confirmed_paid": 1
+  },
+  "hours": {
+    "unconfirmed": 93,
+    "verified_schedule": 2
+  },
+  "images": [
+    53,
+    53,
+    57,
+    42,
+    53
+  ],
+  "badImages": [],
+  "partitionErrors": [],
+  "excluded": [
+    "lepcha-museum",
+    "damsang-fort",
+    "yelbong",
+    "bhutan-ghat"
+  ],
+  "activationLabels": {
+    "staged_research_only_not_activated": 53
+  },
+  "registerLabels": {
+    "staged_only_not_activated": 53
+  },
+  "metadataDenied": []
+}

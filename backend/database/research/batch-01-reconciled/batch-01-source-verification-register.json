@@ -1,0 +1,177 @@
+{
+  "generatedAt": "2026-12-21",
+  "totalUniqueSources": 13,
+  "sources": [
+    {
+      "sourceId": "src_kal_gov",
+      "title": "Kalimpong District Official Tourist Places Portal",
+      "url": "https://kalimpong.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong"
+      ]
+    },
+    {
+      "sourceId": "src_wbtdcl",
+      "title": "West Bengal Tourism Development Corporation Official Booking Portal",
+      "url": "https://wbtdcl.wbtourismgov.in/",
+      "type": "government_tourism_corporation",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong",
+        "jalpaiguri",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_wbfdc",
+      "title": "West Bengal Forest Development Corporation Official Eco-Tourism Portal",
+      "url": "https://www.wbfdc.com/",
+      "type": "government_forest_corporation",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong",
+        "jalpaiguri",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_osm_nom",
+      "title": "OpenStreetMap Nominatim Geocoder (Alipurduar District)",
+      "url": "https://nominatim.openstreetmap.org/",
+      "type": "geospatial_osm",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong",
+        "jalpaiguri",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_wiki_commons",
+      "title": "Wikipedia & Wikimedia Commons Open-Licensed Media Archive",
+      "url": "https://commons.wikimedia.org/",
+      "type": "encyclopedia_media",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong",
+        "jalpaiguri",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_osrm",
+      "title": "OSRM Public Road Routing Engine (Driving Profile)",
+      "url": "https://router.project-osrm.org/",
+      "type": "routing_engine",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "kalimpong",
+        "jalpaiguri",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_jal_gov",
+      "title": "Jalpaiguri District Official Tourist Places Portal",
+      "url": "https://jalpaiguri.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "jalpaiguri"
+      ]
+    },
+    {
+      "sourceId": "src_jal_tourism",
+      "title": "Jalpaiguri District Tourism Information Portal",
+      "url": "https://jalpaiguri.gov.in/tourism/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "jalpaiguri"
+      ]
+    },
+    {
+      "sourceId": "src_apd_gov",
+      "title": "Alipurduar District Official Tourist Places Portal",
+      "url": "https://alipurduar.gov.in/tourist-places/",
+      "type": "government_portal",
+      "accessedDate": "2026-12-09",
+      "usedByDistricts": [
+        "batch-01",
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_wbza_bengal_safari",
+      "title": "West Bengal Zoo Authority — North Bengal Wild Animals Park (Bengal Safari)",
+      "url": "https://www.northbengalwildanimalspark.in/",
+      "type": "government_authority_portal",
+      "accessedDate": "2026-12-21",
+      "usedByDistricts": [
+        "jalpaiguri"
+      ]
+    },
+    {
+      "sourceId": "src_wiki_chilapata",
+      "title": "Wikipedia — Chilapata Forest Geographic Entry",
+      "url": "https://en.wikipedia.org/wiki/Chilapata_Forest",
+      "type": "encyclopedia_reference",
+      "accessedDate": "2026-12-21",
+      "usedByDistricts": [
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_wiki_buxa_fort",
+      "title": "Wikipedia — Buxa Fort Geographic & Heritage Entry",
+      "url": "https://en.wikipedia.org/wiki/Buxa_Fort",
+      "type": "encyclopedia_reference",
+      "accessedDate": "2026-12-21",
+      "usedByDistricts": [
+        "alipurduar"
+      ]
+    },
+    {
+      "sourceId": "src_millenniumpost_hollong",
+      "title": "Hollong Forest Bungalow June 2024 Fire & Reconstruction Coverage",
+      "url": "https://www.millenniumpost.in/",
+      "type": "news_corroboration",
+      "accessedDate": "2026-12-21",
+      "usedByDistricts": [
+        "alipurduar"
+      ]
+    }
+  ],
+  "additionalVerificationNotes": [
+    {
+      "topic": "Jayanti River Images",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Jayanti_river_at_Buxa_tiger_reserve_01.jpg",
+        "https://commons.wikimedia.org/wiki/File:Jayanti_river_Alipurduar.jpg"
+      ]
+    },
+    {
+      "topic": "Lava Commons Alternative",
+      "sources": [
+        "https://commons.wikimedia.org/wiki/File:Lava_in_May,_2025_in_Kalimpong,_West_Bengal_13.jpg"
+      ]
+    },
+    {
+      "topic": "Gauripur House Restoration & Mulkharka Border",
+      "sources": [
+        "ETV Bharat Heritage Commission report",
+        "Kalimpong tourism border trek references"
+      ]
+    }
+  ]
+}

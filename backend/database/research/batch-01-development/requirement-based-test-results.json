@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-21",
+  "databaseExecuted": false,
+  "checks": [
+    {
+      "name": "Task A — Two-Record Corrected Validation (Lepchakha & Raymatang)",
+      "result": "PASS",
+      "details": "Both records cleared mandatory Santalabari guide & escort assertions in favor of Forest Department confirmation; zero contradictory fields remain across requiredPermissions, safetyNotes, seasonalRestrictions, aboutText, and accessibilityDetails; directionsEnabled=false preserved."
+    },
+    {
+      "name": "Strict Manifest & Schema Validation (legacyCompatibilityMode=false)",
+      "result": "PASS",
+      "details": "kalimpong (53/11/126/28), jalpaiguri (25/9/61/14), alipurduar (17/6/40/11): 0 schema errors, 0 warnings, 53/53 CIMS candidate compatibility pass."
+    },
+    {
+      "name": "Offline Dry-Run Determinism & Legacy Fencing + Rollback Artifact Simulation",
+      "result": "PASS",
+      "details": "planHash deterministic across repeat runs for all 3 districts; [3, 34, 35] blocked by default; 83 net-new + 12 existing reconciled cleanly in synthetic fixture; rollbackSha256 generated deterministically for all 3 districts."
+    },
+    {
+      "name": "CTDMS Phase 4 + Step 3A + Search + Frontend Unit Suites (node --test)",
+      "command": "node --test backend/tests/integration/ctdmsPhase4Unit.test.js backend/tests/unit/batch01Step3a.test.js backend/tests/unit/stage04Search.test.js frontend/tests/districtPlaces.test.mjs frontend/tests/spotDetailViewModel.test.mjs",
+      "result": "42/42 PASS"
+    },
+    {
+      "name": "Step 2/3 Historical Integrity Suite (node --permission)",
+      "command": "node --permission --allow-fs-read=backend backend/tests/unit/batch01Technical.test.js",
+      "result": "10/10 PASS"
+    },
+    {
+      "name": "Codex Modal Render Verification",
+      "command": "node backend/database/research/batch-01-final-acceptance/modal-render.cjs",
+      "result": "PASS (3 / 3 / 0)"
+    },
+    {
+      "name": "Frontend Production Vite Build",
+      "command": "npm --prefix frontend run build",
+      "result": "PASS (68 modules transformed cleanly)"
+    },
+    {
+      "name": "Offline Dry-Run -> Serializer -> SpotDetail ViewModel Round-Trip",
+      "result": "PASS (TASK_A_B_C_DRY_RUN_UI_ROUNDTRIP: PASS)"
+    },
+    {
+      "name": "Phase 5 Unit Test #23 (Preserved Out-of-Scope)",
+      "result": "PRESERVED (Unchanged; valid on isolated offline reader profile per Codex acceptance)"
+    }
+  ]
+}

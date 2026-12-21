@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-21",
+  "baselineHead": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "validatorSummary": {
+    "beforeReconciliationErrors": 818,
+    "afterReconciliationStrictSchemaErrors": 0,
+    "afterReconciliationStrictSchemaWarnings": 0,
+    "crossDistrictAndReferenceCollisionsAgainstPurulia89AndDarjeeling78": 0,
+    "validateBatch01DatasetsDefectNote": "backend/scripts/validateBatch01Datasets.js line 8 references ../database/research/purulia-tourist-spots.json instead of ../database/research/purulia/purulia-tourist-spots.json; left unmodified per Step 2 rules and checked explicitly in Step 2 reconciliation."
+  },
+  "countsComparison": {
+    "kalimpong": {
+      "destinations": {
+        "before": 53,
+        "after": 53
+      },
+      "topRated": {
+        "before": 15,
+        "after": 15
+      },
+      "offbeat": {
+        "before": 38,
+        "after": 38
+      },
+      "verifiedCoords": {
+        "before": 20,
+        "after": 20
+      },
+      "searchOnlyMaps": {
+        "before": 33,
+        "after": 33
+      },
+      "accommodations": {
+        "before": 11,
+        "after": 11
+      },
+      "distances": {
+        "before": 126,
+        "after": 126
+      },
+      "imageCandidates": {
+        "before": 29,
+        "after": 28,
+        "note": "1 duplicate Lava Monastery entry removed from `lava` -> moved to backlog"
+      },
+      "imageBacklog": {
+        "before": 24,
+        "after": 25
+      }
+    },
+    "jalpaiguri": {
+      "destinations": {
+        "before": 25,
+        "after": 25
+      },
+      "topRated": {
+        "before": 10,
+        "after": 10
+      },
+      "offbeat": {
+        "before": 15,
+        "after": 15
+      },
+      "verifiedCoords": {
+        "before": 12,
+        "after": 13,
+        "note": "Upgraded bengal-safari-park from official NBWAP portal"
+      },
+      "searchOnlyMaps": {
+        "before": 13,
+        "after": 12
+      },
+      "accommodations": {
+        "before": 9,
+        "after": 9
+      },
+      "distances": {
+        "before": 61,
+        "after": 61
+      },
+      "imageCandidates": {
+        "before": 13,
+        "after": 13
+      },
+      "imageBacklog": {
+        "before": 12,
+        "after": 12
+      }
+    },
+    "alipurduar": {
+      "destinations": {
+        "before": 17,
+        "after": 17
+      },
+      "topRated": {
+        "before": 6,
+        "after": 6
+      },
+      "offbeat": {
+        "before": 11,
+        "after": 11
+      },
+      "verifiedCoords": {
+        "before": 6,
+        "after": 8,
+        "note": "Upgraded chilapata-forest and buxa-fort-tiger-reserve (directionsEnabled=false) from Wikipedia coordinates"
+      },
+      "searchOnlyMaps": {
+        "before": 11,
+        "after": 9
+      },
+      "accommodations": {
+        "before": 6,
+        "after": 6
+      },
+      "distances": {
+        "before": 40,
+        "after": 40
+      },
+      "imageCandidates": {
+        "before": 10,
+        "after": 10
+      },
+      "imageBacklog": {
+        "before": 8,
+        "after": 7,
+        "note": "Deduplicated 2 redundant jayanti-river-mahakal-cave rows into 1 authoritative entry"
+      }
+    }
+  },
+  "totals": {
+    "destinations": 95,
+    "topRated": 31,
+    "offbeat": 64,
+    "existingReferences": 12,
+    "estimatedNetNew": 83,
+    "accommodations": 26,
+    "accommodationDistances": 227,
+    "verifiedPins": 41,
+    "searchOnlyMaps": 54,
+    "uniqueImageCandidates": 51,
+    "deduplicatedImageBacklog": 44,
+    "pendingCandidates": 5
+  },
+  "syntheticReconciliationEngineDryCheck": {
+    "kalimpong": {
+      "totalEvaluated": 53,
+      "netNewAdded": 49,
+      "existingMatched": 4,
+      "protectedAnchorConflictsTriggeredAsExpected": []
+    },
+    "jalpaiguri": {
+      "totalEvaluated": 25,
+      "netNewAdded": 21,
+      "existingMatched": 4,
+      "protectedAnchorConflictsTriggeredAsExpected": [
+        {
+          "slug": "murti-river",
+          "id": 34,
+          "conflicts": [
+            "LEGACY_BATCH01_ANCHOR_PROTECTED"
+          ]
+        },
+        {
+          "slug": "samsing",
+          "id": 35,
+          "conflicts": [
+            "LEGACY_BATCH01_ANCHOR_PROTECTED"
+          ]
+        }
+      ]
+    },
+    "alipurduar": {
+      "totalEvaluated": 17,
+      "netNewAdded": 13,
+      "existingMatched": 4,
+      "protectedAnchorConflictsTriggeredAsExpected": [
+        {
+          "slug": "jayanti-river-mahakal-cave",
+          "id": 3,
+          "conflicts": [
+            "LEGACY_BATCH01_ANCHOR_PROTECTED"
+          ]
+        }
+      ]
+    }
+  }
+}

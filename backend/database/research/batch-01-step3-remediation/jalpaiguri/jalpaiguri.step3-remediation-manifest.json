@@ -1,0 +1,61 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "supersedes": [
+    "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri.reconciled-manifest.json",
+    "backend/database/research/batch-01-technical/jalpaiguri.technical-manifest.json",
+    "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri.step3b-manifest.json"
+  ],
+  "stateSlug": "west-bengal",
+  "districtSlug": "jalpaiguri",
+  "districtIdExpected": 9,
+  "districtAbout": "Scenic North Bengal plains and Dooars corridor bisected by the Teesta, Murti, and Jaldhaka rivers, renowned for Gorumara National Park, Chapramari Wildlife Sanctuary, Gajoldoba wetlands, lush tea estates, and historic Raikat and Jalpesh heritage.",
+  "inputs": {
+    "destinations": "./jalpaiguri-destinations.json",
+    "accommodations": "./jalpaiguri-accommodations.json",
+    "distances": "./jalpaiguri-distances.json",
+    "imageCandidates": "./jalpaiguri-image-candidates.json",
+    "sources": "./jalpaiguri-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "d29c9eb2e0b51ba0f65630f8dad4b0741cf9419557e945fe9464c34182af326a",
+    "accommodations": "cce89f1a02806249b6c5951e55d910ace61a2d8495d0cad7de7896f81d8f922d",
+    "distances": "fe452a552c8b78096d5501cd4912c4be948e03e3f1e125b701cd2da62680b969",
+    "imageCandidates": "b1fad487783429c44168fbcce1b597b98244bbd3f4fa95caa358a6db2cecc75b",
+    "sources": "e81b4f1ab7d6545165f776ba3f1a43437a5fa6c6aba46f63d7e7f58c26debd97",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "existingDbPlaceId": 33,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "slug": "murti-river",
+      "existingDbPlaceId": 34,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "slug": "jalpesh-temple",
+      "existingDbPlaceId": 36,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "existingDbPlaceId": 35,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

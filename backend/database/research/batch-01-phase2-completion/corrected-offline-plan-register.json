@@ -1,0 +1,168 @@
+{
+  "generatedAt": "2026-12-21",
+  "syntheticOnly": true,
+  "approvedForTargetApply": false,
+  "targetDatabaseReconciled": false,
+  "retiredHashes": {
+    "batch01Development": {
+      "kalimpongPlan": "83c2688cf6000169f8abab6c61746999bd3593d583936efb1ffae89df814b36a",
+      "kalimpongRollback": "f5305138dc19770a225076805a36b0e40f5e1d6633ce6e1bb71b2af41acd981a",
+      "jalpaiguriPlan": "f8bb10c23716e4238fe27ab9b328d5728be4e0fde0dd366e0227a01fb648b17e",
+      "jalpaiguriRollback": "ed535eab559abf3fec614a41835cdd20085888fbfb91e30d2435f7f694293ebf",
+      "alipurduarPlan": "c59d1831344482860109fd4ba7d167001392115ebb333c8ca5879939b6c1747c",
+      "alipurduarRollback": "8ec9a49c00bd00fa68bd5c81fa8f0147f951f3314c703c0a3e23f4884d39f1e9"
+    },
+    "batch01DevelopmentAcceptance": {
+      "kalimpongNeutralPlan": "78b4cc69acb5009cdd873a05d635514d944f8b6c8d6af21f5b7e9a1bc66f322a",
+      "kalimpongSyntheticInverse": "ecfabc7f77aaeaeb06a6e130989a9d9c44f1207869f42f1f5e86cf59ee868c22",
+      "jalpaiguriNeutralPlan": "755c867522a068d3a7c27a48be10e20969bb0b276f3821b990d747209deb805e",
+      "jalpaiguriSyntheticInverse": "90a113d112c9ceb54b379b6ea859067317e5dc8815a0e6d54faea564a7f8b09f",
+      "alipurduarNeutralPlan": "beb0bef1d1a67737109052911043628b82f1a75f18f7bd4d63d89d494f7aa049",
+      "alipurduarSyntheticInverse": "6f8c75055122dc1aeb8e84ee614a036f00405e3a4dbda923b9b536f79dd33049"
+    },
+    "note": "All historical plan and inverse digests above are retired and superseded; corrected offline plans remain synthetic-only until Task E target read-only reconciliation."
+  },
+  "districts": {
+    "kalimpong": {
+      "manifestRelPath": "backend/database/research/batch-01-development/kalimpong/kalimpong.development-manifest.json",
+      "manifestSha256": "89b95349cce73eef43188648b70c8193193ee5810d6e13af893c8ff5929b54eb",
+      "compositeInputChecksum": "25c77ce037aa92c053aa1ee486d61b155b66d24f7d45eb1908a56d4883f60092",
+      "correctedOfflinePlanHash": "14151760411e41854751367ebeb973b7af18216031dd9f79109c46e3c780e237",
+      "correctedOfflinePlanSha256File": "582e686a3825b13f03c82f550467b7ebec969168837c040e52ff113bb1ee49de",
+      "correctedOfflineRollbackSha256": "f25c4941ac16a66fef6851e4de86334d3ec217f969a26730c6f5ba7775f76116",
+      "correctedOfflineRollbackSimFileSha256": "e7a7f3a1f78db7ada638823e037941c1c83795385a4b774cbb8163617a693e86",
+      "fencedBlockedIds": [],
+      "summaryCounts": {
+        "addedPlaces": 49,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 11,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 28,
+        "districtAboutUpdates": 1
+      },
+      "childRollbackCoverage": {
+        "stayLinksMutatedPlaceIds": [
+          41,
+          42,
+          43,
+          44
+        ],
+        "sourcesMutatedPlaceIds": [
+          41,
+          42,
+          43,
+          44
+        ],
+        "updatedPlaceChildPostExpectationsCount": 4
+      }
+    },
+    "jalpaiguri": {
+      "manifestRelPath": "backend/database/research/batch-01-development/jalpaiguri/jalpaiguri.development-manifest.json",
+      "manifestSha256": "c3bed64cd98bb6afce5c3c2b42c6b20e151970a626d2ca6126ce04878a546fc4",
+      "compositeInputChecksum": "d4865f41d18041ea26b0de8acb7a6ddcbff4bdc5168c3677ca008303e991fc36",
+      "correctedOfflinePlanHash": "0520aa87c86e0f598cfff99e8903cc166adc49d720c5f1bad07540672a56bc5d",
+      "correctedOfflinePlanSha256File": "740fc6fc5c22b8f0805118b765b783b036b199000d84c20d4b8d4b3ea764f7d6",
+      "correctedOfflineRollbackSha256": "fb8ad7a1fd01e1906ae16f0f835a9445e3b1bb5f657c6d042f72baaded9ba316",
+      "correctedOfflineRollbackSimFileSha256": "97bedd00c34d7b83fe64f664a249261f6139f20f60df713873dc416874f8f356",
+      "fencedBlockedIds": [
+        34,
+        35
+      ],
+      "summaryCounts": {
+        "addedPlaces": 21,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 9,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 14,
+        "districtAboutUpdates": 1
+      },
+      "childRollbackCoverage": {
+        "stayLinksMutatedPlaceIds": [
+          33,
+          34,
+          35,
+          36
+        ],
+        "sourcesMutatedPlaceIds": [
+          33,
+          34,
+          35,
+          36
+        ],
+        "updatedPlaceChildPostExpectationsCount": 4
+      },
+      "id34RatingPreservationVerification": {
+        "existingId": 34,
+        "preservedRatingValue": 4.5,
+        "preservedRatingScale": 5,
+        "preservedRatingSource": "Google",
+        "diffHasRatingValue": false,
+        "lossReportRecorded": true
+      }
+    },
+    "alipurduar": {
+      "manifestRelPath": "backend/database/research/batch-01-development/alipurduar/alipurduar.development-manifest.json",
+      "manifestSha256": "25cf600ebd2c3c4a3c36e99383555819201ebcdb4a5041f6b432baf783451eb1",
+      "compositeInputChecksum": "9fcf363b45c2c2c8537f7f284e6b38608a93e239f10c55ecd39e232a10582243",
+      "correctedOfflinePlanHash": "f7517d37716f6776ee714410afe2eac2f1f23f98cdc833348aa1beddd3650fed",
+      "correctedOfflinePlanSha256File": "4215c2b25f3668a5191271a6095cd821fb22f937718687ff98fa60e030027320",
+      "correctedOfflineRollbackSha256": "6770be7f20d73e192ea61775392532283f39e367eb30e925f5fab8b66b79839b",
+      "correctedOfflineRollbackSimFileSha256": "22d68fb6c9d8aac3e77ea2717d1d8b900b107847dc5f454bdad854ede9b6f728",
+      "fencedBlockedIds": [
+        3
+      ],
+      "summaryCounts": {
+        "addedPlaces": 13,
+        "updatedPlaces": 4,
+        "unchangedPlaces": 0,
+        "rejectedPlaces": 0,
+        "blockedPlaces": 0,
+        "addedAccommodations": 6,
+        "updatedAccommodations": 0,
+        "unchangedAccommodations": 0,
+        "blockedAccommodations": 0,
+        "cimsStaged": 11,
+        "districtAboutUpdates": 1
+      },
+      "childRollbackCoverage": {
+        "stayLinksMutatedPlaceIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "sourcesMutatedPlaceIds": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "updatedPlaceChildPostExpectationsCount": 4
+      }
+    }
+  },
+  "referenceDistrictsCompatibility": {
+    "purulia": {
+      "destinations": 56,
+      "accommodations": 21,
+      "canApply": true,
+      "planHash": "8205590fce79e3e211f3fc4cfdac67832b996054b8e424009964625f578d5f2e"
+    },
+    "darjeeling": {
+      "destinations": 78,
+      "accommodations": 32,
+      "canApply": true,
+      "planHash": "f80d44ae0c931dd6443a32425fd28c1571eaf9cc84c877f64d4fb11dc3ed9598"
+    }
+  }
+}

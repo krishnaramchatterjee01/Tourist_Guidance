@@ -5,7 +5,7 @@ import { fileURLToPath } from 'url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RESEARCH_ROOT = path.resolve(__dirname, '../database/research/batch-01');
 const DARJEELING_DEST = path.resolve(__dirname, '../database/research/darjeeling/darjeeling-tourist-spots.json');
-const PURULIA_DEST = path.resolve(__dirname, '../database/research/purulia-tourist-spots.json');
+const PURULIA_DEST = path.resolve(__dirname, '../database/research/purulia/purulia-tourist-spots.json');
 
 const DISTRICTS = ['kalimpong', 'jalpaiguri', 'alipurduar'];
 const BBOX = {
@@ -26,22 +26,21 @@ function readJson(p, errors) {
   }
 }
 
-export function validateBatch01() {
+export function validateBatch01({ writeReport = false } = {}) {
   const errors = [];
   const warnings = [];
   const districtStats = {};
 
   // Load reference districts to check cross-district uniqueness
   const refSlugs = new Map();
-  if (fs.existsSync(DARJEELING_DEST)) {
-    const dj = readJson(DARJEELING_DEST, errors);
-    const list = Array.isArray(dj) ? dj : (dj?.destinations || []);
-    for (const d of list) if (d.slug) refSlugs.set(d.slug, 'darjeeling');
-  }
-  if (fs.existsSync(PURULIA_DEST)) {
-    const pr = readJson(PURULIA_DEST, errors);
-    const list = Array.isArray(pr) ? pr : (pr?.destinations || []);
-    for (const d of list) if (d.slug) refSlugs.set(d.slug, 'purulia');
+  for (const [district, file] of [['darjeeling', DARJEELING_DEST], ['purulia', PURULIA_DEST]]) {
+    const ref = readJson(file, errors);
+    const list = Array.isArray(ref) ? ref : ref?.destinations;
+    if (!Array.isArray(list) || !list.length || list.some(d => typeof d?.slug !== 'string' || !d.slug.trim())) {
+      errors.push(`Missing or invalid required reference dataset: ${district}`);
+      continue;
+    }
+    for (const d of list) refSlugs.set(d.slug, district);
   }
 
   const batchSlugs = new Map();
@@ -197,7 +196,7 @@ export function validateBatch01() {
     warnings,
     districtStats
   };
-  fs.writeFileSync(path.join(RESEARCH_ROOT, 'batch-01-validation-report.json'), JSON.stringify(report, null, 2));
+  if (writeReport) fs.writeFileSync(path.join(RESEARCH_ROOT, 'batch-01-validation-report.json'), JSON.stringify(report, null, 2));
   return report;
 }
 

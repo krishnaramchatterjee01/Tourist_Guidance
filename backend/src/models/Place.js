@@ -1,6 +1,9 @@
 import { getPool, queryWithTimeout } from '../config/db.js';
 import { getSchemaCapabilities, withSchemaRetry } from '../config/schemaCapabilities.js';
 
+export const PUBLIC_VISITABLE_STATUSES = ['publishable', 'publishable_with_advisory'];
+export const PUBLIC_READABLE_DETAIL_STATUSES = ['publishable', 'publishable_with_advisory', 'informational_only'];
+
 const PLACE_SUMMARY_BASE_COLS = `
   p.id, p.state_id, p.district_id,
   p.name, p.slug, p.category, p.location, p.description,
@@ -12,7 +15,9 @@ const PLACE_SUMMARY_ENRICHED_COLS = `
   p.name, p.bengali_name, p.alternative_names, p.slug, p.category, p.secondary_categories,
   p.location, p.description,
   p.map_query, p.map_url, p.latitude, p.longitude, p.map_verification_status,
-  p.directions_enabled, p.highlights, p.best_time_to_visit, p.badge,
+  p.directions_enabled, p.physical_accessibility, p.public_access_status,
+  p.travel_advisory_status, p.publication_status,
+  p.highlights, p.best_time_to_visit, p.badge,
   p.is_popular, p.is_offbeat, p.is_top_rated,
   p.rating_value, p.rating_scale, p.rating_review_count,
   p.display_order
@@ -69,7 +74,7 @@ const PLACE_IMAGE_JOINS = `
 `;
 
 export class PlaceModel {
-  static async getAll({ category = null, limit = 100, offset = 0, fields = 'summary' } = {}) {
+  static async getAll({ category = null, limit = 100, offset = 0, fields = 'summary', includeInformational = false } = {}) {
     const pool = getPool();
     return withSchemaRetry(async () => {
       const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
@@ -78,7 +83,11 @@ export class PlaceModel {
       const params = [];
 
       if (enrichedColumns) {
-        clauses.push("COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')");
+        clauses.push(
+          includeInformational
+            ? "COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+            : "COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
+        );
       }
       if (category) {
         clauses.push('p.category = ?');
@@ -103,14 +112,18 @@ export class PlaceModel {
     });
   }
 
-  static async countAll({ category = null } = {}) {
+  static async countAll({ category = null, includeInformational = false } = {}) {
     const pool = getPool();
     return withSchemaRetry(async () => {
       const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
       const clauses = [];
       const params = [];
       if (enrichedColumns) {
-        clauses.push("COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')");
+        clauses.push(
+          includeInformational
+            ? "COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+            : "COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
+        );
       }
       if (category) {
         clauses.push('p.category = ?');
@@ -208,7 +221,7 @@ export class PlaceModel {
       const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
       const summarySelect = buildPlaceSelectSql({ fields: 'summary', enriched: enrichedColumns });
       const pubFilter = enrichedColumns
-        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
         : '';
       const cleanSlugs = Array.isArray(nearbySlugs) ? nearbySlugs.filter(Boolean) : [];
       if (cleanSlugs.length > 0) {
@@ -236,31 +249,46 @@ export class PlaceModel {
     });
   }
 
-  static async getByDistrictId(districtId) {
+  static async getByDistrictId(districtId, { fields = 'summary' } = {}) {
     if (!districtId) return [];
     const pool = getPool();
-    const sql = `
-      ${PLACE_IMAGE_SELECT}
-      ${PLACE_IMAGE_JOINS}
-      WHERE p.district_id = ?
-      ORDER BY p.display_order ASC, p.name ASC
-    `;
-    const [rows] = await pool.query(sql, [districtId]);
-    return rows;
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const selectSql = buildPlaceSelectSql({ fields, enriched: enrichedColumns });
+      const pubFilter = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
+        : '';
+      const sql = `
+        ${selectSql}
+        ${PLACE_IMAGE_JOINS}
+        WHERE p.district_id = ?
+        ${pubFilter}
+        ORDER BY p.display_order ASC, p.name ASC
+      `;
+      const [rows] = await queryWithTimeout(sql, [districtId]);
+      return rows;
+    });
   }
 
-  static async getByStateSlug(stateSlug) {
+  static async getByStateSlug(stateSlug, { fields = 'summary' } = {}) {
     if (!stateSlug) return [];
     const pool = getPool();
-    const sql = `
-      ${PLACE_IMAGE_SELECT}
-      LEFT JOIN states s ON p.state_id = s.id
-      ${PLACE_IMAGE_JOINS}
-      WHERE s.slug = ?
-      ORDER BY p.display_order ASC, p.name ASC
-    `;
-    const [rows] = await pool.query(sql, [stateSlug.toLowerCase().trim()]);
-    return rows;
+    return withSchemaRetry(async () => {
+      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const selectSql = buildPlaceSelectSql({ fields, enriched: enrichedColumns });
+      const pubFilter = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory')"
+        : '';
+      const sql = `
+        ${selectSql}
+        ${PLACE_IMAGE_JOINS}
+        WHERE s.slug = ?
+        ${pubFilter}
+        ORDER BY p.display_order ASC, p.name ASC
+      `;
+      const [rows] = await queryWithTimeout(sql, [stateSlug.toLowerCase().trim()]);
+      return rows;
+    });
   }
 }
 

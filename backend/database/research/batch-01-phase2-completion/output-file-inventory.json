@@ -1,0 +1,96 @@
+{
+  "generatedAt": "2026-12-21",
+  "fileCount": 18,
+  "files": [
+    {
+      "relativePath": "CODEX-CRITICAL-REVIEW-HANDOFF.md",
+      "bytes": 4983,
+      "sha256": "6178febc420048f64ac482e912d417ae6e01019be0f717ab7f97190af3aff1e2"
+    },
+    {
+      "relativePath": "REPORT.md",
+      "bytes": 3551,
+      "sha256": "bb4611d9ca58e9ddb2ad12eb6b33d5a15d56d7490ae2f14161d6adc7d10e13d1"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-corrected-offline-dry-run-plan.json",
+      "bytes": 212966,
+      "sha256": "4215c2b25f3668a5191271a6095cd821fb22f937718687ff98fa60e030027320"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-corrected-offline-rollback-sim.json",
+      "bytes": 8413,
+      "sha256": "22d68fb6c9d8aac3e77ea2717d1d8b900b107847dc5f454bdad854ede9b6f728"
+    },
+    {
+      "relativePath": "authorization-register.json",
+      "bytes": 1372,
+      "sha256": "bbd6ae81779e5e9a4e68ceadf70f645027ef1e030b162732a85d8235f63113f3"
+    },
+    {
+      "relativePath": "consolidated-safe-git-staging-register.json",
+      "bytes": 2168,
+      "sha256": "a60eba8516dbe039e2161a2d71ddb182f24a6064fd1d182d6702e087f803f761"
+    },
+    {
+      "relativePath": "corrected-offline-plan-register.json",
+      "bytes": 6781,
+      "sha256": "a764f0f201e2d86b23f785107c60b7f9be1f91f047c3b4e595ac4dac394297e5"
+    },
+    {
+      "relativePath": "execution-checkpoint.json",
+      "bytes": 1074,
+      "sha256": "b8eb4c0264b4282d02800f943ff717161687229b6b15cba655b8c890e96de600"
+    },
+    {
+      "relativePath": "existing-data-preservation-report.json",
+      "bytes": 3124,
+      "sha256": "66c0e3d3376c87feef7f4a834cac64f7e906d9cbba7ce6432e93f3a84b8f7991"
+    },
+    {
+      "relativePath": "identity-and-collision-report.json",
+      "bytes": 2024,
+      "sha256": "faaa468ed8dce2f4599646b53741d790e3a66e3730d40de22e1bb886be160ec3"
+    },
+    {
+      "relativePath": "integration-prerequisites-matrix.json",
+      "bytes": 3743,
+      "sha256": "640265162c46984c8c2cf21230ab31622f38841270a13b12cbe4fb54f5482807"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-corrected-offline-dry-run-plan.json",
+      "bytes": 284496,
+      "sha256": "740fc6fc5c22b8f0805118b765b783b036b199000d84c20d4b8d4b3ea764f7d6"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-corrected-offline-rollback-sim.json",
+      "bytes": 8272,
+      "sha256": "97bedd00c34d7b83fe64f664a249261f6139f20f60df713873dc416874f8f356"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-corrected-offline-dry-run-plan.json",
+      "bytes": 550118,
+      "sha256": "582e686a3825b13f03c82f550467b7ebec969168837c040e52ff113bb1ee49de"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-corrected-offline-rollback-sim.json",
+      "bytes": 8844,
+      "sha256": "e7a7f3a1f78db7ada638823e037941c1c83795385a4b774cbb8163617a693e86"
+    },
+    {
+      "relativePath": "requirement-based-test-results.json",
+      "bytes": 1953,
+      "sha256": "6e92ed5448d735dfa81b1d73514aac551c9a42130ec35c3c735c1b9e5719c7cf"
+    },
+    {
+      "relativePath": "rollback-remediation-evidence.json",
+      "bytes": 2709,
+      "sha256": "543d01afb804e8916a35dc53d995db551605201daa2d0881cab124c1918aacde"
+    },
+    {
+      "relativePath": "task-status-matrix.json",
+      "bytes": 1876,
+      "sha256": "e06e21b1f93e5ef212f99a7e09a7219313c5984bba5c4c771a3dcc6234072a05"
+    }
+  ]
+}

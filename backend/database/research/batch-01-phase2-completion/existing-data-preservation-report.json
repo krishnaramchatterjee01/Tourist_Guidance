@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-21",
+  "task": "Task B — Existing Data Preservation",
+  "status": "COMPLETE_OFFLINE",
+  "rootCauseIdentified": {
+    "ratingBug": "buildTargetPlaceFields in `backend/src/ctdms/dryRunPlanner.js` previously hardcoded `rating_value: null` and wiped `rating_scale`, `rating_source`, `rating_review_count`, and `rating_last_checked` to `null` whenever `spot.ratingValue == null`, planning to erase existing ratings such as `4.5` on matched places.",
+    "broadFieldGaps": [
+      "Place coordinates (`latitude`, `longitude`, `map_verification_status`, `directions_enabled`) were unconditionally overwritten even when incoming research only held `map_search_only` (`null` coords) and DB held verified pins.",
+      "Accommodation `latitude` / `longitude` checked `!== undefined`, allowing explicit `null` to wipe existing coordinates; `last_verified_at` and `published_facilities_json` wiped when incoming was null/empty; `safety_evidence_json` rebuilt fresh instead of preserving pre-existing keys.",
+      "Place JSON metadata (`alternative_names`, `secondary_categories`, `things_to_do`, `visitor_info_json`, `transport_info_json`, `accessibility_details_json`, `budget_info_json`, `verification_metadata_json`), empty strings (`""`), unconfirmed status defaults (`unknown`/`unconfirmed`/`insufficient_info`), and child collections (`desiredStayLinks`, `desiredSources`) lacked unified empty/null overwrite protection and loss reporting."
+    ]
+  },
+  "preservationClassificationModel": {
+    "missingField": "Preserves existing non-empty DB value cleanly.",
+    "explicitNull": "Never silently wipes existing non-empty DB value (e.g. `rating_value: 4.5` stays `4.5`); recorded in `plan.lossReport.entries` (`EXPLICIT_NULL` -> `PRESERVED_EXISTING`), or blocks as `DATA_PRESERVATION_CONFLICT` when `policyFlags.blockAmbiguousOverwrites=true`.",
+    "emptyValue": "Empty string/array/object (`\"\"`, `[]`, `{}`) never wipes non-empty DB values; preserved and audited in `lossReport`.",
+    "verifiedReplacement": "Non-empty replacement updates target fields cleanly (subject to `preserveCoreIdentity` lock for core identity fields).",
+    "authorizedClear": "Explicit `authorizedClears` / `authorizedClearFields` permits intentional clearing and records `CLEARED_BY_AUTHORIZATION`.",
+    "blockingConflicts": [
+      "`IMAGE_OVERWRITE_CONFLICT`: non-placeholder DB `image_url` attempted overwrite without `authorizedOverwrites`.",
+      "`AMBIGUOUS_COORDINATE_OVERWRITE_CONFLICT`: incoming coordinates shifted >25 km from verified DB coordinates without authorization.",
+      "`DATA_PRESERVATION_CONFLICT` / `CHILD_LINK_DROP_CONFLICT` / `CHILD_SOURCE_DROP_CONFLICT`: strict conflict mode when destructive wipes or dropped existing links/citations are disallowed."
+    ]
+  },
+  "compatibilityVerified": [
+    "Batch 01 synthetic ID 34 with existing `rating_value: 4.5, rating_scale: 5, rating_source: 'Google'` preserved intact across null/empty Batch 01 payload.",
+    "Purulia (`56` destinations) and Darjeeling (`78` destinations) reference manifests remain compatible (`canApply: true`)."
+  ]
+}

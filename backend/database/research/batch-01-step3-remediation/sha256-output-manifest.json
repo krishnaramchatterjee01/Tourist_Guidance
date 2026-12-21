@@ -1,0 +1,172 @@
+{
+  "generatedAt": "2026-12-21",
+  "step": "batch-01-step3-remediation",
+  "totalFiles": 33,
+  "files": [
+    {
+      "relativePath": "CODEX-FINAL-REVIEW-HANDOFF.md",
+      "bytes": 3273,
+      "sha256": "b36bef34c3641c276cb4a451245f5b246c4cb461d174abbc8f6cca94107a22b0"
+    },
+    {
+      "relativePath": "REPORT.md",
+      "bytes": 2952,
+      "sha256": "87bd690196db18ca809c12f67a5215613632165231550f36aec2b78e3ab3c679"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-accommodations.json",
+      "bytes": 8011,
+      "sha256": "1037015ba8bf01e9897b417d34251bf78dff1f8bba65446218867303d6cb2a08"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-destinations.json",
+      "bytes": 73694,
+      "sha256": "151f9f3baff1314e90298e1c100048a87442a2fe3dac1cb8253105411e9253a4"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-distances.json",
+      "bytes": 34512,
+      "sha256": "db69c63894dad94984c742ac03293688e5c382188158867831653c66eb5b2d4f"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-image-backlog.json",
+      "bytes": 2926,
+      "sha256": "9b8dc7042fc28a639b166fe95c7721443befd682cab27b52f00b96ae14511521"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-image-candidates.json",
+      "bytes": 11601,
+      "sha256": "349b647ea84219c1512ebbe13901bcc678b6277ad0a536ed601bcc560bbda052"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-source-register.json",
+      "bytes": 3459,
+      "sha256": "57fbde6309edbf875fb6e249f84fdc39f07eefe3b15779637a253cf395657409"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar.step3-remediation-manifest.json",
+      "bytes": 2602,
+      "sha256": "31185522447d3819352c72251a186edd5ddb1620a64912dfb83e8940d5431732"
+    },
+    {
+      "relativePath": "application-correction-report.md",
+      "bytes": 1820,
+      "sha256": "92d9dd86981517f83bf983465d225162e3c00ab2a27eafc42385e5a70ecbb318"
+    },
+    {
+      "relativePath": "eight-blocker-remediation-matrix.json",
+      "bytes": 5142,
+      "sha256": "60f6bee1db199fd5bb1bf78da9537f517acebb1a8353df5848fd2e551b7e3cb6"
+    },
+    {
+      "relativePath": "evidence-backed-correction-register.json",
+      "bytes": 55220,
+      "sha256": "0f80721b53c82dc30c28d76753cbdb239988b91c27ffe05ea04dd53e2ceee626"
+    },
+    {
+      "relativePath": "historical-artifact-integrity-report.json",
+      "bytes": 1258,
+      "sha256": "65c20711e3821ee648af3fcd0e078c0d33a09cb489b50fb08289b7ffa47dc8dd"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-accommodations.json",
+      "bytes": 10453,
+      "sha256": "cce89f1a02806249b6c5951e55d910ace61a2d8495d0cad7de7896f81d8f922d"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-destinations.json",
+      "bytes": 102830,
+      "sha256": "d29c9eb2e0b51ba0f65630f8dad4b0741cf9419557e945fe9464c34182af326a"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-distances.json",
+      "bytes": 52429,
+      "sha256": "fe452a552c8b78096d5501cd4912c4be948e03e3f1e125b701cd2da62680b969"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-image-backlog.json",
+      "bytes": 5470,
+      "sha256": "a4ff1c169170c7262fea6caa41fe5d1f50708385e7b46ff41c0e456c6efe86a1"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-image-candidates.json",
+      "bytes": 15314,
+      "sha256": "b1fad487783429c44168fbcce1b597b98244bbd3f4fa95caa358a6db2cecc75b"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-source-register.json",
+      "bytes": 3213,
+      "sha256": "e81b4f1ab7d6545165f776ba3f1a43437a5fa6c6aba46f63d7e7f58c26debd97"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri.step3-remediation-manifest.json",
+      "bytes": 2567,
+      "sha256": "9e9d08e4756d624628d11c0a35414922328e3adac2026c8f6fc08937642631d1"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-accommodations.json",
+      "bytes": 13055,
+      "sha256": "4c08458a4b47407888452a825a658e25ac30fccd2fa73f59e01b2319fcc21432"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-destinations.json",
+      "bytes": 211001,
+      "sha256": "d6552dbbf13e70ab97197628192d1b61f180d7806bb0d02020f772501683045d"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-distances.json",
+      "bytes": 101943,
+      "sha256": "73abbc96fc4d4d79990d7995e5db13fe03ac8661d6fffc1e4c5afd387ac0fa8d"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-image-backlog.json",
+      "bytes": 11614,
+      "sha256": "acf1728c31b60717a37767f980477553a17c8da700320860fe152a333e7e67c9"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-image-candidates.json",
+      "bytes": 31464,
+      "sha256": "21c6851941d41329344a91e361ca7141b7a6db729202756b05681df254bb6e86"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-source-register.json",
+      "bytes": 2666,
+      "sha256": "9127fb1363dcbf69d3ccecc617d3100bf6484e5849f88a295cd89467c7e1b188"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong.step3-remediation-manifest.json",
+      "bytes": 2610,
+      "sha256": "bb303b0ab9c4ebab5608f5796bf812c819bd4a7a6b7cbb64d28d632eb4ac7001"
+    },
+    {
+      "relativePath": "location-and-entrance-verification-register.json",
+      "bytes": 16104,
+      "sha256": "ea8ccf9a092e19b4a9f1b79191ed394e4c86ffef2b17d8b529849e97e15ac0ad"
+    },
+    {
+      "relativePath": "output-file-inventory.json",
+      "bytes": 5927,
+      "sha256": "5abda88b496780189a9e9cd6652f172809117ad11975e12b55e68553d78f06a9"
+    },
+    {
+      "relativePath": "requirement-based-test-results.json",
+      "bytes": 1699,
+      "sha256": "2380b44a8a3eddf36adc4e68ac598b478d0dda4a6040ea75f45ed7ae4e6b3ddc"
+    },
+    {
+      "relativePath": "safe-git-staging-register.json",
+      "bytes": 746,
+      "sha256": "5bab6b111b780a377f7186b4933cc9faf53e65fdf5491d52ee985eec5f7bb416"
+    },
+    {
+      "relativePath": "step3-remediation-checkpoint.json",
+      "bytes": 1568,
+      "sha256": "17c17a6c00bdf6ca1dbfceab00ece18e33718a447acdf3b82027edff8da57e56"
+    },
+    {
+      "relativePath": "updated-dataset-count-reconciliation.json",
+      "bytes": 2416,
+      "sha256": "51f0cd7a1979aad28b77bad964d4ab0c92028c8d27260107022fb0167c49f059"
+    }
+  ]
+}

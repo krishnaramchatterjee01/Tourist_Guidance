@@ -1,0 +1,62 @@
+{
+  "districtSlug": "alipurduar",
+  "reconciledAt": "2026-12-21",
+  "backlogCount": 7,
+  "backlog": [
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "destinationSlug": "bhutan-ghat",
+      "destinationName": "Bhutan Ghat",
+      "reason": "File:Sounak in Bhutanghat.jpg shows a black-and-white close-up tourist selfie wearing sunglasses rather than the Bhutan Ghat riverbed/hills landscape.",
+      "rejectedCandidateTitle": "File:Sounak in Bhutanghat.jpg",
+      "step3bVisualVerdict": "REJECTED_SUBJECT_MISMATCH"
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-lepchakha",
+      "destinationSlug": "lepchakha",
+      "destinationName": "Lepchakha",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-sikiajhora",
+      "destinationSlug": "sikiajhora",
+      "destinationName": "Sikiajhora",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-pokhri-lake",
+      "destinationSlug": "pokhri-lake",
+      "destinationName": "Pokhri Lake (Pokhri Hill)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bakla-beel",
+      "destinationSlug": "bakla-beel",
+      "destinationName": "Bakla Beel (Buxa Wetlands)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    }
+  ],
+  "count": 6,
+  "step3bRemediatedAt": "2026-12-21"
+}

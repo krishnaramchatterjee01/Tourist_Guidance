@@ -184,6 +184,9 @@ export async function getDistrictPlaces(req, res, next) {
     const cleanState = String(stateSlug || '').toLowerCase().trim();
     const cleanDistrict = String(districtSlug || '').toLowerCase().trim();
     const normalizedCategory = rawCategory || (rawSearch ? '' : 'all');
+    const includeInformational =
+      String(req.query.includeInformational || '').trim().toLowerCase() === 'true' &&
+      (!normalizedCategory || normalizedCategory === 'all');
 
     if (normalizedCategory && !ALLOWED_DISTRICT_PLACE_CATEGORIES.has(normalizedCategory)) {
       const state = await StateModel.getIdentityBySlug(cleanState);
@@ -208,7 +211,8 @@ export async function getDistrictPlaces(req, res, next) {
       search: rawSearch,
       page: paginationParsed.enabled ? paginationParsed.page : 'none',
       limit: paginationParsed.limitAll ? 'all' : paginationParsed.limit,
-      fields: fieldsParsed.fields
+      fields: fieldsParsed.fields,
+      includeInformational
     });
 
     await sendCachedJson(req, res, {
@@ -244,9 +248,16 @@ export async function getDistrictPlaces(req, res, next) {
         }
 
         const serializedDistrict = serializeDistrict(district, state);
-        const [filteredRows, totalInDistrict] = await Promise.all([
+        const [filteredRows, totalInDistrict, informationalRows] = await Promise.all([
           DistrictModel.getAttractionsFiltered(district.id, { search: rawSearch, fields: fieldsParsed.fields }),
-          rawSearch ? DistrictModel.countPublishedAttractions(district.id) : Promise.resolve(null)
+          rawSearch ? DistrictModel.countPublishedAttractions(district.id) : Promise.resolve(null),
+          includeInformational
+            ? DistrictModel.getAttractionsFiltered(district.id, {
+                search: rawSearch,
+                fields: fieldsParsed.fields,
+                publicationStatuses: ['informational_only']
+              })
+            : Promise.resolve([])
         ]);
 
         const resolvedTotalInDistrict = totalInDistrict !== null ? totalInDistrict : filteredRows.length;
@@ -254,21 +265,29 @@ export async function getDistrictPlaces(req, res, next) {
         const placeSerializer = fieldsParsed.fields === 'full' ? serializePlace : serializePlaceSummary;
         const allSerializedPlaces = classification.places.map((p) => placeSerializer(p));
         const { items: paginatedPlaces, pagination } = applyPagination(allSerializedPlaces, paginationParsed);
+        const serializedInformationalPlaces = includeInformational
+          ? informationalRows.map((p) => serializePlaceSummary(p))
+          : [];
+
+        const dataPayload = {
+          district: serializedDistrict,
+          category: normalizedCategory || null,
+          search: rawSearch,
+          fields: fieldsParsed.fields,
+          classificationAvailable: classification.classificationAvailable,
+          unavailableReason: classification.unavailableReason,
+          totalInDistrict: resolvedTotalInDistrict,
+          count: paginatedPlaces.length,
+          pagination,
+          places: paginatedPlaces
+        };
+        if (includeInformational) {
+          dataPayload.informationalPlaces = serializedInformationalPlaces;
+        }
 
         return {
           success: true,
-          data: {
-            district: serializedDistrict,
-            category: normalizedCategory || null,
-            search: rawSearch,
-            fields: fieldsParsed.fields,
-            classificationAvailable: classification.classificationAvailable,
-            unavailableReason: classification.unavailableReason,
-            totalInDistrict: resolvedTotalInDistrict,
-            count: paginatedPlaces.length,
-            pagination,
-            places: paginatedPlaces
-          }
+          data: dataPayload
         };
       }
     });

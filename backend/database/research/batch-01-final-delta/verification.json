@@ -1,0 +1,85 @@
+{
+  "kalimpong": {
+    "manifest": "backend/database/research/batch-01-step3-remediation/kalimpong/kalimpong.step3-remediation-manifest.json",
+    "hash": "bb303b0ab9c4ebab5608f5796bf812c819bd4a7a6b7cbb64d28d632eb4ac7001",
+    "errors": 0,
+    "warnings": 0,
+    "backlog": 25,
+    "images": 28
+  },
+  "jalpaiguri": {
+    "manifest": "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri.step3-remediation-manifest.json",
+    "hash": "9e9d08e4756d624628d11c0a35414922328e3adac2026c8f6fc08937642631d1",
+    "errors": 0,
+    "warnings": 0,
+    "backlog": 11,
+    "images": 14
+  },
+  "alipurduar": {
+    "manifest": "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar.step3-remediation-manifest.json",
+    "hash": "31185522447d3819352c72251a186edd5ddb1620a64912dfb83e8940d5431732",
+    "errors": 0,
+    "warnings": 0,
+    "backlog": 6,
+    "images": 11
+  },
+  "totals": [
+    95,
+    26,
+    227,
+    53,
+    42
+  ],
+  "stays": {
+    "verified_pin": 16,
+    "map_search_only": 10
+  },
+  "routes": {
+    "unknown": 150,
+    "driving": 65,
+    "trek_only_final_segment": 12
+  },
+  "changed": {
+    "unknown": 29
+  },
+  "nonDrivingFalse": 162,
+  "fees": [
+    "bengal-safari-park"
+  ],
+  "hours": [
+    "bengal-safari-park"
+  ],
+  "zero": [
+    "morgan-house|acc-kal-morgan-house"
+  ],
+  "retainedSnap": [
+    "zang-dhok-palri-phodang-durpin-monastery|acc-kal-deolo-lodge",
+    "morgan-house|acc-kal-deolo-lodge",
+    "mangal-dham|acc-kal-deolo-lodge",
+    "dr-grahams-homes|acc-kal-deolo-lodge",
+    "lava|acc-kal-deolo-lodge",
+    "lava-monastery|acc-kal-deolo-lodge",
+    "loleygaon|acc-kal-deolo-lodge",
+    "rishop|acc-kal-deolo-lodge",
+    "changey-waterfall|acc-kal-deolo-lodge",
+    "pedong|acc-kal-deolo-lodge",
+    "sillery-gaon|acc-kal-deolo-lodge",
+    "gorumara-national-park|acc-jal-kalipur-wbfdc",
+    "gorumara-national-park|acc-jal-rhino-camp-ramsai",
+    "gorumara-national-park|acc-jal-hornbill-lataguri",
+    "chapramari-wildlife-sanctuary|acc-jal-tilabari",
+    "murti-river|acc-jal-tilabari",
+    "samsing|acc-jal-tilabari",
+    "dhupjhora|acc-jal-tilabari",
+    "jaldapara-national-park|acc-apd-jaldapara-lodge",
+    "jaldapara-national-park|acc-apd-malangi-lodge",
+    "jaldapara-national-park|acc-apd-rajabhatkhawa-wbfdc",
+    "jayanti-river-mahakal-cave|acc-apd-malangi-lodge",
+    "rajabhatkhawa|acc-apd-malangi-lodge",
+    "kunjanagar-eco-park|acc-apd-jaldapara-lodge",
+    "kunjanagar-eco-park|acc-apd-malangi-lodge",
+    "totopara|acc-apd-malangi-lodge",
+    "totopara|acc-apd-jaldapara-lodge"
+  ],
+  "plausible": 26
+}

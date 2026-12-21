@@ -1,0 +1,136 @@
+{
+  "phase": "CTDMS Phase 6 — Batch 01 Step 2 Research Verification & Dataset Reconciliation",
+  "baselineHead": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "districts": {
+    "kalimpong": {
+      "districtSlug": "kalimpong",
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 53,
+        "accommodations": 11,
+        "distances": 126,
+        "imageCandidates": 28,
+        "sources": 6
+      },
+      "topRated": 15,
+      "offbeat": 38,
+      "verifiedPins": 20,
+      "searchOnlyMaps": 33,
+      "pubBreakdown": {
+        "publishable_with_advisory": 27,
+        "publishable": 24,
+        "informational_only": 2
+      },
+      "accessBreakdown": {
+        "open": 46,
+        "permission_required": 4,
+        "restricted": 2,
+        "seasonal": 1
+      },
+      "advBreakdown": {
+        "precautions_required": 26,
+        "none_identified": 24,
+        "significant_hazards": 3
+      },
+      "physBreakdown": {
+        "moderate": 43,
+        "difficult": 10
+      },
+      "backlogCount": 25,
+      "cimsPass": 27,
+      "cimsTotal": 28,
+      "cimsFailures": [
+        {
+          "slug": "mangal-dham",
+          "action": "REJECTED_AI_ELIGIBILITY",
+          "errors": [
+            "Non-photorealistic style detected: 'manga'. Only photorealistic cinematic travel imagery is accepted."
+          ]
+        }
+      ]
+    },
+    "jalpaiguri": {
+      "districtSlug": "jalpaiguri",
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 25,
+        "accommodations": 9,
+        "distances": 61,
+        "imageCandidates": 13,
+        "sources": 8
+      },
+      "topRated": 10,
+      "offbeat": 15,
+      "verifiedPins": 13,
+      "searchOnlyMaps": 12,
+      "pubBreakdown": {
+        "publishable_with_advisory": 15,
+        "publishable": 10
+      },
+      "accessBreakdown": {
+        "permission_required": 3,
+        "open": 20,
+        "restricted": 2
+      },
+      "advBreakdown": {
+        "significant_hazards": 2,
+        "precautions_required": 13,
+        "none_identified": 10
+      },
+      "physBreakdown": {
+        "moderate": 25
+      },
+      "backlogCount": 12,
+      "cimsPass": 13,
+      "cimsTotal": 13,
+      "cimsFailures": []
+    },
+    "alipurduar": {
+      "districtSlug": "alipurduar",
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 17,
+        "accommodations": 6,
+        "distances": 40,
+        "imageCandidates": 10,
+        "sources": 9
+      },
+      "topRated": 6,
+      "offbeat": 11,
+      "verifiedPins": 8,
+      "searchOnlyMaps": 9,
+      "pubBreakdown": {
+        "publishable_with_advisory": 15,
+        "publishable": 1,
+        "informational_only": 1
+      },
+      "accessBreakdown": {
+        "permission_required": 12,
+        "restricted": 2,
+        "open": 2,
+        "unconfirmed": 1
+      },
+      "advBreakdown": {
+        "significant_hazards": 7,
+        "precautions_required": 8,
+        "none_identified": 1,
+        "insufficient_info": 1
+      },
+      "physBreakdown": {
+        "moderate": 12,
+        "difficult": 5
+      },
+      "backlogCount": 7,
+      "cimsPass": 10,
+      "cimsTotal": 10,
+      "cimsFailures": []
+    }
+  },
+  "updatedAt": "2026-12-21T07:47:22.316Z"
+}

@@ -331,7 +331,8 @@ export function validateLoadedDataset(loadedManifest, options = {}) {
       if (d.visitorInfo.openingHoursStatus && !ALLOWED_HOURS_STATUSES.has(d.visitorInfo.openingHoursStatus)) {
         errors.push(`[${districtSlug}] Invalid visitorInfo.openingHoursStatus '${d.visitorInfo.openingHoursStatus}' on '${label}'.`);
       }
-      if (d.visitorInfo.entryFeeStatus === 'unconfirmed' && /₹\s*0|\bfree\b/i.test(d.visitorInfo.entryFeeText || '')) {
+      const feeTextCombined = `${d.visitorInfo.entryFeeText || ''} ${d.visitorInfo.entryFeeNote || ''}`.trim();
+      if (d.visitorInfo.entryFeeStatus === 'unconfirmed' && /₹\s*0|\bfree\b/i.test(feeTextCombined)) {
         errors.push(`[${districtSlug}] Unconfirmed entry fee fabricated as Free/₹0 on '${label}'.`);
       }
     }

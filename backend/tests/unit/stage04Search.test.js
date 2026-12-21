@@ -46,12 +46,13 @@ beforeEach(() => {
 afterEach(() => db.close());
 
 for (const field of ['name', 'location', 'description', 'category']) {
-  test('place visibility applies to matches by ' + field, async () => {
+  test('place visibility applies to matches by ' + field + ' (excluding informational_only from ordinary search)', async () => {
     const insert = db.prepare('INSERT INTO tourist_places (' + field + ',publication_status) VALUES (?,?)');
     for (const status of ['pending_verification', 'publishable', 'rejected', 'publishable_with_advisory',
       'informational_only', null, 'unknown']) insert.run('Hidden or visible', status);
     const rows = await SearchModel.search('  visible ');
-    assert.deepEqual(rows.map(r => r.id), ['place-2', 'place-4', 'place-5', 'place-6']);
+    assert.deepEqual(rows.map(r => r.id), ['place-2', 'place-4', 'place-6']);
+    assert.equal(rows.some(r => r.id === 'place-5'), false);
     assert.deepEqual(await SearchModel.search("visible' OR 1=1 --"), []);
   });
 }

@@ -166,10 +166,6 @@ export const PLACE_DETAIL_ONLY_FIELDS = [
   'backupProvider',
   'imageMeta',
   'googlePlaceId',
-  'physicalAccessibility',
-  'publicAccessStatus',
-  'travelAdvisoryStatus',
-  'publicationStatus',
   'decisionReason',
   'ratingSource',
   'ratingLastChecked',
@@ -234,6 +230,10 @@ export function serializePlaceSummary(row) {
     mapUrl: row.map_url || (row.map_query ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(row.map_query)}` : null),
     mapVerificationStatus: verificationStatus,
     directionsEnabled: effectiveDirectionsEnabled,
+    physicalAccessibility: row.physical_accessibility || 'unknown',
+    publicAccessStatus: row.public_access_status || 'unconfirmed',
+    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
+    publicationStatus: row.publication_status || 'publishable',
     highlights: row.highlights,
     bestTime: row.best_time_to_visit,
     badge: row.badge,
@@ -288,9 +288,16 @@ export function serializePlace(row) {
 export function serializeExploreItem(row) {
   if (!row) return null;
   const imgContract = resolveEntityImageContract(row);
+  const spotUrl = row.place_slug && row.district_slug && row.state_slug
+    ? `/state/${row.state_slug}/${row.district_slug}/places/${row.place_slug}`
+    : (row.place_slug ? `/places/${row.place_slug}` : null);
   return {
     id: row.id,
     placeId: row.place_id || null,
+    placeSlug: row.place_slug || null,
+    districtSlug: row.district_slug || null,
+    stateSlug: row.state_slug || null,
+    spotUrl,
     category: row.category,
     name: row.destination_name,
     state: row.state_name,
@@ -300,16 +307,29 @@ export function serializeExploreItem(row) {
     best: row.best_time,
     highlights: row.highlights,
     badge: row.badge,
-    desc: row.description
+    desc: row.description,
+    mapVerificationStatus: row.map_verification_status || 'map_search_only',
+    directionsEnabled: row.directions_enabled === undefined ? true : Boolean(row.directions_enabled),
+    physicalAccessibility: row.physical_accessibility || 'unknown',
+    publicAccessStatus: row.public_access_status || 'unconfirmed',
+    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
+    publicationStatus: row.publication_status || 'publishable'
   };
 }
 
 export function serializeTopPlaceItem(row) {
   if (!row) return null;
   const imgContract = resolveEntityImageContract(row);
+  const spotUrl = row.place_slug && row.district_slug && row.state_slug
+    ? `/state/${row.state_slug}/${row.district_slug}/places/${row.place_slug}`
+    : (row.place_slug ? `/places/${row.place_slug}` : null);
   return {
     id: row.id,
     placeId: row.place_id || null,
+    placeSlug: row.place_slug || null,
+    districtSlug: row.district_slug || null,
+    stateSlug: row.state_slug || null,
+    spotUrl,
     category: row.category,
     name: row.destination_name,
     location: row.location,
@@ -317,6 +337,12 @@ export function serializeTopPlaceItem(row) {
     image: imgContract.image,
     ...extractCommonImageFields(imgContract),
     mapQuery: row.map_query,
+    mapVerificationStatus: row.map_verification_status || 'map_search_only',
+    directionsEnabled: row.directions_enabled === undefined ? true : Boolean(row.directions_enabled),
+    physicalAccessibility: row.physical_accessibility || 'unknown',
+    publicAccessStatus: row.public_access_status || 'unconfirmed',
+    travelAdvisoryStatus: row.travel_advisory_status || 'insufficient_info',
+    publicationStatus: row.publication_status || 'publishable',
     badge: row.badge,
     desc: row.description
   };

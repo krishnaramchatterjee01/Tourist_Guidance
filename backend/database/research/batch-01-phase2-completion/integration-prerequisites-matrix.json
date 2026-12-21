@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-21",
+  "overallGateStatus": "BATCH_01_PHASE2_OFFLINE_COMPLETE_AWAITING_AUTHORIZATION",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "prerequisites": [
+    {
+      "id": "TASK_E_READONLY_TARGET_RECONCILIATION",
+      "status": "AWAITING_OWNER_AUTHORIZATION",
+      "requiredOwnerInputs": [
+        "Pinned local endpoint (host, port), target schema name, expected server UUID / @@datadir, and verified TLS configuration",
+        "Dedicated existing read-only principal (separate from write/admin accounts)",
+        "Explicit owner authorization to execute read-only inspection only (SELECT / SHOW GRANTS / information_schema metadata)"
+      ],
+      "prohibitedActions": [
+        "No user provisioning or privilege grants",
+        "No mysqldump backups during Task E without explicit backup authorization",
+        "No staging or write operations",
+        "No dbSafety bypasses"
+      ],
+      "mandatoryCatalogChecks": [
+        "Schema migration level check (`001` through `009`, plus whether `010_ctdms_cache_invalidation_outbox.sql` is applied)",
+        "Administrative hierarchy verification (`states`: West Bengal, `districts`: Kalimpong/Jalpaiguri/Alipurduar)",
+        "Full identity & slug/source_id conflict scan across ALL districts (especially legacy IDs `1-4`, `33-36`, `41-44`, Jayanti/Mahakal, Murti/Chapramari, Samsing/Suntalekhola/Rocky Island)",
+        "Preimage comparison on all matched rows including ratings, coordinates, images, descriptions, metadata, accommodations, stay links, sources, and CIMS `entity_images`"
+      ]
+    },
+    {
+      "id": "TASK_F_CRITICAL_INTEGRATION_SAFETY_ACCEPTANCE",
+      "status": "HANDOFF_READY_AWAITING_CODEX_REVIEW",
+      "safetyPostures": [
+        "Current `backend/src/ctdms/dbSafety.js` strictly forbids `explore_india`, disables `createIsolatedPhase4Connection`, `createVerifiedLiveSnapshotDump`, and `provisionPhase4IsolatedDatabase`. Any future target write path requires separate owner-approved target safety design.",
+        "`transactionalApplier.js` supports `outboxEnabled = false` legacy fallback when `cache_invalidation_outbox` (`010`) is absent, unless `requireOutbox=true` / atomic outbox invalidation is mandated (note `STAGE_04_VERIFICATION_DEFERRED`).",
+        "All CIMS image candidates (28 Kalimpong, 14 Jalpaiguri, 11 Alipurduar = 53) remain `STAGED_ONLY_NO_CIMS_MUTATION`; CIMS activation is excluded from Phase 2 Batch 01.",
+        "Independent Codex critical review of `rollbackGenerator.js`, `transactionalApplier.js`, `dryRunPlanner.js`, `reconciliationEngine.js`, `batch01Phase2Remediation.test.js`, and `batch-01-phase2-completion/` is mandatory before Task E/G."
+      ]
+    },
+    {
+      "id": "TASK_G_CONTROLLED_DATABASE_INTEGRATION",
+      "status": "NOT_STARTED_BLOCKED",
+      "blockingGates": [
+        "Task E read-only reconciliation completed and reconciled cleanly",
+        "Task F Codex critical review accepted without blockers",
+        "Verified target-specific native isolated DB forward + rollback rehearsal (including child-only, empty & non-empty preimages, stale conflict, no blind replay)",
+        "Full restorable physical/logical backup with SHA-256 verification",
+        "Target-bound dry-run plan generated directly from reconciled live baseline with diff/loss report review",
+        "Explicit owner `--confirm-approval --approval-hash <target-bound-hash>`"
+      ]
+    },
+    {
+      "id": "TASK_H_PHASE2_COMPLETION_VERIFICATION",
+      "status": "NOT_STARTED_BLOCKED",
+      "blockingGates": [
+        "Task G controlled integration completed",
+        "Post-integration DB integrity, CIMS/UI smoke checks, and final Phase 2 completion report"
+      ]
+    }
+  ]
+}

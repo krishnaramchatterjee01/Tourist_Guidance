@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-21",
+  "databaseExecuted": false,
+  "checks": [
+    {
+      "name": "Codex Modal Render Verification (modal-render.cjs)",
+      "command": "node backend/database/research/batch-01-final-acceptance/modal-render.cjs",
+      "result": "PASS",
+      "details": "informational_only: 3, publishable_with_advisory: 3, publishable: 0, search-only map links verified."
+    },
+    {
+      "name": "Step 2 & Step 3 Integrity Suite (batch01Technical.test.js)",
+      "command": "node --permission --allow-fs-read=backend backend/tests/unit/batch01Technical.test.js",
+      "result": "10/10 PASS"
+    },
+    {
+      "name": "Step 3A & Step 3 Remediation Unit Suites",
+      "command": "node --test backend/tests/unit/batch01Step3a.test.js backend/tests/unit/stage04Search.test.js frontend/tests/districtPlaces.test.mjs frontend/tests/spotDetailViewModel.test.mjs",
+      "result": "30/30 PASS (4/4, 7/7, 10/10, 9/9)"
+    },
+    {
+      "name": "Frontend Production Build",
+      "command": "npm --prefix frontend run build",
+      "result": "PASS (68 modules transformed cleanly in 25.03s)"
+    },
+    {
+      "name": "End-to-End Successor Manifest Schema, Validator Negative Guard & ViewModel UI DTO Check",
+      "command": "node --input-type=module (validateLoadedDataset + entryFeeNote/unconfirmed Free rejection + extractVisitorInfoItems on Bengal Safari & Dr. Grahams Homes)",
+      "result": "PASS (kalimpong/jalpaiguri/alipurduar valid=true, 0 errors, END_TO_END_UI_DTO_CONTRACT: PASS)"
+    },
+    {
+      "name": "Prior Phase 5 Test #23 (Preserved Out-of-Scope Resolved Item)",
+      "result": "PRESERVED (Codex verified PASS on isolated offline reader profile)"
+    }
+  ]
+}

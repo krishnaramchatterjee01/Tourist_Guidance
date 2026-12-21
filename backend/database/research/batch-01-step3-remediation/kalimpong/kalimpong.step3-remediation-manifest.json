@@ -1,0 +1,61 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "supersedes": [
+    "backend/database/research/batch-01-reconciled/kalimpong/kalimpong.reconciled-manifest.json",
+    "backend/database/research/batch-01-technical/kalimpong.technical-manifest.json",
+    "backend/database/research/batch-01-step3b/kalimpong/kalimpong.step3b-manifest.json"
+  ],
+  "stateSlug": "west-bengal",
+  "districtSlug": "kalimpong",
+  "districtIdExpected": 11,
+  "districtAbout": "Mountain hill district in northern West Bengal formed in 2017, celebrated for Kanchenjunga ridge viewpoints like Deolo and Durpin, colonial heritage bungalows, Buddhist monasteries, Neora Valley forests, and offbeat Himalayan eco-villages.",
+  "inputs": {
+    "destinations": "./kalimpong-destinations.json",
+    "accommodations": "./kalimpong-accommodations.json",
+    "distances": "./kalimpong-distances.json",
+    "imageCandidates": "./kalimpong-image-candidates.json",
+    "sources": "./kalimpong-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "d6552dbbf13e70ab97197628192d1b61f180d7806bb0d02020f772501683045d",
+    "accommodations": "4c08458a4b47407888452a825a658e25ac30fccd2fa73f59e01b2319fcc21432",
+    "distances": "73abbc96fc4d4d79990d7995e5db13fe03ac8661d6fffc1e4c5afd387ac0fa8d",
+    "imageCandidates": "21c6851941d41329344a91e361ca7141b7a6db729202756b05681df254bb6e86",
+    "sources": "9127fb1363dcbf69d3ccecc617d3100bf6484e5849f88a295cd89467c7e1b188",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-kalimpong-deolo-hill",
+      "slug": "deolo-hill",
+      "existingDbPlaceId": 41,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "existingDbPlaceId": 43,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "slug": "morgan-house",
+      "existingDbPlaceId": 42,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "slug": "pine-view-cactus-nursery",
+      "existingDbPlaceId": 44,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

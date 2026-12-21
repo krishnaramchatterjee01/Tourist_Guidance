@@ -37,7 +37,11 @@ export function extractVisitorInfoItems(spot) {
   const visitorInfo = spot.visitorInfo || {};
   const items = [];
 
-  if (visitorInfo.openingHoursConfirmed !== false && isVerifiedDisplayText(visitorInfo.openingHours)) {
+  if (
+    visitorInfo.openingHoursConfirmed !== false &&
+    visitorInfo.openingHoursStatus !== 'unconfirmed' &&
+    isVerifiedDisplayText(visitorInfo.openingHours)
+  ) {
     items.push({
       key: 'openingHours',
       label: 'Opening Hours',
@@ -46,18 +50,19 @@ export function extractVisitorInfoItems(spot) {
     });
   }
 
+  const feeDisplayText = cleanTextOrNull(visitorInfo.entryFeeText) ?? cleanTextOrNull(visitorInfo.entryFeeNote);
   if (visitorInfo.entryFeeStatus === 'confirmed_free') {
     items.push({
       key: 'entryFee',
       label: 'Entry Fee',
-      value: cleanTextOrNull(visitorInfo.entryFeeText) || 'Free Entry',
+      value: feeDisplayText || 'Free Entry',
       icon: 'ticket'
     });
-  } else if (visitorInfo.entryFeeStatus === 'confirmed_paid' && isVerifiedDisplayText(visitorInfo.entryFeeText)) {
+  } else if (visitorInfo.entryFeeStatus === 'confirmed_paid' && feeDisplayText) {
     items.push({
       key: 'entryFee',
       label: 'Entry Fee',
-      value: String(visitorInfo.entryFeeText).trim(),
+      value: feeDisplayText,
       icon: 'ticket'
     });
   }
@@ -215,6 +220,10 @@ export function extractTravelAndSafetyData(spot) {
  */
 export function extractTransportItems(spot) {
   if (!spot) return [];
+  if (typeof spot.transportInfo === 'string') {
+    const cleaned = cleanTextOrNull(spot.transportInfo);
+    return cleaned ? [{ key: 'lastMileRoute', label: 'Approach Route', value: cleaned }] : [];
+  }
   const t = spot.transportInfo || {};
   const candidates = [
     { key: 'nearestRailwayStation', label: 'Nearest Railway Station', value: cleanTextOrNull(t.nearestRailwayStation) },
@@ -227,9 +236,44 @@ export function extractTransportItems(spot) {
   return candidates.filter((c) => Boolean(c.value));
 }
 
+const NON_OPERATIONAL_ACCOMMODATION_STATUSES = new Set([
+  'under_reconstruction',
+  'closed',
+  'permanently_closed',
+  'temporarily_closed',
+  'not_operating'
+]);
+
+const UNVERIFIED_OR_REJECTED_ACCOMMODATION_STATUSES = new Set([
+  'unverified',
+  'rejected',
+  'rejected_merged'
+]);
+
+/**
+ * Returns true if an accommodation is closed, under reconstruction, unverified, or not accepting bookings.
+ */
+export function isClosedOrUnverifiedAccommodation(acc) {
+  if (!acc) return true;
+  if ([acc.operationalStatus, acc.safetyEvidence?.operationalStatus].some(
+    status => NON_OPERATIONAL_ACCOMMODATION_STATUSES.has(String(status || '').trim().toLowerCase())
+  )) return true;
+
+  const verStatus = String(acc.verificationStatus || '').trim().toLowerCase();
+  if (UNVERIFIED_OR_REJECTED_ACCOMMODATION_STATUSES.has(verStatus)) return true;
+
+  const descriptorText = `${acc.accommodationType || ''} ${acc.tariffRange || ''} ${acc.operationalNote || ''} ${acc.safetyEvidence?.operationalNote || ''}`;
+  if (/not accepting bookings|\(closed\)|under.*reconstruction/i.test(descriptorText)) {
+    return true;
+  }
+
+  return false;
+}
+
 /**
  * Formats verified nearby accommodation cards.
- * Never fabricates images, ratings, distances, or official URLs.
+ * Never fabricates images, ratings, distances, or official URLs,
+ * and omits closed, under-reconstruction, or unverified stays.
  */
 export function formatHotelCards(accommodations = [], maxCards = 6) {
   if (!Array.isArray(accommodations) || accommodations.length === 0) return [];
@@ -239,6 +283,7 @@ export function formatHotelCards(accommodations = [], maxCards = 6) {
 
   for (const acc of accommodations) {
     if (!acc || !acc.name) continue;
+    if (isClosedOrUnverifiedAccommodation(acc)) continue;
     const normName = String(acc.name).trim().toLowerCase();
     if (seenNames.has(normName)) continue;
 

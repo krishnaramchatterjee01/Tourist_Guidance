@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-21",
+  "task": "Task A — Mandatory Rollback Remediation",
+  "status": "COMPLETE_OFFLINE",
+  "rootCauseIdentified": {
+    "transactionalApplier": "updatedPlacePostExpectations was pushed only inside `if (changedCols.length > 0)`, omitting pre-existing places with zero parent scalar diffs that mutated `tourist_place_accommodations` and/or `tourist_place_sources`.",
+    "rollbackGenerator": "executeScopedRollback derived child restoration targets from `[...beforeLinksByPlace.keys(), ...beforeSourcesByPlace.keys(), ...updatedPlacePostExpectations]`. When pre-apply child collections were empty (`[]`) and scalar diffs were empty, affected place IDs were omitted from child deletion/restoration AND omitted from rollback cache-invalidation scopes."
+  },
+  "remediationImplemented": [
+    "Added independent tracking of child mutations in `transactionalApplier.js`: `stayLinksMutatedPlaceIds`, `sourcesMutatedPlaceIds`, and `updatedPlaceChildPostExpectations` (including `expectedLinkCount`, `expectedSourceCount`, `expectedLinkDigest`, and `expectedSourceDigest`) regardless of whether parent columns changed.",
+    "Updated `buildRollbackArtifact` in `rollbackGenerator.js` to accept explicit child-mutation tracking fields or derive them deterministically from `plan.places`, hashing them into `rollbackSha256`.",
+    "Updated `executeScopedRollback` in `rollbackGenerator.js` to include child-mutated place IDs and slugs in `affectedPlaceIdsSet` / `affectedPlaceSlugsSet`, validate parent and child-digest staleness under `!forceStale`, restore mutated child tables cleanly even when `beforeRows` preimages were empty, avoid unnecessary delete/re-insert churn on untouched child tables when explicit mutation arrays exist, and return `restoredChildPlaces`."
+  ],
+  "scenariosCoveredOffline": [
+    "Relationship-only (`stayLinksChanged=true`, empty parent diffs, empty preimage)",
+    "Citation-only (`sourcesChanged=true`, empty parent diffs, empty preimage)",
+    "Combined child mutations (`stayLinksChanged && sourcesChanged`, empty parent diffs, empty preimages)",
+    "Non-empty preimages preserving untouched sibling child row PKs",
+    "Mixed ADDED destination + UPDATED parent/child + child-only destination",
+    "Mid-transaction failure atomic SQL rollback (zero committed rows, `APPLY_ROLLED_BACK` audit event)",
+    "Post-commit ambiguity (`CTDMS_COMMIT_AMBIGUOUS`, no false rollback, blind replay blocked) vs committed compensating rollback",
+    "Child-level external tamper detection (`CTDMS_ROLLBACK_STALE_CONFLICT`) and idempotent repeated rollback with `forceStale=true`",
+    "Unrelated local-district and foreign-district records preserved intact"
+  ]
+}

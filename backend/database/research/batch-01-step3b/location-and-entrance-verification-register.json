@@ -1,0 +1,411 @@
+{
+  "generatedAt": "2026-12-21",
+  "totalCorrectionsAndHolds": 17,
+  "entries": [
+    {
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "previousCoords": [
+        27.04538,
+        88.460942
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        27.04538,
+        88.460942
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "slug": "dr-grahams-homes",
+      "name": "Dr. Graham's Homes",
+      "previousCoords": [
+        27.0841,
+        88.4922
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        27.0841,
+        88.4922
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-neora-valley-national-park",
+      "slug": "neora-valley-national-park",
+      "name": "Neora Valley National Park",
+      "previousCoords": [
+        27.054769,
+        88.771342
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        null,
+        null
+      ],
+      "proposedMapVerificationStatus": "map_search_only",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "unconfirmed_forest_or_park_centroid_cleared",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://www.openstreetmap.org/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Cleared ambiguous Wikipedia/boundary forest centroid lacking mapped public visitor entrance counter; enforced safe map_search_only + directionsEnabled: false.",
+      "verificationStatus": "verified_safe_fallback"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-tharpa-choling-monastery",
+      "slug": "tharpa-choling-monastery",
+      "name": "Tharpa Choling Monastery",
+      "previousCoords": [
+        null,
+        null
+      ],
+      "previousMapVerificationStatus": "map_search_only",
+      "previousDirectionsEnabled": false,
+      "proposedCoords": [
+        27.07889,
+        88.48225
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "verified_landmark_pin",
+      "publicAccessRestrictions": "open",
+      "evidenceUrl": "https://www.openstreetmap.org/search?query=Tharpa%20Choling",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Upgraded from map_search_only after two independent authoritative sources agreed within ~20 m inside Kalimpong town.",
+      "verificationStatus": "verified_evidence_backed"
+    },
+    {
+      "entityType": "accommodation",
+      "districtSlug": "kalimpong",
+      "sourceId": "acc-kal-tashiding",
+      "name": "Tashiding Tourism Property (WBTDCL)",
+      "previousCoords": [
+        null,
+        null
+      ],
+      "previousMapVerificationStatus": "map_search_only",
+      "proposedCoords": [
+        27.047314,
+        88.460947
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "verified_accommodation_pin",
+      "evidenceUrl": "https://www.openstreetmap.org/search?query=Tashiding%20Kalimpong",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Verified OSM alpine_hut / WBTDCL Tashiding Property on SH12 Durpin Road (~220 m from Morgan House)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "previousCoords": [
+        26.747488,
+        88.814586
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.70309,
+        88.774079
+      ],
+      "proposedMapVerificationStatus": "verified_entrance",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "authorized_visitor_gate_and_parking",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://www.openstreetmap.org/node/11019551221",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Replaced Ramshai park polygon centroid (26.747488, 88.814586) with mapped public gate beside visitor parking (way/1186447569, OSRM road snap 0.0 m). Forest entry permits required; closed Thursdays & Jun 15–Sep 15.",
+      "verificationStatus": "verified_evidence_backed"
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+      "slug": "chapramari-wildlife-sanctuary",
+      "name": "Chapramari Wildlife Sanctuary",
+      "previousCoords": [
+        26.899305,
+        88.842861
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.899305,
+        88.842861
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "slug": "bengal-safari-park",
+      "name": "Bengal Safari Park (North Bengal Wild Animals Park)",
+      "previousCoords": [
+        26.79,
+        88.445
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.791831,
+        88.449694
+      ],
+      "proposedMapVerificationStatus": "verified_entrance",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "public_entrance_and_park_poi",
+      "publicAccessRestrictions": "open",
+      "evidenceUrl": "https://www.openstreetmap.org/node/14208493801",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Verified OSM entrance/park node on NH-10 Sevoke Road (OSRM road snap 27.9 m), replacing rounded centroid (26.79, 88.445). Closed Mondays; verify daily safari slot.",
+      "verificationStatus": "verified_evidence_backed"
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "slug": "baikunthapur-forest",
+      "name": "Baikunthapur Forest",
+      "previousCoords": [
+        26.78,
+        88.515
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        null,
+        null
+      ],
+      "proposedMapVerificationStatus": "map_search_only",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "unconfirmed_forest_or_park_centroid_cleared",
+      "publicAccessRestrictions": "restricted",
+      "evidenceUrl": "https://www.openstreetmap.org/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Cleared ambiguous Wikipedia/boundary forest centroid lacking mapped public visitor entrance counter; enforced safe map_search_only + directionsEnabled: false.",
+      "verificationStatus": "verified_safe_fallback"
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-bagrakote",
+      "slug": "bagrakote",
+      "name": "Bagrakote",
+      "previousCoords": [
+        null,
+        null
+      ],
+      "previousMapVerificationStatus": "map_search_only",
+      "previousDirectionsEnabled": false,
+      "proposedCoords": [
+        26.88125,
+        88.57674
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "verified_village_hub_pin",
+      "publicAccessRestrictions": "open",
+      "evidenceUrl": "https://www.openstreetmap.org/search?query=Bagrakote",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Upgraded from map_search_only after administrative & OSM corroboration confirmed Mal CD block location in Jalpaiguri.",
+      "verificationStatus": "verified_evidence_backed"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "previousCoords": [
+        26.684774,
+        89.304718
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.690507,
+        89.280478
+      ],
+      "proposedMapVerificationStatus": "verified_entrance",
+      "proposedDirectionsEnabled": true,
+      "coordinatePurpose": "authorized_visitor_entrance_counter",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://www.openstreetmap.org/node/12247305301",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Replaced reserve boundary centroid (26.684774, 89.304718) with verified Madarihat park entrance node (OSRM road snap 1.1 m on Hollong FRH Road). Forest permits required; closed Jun 15–Sep 15.",
+      "verificationStatus": "verified_evidence_backed"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-buxa-tiger-reserve",
+      "slug": "buxa-tiger-reserve",
+      "name": "Buxa Tiger Reserve",
+      "previousCoords": [
+        26.65,
+        89.58
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        null,
+        null
+      ],
+      "proposedMapVerificationStatus": "map_search_only",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "unconfirmed_forest_or_park_centroid_cleared",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://www.openstreetmap.org/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Cleared ambiguous Wikipedia/boundary forest centroid lacking mapped public visitor entrance counter; enforced safe map_search_only + directionsEnabled: false.",
+      "verificationStatus": "verified_safe_fallback"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "previousCoords": [
+        26.7551,
+        89.5803
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": false,
+      "proposedCoords": [
+        26.7551,
+        89.5803
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "previousCoords": [
+        26.7072,
+        89.6113
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.7072,
+        89.6113
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "previousCoords": [
+        26.550556,
+        89.379722
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        null,
+        null
+      ],
+      "proposedMapVerificationStatus": "map_search_only",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "unconfirmed_forest_or_park_centroid_cleared",
+      "publicAccessRestrictions": "permission_required",
+      "evidenceUrl": "https://www.openstreetmap.org/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Cleared ambiguous Wikipedia/boundary forest centroid lacking mapped public visitor entrance counter; enforced safe map_search_only + directionsEnabled: false.",
+      "verificationStatus": "verified_safe_fallback"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "slug": "rajabhatkhawa",
+      "name": "Rajabhatkhawa",
+      "previousCoords": [
+        26.62,
+        89.53
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.62,
+        89.53
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "restricted",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-totopara",
+      "slug": "totopara",
+      "name": "Totopara",
+      "previousCoords": [
+        26.83,
+        89.31
+      ],
+      "previousMapVerificationStatus": "verified_pin",
+      "previousDirectionsEnabled": true,
+      "proposedCoords": [
+        26.835707,
+        89.307532
+      ],
+      "proposedMapVerificationStatus": "verified_pin",
+      "proposedDirectionsEnabled": false,
+      "coordinatePurpose": "reference_pin_only_directions_disabled",
+      "publicAccessRestrictions": "restricted",
+      "evidenceUrl": "https://drgrahamshomes.net/",
+      "retrievedAt": "2026-12-21",
+      "rationale": "Retained Codex additionalDirectionsHold (permission_required, restricted access, trek-only leg, or permit-before-arrival rule).",
+      "verificationStatus": "verified_directions_hold"
+    }
+  ]
+}

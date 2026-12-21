@@ -77,6 +77,18 @@ export function reconcileManifestWithDb(loadedManifest, dbContext, options = {})
 
   const legacyRuleBySourceId = new Map(legacyReconciliation.filter((r) => r.sourceId).map((r) => [r.sourceId, r]));
   const legacyRuleBySlug = new Map(legacyReconciliation.filter((r) => r.slug).map((r) => [r.slug, r]));
+  const seenLegacyPlaceIds = new Map();
+  for (const r of legacyReconciliation) {
+    if (r.existingDbPlaceId != null) {
+      if (seenLegacyPlaceIds.has(r.existingDbPlaceId)) {
+        globalBlocks.push({
+          code: 'DUPLICATE_LEGACY_PLACE_ID_MAPPING',
+          message: `legacyReconciliation maps existingDbPlaceId=${r.existingDbPlaceId} multiple times.`
+        });
+      }
+      seenLegacyPlaceIds.set(r.existingDbPlaceId, r);
+    }
+  }
 
   const excludedByRuleSlugs = new Set();
   const specialRules = datasets.reconciliationRules?.specialBoundaryResolutions || [];
@@ -100,10 +112,11 @@ export function reconcileManifestWithDb(loadedManifest, dbContext, options = {})
     }
     manifestSourceIds.add(dest.sourceId);
 
-    if (manifestSlugs.has(dest.slug)) {
+    const normalizedManifestSlug = String(dest.slug || '').toLowerCase();
+    if (manifestSlugs.has(normalizedManifestSlug)) {
       conflicts.push({ code: 'MANIFEST_DUPLICATE_SLUG', detail: `Duplicate slug '${dest.slug}' in manifest.` });
     }
-    manifestSlugs.add(dest.slug);
+    manifestSlugs.add(normalizedManifestSlug);
 
     if (excludedByRuleSlugs.has(dest.slug)) {
       conflicts.push({
@@ -153,10 +166,19 @@ export function reconcileManifestWithDb(loadedManifest, dbContext, options = {})
         detail: `source_id '${dest.sourceId}' already exists under district_id=${bySourceGlobal.district_id} (place id=${bySourceGlobal.id}).`
       });
     }
-    if (bySlugOtherDistrict.length > 0 && !bySlugDistrict) {
+    if (bySlugOtherDistrict.length > 0) {
       conflicts.push({
         code: 'GLOBAL_SLUG_COLLISION',
         detail: `Slug '${dest.slug}' already exists in other district(s): ${bySlugOtherDistrict.map((p) => `id=${p.id},district=${p.district_id}`).join('; ')}.`
+      });
+    }
+    const bySlugSameDistrict = targetDistrictId
+      ? bySlugGlobalList.filter((p) => p.district_id === targetDistrictId)
+      : [];
+    if (bySlugSameDistrict.length > 1) {
+      conflicts.push({
+        code: 'LOCAL_DUPLICATE_SLUG_COLLISION',
+        detail: `Slug '${dest.slug}' appears ${bySlugSameDistrict.length} times inside district_id=${targetDistrictId}.`
       });
     }
 
@@ -164,6 +186,18 @@ export function reconcileManifestWithDb(loadedManifest, dbContext, options = {})
       resolvedIds.size === 1 && targetDistrictId
         ? distById.get([...resolvedIds][0]) || distBySourceId.get(dest.sourceId) || bySlugDistrict || null
         : null;
+
+    if (
+      matchedPlace &&
+      matchedPlace.source_id &&
+      matchedPlace.source_id !== dest.sourceId &&
+      !legRule?.allowSourceIdMigration
+    ) {
+      conflicts.push({
+        code: 'SOURCE_ID_MISMATCH_ON_MATCHED_PLACE',
+        detail: `Matched place id=${matchedPlace.id} already owns source_id='${matchedPlace.source_id}', refusing overwrite to '${dest.sourceId}'.`
+      });
+    }
 
     if (matchedPlace && PROTECTED_BATCH01_LEGACY_IDS.has(matchedPlace.id) && !allowProtectedLegacyIdsInTest) {
       conflicts.push({
@@ -212,13 +246,21 @@ export function reconcileManifestWithDb(loadedManifest, dbContext, options = {})
     });
   }
 
-  // Reconcile accommodations by immutable source_id cleanly (block cross-district hijack!)
+  // Reconcile accommodations by immutable source_id cleanly (block duplicates & cross-district hijack!)
   const accAllBySource = new Map(allAccIdentities.map((a) => [a.source_id, a]));
   const accDistBySource = new Map(districtAccommodations.map((a) => [a.source_id, a]));
+  const accManifestSourceIds = new Set();
   const accommodationResults = [];
 
   for (const acc of datasets.accommodations || []) {
     const conflicts = [];
+    if (accManifestSourceIds.has(acc.sourceId)) {
+      conflicts.push({
+        code: 'ACCOMMODATION_DUPLICATE_SOURCE_ID',
+        detail: `Duplicate accommodation sourceId '${acc.sourceId}' in manifest.`
+      });
+    }
+    accManifestSourceIds.add(acc.sourceId);
     const globalMatch = accAllBySource.get(acc.sourceId);
     if (globalMatch && targetDistrictId && globalMatch.district_id !== targetDistrictId) {
       conflicts.push({

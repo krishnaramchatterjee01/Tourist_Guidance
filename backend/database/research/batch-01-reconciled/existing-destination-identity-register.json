@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-12-21",
+  "totalExistingReferences": 12,
+  "protectedAnchorsInReconciliationEngine": [
+    3,
+    34,
+    35
+  ],
+  "existingDestinations": [
+    {
+      "existingDbPlaceId": 41,
+      "districtId": 11,
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-deolo-hill",
+      "slug": "deolo-hill",
+      "name": "Deolo Hill",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 27.08876,
+      "longitude": 88.502641,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 43,
+      "districtId": 11,
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "name": "Zang Dhok Palri Phodang & Durpin Dara",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 27.038139,
+      "longitude": 88.460778,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 42,
+      "districtId": 11,
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "slug": "morgan-house",
+      "name": "Morgan House",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 27.04538,
+      "longitude": 88.460942,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 44,
+      "districtId": 11,
+      "districtSlug": "kalimpong",
+      "sourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "slug": "pine-view-cactus-nursery",
+      "name": "Pine View Cactus Nursery",
+      "mapVerificationStatus": "map_search_only",
+      "latitude": null,
+      "longitude": null,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 33,
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "name": "Gorumara National Park",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.747488,
+      "longitude": 88.814586,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 34,
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "slug": "murti-river",
+      "name": "Murti River",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.8425,
+      "longitude": 88.8254,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 36,
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "slug": "jalpesh-temple",
+      "name": "Jalpesh Temple",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.52565,
+      "longitude": 88.86684,
+      "publicationStatus": "publishable"
+    },
+    {
+      "existingDbPlaceId": 35,
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "name": "Samsing",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.9901,
+      "longitude": 88.8117,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 1,
+      "districtId": 1,
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "slug": "jaldapara-national-park",
+      "name": "Jaldapara National Park",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.684774,
+      "longitude": 89.304718,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 2,
+      "districtId": 1,
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "slug": "buxa-fort-tiger-reserve",
+      "name": "Buxa Fort",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.7551,
+      "longitude": 89.5803,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 3,
+      "districtId": 1,
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "slug": "jayanti-river-mahakal-cave",
+      "name": "Jayanti",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.7072,
+      "longitude": 89.6113,
+      "publicationStatus": "publishable_with_advisory"
+    },
+    {
+      "existingDbPlaceId": 4,
+      "districtId": 1,
+      "districtSlug": "alipurduar",
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "slug": "chilapata-forest",
+      "name": "Chilapata Forest",
+      "mapVerificationStatus": "verified_pin",
+      "latitude": 26.550556,
+      "longitude": 89.379722,
+      "publicationStatus": "publishable_with_advisory"
+    }
+  ],
+  "mandatorySpecialCases": {
+    "id_3_jayanti": {
+      "existingDbPlaceId": 3,
+      "districtSlug": "alipurduar",
+      "legacySeedName": "Jayanti River & Mahakal Cave",
+      "reconciledSlug": "jayanti-river-mahakal-cave",
+      "reconciledName": "Jayanti",
+      "relatedNewOffbeatSpot": {
+        "slug": "mahakal-cave",
+        "sourceId": "west-bengal-alipurduar-mahakal-cave",
+        "trekDistanceKm": 4
+      },
+      "findings": [
+        "Legacy id=3 mixes Jayanti riverbed hamlet (accessible by forest road via Rajabhatkhawa permit) with Mahakal Cave (4 km hazardous boulder/riverbed trek inside Buxa Tiger Reserve).",
+        "Batch 01 keeps id=3 preserving legacy URL slug `jayanti-river-mahakal-cave` while adding dedicated trek-only record `mahakal-cave` (`directionsEnabled: false`, `significant_hazards`).",
+        "Live seed image on id=3 is corrupted (File:Caterpillar_of_Tailed_Jay_Graphium_agamemnon_WLB_DSC_0397.jpg) and must be replaced in Phase 6 CIMS step."
+      ],
+      "recommendation": "Preserve slug `jayanti-river-mahakal-cave` on id=3 for zero 404 route breakage; align display name/description carefully via legacyReconciliation and replace broken CIMS primary image."
+    },
+    "id_34_murti_chapramari": {
+      "existingDbPlaceId": 34,
+      "districtSlug": "jalpaiguri",
+      "legacySeedName": "Murti River & Chapramari Wildlife Sanctuary",
+      "reconciledPrimarySlug": "murti-river",
+      "separatedNewTopRatedSpot": {
+        "slug": "chapramari-wildlife-sanctuary",
+        "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary"
+      },
+      "findings": [
+        "Legacy id=34 conflates Murti River bank (open village riverfront near Chalsa/Lataguri, 26.8425, 88.8254) with Chapramari Wildlife Sanctuary (separate protected reserve ~6+ km north, 26.899305, 88.842861, requiring Safari permit & Thursday/monsoon closure).",
+        "Separated `chapramari-wildlife-sanctuary` as an independent Top Rated record (`permission_required`, `significant_hazards`) while anchoring id=34 to `murti-river`."
+      ],
+      "recommendation": "Preserve legacy id=34 URL route on `murti-river`, cross-link `chapramari-wildlife-sanctuary` in `nearbyAttractionSlugs`, and avoid overwriting Chapramari safety rules onto Murti."
+    },
+    "id_35_samsing_suntalekhola": {
+      "existingDbPlaceId": 35,
+      "legacySeedDistrictId": 9,
+      "legacySeedName": "Samsing & Suntalekhola",
+      "reconciledPrimaryInJalpaiguri": {
+        "existingDbPlaceId": 35,
+        "districtId": 9,
+        "slug": "samsing",
+        "latitude": 26.9901,
+        "longitude": 88.8117
+      },
+      "separatedSpotsInKalimpong": [
+        {
+          "slug": "suntalekhola",
+          "districtId": 11,
+          "sourceId": "west-bengal-kalimpong-suntalekhola"
+        },
+        {
+          "slug": "rocky-island",
+          "districtId": 11,
+          "sourceId": "west-bengal-kalimpong-rocky-island",
+          "latitude": 27.008269,
+          "longitude": 88.801022
+        }
+      ],
+      "findings": [
+        "Administrative boundary research (OSM & block maps) places Samsing tea garden village principally in Matiali CD Block (Jalpaiguri, id=9), while Suntalekhola River Camp & Rocky Island sit north across the stream in Gorubathan CD Block (Kalimpong, id=11).",
+        "Legacy id=35 in Jalpaiguri bundles both under one row."
+      ],
+      "recommendation": "Keep id=35 bound to `samsing` in Jalpaiguri (`legacyReconciliation`) for backward-compatible route continuity, add `suntalekhola` and `rocky-island` cleanly under Kalimpong (district_id=11), and keep `PROTECTED_BATCH01_LEGACY_IDS` governance explicit during Phase 6 apply."
+    }
+  }
+}

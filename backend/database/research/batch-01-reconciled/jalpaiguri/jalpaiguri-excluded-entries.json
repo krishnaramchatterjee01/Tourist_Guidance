@@ -1,0 +1,90 @@
+{
+  "districtSlug": "jalpaiguri",
+  "excludedOrMergedCount": 14,
+  "entries": [
+    {
+      "name": "Jatraprasad Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower with no independent entry (Lataguri counter permit required)."
+    },
+    {
+      "name": "Medla Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower (Ramsai Kalipur permit counter)."
+    },
+    {
+      "name": "Chandrachur Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower."
+    },
+    {
+      "name": "Chukchuki Birdwatching Point",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Safari birding tower inside Gorumara National Park."
+    },
+    {
+      "name": "Rhino Point",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Observation tower inside Gorumara National Park."
+    },
+    {
+      "name": "Teesta Barrage",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "Part of unified Gajoldoba / Bhorer Alo Teesta barrage reservoir destination."
+    },
+    {
+      "name": "Bhorer Alo Tourism Hub",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "WBTDCL waterfront hub at Gajoldoba reservoir."
+    },
+    {
+      "name": "Baikunthapur Rajbari",
+      "disposition": "merged",
+      "targetSlug": "jalpaiguri-rajbari",
+      "reason": "Historical dynasty alias for Jalpaiguri Rajbari."
+    },
+    {
+      "name": "Jhalong",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "jhalong",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "name": "Bindu",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "bindu",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "name": "Mongpong",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mongpong",
+      "reason": "Confirmed in Kalimpong district east of Coronation Bridge."
+    },
+    {
+      "name": "Suntalekhola",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "suntalekhola",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district (note: existing Jalpaiguri DB id=35 Samsing & Suntalekhola documented in cross-district reconciliation)."
+    },
+    {
+      "name": "Rocky Island",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "rocky-island",
+      "reason": "OSM confirmed at 27.0083, 88.8010 in Kalimpong district."
+    },
+    {
+      "name": "Mouchuki",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mouchuki",
+      "reason": "Neora edge forest trail above Suntalekhola inside Kalimpong."
+    }
+  ]
+}

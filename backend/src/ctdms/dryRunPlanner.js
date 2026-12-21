@@ -14,6 +14,164 @@ import { validateLoadedDataset } from './schemaValidator.js';
 
 export const PLACE_PLACEHOLDER = '/images/destination-placeholder.svg';
 
+function isEmptyPreservationValue(val) {
+  if (val === undefined || val === null) return true;
+  if (typeof val === 'string') return val.trim() === '';
+  if (Array.isArray(val)) return val.length === 0;
+  if (typeof val === 'object' && !(val instanceof Date)) return Object.keys(val).length === 0;
+  return false;
+}
+
+function getAuthorizedClearSet(entity, policyFlags = {}) {
+  const fields = [
+    ...(Array.isArray(entity?.authorizedClears) ? entity.authorizedClears : []),
+    ...(Array.isArray(entity?.authorizedClearFields) ? entity.authorizedClearFields : []),
+    ...(Array.isArray(policyFlags?.authorizedClearFields) ? policyFlags.authorizedClearFields : [])
+  ];
+  return new Set(fields);
+}
+
+function getAuthorizedOverwriteSet(entity, policyFlags = {}) {
+  const fields = [
+    ...(Array.isArray(entity?.authorizedOverwrites) ? entity.authorizedOverwrites : []),
+    ...(Array.isArray(policyFlags?.authorizedOverwrites) ? policyFlags.authorizedOverwrites : [])
+  ];
+  return new Set(fields);
+}
+
+function approxDistanceKm(lat1, lon1, lat2, lon2) {
+  const toRad = (deg) => (Number(deg) * Math.PI) / 180;
+  const r = 6371;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * r * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function resolvePreservedField({
+  field,
+  existingVal,
+  incomingVal,
+  hasExisting,
+  defaultForNew = null,
+  authorizedClears = new Set(),
+  isCoreIdentityField = false,
+  preserveCoreIdentity = false,
+  blockAmbiguousOverwrites = false,
+  auditEvents = null,
+  conflicts = null,
+  entityLabel = 'place'
+}) {
+  if (!hasExisting) {
+    return incomingVal !== undefined && incomingVal !== null ? incomingVal : defaultForNew;
+  }
+
+  const normalizedExisting = existingVal === undefined ? null : existingVal;
+  const existingNonEmpty = !isEmptyPreservationValue(normalizedExisting);
+  const isClearAuthorized = authorizedClears.has(field);
+
+  if (isClearAuthorized) {
+    const resolved = incomingVal !== undefined && incomingVal !== null ? incomingVal : defaultForNew;
+    if (canonicalJson(normalizedExisting) !== canonicalJson(resolved)) {
+      auditEvents?.push({
+        field,
+        classification: 'AUTHORIZED_CLEAR',
+        existingValue: normalizedExisting,
+        incomingValue: incomingVal ?? null,
+        plannedValue: resolved,
+        action: 'CLEARED_BY_AUTHORIZATION'
+      });
+    }
+    return resolved;
+  }
+
+  if (incomingVal === undefined) {
+    if (existingNonEmpty) {
+      auditEvents?.push({
+        field,
+        classification: 'MISSING_FIELD',
+        existingValue: normalizedExisting,
+        incomingValue: undefined,
+        plannedValue: normalizedExisting,
+        action: 'PRESERVED_EXISTING'
+      });
+      return normalizedExisting;
+    }
+    return normalizedExisting ?? defaultForNew;
+  }
+
+  if (incomingVal === null) {
+    if (existingNonEmpty) {
+      auditEvents?.push({
+        field,
+        classification: 'EXPLICIT_NULL',
+        existingValue: normalizedExisting,
+        incomingValue: null,
+        plannedValue: normalizedExisting,
+        action: 'PRESERVED_EXISTING'
+      });
+      if (blockAmbiguousOverwrites) {
+        conflicts?.push({
+          code: 'DATA_PRESERVATION_CONFLICT',
+          detail: `${entityLabel} field '${field}' attempted unauthorized null overwrite of existing value.`
+        });
+      }
+      return normalizedExisting;
+    }
+    return normalizedExisting ?? defaultForNew;
+  }
+
+  if (isEmptyPreservationValue(incomingVal)) {
+    if (existingNonEmpty) {
+      auditEvents?.push({
+        field,
+        classification: 'EMPTY_VALUE',
+        existingValue: normalizedExisting,
+        incomingValue: incomingVal,
+        plannedValue: normalizedExisting,
+        action: 'PRESERVED_EXISTING'
+      });
+      if (blockAmbiguousOverwrites) {
+        conflicts?.push({
+          code: 'DATA_PRESERVATION_CONFLICT',
+          detail: `${entityLabel} field '${field}' attempted unauthorized empty overwrite of existing value.`
+        });
+      }
+      return normalizedExisting;
+    }
+    return incomingVal;
+  }
+
+  if (isCoreIdentityField && preserveCoreIdentity && existingNonEmpty) {
+    if (canonicalJson(normalizedExisting) !== canonicalJson(incomingVal)) {
+      auditEvents?.push({
+        field,
+        classification: 'CORE_IDENTITY_LOCKED',
+        existingValue: normalizedExisting,
+        incomingValue: incomingVal,
+        plannedValue: normalizedExisting,
+        action: 'PRESERVED_CORE_IDENTITY'
+      });
+    }
+    return normalizedExisting;
+  }
+
+  if (existingNonEmpty && canonicalJson(normalizedExisting) !== canonicalJson(incomingVal)) {
+    auditEvents?.push({
+      field,
+      classification: 'VERIFIED_REPLACEMENT',
+      existingValue: normalizedExisting,
+      incomingValue: incomingVal,
+      plannedValue: incomingVal,
+      action: 'UPDATED_WITH_VERIFIED_VALUE'
+    });
+  }
+
+  return incomingVal;
+}
+
 function normalizeHighlightsValue(val) {
   if (val == null || val === '') return null;
   return Array.isArray(val) ? val.map(String).join(', ') : String(val);
@@ -21,47 +179,123 @@ function normalizeHighlightsValue(val) {
 
 function buildTargetAccommodationFields(acc, stateId, districtId, existingAcc, policyFlags = {}) {
   const preserveNonNullImg = policyFlags.preserveExistingNonNullAccImages !== false;
-  const targetImageUrl =
-    acc.imageUrl != null
-      ? acc.imageUrl
-      : (preserveNonNullImg && existingAcc?.image_url ? existingAcc.image_url : null);
+  const authorizedClears = getAuthorizedClearSet(acc, policyFlags);
+  const blockAmbiguousOverwrites = Boolean(policyFlags.blockAmbiguousOverwrites || acc?.rejectDestructiveOverwrites);
+  const hasExisting = Boolean(existingAcc);
+  const auditEvents = [];
+  const conflicts = [];
 
-  const verificationStatus = ['verified_operational', 'operator_listed', 'unverified'].includes(acc.verificationStatus)
+  const resolveAcc = (field, existingVal, incomingVal, defaultForNew = null) =>
+    resolvePreservedField({
+      field,
+      existingVal,
+      incomingVal,
+      hasExisting,
+      defaultForNew,
+      authorizedClears,
+      blockAmbiguousOverwrites,
+      auditEvents,
+      conflicts,
+      entityLabel: 'accommodation'
+    });
+
+  const targetImageUrl = authorizedClears.has('image_url')
+    ? (acc.imageUrl ?? null)
+    : (!isEmptyPreservationValue(acc.imageUrl)
+        ? acc.imageUrl
+        : (preserveNonNullImg && !isEmptyPreservationValue(existingAcc?.image_url) ? existingAcc.image_url : null));
+  if (hasExisting && !authorizedClears.has('image_url') && isEmptyPreservationValue(acc.imageUrl) && !isEmptyPreservationValue(existingAcc?.image_url)) {
+    auditEvents.push({
+      field: 'image_url',
+      classification: acc.imageUrl === undefined ? 'MISSING_FIELD' : (acc.imageUrl === null ? 'EXPLICIT_NULL' : 'EMPTY_VALUE'),
+      existingValue: existingAcc.image_url,
+      incomingValue: acc.imageUrl ?? null,
+      plannedValue: existingAcc.image_url,
+      action: 'PRESERVED_EXISTING'
+    });
+  }
+
+  let verificationStatus = ['verified_operational', 'operator_listed', 'unverified'].includes(acc.verificationStatus)
     ? acc.verificationStatus
     : 'operator_listed';
+  if (
+    hasExisting &&
+    !authorizedClears.has('verification_status') &&
+    existingAcc.verification_status === 'verified_operational' &&
+    (!acc.verificationStatus || acc.verificationStatus === 'operator_listed' || acc.verificationStatus === 'unverified') &&
+    acc.operationalStatus !== 'closed' &&
+    acc.operationalStatus !== 'under_reconstruction'
+  ) {
+    verificationStatus = existingAcc.verification_status;
+    auditEvents.push({
+      field: 'verification_status',
+      classification: 'STATUS_DOWNGRADE_PREVENTED',
+      existingValue: existingAcc.verification_status,
+      incomingValue: acc.verificationStatus ?? null,
+      plannedValue: existingAcc.verification_status,
+      action: 'PRESERVED_EXISTING'
+    });
+  }
 
-  const safetyPayload =
+  const existingSafety = parseDbJson(existingAcc?.safety_evidence_json, null);
+  const incomingSafetyPayload =
     acc.safetyEvidence && typeof acc.safetyEvidence === 'object'
-      ? acc.safetyEvidence
-      : {
-          note: acc.safetyEvidence || null,
-          coordVerificationStatus: acc.coordVerificationStatus || null
-        };
+      ? { ...acc.safetyEvidence }
+      : (acc.safetyEvidence ? { note: acc.safetyEvidence, coordVerificationStatus: acc.coordVerificationStatus || null } : {});
+  if (acc.coordVerificationStatus !== undefined && incomingSafetyPayload.coordVerificationStatus === undefined) {
+    incomingSafetyPayload.coordVerificationStatus = acc.coordVerificationStatus || null;
+  }
+  if (acc.operationalStatus !== undefined) incomingSafetyPayload.operationalStatus = acc.operationalStatus;
+  if (acc.operationalNote !== undefined) incomingSafetyPayload.operationalNote = acc.operationalNote;
+  if (acc.mapVerificationStatus !== undefined) incomingSafetyPayload.mapVerificationStatus = acc.mapVerificationStatus;
+  if (acc.directionsEnabled !== undefined) incomingSafetyPayload.directionsEnabled = Boolean(acc.directionsEnabled);
+
+  const safetyPayload = hasExisting && existingSafety && typeof existingSafety === 'object' && !authorizedClears.has('safety_evidence_json')
+    ? { ...existingSafety, ...incomingSafetyPayload }
+    : (Object.keys(incomingSafetyPayload).length > 0
+        ? incomingSafetyPayload
+        : { note: null, coordVerificationStatus: acc.coordVerificationStatus || null });
+
+  const existingFacilities = parseDbJson(existingAcc?.published_facilities_json, []);
+  const publishedFacilities = resolveAcc('published_facilities_json', existingFacilities, acc.publishedFacilities, []);
+
+  const incomingLat = acc.latitude !== undefined ? normalizeDecimal(acc.latitude) : undefined;
+  const incomingLon = acc.longitude !== undefined ? normalizeDecimal(acc.longitude) : undefined;
+  const targetLat = resolveAcc('latitude', normalizeDecimal(existingAcc?.latitude), incomingLat, null);
+  const targetLon = resolveAcc('longitude', normalizeDecimal(existingAcc?.longitude), incomingLon, null);
+
+  const existingLastVerified = formatDbDate(existingAcc?.last_verified_at);
+  const incomingLastVerified = acc.lastVerifiedAt !== undefined ? formatDbDate(acc.lastVerifiedAt) : undefined;
+  const targetLastVerified = resolveAcc('last_verified_at', existingLastVerified, incomingLastVerified, null);
 
   return {
-    source_id: acc.sourceId,
-    state_id: stateId,
-    district_id: districtId,
-    zone_name: acc.zoneName,
-    name: acc.name,
-    accommodation_type: acc.accommodationType,
-    operator_name: acc.operatorName ?? existingAcc?.operator_name ?? null,
-    registration_info: acc.registrationInfo ?? existingAcc?.registration_info ?? null,
-    address: acc.address ?? existingAcc?.address ?? null,
-    pincode: acc.pincode ?? existingAcc?.pincode ?? null,
-    phone: acc.phone ?? existingAcc?.phone ?? null,
-    email: acc.email ?? existingAcc?.email ?? null,
-    official_website: acc.officialWebsite ?? existingAcc?.official_website ?? null,
-    booking_url: acc.bookingUrl ?? existingAcc?.booking_url ?? null,
-    google_maps_url: acc.googleMapsUrl ?? existingAcc?.google_maps_url ?? null,
-    image_url: targetImageUrl,
-    latitude: acc.latitude !== undefined ? normalizeDecimal(acc.latitude) : normalizeDecimal(existingAcc?.latitude),
-    longitude: acc.longitude !== undefined ? normalizeDecimal(acc.longitude) : normalizeDecimal(existingAcc?.longitude),
-    tariff_range: acc.tariffRange ?? existingAcc?.tariff_range ?? null,
-    published_facilities_json: acc.publishedFacilities || [],
-    safety_evidence_json: safetyPayload,
-    verification_status: verificationStatus,
-    last_verified_at: acc.lastVerifiedAt ? formatDbDate(acc.lastVerifiedAt) : null
+    fields: {
+      source_id: acc.sourceId,
+      state_id: stateId,
+      district_id: districtId,
+      zone_name: resolveAcc('zone_name', existingAcc?.zone_name, acc.zoneName, acc.zoneName ?? null),
+      name: resolveAcc('name', existingAcc?.name, acc.name, acc.name),
+      accommodation_type: resolveAcc('accommodation_type', existingAcc?.accommodation_type, acc.accommodationType, acc.accommodationType),
+      operator_name: resolveAcc('operator_name', existingAcc?.operator_name, acc.operatorName, null),
+      registration_info: resolveAcc('registration_info', existingAcc?.registration_info, acc.registrationInfo, null),
+      address: resolveAcc('address', existingAcc?.address, acc.address, null),
+      pincode: resolveAcc('pincode', existingAcc?.pincode, acc.pincode, null),
+      phone: resolveAcc('phone', existingAcc?.phone, acc.phone, null),
+      email: resolveAcc('email', existingAcc?.email, acc.email, null),
+      official_website: resolveAcc('official_website', existingAcc?.official_website, acc.officialWebsite, null),
+      booking_url: resolveAcc('booking_url', existingAcc?.booking_url, acc.bookingUrl, null),
+      google_maps_url: resolveAcc('google_maps_url', existingAcc?.google_maps_url, acc.googleMapsUrl, null),
+      image_url: targetImageUrl,
+      latitude: targetLat,
+      longitude: targetLon,
+      tariff_range: resolveAcc('tariff_range', existingAcc?.tariff_range, acc.tariffRange, null),
+      published_facilities_json: publishedFacilities,
+      safety_evidence_json: safetyPayload,
+      verification_status: verificationStatus,
+      last_verified_at: targetLastVerified
+    },
+    auditEvents,
+    conflicts
   };
 }
 
@@ -93,76 +327,374 @@ function serializeDbAccForCompare(row) {
   };
 }
 
-function buildTargetPlaceFields(spot, stateId, districtId, idx, existingPlace, { preserveCoreIdentity = false } = {}) {
-  const preserveField = (existingVal, candidateVal) => {
-    if (!preserveCoreIdentity) return candidateVal ?? null;
-    if (existingVal !== null && existingVal !== undefined && String(existingVal).trim() !== '') {
-      return existingVal;
-    }
-    return candidateVal ?? null;
-  };
+function buildTargetPlaceFields(
+  spot,
+  stateId,
+  districtId,
+  idx,
+  existingPlace,
+  { preserveCoreIdentity = false, retainedSlugs = new Map(), policyFlags = {} } = {}
+) {
+  const hasExisting = Boolean(existingPlace);
+  const authorizedClears = getAuthorizedClearSet(spot, policyFlags);
+  const authorizedOverwrites = getAuthorizedOverwriteSet(spot, policyFlags);
+  const blockAmbiguousOverwrites = Boolean(policyFlags.blockAmbiguousOverwrites || spot?.rejectDestructiveOverwrites);
+  const auditEvents = [];
+  const conflicts = [];
+
+  const resolvePlace = (field, existingVal, incomingVal, defaultForNew = null, isCore = false) =>
+    resolvePreservedField({
+      field,
+      existingVal,
+      incomingVal,
+      hasExisting,
+      defaultForNew,
+      authorizedClears,
+      isCoreIdentityField: isCore,
+      preserveCoreIdentity,
+      blockAmbiguousOverwrites,
+      auditEvents,
+      conflicts,
+      entityLabel: 'tourist_place'
+    });
 
   // Preserve verified live image_url if DB already holds a valid non-placeholder URL
-  const hasExistingImageUrl =
-    existingPlace?.image_url &&
-    existingPlace.image_url !== PLACE_PLACEHOLDER;
+  const existingImg = existingPlace?.image_url ?? null;
+  const hasExistingRealImage =
+    !isEmptyPreservationValue(existingImg) && existingImg !== PLACE_PLACEHOLDER;
+  let targetImageUrl = existingPlace ? (existingImg ?? PLACE_PLACEHOLDER) : PLACE_PLACEHOLDER;
+  if (!hasExisting) {
+    targetImageUrl = !isEmptyPreservationValue(spot.imageUrl) ? spot.imageUrl : PLACE_PLACEHOLDER;
+  } else if (authorizedClears.has('image_url')) {
+    targetImageUrl = spot.imageUrl ?? PLACE_PLACEHOLDER;
+    auditEvents.push({
+      field: 'image_url',
+      classification: 'AUTHORIZED_CLEAR',
+      existingValue: existingImg,
+      incomingValue: spot.imageUrl ?? null,
+      plannedValue: targetImageUrl,
+      action: 'CLEARED_BY_AUTHORIZATION'
+    });
+  } else if (!isEmptyPreservationValue(spot.imageUrl)) {
+    if (!hasExistingRealImage) {
+      targetImageUrl = spot.imageUrl;
+    } else if (spot.imageUrl === PLACE_PLACEHOLDER) {
+      auditEvents.push({
+        field: 'image_url',
+        classification: 'PLACEHOLDER_DOWNGRADE_PREVENTED',
+        existingValue: existingImg,
+        incomingValue: spot.imageUrl,
+        plannedValue: existingImg,
+        action: 'PRESERVED_EXISTING'
+      });
+    } else if (spot.imageUrl !== existingImg) {
+      if (authorizedOverwrites.has('image_url')) {
+        targetImageUrl = spot.imageUrl;
+      } else {
+        targetImageUrl = existingImg;
+        conflicts.push({
+          code: 'IMAGE_OVERWRITE_CONFLICT',
+          detail: `Existing non-placeholder image_url ('${existingImg}') cannot be silently overwritten by '${spot.imageUrl}'.`
+        });
+      }
+    }
+  } else if (hasExistingRealImage && spot.imageUrl === null) {
+    auditEvents.push({
+      field: 'image_url',
+      classification: 'EXPLICIT_NULL',
+      existingValue: existingImg,
+      incomingValue: null,
+      plannedValue: existingImg,
+      action: 'PRESERVED_EXISTING'
+    });
+  }
 
-  const fallbackImageUrl = hasExistingImageUrl ? existingPlace.image_url : PLACE_PLACEHOLDER;
+  // Coordinates & map fields preservation
+  const existingLat = normalizeDecimal(existingPlace?.latitude);
+  const existingLon = normalizeDecimal(existingPlace?.longitude);
+  const incomingLat = spot.latitude !== undefined ? normalizeDecimal(spot.latitude) : undefined;
+  const incomingLon = spot.longitude !== undefined ? normalizeDecimal(spot.longitude) : undefined;
+
+  let targetLat;
+  let targetLon;
+  let targetMapStatus;
+
+  if (!hasExisting) {
+    targetLat = incomingLat ?? null;
+    targetLon = incomingLon ?? null;
+    targetMapStatus = spot.mapVerificationStatus;
+  } else {
+    const clearCoords = authorizedClears.has('coordinates') || authorizedClears.has('latitude') || authorizedClears.has('longitude');
+    const existingHasCoords = existingLat != null && existingLon != null;
+    const incomingHasCoords = incomingLat != null && incomingLon != null;
+
+    if (clearCoords) {
+      targetLat = incomingLat ?? null;
+      targetLon = incomingLon ?? null;
+      targetMapStatus = spot.mapVerificationStatus || existingPlace.map_verification_status;
+      auditEvents.push({
+        field: 'coordinates',
+        classification: 'AUTHORIZED_CLEAR',
+        existingValue: existingHasCoords ? [existingLat, existingLon] : null,
+        incomingValue: incomingHasCoords ? [incomingLat, incomingLon] : null,
+        plannedValue: targetLat != null && targetLon != null ? [targetLat, targetLon] : null,
+        action: 'CLEARED_BY_AUTHORIZATION'
+      });
+    } else if (existingHasCoords && !incomingHasCoords) {
+      targetLat = existingLat;
+      targetLon = existingLon;
+      targetMapStatus = existingPlace.map_verification_status || spot.mapVerificationStatus;
+      auditEvents.push({
+        field: 'coordinates',
+        classification: spot.latitude === null || spot.longitude === null ? 'EXPLICIT_NULL' : 'MISSING_FIELD',
+        existingValue: [existingLat, existingLon],
+        incomingValue: null,
+        plannedValue: [existingLat, existingLon],
+        action: 'PRESERVED_EXISTING'
+      });
+    } else if (existingHasCoords && incomingHasCoords && (existingLat !== incomingLat || existingLon !== incomingLon)) {
+      const shiftKm = approxDistanceKm(existingLat, existingLon, incomingLat, incomingLon);
+      if (shiftKm > 25 && !authorizedOverwrites.has('coordinates')) {
+        targetLat = existingLat;
+        targetLon = existingLon;
+        targetMapStatus = existingPlace.map_verification_status || spot.mapVerificationStatus;
+        conflicts.push({
+          code: 'AMBIGUOUS_COORDINATE_OVERWRITE_CONFLICT',
+          detail: `Incoming coordinates shift by ${shiftKm.toFixed(2)} km from verified DB coordinates without authorization.`
+        });
+      } else {
+        targetLat = incomingLat;
+        targetLon = incomingLon;
+        targetMapStatus = spot.mapVerificationStatus || existingPlace.map_verification_status;
+        auditEvents.push({
+          field: 'coordinates',
+          classification: 'VERIFIED_REPLACEMENT',
+          existingValue: [existingLat, existingLon],
+          incomingValue: [incomingLat, incomingLon],
+          plannedValue: [targetLat, targetLon],
+          action: 'UPDATED_WITH_VERIFIED_VALUE'
+        });
+      }
+    } else {
+      targetLat = resolvePlace('latitude', existingLat, incomingLat, null);
+      targetLon = resolvePlace('longitude', existingLon, incomingLon, null);
+      targetMapStatus = spot.mapVerificationStatus || existingPlace.map_verification_status;
+    }
+  }
+
+  // Directions flag: respect explicit safety restriction disablement, otherwise preserve active directions when coords preserved
+  const isSafetyDirectionsLock =
+    spot.directionsEnabled === false &&
+    (spot.publicationStatus === 'informational_only' ||
+      spot.publicAccessStatus === 'restricted' ||
+      spot.publicAccessStatus === 'closed' ||
+      spot.travelAdvisoryStatus === 'do_not_visit' ||
+      spot.travelAdvisoryStatus === 'restricted_or_caution');
+  let targetDirectionsEnabled = spot.directionsEnabled ? 1 : 0;
+  if (
+    hasExisting &&
+    Number(existingPlace.directions_enabled) === 1 &&
+    !spot.directionsEnabled &&
+    !isSafetyDirectionsLock &&
+    !authorizedClears.has('directions_enabled') &&
+    targetLat != null &&
+    targetLon != null
+  ) {
+    targetDirectionsEnabled = 1;
+    auditEvents.push({
+      field: 'directions_enabled',
+      classification: 'VERIFIED_PIN_DIRECTIONS_PRESERVED',
+      existingValue: 1,
+      incomingValue: 0,
+      plannedValue: 1,
+      action: 'PRESERVED_EXISTING'
+    });
+  }
+
+  // Rating preservation group (prevents wiping e.g. rating_value: 4.5 to null)
+  const existingRatingVal = hasExisting ? normalizeDecimal(existingPlace.rating_value) : null;
+  const existingRatingScale = hasExisting && existingPlace.rating_scale != null ? Number(existingPlace.rating_scale) : null;
+  const existingRatingSource = hasExisting ? (existingPlace.rating_source ?? null) : null;
+  const existingRatingReviewCount = hasExisting ? (existingPlace.rating_review_count ?? null) : null;
+  const existingRatingLastChecked = hasExisting ? formatDbDate(existingPlace.rating_last_checked) : null;
+
+  let targetRatingValue = null;
+  let targetRatingScale = null;
+  let targetRatingSource = null;
+  let targetRatingReviewCount = null;
+  let targetRatingLastChecked = null;
+
+  if (hasExisting && authorizedClears.has('rating_value')) {
+    targetRatingValue = null;
+    targetRatingScale = null;
+    targetRatingSource = null;
+    targetRatingReviewCount = null;
+    targetRatingLastChecked = null;
+    auditEvents.push({
+      field: 'rating_value',
+      classification: 'AUTHORIZED_CLEAR',
+      existingValue: existingRatingVal,
+      incomingValue: null,
+      plannedValue: null,
+      action: 'CLEARED_BY_AUTHORIZATION'
+    });
+  } else if (spot.ratingValue != null) {
+    targetRatingValue = normalizeDecimal(spot.ratingValue);
+    targetRatingScale = spot.ratingScale != null ? Number(spot.ratingScale) : existingRatingScale;
+    targetRatingSource = spot.ratingSource ?? existingRatingSource ?? null;
+    targetRatingReviewCount = spot.ratingReviewCount ?? existingRatingReviewCount ?? null;
+    targetRatingLastChecked = spot.ratingLastChecked != null ? formatDbDate(spot.ratingLastChecked) : existingRatingLastChecked;
+    if (hasExisting && existingRatingVal != null && existingRatingVal !== targetRatingValue) {
+      auditEvents.push({
+        field: 'rating_value',
+        classification: 'VERIFIED_REPLACEMENT',
+        existingValue: existingRatingVal,
+        incomingValue: targetRatingValue,
+        plannedValue: targetRatingValue,
+        action: 'UPDATED_WITH_VERIFIED_VALUE'
+      });
+    }
+  } else if (hasExisting) {
+    targetRatingValue = existingRatingVal;
+    targetRatingScale = existingRatingScale;
+    targetRatingSource = existingRatingSource;
+    targetRatingReviewCount = existingRatingReviewCount;
+    targetRatingLastChecked = existingRatingLastChecked;
+    if (existingRatingVal != null) {
+      auditEvents.push({
+        field: 'rating_value',
+        classification: spot.ratingValue === null ? 'EXPLICIT_NULL' : 'MISSING_FIELD',
+        existingValue: existingRatingVal,
+        incomingValue: spot.ratingValue ?? null,
+        plannedValue: existingRatingVal,
+        action: 'PRESERVED_EXISTING'
+      });
+      if (blockAmbiguousOverwrites && spot.ratingValue === null) {
+        conflicts.push({
+          code: 'DATA_PRESERVATION_CONFLICT',
+          detail: `tourist_place field 'rating_value' attempted unauthorized null overwrite of existing value (${existingRatingVal}).`
+        });
+      }
+    }
+  }
+
+  // Parse existing JSON fields cleanly for empty-overwrite protection
+  const existingAltNames = parseDbJson(existingPlace?.alternative_names, []);
+  const existingSecondaryCats = parseDbJson(existingPlace?.secondary_categories, []);
+  const existingThingsToDo = parseDbJson(existingPlace?.things_to_do, []);
+  const existingNearby = parseDbJson(existingPlace?.nearby_attractions_json, []);
+  const existingVisitorInfo = parseDbJson(existingPlace?.visitor_info_json, {});
+  const existingTransportInfo = parseDbJson(existingPlace?.transport_info_json, {});
+  const existingAccessibilityDetails = parseDbJson(existingPlace?.accessibility_details_json, {});
+  const existingBudgetInfo = parseDbJson(existingPlace?.budget_info_json, null);
+  const existingVerificationMeta = parseDbJson(existingPlace?.verification_metadata_json, {});
+
+  const incomingNearby = spot.nearbyAttractions ||
+    (spot.nearbyAttractionSlugs || []).map((slug) => retainedSlugs.get(slug) ?? slug);
+  const incomingTransport =
+    typeof spot.transportInfo === 'string'
+      ? (spot.transportInfo.trim() ? { lastMileRoute: spot.transportInfo.trim() } : {})
+      : (spot.transportInfo === undefined ? undefined : (spot.transportInfo || {}));
+  const resolvedIncomingParentSlug =
+    spot.parentPlaceSlug != null
+      ? (retainedSlugs.get(spot.parentPlaceSlug) ?? spot.parentPlaceSlug)
+      : spot.parentPlaceSlug;
+
+  // Preserve confirmed enum values when incoming only passes unconfirmed/unknown default
+  const targetPhysicalAcc =
+    hasExisting &&
+    !authorizedClears.has('physical_accessibility') &&
+    (!spot.physicalAccessibility || spot.physicalAccessibility === 'unknown') &&
+    existingPlace.physical_accessibility &&
+    existingPlace.physical_accessibility !== 'unknown'
+      ? existingPlace.physical_accessibility
+      : (spot.physicalAccessibility || 'unknown');
+
+  const targetPublicAccess =
+    hasExisting &&
+    !authorizedClears.has('public_access_status') &&
+    (!spot.publicAccessStatus || spot.publicAccessStatus === 'unconfirmed') &&
+    existingPlace.public_access_status &&
+    existingPlace.public_access_status !== 'unconfirmed'
+      ? existingPlace.public_access_status
+      : (spot.publicAccessStatus || 'unconfirmed');
+
+  const targetTravelAdvisory =
+    hasExisting &&
+    !authorizedClears.has('travel_advisory_status') &&
+    (!spot.travelAdvisoryStatus || spot.travelAdvisoryStatus === 'insufficient_info') &&
+    existingPlace.travel_advisory_status &&
+    existingPlace.travel_advisory_status !== 'insufficient_info'
+      ? existingPlace.travel_advisory_status
+      : (spot.travelAdvisoryStatus || 'insufficient_info');
 
   return {
-    source_id: spot.sourceId,
-    state_id: stateId,
-    district_id: districtId,
-    administrative_block: spot.administrativeBlock ?? existingPlace?.administrative_block ?? null,
-    name: preserveCoreIdentity && existingPlace ? existingPlace.name : spot.name,
-    bengali_name: spot.bengaliName ?? existingPlace?.bengali_name ?? null,
-    alternative_names: spot.alternativeNames || [],
-    slug: existingPlace ? existingPlace.slug : spot.slug,
-    category: preserveCoreIdentity && existingPlace ? existingPlace.category : spot.category,
-    secondary_categories: spot.secondaryCategories || [],
-    location: preserveField(existingPlace?.location, spot.location),
-    nearest_town_village: spot.nearestTownVillage ?? existingPlace?.nearest_town_village ?? null,
-    parent_place_slug: spot.parentPlaceSlug ?? existingPlace?.parent_place_slug ?? null,
-    description: preserveField(existingPlace?.description, spot.description),
-    about_text: spot.aboutText ?? existingPlace?.about_text ?? null,
-    history_text: spot.historyText ?? existingPlace?.history_text ?? null,
-    cultural_natural_significance:
-      spot.culturalNaturalSignificance ?? existingPlace?.cultural_natural_significance ?? null,
-    local_legends: spot.localLegends ?? existingPlace?.local_legends ?? null,
-    image_url: existingPlace ? existingPlace.image_url : fallbackImageUrl,
-    map_query: preserveField(existingPlace?.map_query, spot.mapQuery),
-    map_url: preserveField(existingPlace?.map_url, spot.mapUrl),
-    latitude: normalizeDecimal(spot.latitude),
-    longitude: normalizeDecimal(spot.longitude),
-    map_verification_status: spot.mapVerificationStatus,
-    google_place_id: spot.googlePlaceId ?? existingPlace?.google_place_id ?? null,
-    directions_enabled: spot.directionsEnabled ? 1 : 0,
-    physical_accessibility: spot.physicalAccessibility || 'unknown',
-    public_access_status: spot.publicAccessStatus || 'unconfirmed',
-    travel_advisory_status: spot.travelAdvisoryStatus || 'insufficient_info',
-    publication_status: spot.publicationStatus,
-    decision_reason: spot.decisionReason ?? existingPlace?.decision_reason ?? null,
-    highlights: preserveField(existingPlace?.highlights, normalizeHighlightsValue(spot.highlights)),
-    things_to_do: spot.thingsToDo || [],
-    local_food_culture: spot.localFoodCulture ?? existingPlace?.local_food_culture ?? null,
-    nearby_attractions_json: spot.nearbyAttractions || [],
-    best_time_to_visit: spot.bestTimeToVisit ?? existingPlace?.best_time_to_visit ?? null,
-    visitor_info_json: spot.visitorInfo || {},
-    transport_info_json: spot.transportInfo || {},
-    accessibility_details_json: spot.accessibilityDetails || {},
-    safety_notes: spot.safetyNotes ?? existingPlace?.safety_notes ?? null,
-    budget_info_json: spot.budgetInfo ?? null,
-    verification_metadata_json: spot.verificationMetadata || {},
-    badge: preserveField(existingPlace?.badge, spot.badge || 'Attraction'),
-    is_popular: spot.isPopular ? 1 : 0,
-    is_offbeat: spot.isOffbeat ? 1 : 0,
-    is_top_rated: spot.isTopRated ? 1 : 0,
-    rating_value: null,
-    rating_scale: spot.ratingValue != null && spot.ratingScale != null ? Number(spot.ratingScale) : null,
-    rating_source: spot.ratingValue != null ? (spot.ratingSource ?? null) : null,
-    rating_review_count: spot.ratingValue != null ? (spot.ratingReviewCount ?? null) : null,
-    rating_last_checked: spot.ratingValue != null ? formatDbDate(spot.ratingLastChecked) : null,
-    display_order: existingPlace?.display_order ?? idx + 1
+    fields: {
+      source_id: existingPlace?.source_id || spot.sourceId,
+      state_id: stateId,
+      district_id: districtId,
+      administrative_block: resolvePlace('administrative_block', existingPlace?.administrative_block, spot.administrativeBlock, null),
+      name: resolvePlace('name', existingPlace?.name, spot.name, spot.name, true),
+      bengali_name: resolvePlace('bengali_name', existingPlace?.bengali_name, spot.bengaliName, null),
+      alternative_names: resolvePlace('alternative_names', existingAltNames, spot.alternativeNames, []),
+      slug: existingPlace ? existingPlace.slug : spot.slug,
+      category: resolvePlace('category', existingPlace?.category, spot.category, spot.category, true),
+      secondary_categories: resolvePlace('secondary_categories', existingSecondaryCats, spot.secondaryCategories, []),
+      location: resolvePlace('location', existingPlace?.location, spot.location, null, true),
+      nearest_town_village: resolvePlace('nearest_town_village', existingPlace?.nearest_town_village, spot.nearestTownVillage, null),
+      parent_place_slug: resolvePlace('parent_place_slug', existingPlace?.parent_place_slug, resolvedIncomingParentSlug, null),
+      description: resolvePlace('description', existingPlace?.description, spot.description, null, true),
+      about_text: resolvePlace('about_text', existingPlace?.about_text, spot.aboutText, null),
+      history_text: resolvePlace('history_text', existingPlace?.history_text, spot.historyText, null),
+      cultural_natural_significance: resolvePlace(
+        'cultural_natural_significance',
+        existingPlace?.cultural_natural_significance,
+        spot.culturalNaturalSignificance,
+        null
+      ),
+      local_legends: resolvePlace('local_legends', existingPlace?.local_legends, spot.localLegends, null),
+      image_url: targetImageUrl,
+      map_query: resolvePlace('map_query', existingPlace?.map_query, spot.mapQuery, null, true),
+      map_url: resolvePlace('map_url', existingPlace?.map_url, spot.mapUrl, null, true),
+      latitude: targetLat,
+      longitude: targetLon,
+      map_verification_status: targetMapStatus,
+      google_place_id: resolvePlace('google_place_id', existingPlace?.google_place_id, spot.googlePlaceId, null),
+      directions_enabled: targetDirectionsEnabled,
+      physical_accessibility: targetPhysicalAcc,
+      public_access_status: targetPublicAccess,
+      travel_advisory_status: targetTravelAdvisory,
+      publication_status: resolvePlace('publication_status', existingPlace?.publication_status, spot.publicationStatus, spot.publicationStatus),
+      decision_reason: resolvePlace('decision_reason', existingPlace?.decision_reason, spot.decisionReason, null),
+      highlights: resolvePlace('highlights', existingPlace?.highlights, normalizeHighlightsValue(spot.highlights), null, true),
+      things_to_do: resolvePlace('things_to_do', existingThingsToDo, spot.thingsToDo, []),
+      local_food_culture: resolvePlace('local_food_culture', existingPlace?.local_food_culture, spot.localFoodCulture, null),
+      nearby_attractions_json: resolvePlace(
+        'nearby_attractions_json',
+        existingNearby,
+        spot.nearbyAttractions === undefined && spot.nearbyAttractionSlugs === undefined ? undefined : incomingNearby,
+        []
+      ),
+      best_time_to_visit: resolvePlace('best_time_to_visit', existingPlace?.best_time_to_visit, spot.bestTimeToVisit, null),
+      visitor_info_json: resolvePlace('visitor_info_json', existingVisitorInfo, spot.visitorInfo, {}),
+      transport_info_json: resolvePlace('transport_info_json', existingTransportInfo, incomingTransport, {}),
+      accessibility_details_json: resolvePlace('accessibility_details_json', existingAccessibilityDetails, spot.accessibilityDetails, {}),
+      safety_notes: resolvePlace('safety_notes', existingPlace?.safety_notes, spot.safetyNotes, null),
+      budget_info_json: resolvePlace('budget_info_json', existingBudgetInfo, spot.budgetInfo, null),
+      verification_metadata_json: resolvePlace('verification_metadata_json', existingVerificationMeta, spot.verificationMetadata, {}),
+      badge: resolvePlace('badge', existingPlace?.badge, spot.badge || 'Attraction', 'Attraction', true),
+      is_popular: spot.isPopular === undefined && hasExisting ? (Number(existingPlace.is_popular) ? 1 : 0) : (spot.isPopular ? 1 : 0),
+      is_offbeat: spot.isOffbeat === undefined && hasExisting ? (Number(existingPlace.is_offbeat) ? 1 : 0) : (spot.isOffbeat ? 1 : 0),
+      is_top_rated: spot.isTopRated === undefined && hasExisting ? (Number(existingPlace.is_top_rated) ? 1 : 0) : (spot.isTopRated ? 1 : 0),
+      rating_value: targetRatingValue,
+      rating_scale: targetRatingScale,
+      rating_source: targetRatingSource,
+      rating_review_count: targetRatingReviewCount,
+      rating_last_checked: targetRatingLastChecked,
+      display_order: existingPlace?.display_order ?? idx + 1
+    },
+    auditEvents,
+    conflicts
   };
 }
 
@@ -267,18 +799,24 @@ function buildDesiredStayLinksForPlace(spot, distancesList) {
       const dr = distByAcc.get(accSrcId);
       const mode = dr?.routeSegmentType || dr?.distanceMode;
       const rawKm = dr?.roadDistanceKm !== undefined ? dr.roadDistanceKm : dr?.distanceKm;
+      // A hybrid approach can still require a trek for the final segment.
+      const trekOnly = mode === 'trek_only_final_segment' ||
+        (mode === 'trek_trail_and_road_hybrid' && dr.travelMode === 'trek_only_final_segment');
       const isRoadKnown =
         dr &&
-        mode !== 'trek_only_final_segment' &&
+        !trekOnly &&
         mode !== 'trek_trail_and_road_hybrid' &&
         mode !== 'unknown' &&
         rawKm != null;
+      const distanceNotes = isRoadKnown
+        ? (dr?.publicDistanceNote ?? dr?.distanceNotes ?? `~${Number(rawKm).toFixed(1).replace(/\.0$/, '')} km by road`)
+        : (trekOnly
+            ? (dr?.publicDistanceNote ?? 'Trek-only final segment (confirm route access locally)')
+            : null);
       map.set(accSrcId, {
         accommodationSourceId: accSrcId,
         distance_km: isRoadKnown ? Number(Number(rawKm).toFixed(2)) : null,
-        distance_notes:
-          dr?.distanceNotes ??
-          (isRoadKnown ? `~${Number(rawKm).toFixed(1).replace(/\.0$/, '')} km by road` : null)
+        distance_notes: distanceNotes
       });
     }
   }
@@ -333,6 +871,10 @@ export async function generateDryRunPlan(conn, {
 
   const stateId = dbContext.state?.id || null;
   const districtId = dbContext.district?.id || null;
+  // Nearby lookups use the actual district slug retained for each matched place.
+  const retainedSlugs = new Map(reconciliation.destinationResults
+    .filter(r => !r.blocked && r.matchedPlace?.slug)
+    .map(r => [r.destination.slug, r.matchedPlace.slug]));
 
   // District about_description diff (preserve existing non-null when preserveCore or check exact)
   let districtUpdate = null;
@@ -350,6 +892,9 @@ export async function generateDryRunPlan(conn, {
 
   // Classify Accommodations
   const accOperations = [];
+  const lossReportEntries = [];
+  const childDrops = [];
+
   for (const res of reconciliation.accommodationResults) {
     const acc = res.accommodation;
     if (res.blocked) {
@@ -376,7 +921,23 @@ export async function generateDryRunPlan(conn, {
       });
       continue;
     }
-    const targetFields = buildTargetAccommodationFields(acc, stateId, districtId, res.matchedAcc, loaded.policyFlags);
+    const builtAcc = buildTargetAccommodationFields(acc, stateId, districtId, res.matchedAcc, loaded.policyFlags);
+    const targetFields = builtAcc.fields;
+    for (const evt of builtAcc.auditEvents) {
+      lossReportEntries.push({ entityType: 'accommodation', sourceId: acc.sourceId, id: res.matchedAcc?.id ?? null, ...evt });
+    }
+    if (builtAcc.conflicts.length > 0) {
+      accOperations.push({
+        operation: 'BLOCKED',
+        sourceId: acc.sourceId,
+        name: acc.name,
+        existingId: res.matchedAcc?.id ?? null,
+        reasons: builtAcc.conflicts,
+        fields: null,
+        diffs: {}
+      });
+      continue;
+    }
     if (!res.matchedAcc) {
       accOperations.push({
         operation: 'ADDED',
@@ -485,11 +1046,128 @@ export async function generateDryRunPlan(conn, {
       continue;
     }
 
-    const desiredStayLinks = buildDesiredStayLinksForPlace(spot, loaded.datasets.distances);
-    const desiredSources = buildDesiredSourcesForPlace(spot, srcById, loaded.districtSlug);
-    const targetFields = buildTargetPlaceFields(spot, stateId, districtId, idx, res.matchedPlace, {
-      preserveCoreIdentity: res.preserveCoreIdentity
+    let desiredStayLinks = buildDesiredStayLinksForPlace(spot, loaded.datasets.distances);
+    let desiredSources = buildDesiredSourcesForPlace(spot, srcById, loaded.districtSlug);
+    const builtPlace = buildTargetPlaceFields(spot, stateId, districtId, idx, res.matchedPlace, {
+      preserveCoreIdentity: res.preserveCoreIdentity,
+      retainedSlugs,
+      policyFlags: loaded.policyFlags
     });
+    const targetFields = builtPlace.fields;
+    for (const evt of builtPlace.auditEvents) {
+      lossReportEntries.push({
+        entityType: 'tourist_place',
+        sourceId: spot.sourceId,
+        slug: spot.slug,
+        id: res.matchedPlace?.id ?? null,
+        ...evt
+      });
+    }
+
+    const placePreservationConflicts = [...builtPlace.conflicts];
+
+    if (res.matchedPlace) {
+      const existingLinks = existingLinksByPlace.get(res.matchedPlace.id) || [];
+      const existingSources = existingSourcesByPlace.get(res.matchedPlace.id) || [];
+      const spotAuthorizedClears = getAuthorizedClearSet(spot, loaded.policyFlags);
+      const blockChildDrops = Boolean(loaded.policyFlags?.blockChildDrops || loaded.policyFlags?.blockAmbiguousOverwrites || spot.rejectDestructiveOverwrites);
+
+      if (existingLinks.length > 0 && desiredStayLinks.length === 0 && !spotAuthorizedClears.has('desiredStayLinks')) {
+        desiredStayLinks = existingLinks;
+        lossReportEntries.push({
+          entityType: 'tourist_place',
+          sourceId: spot.sourceId,
+          slug: spot.slug,
+          id: res.matchedPlace.id,
+          field: 'desiredStayLinks',
+          classification: spot.accommodationIds === undefined ? 'MISSING_FIELD' : 'EMPTY_VALUE',
+          existingValue: existingLinks.length,
+          incomingValue: 0,
+          plannedValue: existingLinks.length,
+          action: 'PRESERVED_EXISTING'
+        });
+        if (loaded.policyFlags?.blockAmbiguousOverwrites) {
+          placePreservationConflicts.push({
+            code: 'DATA_PRESERVATION_CONFLICT',
+            detail: `tourist_place '${spot.slug}' attempted unauthorized clear of ${existingLinks.length} existing stay links.`
+          });
+        }
+      } else if (existingLinks.length > 0) {
+        const nextAccIds = new Set(desiredStayLinks.map((l) => l.accommodationSourceId));
+        const droppedLinks = existingLinks.filter((l) => !nextAccIds.has(l.accommodationSourceId));
+        if (droppedLinks.length > 0) {
+          childDrops.push({
+            placeId: res.matchedPlace.id,
+            slug: spot.slug,
+            relation: 'tourist_place_accommodations',
+            droppedItems: droppedLinks
+          });
+          if (blockChildDrops) {
+            placePreservationConflicts.push({
+              code: 'CHILD_LINK_DROP_CONFLICT',
+              detail: `tourist_place '${spot.slug}' would drop ${droppedLinks.length} existing stay link(s).`
+            });
+          }
+        }
+      }
+
+      if (existingSources.length > 0 && desiredSources.length === 0 && !spotAuthorizedClears.has('desiredSources')) {
+        desiredSources = existingSources;
+        lossReportEntries.push({
+          entityType: 'tourist_place',
+          sourceId: spot.sourceId,
+          slug: spot.slug,
+          id: res.matchedPlace.id,
+          field: 'desiredSources',
+          classification: spot.sourceIds === undefined ? 'MISSING_FIELD' : 'EMPTY_VALUE',
+          existingValue: existingSources.length,
+          incomingValue: 0,
+          plannedValue: existingSources.length,
+          action: 'PRESERVED_EXISTING'
+        });
+        if (loaded.policyFlags?.blockAmbiguousOverwrites) {
+          placePreservationConflicts.push({
+            code: 'DATA_PRESERVATION_CONFLICT',
+            detail: `tourist_place '${spot.slug}' attempted unauthorized clear of ${existingSources.length} existing source citations.`
+          });
+        }
+      } else if (existingSources.length > 0) {
+        const nextSrcKeys = new Set(desiredSources.map((s) => `${s.source_title}|${s.source_url ?? ''}`));
+        const droppedSources = existingSources.filter((s) => !nextSrcKeys.has(`${s.source_title}|${s.source_url ?? ''}`));
+        if (droppedSources.length > 0) {
+          childDrops.push({
+            placeId: res.matchedPlace.id,
+            slug: spot.slug,
+            relation: 'tourist_place_sources',
+            droppedItems: droppedSources
+          });
+          if (blockChildDrops) {
+            placePreservationConflicts.push({
+              code: 'CHILD_SOURCE_DROP_CONFLICT',
+              detail: `tourist_place '${spot.slug}' would drop ${droppedSources.length} existing citation(s).`
+            });
+          }
+        }
+      }
+    }
+
+    if (placePreservationConflicts.length > 0) {
+      placeOperations.push({
+        operation: 'BLOCKED',
+        sourceId: spot.sourceId,
+        slug: spot.slug,
+        name: spot.name,
+        existingId: res.matchedPlaceId,
+        reasons: placePreservationConflicts,
+        fields: null,
+        diffs: {},
+        stayLinksChanged: false,
+        desiredStayLinks: [],
+        sourcesChanged: false,
+        desiredSources: []
+      });
+      continue;
+    }
 
     if (!res.matchedPlace) {
       placeOperations.push({
@@ -600,6 +1278,19 @@ export async function generateDryRunPlan(conn, {
     .update(canonicalJson(deterministicPayload))
     .digest('hex');
 
+  const lossReport = {
+    preservedCount: lossReportEntries.filter((e) => e.action.startsWith('PRESERVED')).length,
+    verifiedReplacementCount: lossReportEntries.filter((e) => e.action === 'UPDATED_WITH_VERIFIED_VALUE').length,
+    authorizedClearCount: lossReportEntries.filter((e) => e.action === 'CLEARED_BY_AUTHORIZATION').length,
+    childDropCount: childDrops.length,
+    blockedPreservationConflicts: [
+      ...accOperations.filter((o) => o.operation === 'BLOCKED').flatMap((o) => o.reasons || []),
+      ...placeOperations.filter((o) => o.operation === 'BLOCKED').flatMap((o) => o.reasons || [])
+    ].filter((r) => ['DATA_PRESERVATION_CONFLICT', 'IMAGE_OVERWRITE_CONFLICT', 'AMBIGUOUS_COORDINATE_OVERWRITE_CONFLICT', 'CHILD_LINK_DROP_CONFLICT', 'CHILD_SOURCE_DROP_CONFLICT'].includes(r.code)),
+    entries: lossReportEntries,
+    childDrops
+  };
+
   return {
     ...deterministicPayload,
     planHash,
@@ -607,6 +1298,7 @@ export async function generateDryRunPlan(conn, {
     validation,
     globalBlocks: reconciliation.globalBlocks,
     fuzzyAdvisories: reconciliation.fuzzyAdvisories,
+    lossReport,
     inputChecksums: loaded.inputChecksums,
     baselineFingerprint
   };

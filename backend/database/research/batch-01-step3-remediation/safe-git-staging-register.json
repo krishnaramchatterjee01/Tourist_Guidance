@@ -1,0 +1,21 @@
+{
+  "generatedAt": "2026-12-21",
+  "gitWritesExecutedByAgent": false,
+  "newRemediationDirectory": [
+    "backend/database/research/batch-01-step3-remediation/"
+  ],
+  "limitedApplicationEdits": [
+    "backend/src/ctdms/schemaValidator.js",
+    "frontend/src/utils/spotDetailViewModel.js",
+    "frontend/tests/spotDetailViewModel.test.mjs"
+  ],
+  "preservedPriorWork": [
+    "frontend/src/components/AttractionModal.jsx",
+    "frontend/src/components/DestinationModal.jsx",
+    "backend/database/research/batch-01-final-acceptance/",
+    "backend/database/research/batch-01-step3b/",
+    "backend/database/research/batch-01-step3a/",
+    "backend/database/research/batch-01-technical/",
+    "backend/database/research/batch-01-reconciled/"
+  ]
+}

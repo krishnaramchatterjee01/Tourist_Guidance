@@ -96,11 +96,12 @@ export async function getDistrictDetails(stateSlug, districtSlug, { signal } = {
   return res.data || null;
 }
 
-export async function getDistrictPlaces(stateSlug, districtSlug, { category, search, signal } = {}) {
+export async function getDistrictPlaces(stateSlug, districtSlug, { category, search, includeInformational = false, signal } = {}) {
   if (!stateSlug || !districtSlug) return null;
   const params = new URLSearchParams();
   if (category) params.append('category', category);
   if (typeof search === 'string' && search.trim()) params.append('search', search.trim());
+  if (includeInformational) params.append('includeInformational', 'true');
   const qs = params.toString() ? `?${params.toString()}` : '';
   const res = await request(
     `/states/${encodeURIComponent(stateSlug)}/districts/${encodeURIComponent(districtSlug)}/places${qs}`,

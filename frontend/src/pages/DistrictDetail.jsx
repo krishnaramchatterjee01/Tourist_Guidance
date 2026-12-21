@@ -4,6 +4,8 @@ import { getDistrictDetails, getStateBySlug } from '../services/api';
 import AttractionModal from '../components/AttractionModal';
 import SmartImage from '../components/common/SmartImage';
 import { useBackgroundImage } from '../hooks/useBackgroundImage';
+import { isVisitablePublicPlace } from '../utils/districtPlaces';
+import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
 
 export default function DistrictDetail() {
   const { districtSlug: paramSlug } = useParams();
@@ -126,7 +128,7 @@ export default function DistrictDetail() {
     );
   }
 
-  const attractions = district.attractions || [];
+  const attractions = (district.attractions || []).filter(isVisitablePublicPlace);
 
   return (
     <main id="main-content">
@@ -248,9 +250,14 @@ export default function DistrictDetail() {
             </div>
           ) : (
             attractions.map((spot, idx) => {
-              const googleMapsUrl = spot.mapUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
-              )}`;
+              const isSearchOnlyMap =
+                spot.directionsEnabled === false ||
+                spot.mapVerificationStatus === 'map_search_only';
+              const googleMapsUrl =
+                buildGoogleMapsDestinationUrl(spot, district.name, stateName) ||
+                `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                  spot.mapQuery || `${spot.name}, ${district.name}, ${stateName}`
+                )}`;
 
               return (
                 <div key={`${spot.name}-${idx}`} className="attraction-card">
@@ -279,7 +286,8 @@ export default function DistrictDetail() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-maps"
-                        aria-label={`View ${spot.name} on Google Maps`}
+                        data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
+                        aria-label={isSearchOnlyMap ? `Search ${spot.name} on Google Maps` : `View ${spot.name} on Google Maps`}
                       >
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                           <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon>

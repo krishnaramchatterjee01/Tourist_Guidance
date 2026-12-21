@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-21",
+  "databaseExecuted": false,
+  "postFinalEditVerified": true,
+  "checks": [
+    {
+      "name": "Offline Requirement-Based Regression & Remediation Suites (node --test)",
+      "command": "node --test backend/tests/integration/ctdmsPhase4Unit.test.js backend/tests/unit/batch01Phase2Remediation.test.js backend/tests/unit/batch01Step3a.test.js backend/tests/unit/stage04Search.test.js frontend/tests/districtPlaces.test.mjs frontend/tests/spotDetailViewModel.test.mjs",
+      "result": "48/48 PASS across 5 suites (0 failed, 0 skipped)"
+    },
+    {
+      "name": "Step 2/3 Historical Integrity & Strict Validation Suite (node --permission)",
+      "command": "node --permission --allow-fs-read=backend backend/tests/unit/batch01Technical.test.js",
+      "result": "10/10 PASS"
+    },
+    {
+      "name": "Codex Acceptance Planner & ViewModel Compatibility Suite (node --permission)",
+      "command": "node --permission --allow-fs-read=backend/database/research --allow-fs-read=backend/src --allow-fs-read=frontend/src/utils backend/database/research/batch-01-development-acceptance/planner.test.cjs",
+      "result": "3/3 PASS"
+    },
+    {
+      "name": "Codex DestinationModal Render Check",
+      "command": "node backend/database/research/batch-01-final-acceptance/modal-render.cjs",
+      "result": "PASS (informational_only 3 / publishable_with_advisory 3 / publishable 0)"
+    },
+    {
+      "name": "Frontend Production Vite Build",
+      "command": "npm --prefix frontend run build",
+      "result": "PASS (68 modules transformed in 7.58s)"
+    },
+    {
+      "name": "Batch 01 Corrected Offline Dry-Run Planning & Pure Rollback Simulation + ID 34 (4.5 Rating) & Purulia/Darjeeling Reference Checks",
+      "result": "PASS (kalimpong 53/11/126, jalpaiguri 25/9/61, alipurduar 17/6/40 repeatable dual-run hashes; default fence blocks [3, 34, 35]; Purulia 56/21 and Darjeeling 78/32 canApply=true)"
+    }
+  ]
+}

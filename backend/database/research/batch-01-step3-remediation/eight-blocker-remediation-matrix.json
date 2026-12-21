@@ -1,0 +1,63 @@
+{
+  "generatedAt": "2026-12-21",
+  "overallVerdict": "BATCH_01_STEP3_REMEDIATION_COMPLETE",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "blockers": [
+    {
+      "id": "Blocker 1",
+      "title": "Bengal Safari Fees",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Removed unsupported ₹25 child entry fee; aligned entryFeeText with official tariff table (₹50 Zoo Entry across Adult 12+, Child 5–12, Senior, Divyang; under 5 free; entry-inclusive Combo ₹250 & Grand ₹450 separate from ₹200/₹400 safari-only chart; Normal 9:30 AM–4:30 PM, Winter 9:30 AM–4:00 PM, closed Mondays).",
+      "evidence": "https://www.northbengalwildanimalspark.in/entrance-fee.php (retrieved 2026-12-21)"
+    },
+    {
+      "id": "Blocker 2",
+      "title": "Dr. Graham's Homes Visiting Hours",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Cleared weekday 9:00 AM–3:00 PM from openingHours (set openingHoursStatus='unconfirmed', openingHoursConfirmed=false, openingHours=null) and moved the Child Protection & Safe-Guarding Guidelines 2021 pre-approval procedure, Mon–Fri 9:00 AM–3:00 PM Admin Office application window, and ₹100 refundable badge deposit accurately into requiredPermissions and safetyNotes.",
+      "evidence": "https://drgrahamshomes.net/visitors-guidelines-2/ (retrieved 2026-12-21)"
+    },
+    {
+      "id": "Blocker 3",
+      "title": "Entry Fee Contract Compatibility",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Normalized all 95 successor destination records from entryFeeNote to authoritative entryFeeText; updated schemaValidator.js unconfirmed Free/₹0 guard to validate both entryFeeText and entryFeeNote; updated spotDetailViewModel.js extractVisitorInfoItems to read entryFeeText (with legacy entryFeeNote fallback) and enforce openingHoursStatus !== 'unconfirmed'; never displays unconfirmed fees as Free.",
+      "evidence": "frontend/src/utils/spotDetailViewModel.js; backend/src/ctdms/schemaValidator.js; frontend/tests/spotDetailViewModel.test.mjs"
+    },
+    {
+      "id": "Blocker 4",
+      "title": "Authorized Park Entrances (Bengal Safari, Gorumara, Jaldapara)",
+      "disposition": "RESOLVED_WITH_SAFE_FALLBACK",
+      "summary": "Downgraded Bengal Safari Park (OSM attraction node), Gorumara National Park (unnamed OSM barrier gate), and Jaldapara National Park (OSM theme_park tag) from verified_entrance to safe search-only named counter references (map_search_only, latitude=null, longitude=null, directionsEnabled=false) with permits/closures preserved and dependent driving routes cleared to unknown + within25KmDefault=false.",
+      "evidence": "OSM node/14208493801, node/11019551221, node/12247305301 & official tourism booking hub descriptions"
+    },
+    {
+      "id": "Blocker 5",
+      "title": "Unknown Distance Proximity Flags (19+ pairs across all 227 links)",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Enforced within25KmDefault=false across every unknown and non-driving distance record (0/150 unknown rows retain within25KmDefault=true). Cleared deolo-hill::acc-kal-deolo-lodge to unknown and scoped morgan-house::acc-kal-morgan-house strictly as same-property-building.",
+      "evidence": "backend/database/research/batch-01-step3-remediation/updated-dataset-count-reconciliation.json"
+    },
+    {
+      "id": "Blocker 6",
+      "title": "Accommodation Coordinate Integrity (Hollong + 6 incomplete coordinateSource entries)",
+      "disposition": "RESOLVED_WITH_SAFE_FALLBACK",
+      "summary": "Resolved Hollong conflict (latitude=null, longitude=null, coordVerificationStatus='map_search_only', mapVerificationStatus='map_search_only', directionsEnabled=false, under_reconstruction, unverified). Verified Sinclairs Chalsa via OSM node/13959019401. Downgraded 4 uncorroborated/mismatched stays (Deolo Lodge, Tilabari, Jaldapara Lodge, Malangi Lodge) to map_search_only and cleared dependent routes.",
+      "evidence": "OSM Nominatim search 2026-12-21; 0 conflicting stay flags & 0 undefined coordinateSource strings remain."
+    },
+    {
+      "id": "Blocker 7",
+      "title": "Safety Evidence Integrity",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Corrected Jhalong note from Jaldapara to Jaldhaka River valley; corrected Morgan House evidence citation to WBTDCL; clarified WBFDC advance reservation/4:30 PM eco-resort check-in rules vs statutory rules on Mouchuki, Khuttimari, and Baikunthapur; updated Raymatang and Lepchakha permit/monsoon details.",
+      "evidence": "WBFDC portal & division references; updated evidence-backed-correction-register.json"
+    },
+    {
+      "id": "Blocker 8",
+      "title": "Image Backlog Counters",
+      "disposition": "RESOLVED_WITH_EVIDENCE",
+      "summary": "Synchronized stale backlogCount properties in Jalpaiguri (12 -> 11) and Alipurduar (7 -> 6) with Kalimpong (25), matching actual unique backlog arrays (25+11+6=42) and candidates (28+14+11=53, zero duplicates, all inactive).",
+      "evidence": "updated-dataset-count-reconciliation.json & per-district image-backlog JSON files"
+    }
+  ]
+}

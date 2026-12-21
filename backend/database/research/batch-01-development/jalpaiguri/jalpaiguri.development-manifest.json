@@ -1,0 +1,62 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "supersedes": [
+    "backend/database/research/batch-01-reconciled/jalpaiguri/jalpaiguri.reconciled-manifest.json",
+    "backend/database/research/batch-01-technical/jalpaiguri.technical-manifest.json",
+    "backend/database/research/batch-01-step3b/jalpaiguri/jalpaiguri.step3b-manifest.json",
+    "backend/database/research/batch-01-step3-remediation/jalpaiguri/jalpaiguri.step3-remediation-manifest.json"
+  ],
+  "stateSlug": "west-bengal",
+  "districtSlug": "jalpaiguri",
+  "districtIdExpected": 9,
+  "districtAbout": "Scenic North Bengal plains and Dooars corridor bisected by the Teesta, Murti, and Jaldhaka rivers, renowned for Gorumara National Park, Chapramari Wildlife Sanctuary, Gajoldoba wetlands, lush tea estates, and historic Raikat and Jalpesh heritage.",
+  "inputs": {
+    "destinations": "./jalpaiguri-destinations.json",
+    "accommodations": "./jalpaiguri-accommodations.json",
+    "distances": "./jalpaiguri-distances.json",
+    "imageCandidates": "./jalpaiguri-image-candidates.json",
+    "sources": "./jalpaiguri-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "e93845492f763faa8052116a83202d6f501f8ab661b7bb0757aa6eade497e814",
+    "accommodations": "55a3433d1caff9af455d2049ca5e309f69a962c42c993a99fb5ad6d1d3d810c6",
+    "distances": "b8e7d422e7c0602866c97282f8732988d27da7ee6da7be69553932c162a0d6a3",
+    "imageCandidates": "235a6d624db323deb0f82ea754bdc174da8b49a2c7c18affeec60ffe6faac714",
+    "sources": "e81b4f1ab7d6545165f776ba3f1a43437a5fa6c6aba46f63d7e7f58c26debd97",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "existingDbPlaceId": 33,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "slug": "murti-river",
+      "existingDbPlaceId": 34,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "slug": "jalpesh-temple",
+      "existingDbPlaceId": 36,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "existingDbPlaceId": 35,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

@@ -1,0 +1,1199 @@
+{
+  "generatedAt": "2026-12-21",
+  "totalCorrections": 69,
+  "corrections": [
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-kal-deolo-lodge",
+      "originalValue": {
+        "lat": 27.08876,
+        "lon": 88.502641,
+        "coordVer": "verified_pin",
+        "mapVer": "verified_pin",
+        "coordSrc": "OSM Nominatim (undefined/undefined)"
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "coordVer": "map_search_only",
+        "mapVer": "map_search_only",
+        "coordSrc": "Google Maps search query fallback (OSM POI unconfirmed or mismatched)"
+      },
+      "evidenceReference": "OSM Nominatim search 2026-12-21 returned empty or mismatched POI (Malangi Healthcare SubCentre / Holong Tourist Lodge).",
+      "reason": "Cannot cite verified stay entrance pin; downgraded safely to map_search_only and disabled direct directions.",
+      "downstreamRelationships": "Driving distance rows referencing acc-kal-deolo-lodge cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 2",
+      "entityType": "destination",
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "originalValue": {
+        "status": "verified_schedule",
+        "hours": "Weekdays 9:00 AM – 3:00 PM via Main Admin Office visitor registration; weekends require prior email approval."
+      },
+      "correctedValue": {
+        "status": "unconfirmed",
+        "openingHoursConfirmed": false,
+        "requiredPermissions": "Prior School Executive approval required (Child Protection & Safe-Guarding Guidelines 2021): request via email (homesprincipal@gmail.com / headmaster.dgh@gmail.com / bursar.dgh@gmail.com) or apply at the Main Administration Office Mon–Fri 9:00 AM – 3:00 PM. All visitors must report to the Main Administration Office on arrival for a mandatory Visitor Badge (₹100/visitor refundable deposit)."
+      },
+      "evidenceReference": "https://drgrahamshomes.net/visitors-guidelines-2/ (retrieved 2026-12-21)",
+      "reason": "Weekday 9 AM–3 PM is Main Admin Office walk-in approval hours, not unrestricted tourist visiting hours.",
+      "downstreamRelationships": "SpotDetail suppresses Opening Hours tile and displays Permits & Permissions procedure instead.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes",
+      "originalValue": "Respect academic schedules and student residential privacy; verify visitor pass before entering.",
+      "correctedValue": "Active boarding school campus governed by Child Protection & Safe-Guarding Guidelines 2021; unrestricted walk-in tourist entry is prohibited. All visitors must obtain prior School Executive approval (email or Main Admin Office Mon–Fri 9:00 AM–3:00 PM) and register on arrival (refundable ₹100 badge deposit).",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-kalimpong-jhalong",
+      "originalValue": "Hill-river road beside Jaldapara/Bhutan border belt; exercise caution near fast-flowing Jaldhaka currents and monsoon landslides.",
+      "correctedValue": "Hill-river settlement along the Jaldhaka River valley and Jaldhaka Hydel Project in Kalimpong district near the Indo-Bhutan border; exercise caution near fast-flowing river currents and monsoon slope instability.",
+      "evidenceReference": "Jaldhaka River valley / Kalimpong district geography",
+      "reason": "Corrected inaccurate Jaldapara border claim to Jaldhaka River valley / Kalimpong Indo-Bhutan border.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-kalimpong-mouchuki",
+      "originalValue": "Core remote forest camp trail inside upper Kalimpong/Gorumara-Neora fringe; requires formal Forest Department permit and experienced local guide; monsoon flash-flood/leech hazards.",
+      "correctedValue": "Forest camp eco-settlement managed under WBFDC near the Samsing–Neora fringe; overnight stays require advance WBFDC reservation and original photo ID. Retained as informational_only pending formal Forest Department public day-access documentation; beware steep slopes and monsoon terrain risks.",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-deolo-hill::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 0,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 11.88,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-morgan-house::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 10.47,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-mangal-dham::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 6.62,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-dr-grahams-homes::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 10.04,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-lava::acc-kal-lava-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-lava::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 27.38,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-lava-monastery::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 26.75,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-loleygaon::acc-kal-loleygaon-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-loleygaon::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 32.6,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-rishop::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 22.48,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-neora-valley-national-park::acc-kal-jhalong-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-neora-valley-national-park::acc-kal-paren-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-changey-waterfall::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 23.77,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-jhalong::acc-kal-jhalong-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-pedong::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 15.89,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-sillery-gaon::acc-kal-deolo-lodge",
+      "originalValue": {
+        "roadDistanceKm": 17.42,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-paren::acc-kal-paren-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-kalimpong-mongpong::acc-kal-mongpong-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-jal-tilabari",
+      "originalValue": {
+        "lat": 26.882151,
+        "lon": 88.79825,
+        "coordVer": "verified_pin",
+        "mapVer": "verified_pin",
+        "coordSrc": "OSM Nominatim (undefined/undefined)"
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "coordVer": "map_search_only",
+        "mapVer": "map_search_only",
+        "coordSrc": "Google Maps search query fallback (OSM POI unconfirmed or mismatched)"
+      },
+      "evidenceReference": "OSM Nominatim search 2026-12-21 returned empty or mismatched POI (Malangi Healthcare SubCentre / Holong Tourist Lodge).",
+      "reason": "Cannot cite verified stay entrance pin; downgraded safely to map_search_only and disabled direct directions.",
+      "downstreamRelationships": "Driving distance rows referencing acc-jal-tilabari cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-jal-sinclairs-chalsa",
+      "originalValue": "OSM Nominatim (undefined/undefined)",
+      "correctedValue": "OpenStreetMap node/13959019401 (Sinclairs lodge, NH17, Chalsa)",
+      "evidenceReference": "https://www.openstreetmap.org/node/13959019401 (26.886758, 88.802329)",
+      "reason": "Replace incomplete OSM Nominatim (undefined/undefined) label with verified OSM node.",
+      "downstreamRelationships": "Preserved Chalsa hotel driving routes.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 4",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "originalValue": {
+        "lat": 26.70309,
+        "lon": 88.774079,
+        "mapVer": "verified_entrance",
+        "dir": true
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "mapVer": "map_search_only",
+        "dir": false,
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Lataguri%20Nature%20Interpretation%20Centre%20Gorumara%20National%20Park%20Jalpaiguri%20West%20Bengal"
+      },
+      "evidenceReference": "OSM node/14208493801 (attraction), node/11019551221 (unnamed gate), node/12247305301 (theme_park); official portals lack published gate coordinates.",
+      "reason": "OSM/OSRM proximity alone does not establish authorized tourist entry/ticketing gate; switched safely to named booking-hub search-only mode with directions disabled.",
+      "downstreamRelationships": "Driving distance rows referencing gorumara-national-park cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 1 & Blocker 3",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "originalValue": {
+        "entryFeeNote": "Adult Zoo Entry ₹50 (12+), Child (5–12) ₹25; Combo Safari ₹250; Grand Safari ₹450 (verify slot availability on official portal)."
+      },
+      "correctedValue": {
+        "entryFeeText": "Zoo Entry Only: ₹50 (Adult 12+, Child 5–12, Senior Citizen, Divyang; under 5 free). Safaris including entry: Combo Safari ₹250 (30 min), Grand Safari ₹450 (1 hr) — separate from safari-only ₹200/₹400 chart. Optional Golf Cart/Toy Train/Adventure rides charged separately.",
+        "openingHours": "9:30 AM – 4:30 PM (Normal) / 9:30 AM – 4:00 PM (Winter); Closed Mondays."
+      },
+      "evidenceReference": "https://www.northbengalwildanimalspark.in/entrance-fee.php (retrieved 2026-12-21)",
+      "reason": "Removed unsupported ₹25 child entry claim (tariff table lists ₹50 across Adult/Child 5–12/Senior/Divyang, under 5 free); distinguished entry-inclusive safaris vs safari-only chart and synced entryFeeText contract.",
+      "downstreamRelationships": "SpotDetail Visitor Information emits accurate entryFee tile.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 4",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "originalValue": {
+        "lat": 26.791831,
+        "lon": 88.449694,
+        "mapVer": "verified_entrance",
+        "dir": true
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "mapVer": "map_search_only",
+        "dir": false,
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Bengal%20Safari%20North%20Bengal%20Wild%20Animals%20Park%20Sevoke%20Road%20Siliguri%20West%20Bengal"
+      },
+      "evidenceReference": "OSM node/14208493801 (attraction), node/11019551221 (unnamed gate), node/12247305301 (theme_park); official portals lack published gate coordinates.",
+      "reason": "OSM/OSRM proximity alone does not establish authorized tourist entry/ticketing gate; switched safely to named booking-hub search-only mode with directions disabled.",
+      "downstreamRelationships": "Driving distance rows referencing bengal-safari-park cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "originalValue": "Park closed Mondays. Remain inside enclosed safari vehicles at all times; follow West Bengal Zoo Authority safety instructions.",
+      "correctedValue": "Closed Mondays (per official North Bengal Wild Animals Park tariff schedule). Remain inside enclosed safari vehicles in predator zones; confirm current daily safari slots online or at the Sevoke Road counter.",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "originalValue": "Protected reserve forest corridor without unrestricted public safari entry; prior Forest Department permission required and post-sunset entry prohibited.",
+      "correctedValue": "Reserved forest elephant-movement zone near Gayerkata without commercial public safari infrastructure; confirm current local entry permissions with the Jalpaiguri Forest Division beat office and avoid unguided evening movement.",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "originalValue": "Active elephant and wildlife corridor near Siliguri; movement outside designated daylight zones/eco-resorts after 4:30 PM prohibited; core forest tracks close during monsoon (June 15–Sept 15).",
+      "correctedValue": "Active elephant and wildlife corridor near Siliguri; WBFDC eco-tourism properties specify a 4:30 PM check-in cutoff (not a statutory highway transit ban), while unguided forest movement after dusk is unsafe and seasonal closures may apply (confirm locally with Baikunthapur Forest Division).",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park::acc-jal-kalipur-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": 9.13,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park::acc-jal-rhino-camp-ramsai",
+      "originalValue": {
+        "roadDistanceKm": 9.13,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park::acc-jal-hornbill-lataguri",
+      "originalValue": {
+        "roadDistanceKm": 1.67,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": 12.64,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-lataguri::acc-jal-hornbill-lataguri",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-murti-river::acc-jal-banani-murti",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-murti-river::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": 7.39,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-gajoldoba::acc-jal-bhorer-alo",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-samsing::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": 15.01,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-dhupjhora::acc-jal-dhupjhora-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-dhupjhora::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": 7.29,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-ramsai::acc-jal-kalipur-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-ramsai::acc-jal-rhino-camp-ramsai",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest::acc-jal-bhorer-alo",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-chalsa::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-jalpaiguri-bagrakote::acc-jal-tilabari",
+      "originalValue": {
+        "roadDistanceKm": 28.04,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 8",
+      "entityType": "image-backlog",
+      "sourceId": "jalpaiguri-image-backlog",
+      "originalValue": {
+        "backlogCount": 12,
+        "count": 11
+      },
+      "correctedValue": {
+        "backlogCount": 11,
+        "count": 11
+      },
+      "evidenceReference": "jalpaiguri-image-backlog.json array length=11; jalpaiguri-image-candidates.json count=14",
+      "reason": "Synchronized stale backlogCount field with actual deduplicated image backlog count.",
+      "downstreamRelationships": "Zero discrepancy between district totals (25+11+6=42) and combined 53+42=95 partition.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-apd-jaldapara-lodge",
+      "originalValue": {
+        "lat": 26.638404,
+        "lon": 89.285384,
+        "coordVer": "verified_pin",
+        "mapVer": "verified_pin",
+        "coordSrc": "OSM Nominatim (undefined/undefined)"
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "coordVer": "map_search_only",
+        "mapVer": "map_search_only",
+        "coordSrc": "Google Maps search query fallback (OSM POI unconfirmed or mismatched)"
+      },
+      "evidenceReference": "OSM Nominatim search 2026-12-21 returned empty or mismatched POI (Malangi Healthcare SubCentre / Holong Tourist Lodge).",
+      "reason": "Cannot cite verified stay entrance pin; downgraded safely to map_search_only and disabled direct directions.",
+      "downstreamRelationships": "Driving distance rows referencing acc-apd-jaldapara-lodge cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-apd-malangi-lodge",
+      "originalValue": {
+        "lat": 26.748012,
+        "lon": 89.351863,
+        "coordVer": "verified_pin",
+        "mapVer": "verified_pin",
+        "coordSrc": "OSM Nominatim (undefined/undefined)"
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "coordVer": "map_search_only",
+        "mapVer": "map_search_only",
+        "coordSrc": "Google Maps search query fallback (OSM POI unconfirmed or mismatched)"
+      },
+      "evidenceReference": "OSM Nominatim search 2026-12-21 returned empty or mismatched POI (Malangi Healthcare SubCentre / Holong Tourist Lodge).",
+      "reason": "Cannot cite verified stay entrance pin; downgraded safely to map_search_only and disabled direct directions.",
+      "downstreamRelationships": "Driving distance rows referencing acc-apd-malangi-lodge cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6",
+      "entityType": "accommodation",
+      "sourceId": "acc-apd-hollong-bungalow",
+      "originalValue": {
+        "lat": 26.547929,
+        "lon": 89.249636,
+        "coordVer": "verified_pin",
+        "mapVer": "map_search_only",
+        "coordSrc": "OSM Nominatim (undefined/undefined)"
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "coordVer": "map_search_only",
+        "mapVer": "map_search_only",
+        "coordSrc": "Google Maps search query fallback (under post-2024 fire reconstruction / unverified)"
+      },
+      "evidenceReference": "Step 2 alipurduar-accommodations operationalStatus=under_reconstruction; Codex checks.json Hollong conflict.",
+      "reason": "Resolve conflicting verified_pin coordVerificationStatus on closed under-reconstruction stay.",
+      "downstreamRelationships": "Zero active booking cards; zero driving routes.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 4",
+      "entityType": "destination",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "originalValue": {
+        "lat": 26.690507,
+        "lon": 89.280478,
+        "mapVer": "verified_entrance",
+        "dir": true
+      },
+      "correctedValue": {
+        "lat": null,
+        "lon": null,
+        "mapVer": "map_search_only",
+        "dir": false,
+        "mapUrl": "https://www.google.com/maps/search/?api=1&query=Madarihat%20Jaldapara%20National%20Park%20Ticket%20Counter%20Alipurduar%20West%20Bengal"
+      },
+      "evidenceReference": "OSM node/14208493801 (attraction), node/11019551221 (unnamed gate), node/12247305301 (theme_park); official portals lack published gate coordinates.",
+      "reason": "OSM/OSRM proximity alone does not establish authorized tourist entry/ticketing gate; switched safely to named booking-hub search-only mode with directions disabled.",
+      "downstreamRelationships": "Driving distance rows referencing jaldapara-national-park cleared to unknown + within25KmDefault=false.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-alipurduar-raymatang",
+      "originalValue": "Remote Buxa Tiger Reserve valley hamlet requiring Rajabhatkhawa forest permit; unpaved riverbed crossings impassable during monsoon flash floods.",
+      "correctedValue": "Forest village inside western Buxa Tiger Reserve requiring Forest Department entry registration/permit at checkpost counters (e.g., Rajabhatkhawa) and original photo ID; unpaved riverbed crossings are unsafe/closed during monsoon (typically mid-June to mid-September).",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 7",
+      "entityType": "destination",
+      "sourceId": "west-bengal-alipurduar-lepchakha",
+      "originalValue": "Steep uphill mountain trek from Santalabari requiring Buxa Tiger Reserve permit and guide; demanding climb with exposed cliff edges and minimal facilities.",
+      "correctedValue": "Steep hill trek village inside Buxa Tiger Reserve starting from Santalabari; Forest Department trekking permit (issued at Rajabhatkhawa / Santalabari check-point) and original photo ID are mandatory, and trails are restricted during monsoon (typically mid-June to mid-September).",
+      "evidenceReference": "WBFDC / Bengal Safari / Jalpaiguri & Buxa Forest Division guidance",
+      "reason": "Refined safety note to distinguish WBFDC reservations/check-in cutoffs, division permit requirements, and unconfirmed legal rules.",
+      "downstreamRelationships": "SpotDetail Travel & Safety section & AttractionModal note updated.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park::acc-apd-jaldapara-lodge",
+      "originalValue": {
+        "roadDistanceKm": 6.35,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park::acc-apd-malangi-lodge",
+      "originalValue": {
+        "roadDistanceKm": 12.4,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 4 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park::acc-apd-rajabhatkhawa-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": 36.83,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-buxa-tiger-reserve::acc-apd-rajabhatkhawa-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-buxa-tiger-reserve::acc-apd-jayanti-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave::acc-apd-jayanti-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave::acc-apd-malangi-lodge",
+      "originalValue": {
+        "roadDistanceKm": 42.04,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa::acc-apd-rajabhatkhawa-wbfdc",
+      "originalValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": true
+      },
+      "correctedValue": {
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Codex checks.json staleRadius list.",
+      "reason": "Removed misleading positive 25 km proximity flag on unmeasured/unknown distance record.",
+      "downstreamRelationships": "Clean unknown distance behavior across all 227 links.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa::acc-apd-malangi-lodge",
+      "originalValue": {
+        "roadDistanceKm": 26.56,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-kunjanagar-eco-park::acc-apd-jaldapara-lodge",
+      "originalValue": {
+        "roadDistanceKm": 33.49,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-kunjanagar-eco-park::acc-apd-malangi-lodge",
+      "originalValue": {
+        "roadDistanceKm": 39.52,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-totopara::acc-apd-malangi-lodge",
+      "originalValue": {
+        "roadDistanceKm": 17.28,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 6 & 5",
+      "entityType": "distance",
+      "sourceId": "west-bengal-alipurduar-totopara::acc-apd-jaldapara-lodge",
+      "originalValue": {
+        "roadDistanceKm": 25.92,
+        "travelMode": "driving"
+      },
+      "correctedValue": {
+        "roadDistanceKm": null,
+        "travelMode": "unknown",
+        "within25KmDefault": false
+      },
+      "evidenceReference": "Cascade from downgraded destination/accommodation search-only fallback.",
+      "reason": "Avoid claiming driving distance when endpoint entrance pin is unverified.",
+      "downstreamRelationships": "Excluded from verified driving proximity.",
+      "verificationOutcome": "RESOLVED_WITH_SAFE_FALLBACK"
+    },
+    {
+      "blocker": "Blocker 8",
+      "entityType": "image-backlog",
+      "sourceId": "alipurduar-image-backlog",
+      "originalValue": {
+        "backlogCount": 7,
+        "count": 6
+      },
+      "correctedValue": {
+        "backlogCount": 6,
+        "count": 6
+      },
+      "evidenceReference": "alipurduar-image-backlog.json array length=6; alipurduar-image-candidates.json count=11",
+      "reason": "Synchronized stale backlogCount field with actual deduplicated image backlog count.",
+      "downstreamRelationships": "Zero discrepancy between district totals (25+11+6=42) and combined 53+42=95 partition.",
+      "verificationOutcome": "RESOLVED_WITH_EVIDENCE"
+    }
+  ]
+}

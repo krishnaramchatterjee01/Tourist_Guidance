@@ -1,0 +1,58 @@
+{
+  "generatedAt": "2026-12-21",
+  "branch": "mcp-and-ctdims-integration",
+  "committedHead": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "upstreamAcceptancePin": "d2874b154711b5d1ef7029c86177ccf1259c6f557b6686216c7413a540736162",
+  "stage04Status": "STAGE_04_VERIFICATION_DEFERRED",
+  "overallVerdict": "BATCH_01_PHASE2_OFFLINE_COMPLETE_AWAITING_AUTHORIZATION",
+  "matrix": [
+    {
+      "task": "Task A",
+      "name": "Mandatory Rollback Remediation",
+      "status": "COMPLETE_OFFLINE",
+      "evidenceFile": "rollback-remediation-evidence.json"
+    },
+    {
+      "task": "Task B",
+      "name": "Existing Data Preservation",
+      "status": "COMPLETE_OFFLINE",
+      "evidenceFile": "existing-data-preservation-report.json"
+    },
+    {
+      "task": "Task C",
+      "name": "Identity & Collision Protection",
+      "status": "COMPLETE_OFFLINE",
+      "evidenceFile": "identity-and-collision-report.json"
+    },
+    {
+      "task": "Task D",
+      "name": "Corrected Offline Integration Planning",
+      "status": "COMPLETE_OFFLINE",
+      "evidenceFile": "corrected-offline-plan-register.json"
+    },
+    {
+      "task": "Task E",
+      "name": "Target Read-Only Reconciliation",
+      "status": "AWAITING_AUTHORIZATION",
+      "evidenceFile": "integration-prerequisites-matrix.json"
+    },
+    {
+      "task": "Task F",
+      "name": "Critical Integration Safety Acceptance (Codex Review)",
+      "status": "HANDOFF_PREPARED_AWAITING_REVIEW",
+      "evidenceFile": "CODEX-CRITICAL-REVIEW-HANDOFF.md"
+    },
+    {
+      "task": "Task G",
+      "name": "Controlled Database Integration",
+      "status": "NOT_STARTED_BLOCKED",
+      "evidenceFile": "authorization-register.json"
+    },
+    {
+      "task": "Task H",
+      "name": "Phase 2 Completion Verification",
+      "status": "NOT_STARTED_BLOCKED",
+      "evidenceFile": "authorization-register.json"
+    }
+  ]
+}

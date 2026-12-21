@@ -1,0 +1,271 @@
+{
+  "generatedAt": "2026-12-21",
+  "pendingCandidates": {
+    "count": 5,
+    "decision": "RETAIN_PENDING_DO_NOT_PROMOTE",
+    "entries": [
+      {
+        "districtSlug": "kalimpong",
+        "name": "Gauripur House",
+        "category": "Tagore Heritage Building",
+        "reason": "Historical Tagore heritage site reported under restoration/structural repair; public entry status & opening schedule unconfirmed in 2026.",
+        "suggestedStatus": "pending_physical_and_access_verification",
+        "step2VerificationNote": "WB Heritage Commission declared heritage & sanctioned ~Rs 3 crore restoration into Tagore museum; public reopening timeline & entry hours remain unconfirmed — keep PENDING (do NOT promote).",
+        "promoteToApprovedScope": false
+      },
+      {
+        "districtSlug": "kalimpong",
+        "name": "Mulkharka Lake",
+        "category": "High-Altitude Trek Lake",
+        "reason": "Trekking route originates in Kalimpong (Lingsey/Tagathan), while high-altitude lake sits close to the WB–Sikkim ridge; formal forest-boundary map confirmation pending.",
+        "suggestedStatus": "pending_boundary_and_permit_verification",
+        "step2VerificationNote": "2,280-2,300 m ridge lake straddling Kalimpong (Lingsey trek approach) & East Sikkim border; formal WB-Sikkim boundary & forest-permit authority unconfirmed — keep PENDING.",
+        "promoteToApprovedScope": false
+      },
+      {
+        "districtSlug": "kalimpong",
+        "name": "Silent Valley (Pedong / Kalimpong)",
+        "category": "Forest Clearing",
+        "reason": "Limited official documentation & forest access confirmation.",
+        "suggestedStatus": "pending_access_verification",
+        "step2VerificationNote": "Forest meadow ~5 km from Pedong / ~2 km from Damsang Fort; official Kalimpong district listing, permit rules, & coordinates unverified — keep PENDING.",
+        "promoteToApprovedScope": false
+      },
+      {
+        "districtSlug": "jalpaiguri",
+        "name": "Sarojendra Deb Raikat Kala Kendra",
+        "category": "Cultural Museum",
+        "reason": "Museum opening schedule & current exhibition access unconfirmed via public government portal.",
+        "suggestedStatus": "pending_hours_verification",
+        "step2VerificationNote": "Cultural/art gallery on N.S.C. Bose Road near Karala River in Jalpaiguri town; current opening hours, fees, & district-portal verification incomplete — keep PENDING.",
+        "promoteToApprovedScope": false
+      },
+      {
+        "districtSlug": "alipurduar",
+        "name": "Recognized Torsa Riverside Tourism Locations (Rural River Embankments)",
+        "category": "Riverfront",
+        "reason": "Seasonal braided river sandbanks outside Jaldapara lack permanent tourist infrastructure or verified safe visitor points.",
+        "suggestedStatus": "pending_site_verification",
+        "step2VerificationNote": "Seasonal riverbanks lack permanent tourist infrastructure or verified safe public access — keep PENDING.",
+        "promoteToApprovedScope": false
+      }
+    ]
+  },
+  "excludedMergedReassignedCount": 29,
+  "excludedMergedReassigned": [
+    {
+      "districtSlug": "kalimpong",
+      "name": "Durpin Dara Viewpoint",
+      "disposition": "merged",
+      "targetSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "reason": "Same summit ridge complex as existing DB ID 43 (Zang Dhok Palri Phodang & Durpin Dara)."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "name": "Loleygaon Canopy Walk",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Primary sub-attraction inside Loleygaon Heritage Forest."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "name": "Kaffer",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Historical/local locality name for Loleygaon."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "name": "Samsing (Tea Estate & Village)",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "samsing",
+      "reason": "Samsing settlement and tea gardens lie principally inside Matiali CD block, Jalpaiguri (while Rocky Island & Suntalekhola sit in Kalimpong Gorubathan block)."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "name": "Bagrakote",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "bagrakote",
+      "reason": "Administratively confirmed inside Mal CD block, Jalpaiguri district via Wikimedia & OSM."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Jatraprasad Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower with no independent entry (Lataguri counter permit required)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Medla Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower (Ramsai Kalipur permit counter)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Chandrachur Watchtower",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Regulated Gorumara safari watchtower."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Chukchuki Birdwatching Point",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Safari birding tower inside Gorumara National Park."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Rhino Point",
+      "disposition": "merged",
+      "targetSlug": "gorumara-national-park",
+      "reason": "Observation tower inside Gorumara National Park."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Teesta Barrage",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "Part of unified Gajoldoba / Bhorer Alo Teesta barrage reservoir destination."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Bhorer Alo Tourism Hub",
+      "disposition": "merged",
+      "targetSlug": "gajoldoba",
+      "reason": "WBTDCL waterfront hub at Gajoldoba reservoir."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Baikunthapur Rajbari",
+      "disposition": "merged",
+      "targetSlug": "jalpaiguri-rajbari",
+      "reason": "Historical dynasty alias for Jalpaiguri Rajbari."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Jhalong",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "jhalong",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Bindu",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "bindu",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Mongpong",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mongpong",
+      "reason": "Confirmed in Kalimpong district east of Coronation Bridge."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Suntalekhola",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "suntalekhola",
+      "reason": "Confirmed in Gorubathan CD block, Kalimpong district (note: existing Jalpaiguri DB id=35 Samsing & Suntalekhola documented in cross-district reconciliation)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Rocky Island",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "rocky-island",
+      "reason": "OSM confirmed at 27.0083, 88.8010 in Kalimpong district."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "name": "Mouchuki",
+      "disposition": "reassigned_to_kalimpong",
+      "targetSlug": "mouchuki",
+      "reason": "Neora edge forest trail above Suntalekhola inside Kalimpong."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Rasikbil (Rasikbill Bird Sanctuary)",
+      "disposition": "excluded_outside_district",
+      "targetDistrict": "cooch-behar",
+      "reason": "Confirmed administratively inside Tufanganj-II block, Cooch Behar district (26.4139, 89.7250)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Jaigaon",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: border commercial transit town opposite Phuentsholing rather than an independent attraction."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Hasimara",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: airbase & rail transit town rather than independent tourist destination."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Madarihat",
+      "disposition": "excluded_gateway_town_only",
+      "reason": "Section 10 rule: primary Jaldapara safari accommodation gateway town rather than independent attraction."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Rajabhatkhawa Nature Interpretation Centre",
+      "disposition": "merged",
+      "targetSlug": "rajabhatkhawa",
+      "reason": "Core educational exhibit within Rajabhatkhawa visitor hub."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Mendabari Fort / Mendabari Forest Area",
+      "disposition": "merged",
+      "targetSlug": "nalraja-garh",
+      "reason": "Combined under Chilapata historical ruin Nalraja Garh & Mendabari safari zone."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Mahakal Dham",
+      "disposition": "merged",
+      "targetSlug": "mahakal-cave",
+      "reason": "Same limestone shrine site north of Jayanti (distinct from Ujjain Mahakaleshwar)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Pokhri Hill",
+      "disposition": "merged",
+      "targetSlug": "pokhri-lake",
+      "reason": "Combined under Pokhri Lake & sacred hill trek."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Santalabari (Santrabari)",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Primary vehicle terminus & checkpost roadhead for Buxa Fort trek."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "name": "Buxa & Jayanti Trekking Circuits",
+      "disposition": "merged",
+      "targetSlug": "buxa-fort-tiger-reserve",
+      "reason": "Multi-point trekking corridors represented by Buxa Fort, Lepchakha, Mahakal Cave & Pokhri Lake."
+    }
+  ],
+  "unresolvedFieldsSummary": {
+    "searchOnlyDestinations": 54,
+    "searchOnlyAccommodations": 6,
+    "unknownDistances": 102,
+    "destinationImageBacklogCount": 44,
+    "unconfirmedEntryFeesCount": 95,
+    "unconfirmedOpeningHoursCount": 94,
+    "informationalOnlyDestinations": [
+      "mouchuki",
+      "todey-tangta",
+      "bakla-beel"
+    ],
+    "hollongBungalowStatus": "under_reconstruction (closed; bookings unavailable)"
+  }
+}

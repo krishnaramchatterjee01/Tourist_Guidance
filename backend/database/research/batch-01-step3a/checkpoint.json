@@ -1,0 +1,53 @@
+{
+  "phase": "Batch 01 — Step 3A: Application Safety and Legacy Integration Remediation",
+  "status": "BATCH_01_STEP3A_COMPLETE",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "baseBranch": "mcp-and-ctdims-integration",
+  "baseCommit": "be1abe7c3b0f22776cc06e264412090c168f3918",
+  "step3InventorySha256": "440cf6b52f9157b52fa58cb7a7051ffbde0b043c42b1e5bc78757f2c47bd3aee",
+  "databaseExecuted": false,
+  "productionActivated": false,
+  "gitCommitted": false,
+  "modifiedFiles": {
+    "backend": [
+      "backend/src/config/schemaCapabilities.js",
+      "backend/src/cache/readCache.js",
+      "backend/src/models/Place.js",
+      "backend/src/models/District.js",
+      "backend/src/models/Collection.js",
+      "backend/src/models/Search.js",
+      "backend/src/utils/serializer.js",
+      "backend/src/controllers/districtController.js"
+    ],
+    "frontend": [
+      "frontend/districts.css",
+      "frontend/src/services/api.js",
+      "frontend/src/utils/districtPlaces.js",
+      "frontend/src/utils/spotDetailViewModel.js",
+      "frontend/src/pages/DistrictPlaces.jsx",
+      "frontend/src/pages/DistrictDetail.jsx",
+      "frontend/src/components/AttractionModal.jsx",
+      "frontend/src/components/DestinationModal.jsx"
+    ],
+    "tests": [
+      "backend/tests/unit/batch01Step3a.test.js",
+      "backend/tests/unit/stage04Search.test.js",
+      "frontend/tests/districtPlaces.test.mjs",
+      "frontend/tests/spotDetailViewModel.test.mjs"
+    ],
+    "deliverables": [
+      "backend/database/research/batch-01-step3a/legacy-identity-reconciliation-plan.json",
+      "backend/database/research/batch-01-step3a/checkpoint.json",
+      "backend/database/research/batch-01-step3a/REPORT.md"
+    ]
+  },
+  "verification": {
+    "batch01Step3aTests": "4/4 pass (offline SQLite + synthetic manifests)",
+    "stage04SearchTests": "7/7 pass",
+    "batch01TechnicalTests": "10/10 pass",
+    "frontendDistrictPlacesTests": "10/10 pass",
+    "frontendSpotDetailViewModelTests": "8/8 pass",
+    "frontendViteBuild": "PASS (68 modules transformed)",
+    "ctdmsPhase5UnitTests": "24/25 pass (test #23 fails solely because .env targets live explore_india under NODE_ENV=test policy)"
+  }
+}

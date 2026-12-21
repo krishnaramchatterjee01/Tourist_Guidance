@@ -55,6 +55,36 @@ function toSqlValue(col, rawVal) {
   return rawVal;
 }
 
+function computeStayLinksDigest(links = []) {
+  const normalized = (links || [])
+    .map((l) => ({
+      accommodationSourceId: l.accommodationSourceId ?? l.accommodation_source_id ?? null,
+      distance_km: l.distance_km != null ? Number(Number(l.distance_km).toFixed(2)) : null,
+      distance_notes: l.distance_notes ?? null
+    }))
+    .sort((a, b) => String(a.accommodationSourceId).localeCompare(String(b.accommodationSourceId)));
+  return crypto.createHash('sha256').update(canonicalJson(normalized)).digest('hex');
+}
+
+function computeSourcesDigest(sources = []) {
+  const normalized = (sources || [])
+    .map((s) => ({
+      source_title: s.source_title,
+      source_url: s.source_url ?? null,
+      publisher: s.publisher,
+      source_type: s.source_type,
+      publication_date: s.publication_date ?? null,
+      accessed_at: toSqlValue('accessed_at', s.accessed_at),
+      last_verified_at: toSqlValue('last_verified_at', s.last_verified_at),
+      supported_fields_json: typeof s.supported_fields_json === 'string'
+        ? JSON.parse(s.supported_fields_json)
+        : (s.supported_fields_json || []),
+      limitations: s.limitations ?? null
+    }))
+    .sort((a, b) => `${a.source_title}|${a.source_url}`.localeCompare(`${b.source_title}|${b.source_url}`));
+  return crypto.createHash('sha256').update(canonicalJson(normalized)).digest('hex');
+}
+
 /**
  * Generates deterministic pre-commit rollback artifact describing exact reverse compensation
  * (removing only newly inserted rows and restoring before-values for updated rows/links).
@@ -66,9 +96,47 @@ export function buildRollbackArtifact({
   createdPlaceIds = [],
   createdAccIds = [],
   updatedPlacePostExpectations = [],
-  updatedAccPostExpectations = []
+  updatedAccPostExpectations = [],
+  updatedPlaceChildPostExpectations = null,
+  stayLinksMutatedPlaceIds = null,
+  sourcesMutatedPlaceIds = null
 }) {
   const safeDb = assertAllowedTargetDatabaseName(plan.targetDatabase);
+  const derivedChildExpectations = Array.isArray(updatedPlaceChildPostExpectations)
+    ? [...updatedPlaceChildPostExpectations].sort((a, b) => a.id - b.id)
+    : (plan.places || [])
+        .filter((p) => p.operation === 'UPDATED' && Number.isInteger(p.existingId) && (p.stayLinksChanged || p.sourcesChanged))
+        .map((p) => ({
+          id: p.existingId,
+          slug: p.slug,
+          expectedName: p.fields?.name ?? null,
+          expectedPublicationStatus: p.fields?.publication_status ?? null,
+          expectedIsTopRated: p.fields?.is_top_rated ?? 0,
+          stayLinksChanged: Boolean(p.stayLinksChanged),
+          sourcesChanged: Boolean(p.sourcesChanged),
+          expectedLinkCount: (p.desiredStayLinks || []).length,
+          expectedSourceCount: (p.desiredSources || []).length,
+          expectedLinkDigest: p.stayLinksChanged ? computeStayLinksDigest(p.desiredStayLinks || []) : null,
+          expectedSourceDigest: p.sourcesChanged ? computeSourcesDigest(p.desiredSources || []) : null
+        }))
+        .sort((a, b) => a.id - b.id);
+
+  const derivedStayLinksMutatedIds = Array.isArray(stayLinksMutatedPlaceIds)
+    ? [...new Set(stayLinksMutatedPlaceIds.filter(Number.isInteger))].sort((a, b) => a - b)
+    : [...new Set(
+        (plan.places || [])
+          .filter((p) => p.operation === 'UPDATED' && p.stayLinksChanged && Number.isInteger(p.existingId))
+          .map((p) => p.existingId)
+      )].sort((a, b) => a - b);
+
+  const derivedSourcesMutatedIds = Array.isArray(sourcesMutatedPlaceIds)
+    ? [...new Set(sourcesMutatedPlaceIds.filter(Number.isInteger))].sort((a, b) => a - b)
+    : [...new Set(
+        (plan.places || [])
+          .filter((p) => p.operation === 'UPDATED' && p.sourcesChanged && Number.isInteger(p.existingId))
+          .map((p) => p.existingId)
+      )].sort((a, b) => a - b);
+
   const core = {
     schemaVersion: '1.0.0',
     targetDatabase: safeDb,
@@ -82,6 +150,9 @@ export function buildRollbackArtifact({
     createdAccIds: [...createdAccIds].sort((a, b) => a - b),
     updatedPlacePostExpectations,
     updatedAccPostExpectations,
+    updatedPlaceChildPostExpectations: derivedChildExpectations,
+    stayLinksMutatedPlaceIds: derivedStayLinksMutatedIds,
+    sourcesMutatedPlaceIds: derivedSourcesMutatedIds,
     districtAboutUpdated: Boolean(plan.districtUpdate),
     districtBeforeAbout: snapshotArtifact.rows.district?.about_description ?? null,
     districtAfterAbout: plan.districtUpdate?.after ?? null,
@@ -171,15 +242,24 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
 
   const createdPlaceIds = rollbackArtifact.createdPlaceIds || [];
   const createdAccIds = rollbackArtifact.createdAccIds || [];
+  const updatedPlaceChildExpectations = rollbackArtifact.updatedPlaceChildPostExpectations || [];
+  const stayLinksMutatedIds = rollbackArtifact.stayLinksMutatedPlaceIds;
+  const sourcesMutatedIds = rollbackArtifact.sourcesMutatedPlaceIds;
+
   const affectedPlaceIdsSet = new Set([
     ...createdPlaceIds,
-    ...(rollbackArtifact.updatedPlacePostExpectations || []).map((e) => e.id)
+    ...(rollbackArtifact.updatedPlacePostExpectations || []).map((e) => e.id),
+    ...updatedPlaceChildExpectations.map((e) => e.id),
+    ...(Array.isArray(stayLinksMutatedIds) ? stayLinksMutatedIds : []),
+    ...(Array.isArray(sourcesMutatedIds) ? sourcesMutatedIds : [])
   ]);
-  const affectedPlaceSlugsSet = new Set(
-    (rollbackArtifact.updatedPlacePostExpectations || [])
-      .map((e) => beforePlaceMap.get(e.id)?.slug)
-      .filter(Boolean)
-  );
+  const affectedPlaceSlugsSet = new Set([
+    ...(rollbackArtifact.updatedPlacePostExpectations || [])
+      .map((e) => beforePlaceMap.get(e.id)?.slug),
+    ...updatedPlaceChildExpectations
+      .map((e) => e.slug || beforePlaceMap.get(e.id)?.slug),
+    ...[...affectedPlaceIdsSet].map((id) => beforePlaceMap.get(id)?.slug)
+  ].filter(Boolean));
   if (createdPlaceIds.length > 0) {
     const placeholders = createdPlaceIds.map(() => '?').join(',');
     const [createdSlugRows] = await conn.query(
@@ -207,6 +287,7 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
   try {
     // 1. Staleness / conflict detection on updated rows before mutating anything
     if (!forceStale) {
+      const checkedPlaceIds = new Set();
       for (const exp of rollbackArtifact.updatedPlacePostExpectations || []) {
         const [rows] = await conn.query(
           'SELECT name, publication_status, badge, is_popular, is_top_rated, is_offbeat FROM tourist_places WHERE id = ?',
@@ -225,6 +306,85 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
             `CTDMS_ROLLBACK_STALE_CONFLICT: Place id=${exp.id} was externally modified after apply (curName='${cur.name}', expected='${exp.expectedName}').`
           );
         }
+        checkedPlaceIds.add(exp.id);
+      }
+      for (const exp of updatedPlaceChildExpectations) {
+        if (!checkedPlaceIds.has(exp.id)) {
+          const [rows] = await conn.query(
+            'SELECT name, publication_status, is_top_rated FROM tourist_places WHERE id = ?',
+            [exp.id]
+          );
+          const cur = rows[0];
+          if (!cur) {
+            throw new Error(`CTDMS_ROLLBACK_STALE_CONFLICT: Place id=${exp.id} no longer exists.`);
+          }
+          if (
+            cur.name !== exp.expectedName ||
+            cur.publication_status !== exp.expectedPublicationStatus ||
+            Number(cur.is_top_rated) !== Number(exp.expectedIsTopRated)
+          ) {
+            throw new Error(
+              `CTDMS_ROLLBACK_STALE_CONFLICT: Child-updated place id=${exp.id} was externally modified after apply (curName='${cur.name}', expected='${exp.expectedName}').`
+            );
+          }
+          checkedPlaceIds.add(exp.id);
+        }
+        if (exp.stayLinksChanged) {
+          const [cntRows] = await conn.query(
+            'SELECT COUNT(*) AS cnt FROM tourist_place_accommodations WHERE place_id = ?',
+            [exp.id]
+          );
+          const curCnt = Number(cntRows?.[0]?.cnt ?? 0);
+          if (curCnt !== exp.expectedLinkCount) {
+            throw new Error(
+              `CTDMS_ROLLBACK_STALE_CONFLICT: Stay links for place id=${exp.id} changed externally (actual=${curCnt}, expected=${exp.expectedLinkCount}).`
+            );
+          }
+          if (exp.expectedLinkDigest) {
+            const [curLinkRows] = await conn.query(
+              `SELECT a.source_id AS accommodation_source_id, tpa.distance_km, tpa.distance_notes
+               FROM tourist_place_accommodations tpa
+               JOIN accommodations a ON a.id = tpa.accommodation_id
+               WHERE tpa.place_id = ?
+               ORDER BY a.source_id ASC`,
+              [exp.id]
+            );
+            const curDigest = computeStayLinksDigest(curLinkRows);
+            if (curDigest !== exp.expectedLinkDigest) {
+              throw new Error(
+                `CTDMS_ROLLBACK_STALE_CONFLICT: Stay link contents for place id=${exp.id} changed externally or already rolled back.`
+              );
+            }
+          }
+        }
+        if (exp.sourcesChanged) {
+          const [cntRows] = await conn.query(
+            'SELECT COUNT(*) AS cnt FROM tourist_place_sources WHERE place_id = ?',
+            [exp.id]
+          );
+          const curCnt = Number(cntRows?.[0]?.cnt ?? 0);
+          if (curCnt !== exp.expectedSourceCount) {
+            throw new Error(
+              `CTDMS_ROLLBACK_STALE_CONFLICT: Citations for place id=${exp.id} changed externally (actual=${curCnt}, expected=${exp.expectedSourceCount}).`
+            );
+          }
+          if (exp.expectedSourceDigest) {
+            const [curSrcRows] = await conn.query(
+              `SELECT source_title, source_url, publisher, source_type, publication_date,
+                      accessed_at, last_verified_at, supported_fields_json, limitations
+               FROM tourist_place_sources
+               WHERE place_id = ?
+               ORDER BY source_title ASC, source_url ASC`,
+              [exp.id]
+            );
+            const curDigest = computeSourcesDigest(curSrcRows);
+            if (curDigest !== exp.expectedSourceDigest) {
+              throw new Error(
+                `CTDMS_ROLLBACK_STALE_CONFLICT: Citation contents for place id=${exp.id} changed externally or already rolled back.`
+              );
+            }
+          }
+        }
       }
       for (const exp of rollbackArtifact.updatedAccPostExpectations || []) {
         const [rows] = await conn.query(
@@ -240,12 +400,27 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
       }
     }
 
-    // 2. Restore child tables for affected pre-existing places
+    // 2. Restore child tables for affected pre-existing places independently of parent diffs
+    const createdPlaceIdSet = new Set(createdPlaceIds);
     const updatedPlaceIds = (rollbackArtifact.updatedPlacePostExpectations || []).map((e) => e.id);
-    const affectedPrePlaceIds = new Set([...beforeLinksByPlace.keys(), ...beforeSourcesByPlace.keys(), ...updatedPlaceIds]);
+    const legacyFallbackChildIds = new Set([
+      ...beforeLinksByPlace.keys(),
+      ...beforeSourcesByPlace.keys(),
+      ...updatedPlaceIds,
+      ...updatedPlaceChildExpectations.map((e) => e.id)
+    ]);
 
-    for (const pid of affectedPrePlaceIds) {
-      if (createdPlaceIds.includes(pid)) continue;
+    const stayLinksRestoreIds = Array.isArray(stayLinksMutatedIds)
+      ? [...new Set(stayLinksMutatedIds.filter((pid) => !createdPlaceIdSet.has(pid)))].sort((a, b) => a - b)
+      : [...legacyFallbackChildIds].filter((pid) => !createdPlaceIdSet.has(pid)).sort((a, b) => a - b);
+
+    const sourcesRestoreIds = Array.isArray(sourcesMutatedIds)
+      ? [...new Set(sourcesMutatedIds.filter((pid) => !createdPlaceIdSet.has(pid)))].sort((a, b) => a - b)
+      : [...legacyFallbackChildIds].filter((pid) => !createdPlaceIdSet.has(pid)).sort((a, b) => a - b);
+
+    const restoredChildPlaceIds = new Set();
+
+    for (const pid of stayLinksRestoreIds) {
       await conn.query('DELETE FROM tourist_place_accommodations WHERE place_id = ?', [pid]);
       for (const l of beforeLinksByPlace.get(pid) || []) {
         await conn.query(
@@ -254,7 +429,10 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
           [l.place_id, l.accommodation_id, l.distance_km ?? null, l.distance_notes ?? null]
         );
       }
+      restoredChildPlaceIds.add(pid);
+    }
 
+    for (const pid of sourcesRestoreIds) {
       await conn.query('DELETE FROM tourist_place_sources WHERE place_id = ?', [pid]);
       for (const s of beforeSourcesByPlace.get(pid) || []) {
         await conn.query(
@@ -276,7 +454,9 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
           ]
         );
       }
+      restoredChildPlaceIds.add(pid);
     }
+    var restoredChildPlaces = restoredChildPlaceIds.size;
 
     // 3. Restore before-values for updated places
     for (const exp of rollbackArtifact.updatedPlacePostExpectations || []) {
@@ -418,6 +598,7 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
     targetDatabase: safeDb,
     planHash: rollbackArtifact.planHash,
     restoredPlaces,
+    restoredChildPlaces,
     deletedPlaces,
     restoredAccommodations,
     deletedAccommodations,
@@ -428,8 +609,12 @@ export async function executeScopedRollback(conn, rollbackArtifact, {
   };
 }
 
+export { computeStayLinksDigest, computeSourcesDigest };
+
 export default {
   buildRollbackArtifact,
   writeRollbackArtifact,
-  executeScopedRollback
+  executeScopedRollback,
+  computeStayLinksDigest,
+  computeSourcesDigest
 };

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "jalpaiguri",
+  "districtIdExpected": 9,
+  "districtAbout": "Scenic North Bengal plains and Dooars corridor bisected by the Teesta, Murti, and Jaldhaka rivers, renowned for Gorumara National Park, Chapramari Wildlife Sanctuary, Gajoldoba wetlands, lush tea estates, and historic Raikat and Jalpesh heritage.",
+  "inputs": {
+    "destinations": "./jalpaiguri-destinations.json",
+    "accommodations": "./jalpaiguri-accommodations.json",
+    "distances": "./jalpaiguri-distances.json",
+    "imageCandidates": "./jalpaiguri-image-candidates.json",
+    "sources": "./jalpaiguri-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "ea5c06ed074961e3d57281a228be75e16bd09ff438ae85a7500b650895ba6041",
+    "accommodations": "ed5bb247cbf9f7191e087395f7aa021aa902f7bd848527f96fa2d5ee99dfba4e",
+    "distances": "5453a7d88ce5b6629bbc3911a4538e4a3e418389ed5fa6f1e1050d8cd11e29de",
+    "imageCandidates": "db9318ebd758a55451ec490d75e82321e4ae24f62998b0f9e6f74628d747ea7a",
+    "sources": "6eec44bdd04a7a4e1006c11c6e84808c423e9b2aa833818cedb5d155729ec362",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "existingDbPlaceId": 33,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "slug": "murti-river",
+      "existingDbPlaceId": 34,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "slug": "jalpesh-temple",
+      "existingDbPlaceId": 36,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "existingDbPlaceId": 35,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

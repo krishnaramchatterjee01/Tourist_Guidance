@@ -29,6 +29,12 @@ async function detectSchemaCapabilities(pool) {
          AND TABLE_NAME = 'tourist_places'
          AND COLUMN_NAME = 'publication_status'
      UNION ALL
+     SELECT 'col_public_access_status' AS cap_key, COUNT(*) AS present
+       FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'tourist_places'
+         AND COLUMN_NAME = 'public_access_status'
+     UNION ALL
      SELECT 'tbl_accommodations' AS cap_key, COUNT(*) AS present
        FROM information_schema.TABLES
        WHERE TABLE_SCHEMA = DATABASE()
@@ -43,6 +49,7 @@ async function detectSchemaCapabilities(pool) {
   const map = new Map((rows || []).map((r) => [r.cap_key, Number(r.present) > 0]));
   return {
     enrichedColumns: Boolean(map.get('col_publication_status')),
+    hasPublicAccessStatus: Boolean(map.get('col_public_access_status')),
     hasAccommodations: Boolean(map.get('tbl_accommodations')),
     hasSources: Boolean(map.get('tbl_sources')),
     detectedAt: new Date().toISOString()

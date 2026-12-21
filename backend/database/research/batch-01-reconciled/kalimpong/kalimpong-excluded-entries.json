@@ -1,0 +1,36 @@
+{
+  "districtSlug": "kalimpong",
+  "excludedOrMergedCount": 5,
+  "entries": [
+    {
+      "name": "Durpin Dara Viewpoint",
+      "disposition": "merged",
+      "targetSlug": "zang-dhok-palri-phodang-durpin-monastery",
+      "reason": "Same summit ridge complex as existing DB ID 43 (Zang Dhok Palri Phodang & Durpin Dara)."
+    },
+    {
+      "name": "Loleygaon Canopy Walk",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Primary sub-attraction inside Loleygaon Heritage Forest."
+    },
+    {
+      "name": "Kaffer",
+      "disposition": "merged",
+      "targetSlug": "loleygaon",
+      "reason": "Historical/local locality name for Loleygaon."
+    },
+    {
+      "name": "Samsing (Tea Estate & Village)",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "samsing",
+      "reason": "Samsing settlement and tea gardens lie principally inside Matiali CD block, Jalpaiguri (while Rocky Island & Suntalekhola sit in Kalimpong Gorubathan block)."
+    },
+    {
+      "name": "Bagrakote",
+      "disposition": "reassigned_to_jalpaiguri",
+      "targetSlug": "bagrakote",
+      "reason": "Administratively confirmed inside Mal CD block, Jalpaiguri district via Wikimedia & OSM."
+    }
+  ]
+}

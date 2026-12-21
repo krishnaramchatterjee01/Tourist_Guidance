@@ -1,0 +1,48 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "jalpaiguri",
+  "districtIdExpected": 9,
+  "districtAbout": "Scenic North Bengal plains and Dooars corridor bisected by the Teesta, Murti, and Jaldhaka rivers, renowned for Gorumara National Park, Chapramari Wildlife Sanctuary, Gajoldoba wetlands, lush tea estates, and historic Raikat and Jalpesh heritage.",
+  "inputs": {
+    "destinations": "./jalpaiguri-destinations.json",
+    "accommodations": "./jalpaiguri-accommodations.json",
+    "distances": "./jalpaiguri-distances.json",
+    "imageCandidates": "./jalpaiguri-image-candidates.json",
+    "sources": "./jalpaiguri-source-register.json",
+    "reconciliationRules": "../batch-01-cross-district-reconciliation.json"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-jalpaiguri-gorumara-national-park",
+      "slug": "gorumara-national-park",
+      "existingDbPlaceId": 33,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-murti-river",
+      "slug": "murti-river",
+      "existingDbPlaceId": 34,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpesh-temple",
+      "slug": "jalpesh-temple",
+      "existingDbPlaceId": 36,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "existingDbPlaceId": 35,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

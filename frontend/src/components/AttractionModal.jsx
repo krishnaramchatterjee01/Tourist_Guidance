@@ -1,5 +1,8 @@
 import React, { useEffect } from 'react';
 import SmartImage from './common/SmartImage';
+import RestrictionBadge from './common/RestrictionBadge';
+import { formatAccessWarningSummary } from '../utils/districtPlaces';
+import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
 
 export default function AttractionModal({ spot, onClose }) {
   useEffect(() => {
@@ -24,9 +27,15 @@ export default function AttractionModal({ spot, onClose }) {
 
   if (!spot) return null;
 
-  const googleMapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    spot.mapsQuery || `${spot.name}, ${spot.location}`
-  )}`;
+  const isSearchOnlyMap =
+    spot.directionsEnabled === false ||
+    spot.mapVerificationStatus === 'map_search_only';
+  const googleMapsUrl =
+    buildGoogleMapsDestinationUrl(spot, spot.location || '', '') ||
+    `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+      spot.mapsQuery || spot.mapQuery || `${spot.name}, ${spot.location || ''}`
+    )}`;
+  const accessSummary = formatAccessWarningSummary(spot);
 
   return (
     <div
@@ -80,6 +89,8 @@ export default function AttractionModal({ spot, onClose }) {
 
           <p className="modal-desc" id="modal-desc">{spot.description}</p>
 
+          {accessSummary && <RestrictionBadge warning={accessSummary} id="attraction-restriction-note" />}
+
           <div className="modal-highlights" id="modal-highlights">
             <strong>Key Highlights:</strong> <span id="modal-high-text">{spot.highlights || '-'}</span>
           </div>
@@ -106,6 +117,7 @@ export default function AttractionModal({ spot, onClose }) {
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-maps"
+            data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
             style={{ width: '100%', padding: '14px', fontSize: '0.95rem' }}
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -113,7 +125,7 @@ export default function AttractionModal({ spot, onClose }) {
               <line x1="8" y1="2" x2="8" y2="18"></line>
               <line x1="16" y1="6" x2="16" y2="22"></line>
             </svg>
-            Open Location in Google Maps
+            {isSearchOnlyMap ? 'Search Location on Google Maps' : 'Open Location in Google Maps'}
           </a>
         </div>
       </div>

@@ -380,3 +380,59 @@ export function formatAccessWarningSummary(spot) {
 
   return null;
 }
+
+const NON_VISITABLE_PUBLICATION_STATUSES = new Set([
+  'informational_only',
+  'pending_verification',
+  'rejected_merged',
+  'rejected'
+]);
+
+/**
+ * Returns true only when a destination represents a publicly visitable attraction
+ * (including advisory-annotated attractions, never informational_only or unpublished records).
+ */
+export function isVisitablePublicPlace(spot) {
+  if (!spot) return false;
+  const status = String(spot.publicationStatus || 'publishable').trim().toLowerCase();
+  return !NON_VISITABLE_PUBLICATION_STATUSES.has(status);
+}
+
+/**
+ * Partitions places into ordinary visitable cards vs separated informational references,
+ * deduplicating by slug/id and ensuring informational_only never enters ordinary cards.
+ */
+export function partitionDistrictPlacesByVisibility(places = [], extraInformational = []) {
+  const visitablePlaces = [];
+  const informationalPlaces = [];
+  const seenInfoKeys = new Set();
+
+  if (Array.isArray(places)) {
+    for (const spot of places) {
+      if (!spot) continue;
+      if (isVisitablePublicPlace(spot)) {
+        visitablePlaces.push(spot);
+      } else if (String(spot.publicationStatus || '').toLowerCase() === 'informational_only') {
+        const key = String(spot.slug || spot.id || spot.name || '').toLowerCase();
+        if (key && !seenInfoKeys.has(key)) {
+          seenInfoKeys.add(key);
+          informationalPlaces.push(spot);
+        }
+      }
+    }
+  }
+
+  if (Array.isArray(extraInformational)) {
+    for (const spot of extraInformational) {
+      if (!spot) continue;
+      if (String(spot.publicationStatus || 'informational_only').toLowerCase() !== 'informational_only') continue;
+      const key = String(spot.slug || spot.id || spot.name || '').toLowerCase();
+      if (key && !seenInfoKeys.has(key)) {
+        seenInfoKeys.add(key);
+        informationalPlaces.push(spot);
+      }
+    }
+  }
+
+  return { visitablePlaces, informationalPlaces };
+}

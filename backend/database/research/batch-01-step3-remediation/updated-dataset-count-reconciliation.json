@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-21",
+  "destinations": 95,
+  "topRated": 31,
+  "offbeat": 64,
+  "publication": {
+    "publishable": 35,
+    "publishable_with_advisory": 57,
+    "informational_only": 3
+  },
+  "destinationMaps": {
+    "verified_pin": 36,
+    "verified_entrance": 0,
+    "map_search_only": 59,
+    "directionsEnabledTrue": 29,
+    "directionsEnabledFalse": 66
+  },
+  "accommodations": {
+    "total": 26,
+    "coordVerified": 16,
+    "coordSearchOnly": 10,
+    "mapVerified": 16,
+    "mapSearchOnly": 10,
+    "conflictingCount": 0,
+    "incompleteCoordSrc": 0
+  },
+  "distances": {
+    "total": 227,
+    "road": 65,
+    "trek": 12,
+    "unknown": 150,
+    "unknownWithPositiveRadius": 0
+  },
+  "visitorInfo": {
+    "feeConfirmed": 1,
+    "feeUnconfirmed": 94,
+    "openingHoursConfirmed": 1,
+    "openingHoursUnconfirmed": 94
+  },
+  "images": {
+    "candidates": 53,
+    "backlog": 42,
+    "staleBacklogCounters": []
+  },
+  "validation": {
+    "kalimpong": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 53,
+        "accommodations": 11,
+        "distances": 126,
+        "imageCandidates": 28,
+        "sources": 8
+      },
+      "cimsCompatible": 28,
+      "cimsTotal": 28,
+      "fencedProtectedIds": [],
+      "syntheticMatchedIds": [
+        41,
+        43,
+        42,
+        44
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "jalpaiguri": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 25,
+        "accommodations": 9,
+        "distances": 61,
+        "imageCandidates": 14,
+        "sources": 10
+      },
+      "cimsCompatible": 14,
+      "cimsTotal": 14,
+      "fencedProtectedIds": [
+        34,
+        35
+      ],
+      "syntheticMatchedIds": [
+        33,
+        34,
+        36,
+        35
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "alipurduar": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 17,
+        "accommodations": 6,
+        "distances": 40,
+        "imageCandidates": 11,
+        "sources": 11
+      },
+      "cimsCompatible": 11,
+      "cimsTotal": 11,
+      "fencedProtectedIds": [
+        3
+      ],
+      "syntheticMatchedIds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "syntheticBlockedCount": 0
+    }
+  }
+}

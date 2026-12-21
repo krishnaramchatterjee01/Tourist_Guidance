@@ -16,7 +16,12 @@ import {
   verifyConnectionDatabase
 } from './dbSafety.js';
 import { loadManifest } from './manifestLoader.js';
-import { buildRollbackArtifact, writeRollbackArtifact } from './rollbackGenerator.js';
+import {
+  buildRollbackArtifact,
+  writeRollbackArtifact,
+  computeStayLinksDigest,
+  computeSourcesDigest
+} from './rollbackGenerator.js';
 import { DEFAULT_ARTIFACT_DIR, capturePreChangeSnapshot } from './snapshotBackup.js';
 
 const PLACE_COLUMNS = [
@@ -243,6 +248,9 @@ export async function applyApprovedPlan(conn, {
     const createdPlaceIds = [];
     const createdAccIds = [];
     const updatedPlacePostExpectations = [];
+    const updatedPlaceChildPostExpectations = [];
+    const stayLinksMutatedPlaceIds = [];
+    const sourcesMutatedPlaceIds = [];
     const updatedAccPostExpectations = [];
     const affectedPlaceIds = [];
     const affectedPlaceSlugs = [];
@@ -358,6 +366,27 @@ export async function applyApprovedPlan(conn, {
               expectedIsTopRated: pOp.fields.is_top_rated
             });
           }
+          if (pOp.stayLinksChanged) {
+            stayLinksMutatedPlaceIds.push(placeId);
+          }
+          if (pOp.sourcesChanged) {
+            sourcesMutatedPlaceIds.push(placeId);
+          }
+          if (pOp.stayLinksChanged || pOp.sourcesChanged) {
+            updatedPlaceChildPostExpectations.push({
+              id: placeId,
+              slug: pOp.slug,
+              expectedName: pOp.fields.name,
+              expectedPublicationStatus: pOp.fields.publication_status,
+              expectedIsTopRated: pOp.fields.is_top_rated,
+              stayLinksChanged: Boolean(pOp.stayLinksChanged),
+              sourcesChanged: Boolean(pOp.sourcesChanged),
+              expectedLinkCount: (pOp.desiredStayLinks || []).length,
+              expectedSourceCount: (pOp.desiredSources || []).length,
+              expectedLinkDigest: pOp.stayLinksChanged ? computeStayLinksDigest(pOp.desiredStayLinks || []) : null,
+              expectedSourceDigest: pOp.sourcesChanged ? computeSourcesDigest(pOp.desiredSources || []) : null
+            });
+          }
           affectedPlaceIds.push(placeId);
           affectedPlaceSlugs.push(pOp.slug);
           placesUpdated += 1;
@@ -434,7 +463,10 @@ export async function applyApprovedPlan(conn, {
         createdPlaceIds,
         createdAccIds,
         updatedPlacePostExpectations,
-        updatedAccPostExpectations
+        updatedAccPostExpectations,
+        updatedPlaceChildPostExpectations,
+        stayLinksMutatedPlaceIds,
+        sourcesMutatedPlaceIds
       });
 
       if (staged) return { rollbackArtifact, scopes: [{ stateId, stateSlug: approvedPlan.stateSlug,

@@ -1,0 +1,81 @@
+{
+  "generatedAt": "2026-12-21",
+  "stage04Status": "STAGE_04_VERIFICATION_DEFERRED",
+  "databaseConnectionsExecuted": 0,
+  "results": {
+    "kalimpong": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 53,
+        "accommodations": 11,
+        "distances": 126,
+        "imageCandidates": 28,
+        "sources": 7
+      },
+      "cimsTotal": 28,
+      "cimsCompatible": 28,
+      "cimsFailures": [],
+      "fencedLegacyBlocks": [],
+      "syntheticUnblockedMatched": [
+        41,
+        43,
+        42,
+        44
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "jalpaiguri": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 25,
+        "accommodations": 9,
+        "distances": 61,
+        "imageCandidates": 14,
+        "sources": 9
+      },
+      "cimsTotal": 14,
+      "cimsCompatible": 14,
+      "cimsFailures": [],
+      "fencedLegacyBlocks": [
+        34,
+        35
+      ],
+      "syntheticUnblockedMatched": [
+        33,
+        34,
+        36,
+        35
+      ],
+      "syntheticBlockedCount": 0
+    },
+    "alipurduar": {
+      "schemaValid": true,
+      "schemaErrors": [],
+      "schemaWarnings": [],
+      "counts": {
+        "destinations": 17,
+        "accommodations": 6,
+        "distances": 40,
+        "imageCandidates": 11,
+        "sources": 10
+      },
+      "cimsTotal": 11,
+      "cimsCompatible": 11,
+      "cimsFailures": [],
+      "fencedLegacyBlocks": [
+        3
+      ],
+      "syntheticUnblockedMatched": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "syntheticBlockedCount": 0
+    }
+  }
+}

@@ -11,7 +11,9 @@ import {
   resolveDistrictAboutText,
   resolveDistrictHeroProps,
   buildDistrictSpotDetailUrl,
-  formatAccessWarningSummary
+  formatAccessWarningSummary,
+  isVisitablePublicPlace,
+  partitionDistrictPlacesByVisibility
 } from '../src/utils/districtPlaces.js';
 
 describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
@@ -430,5 +432,26 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
       districtsCss,
       /@media\s*\(min-width:\s*1440px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\);/
     );
+  });
+
+  test('Visibility partition excludes informational_only and unpublished statuses from ordinary cards', () => {
+    const sample = [
+      { id: 1, slug: 'open-spot', name: 'Open Spot', publicationStatus: 'publishable' },
+      { id: 2, slug: 'advisory-spot', name: 'Advisory Spot', publicationStatus: 'publishable_with_advisory', travelAdvisoryStatus: 'significant_hazards' },
+      { id: 3, slug: 'info-spot', name: 'Info Only Spot', publicationStatus: 'informational_only', publicAccessStatus: 'unconfirmed' },
+      { id: 4, slug: 'pending-spot', name: 'Pending Spot', publicationStatus: 'pending_verification' }
+    ];
+
+    assert.equal(isVisitablePublicPlace(sample[0]), true);
+    assert.equal(isVisitablePublicPlace(sample[1]), true);
+    assert.equal(isVisitablePublicPlace(sample[2]), false);
+    assert.equal(isVisitablePublicPlace(sample[3]), false);
+
+    const { visitablePlaces, informationalPlaces } = partitionDistrictPlacesByVisibility(sample, [
+      { id: 3, slug: 'info-spot', name: 'Info Only Spot', publicationStatus: 'informational_only' },
+      { id: 5, slug: 'extra-info', name: 'Extra Info', publicationStatus: 'informational_only' }
+    ]);
+    assert.deepEqual(visitablePlaces.map((p) => p.slug), ['open-spot', 'advisory-spot']);
+    assert.deepEqual(informationalPlaces.map((p) => p.slug), ['info-spot', 'extra-info']);
   });
 });

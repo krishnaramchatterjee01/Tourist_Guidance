@@ -1,0 +1,56 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "kalimpong",
+  "districtIdExpected": 11,
+  "districtAbout": "Mountain hill district in northern West Bengal formed in 2017, celebrated for Kanchenjunga ridge viewpoints like Deolo and Durpin, colonial heritage bungalows, Buddhist monasteries, Neora Valley forests, and offbeat Himalayan eco-villages.",
+  "inputs": {
+    "destinations": "./kalimpong-destinations.json",
+    "accommodations": "./kalimpong-accommodations.json",
+    "distances": "./kalimpong-distances.json",
+    "imageCandidates": "./kalimpong-image-candidates.json",
+    "sources": "./kalimpong-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "3237682a544cbcfa6de541f2a584b07504e086a210bf1760b4fce405a744eaad",
+    "accommodations": "c8a46cbf42f1c35869a2a2f590cdf821dbf2f5b72f88726e2bc29b77f011551a",
+    "distances": "0efebee4618cc31925dbc2f907288203729fea6bd702ca68e3e54525e5cc2b56",
+    "imageCandidates": "c1347cc1185b5fa427dbd4de817347d3c349605f6cec2245fe2a4b652b610c8a",
+    "sources": "d00a651fee04d897e065e09d082d22f8f1c208fa44d2c9e76a7868e8b03f57af",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-kalimpong-deolo-hill",
+      "slug": "deolo-hill",
+      "existingDbPlaceId": 41,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-zang-dhok-palri-phodang-durpin-monastery",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "existingDbPlaceId": 43,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-morgan-house",
+      "slug": "morgan-house",
+      "existingDbPlaceId": 42,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-pine-view-cactus-nursery",
+      "slug": "pine-view-cactus-nursery",
+      "existingDbPlaceId": 44,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

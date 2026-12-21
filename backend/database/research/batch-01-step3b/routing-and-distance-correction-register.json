@@ -1,0 +1,365 @@
+{
+  "generatedAt": "2026-12-21",
+  "totalActionsRecorded": 37,
+  "summary": {
+    "samePremisesZeroConfirmed": 2,
+    "falseZeroClearedToUnknown": 14,
+    "unverifiedCentroidDrivesCleared": 9,
+    "updatedOsrmRoutes": 10,
+    "plausibilityRetainedWithNotes": 2
+  },
+  "entries": [
+    {
+      "districtSlug": "kalimpong",
+      "slug": "deolo-hill",
+      "acc": "acc-kal-deolo-lodge",
+      "action": "CONFIRMED_SAME_PREMISES_ZERO",
+      "oldKm": 0,
+      "newKm": 0,
+      "evidence": "Same physical heritage bungalow / summit complex."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "morgan-house",
+      "acc": "acc-kal-morgan-house",
+      "action": "CONFIRMED_SAME_PREMISES_ZERO",
+      "oldKm": 0,
+      "newKm": 0,
+      "evidence": "Same physical heritage bungalow / summit complex."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dr-grahams-homes",
+      "acc": "acc-kal-deolo-lodge",
+      "action": "VERIFIED_PLAUSIBLE_WITH_RESTRICTION_NOTE",
+      "oldKm": 10.04,
+      "newKm": 10.04,
+      "min": 18
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lava",
+      "acc": "acc-kal-lava-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "loleygaon",
+      "acc": "acc-kal-loleygaon-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "neora-valley-national-park",
+      "acc": "acc-kal-jhalong-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 16.89,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "neora-valley-national-park",
+      "acc": "acc-kal-paren-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 21.53,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "neora-valley-national-park",
+      "acc": "acc-kal-lava-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 109.77,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "jhalong",
+      "acc": "acc-kal-jhalong-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tharpa-choling-monastery",
+      "acc": "acc-kal-morgan-house",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": null,
+      "newKm": 5.03,
+      "min": 8,
+      "note": "Verified OSRM driving route from Morgan House (SH12) to Tharpa Choling Monastery."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tharpa-choling-monastery",
+      "acc": "acc-kal-tashiding",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": null,
+      "newKm": 4.77,
+      "min": 8,
+      "note": "Verified OSRM driving route from Tashiding Property (OSM node 27.047314, 88.460947) to Tharpa Choling Monastery."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dalim-fort",
+      "acc": "acc-kal-lava-wbfdc",
+      "action": "VERIFIED_PLAUSIBLE_MOUNTAIN_DETOUR",
+      "oldKm": 44.84,
+      "newKm": 44.84,
+      "min": 44
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "paren",
+      "acc": "acc-kal-paren-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mongpong",
+      "acc": "acc-kal-mongpong-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gorumara-national-park",
+      "acc": "acc-jal-kalipur-wbfdc",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 7.02,
+      "newKm": 9.13,
+      "min": 21,
+      "note": "Recalculated OSRM route to Gorumara Lataguri Visitor Gate (origin remains Ramsai locality reference until lodge gate pin is independently surveyed)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gorumara-national-park",
+      "acc": "acc-jal-rhino-camp-ramsai",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 7.02,
+      "newKm": 9.13,
+      "min": 21,
+      "note": "Recalculated OSRM route to Gorumara Lataguri Visitor Gate (origin remains Ramsai locality reference until lodge gate pin is independently surveyed)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gorumara-national-park",
+      "acc": "acc-jal-hornbill-lataguri",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 10.36,
+      "newKm": 1.67,
+      "min": 4,
+      "note": "Recalculated OSRM driving route from Lataguri locality/Hornbill hub to verified Gorumara Lataguri Visitor Gate (node/11019551221)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "lataguri",
+      "acc": "acc-jal-hornbill-lataguri",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "murti-river",
+      "acc": "acc-jal-banani-murti",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gajoldoba",
+      "acc": "acc-jal-bhorer-alo",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "dhupjhora",
+      "acc": "acc-jal-dhupjhora-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "ramsai",
+      "acc": "acc-jal-kalipur-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "ramsai",
+      "acc": "acc-jal-rhino-camp-ramsai",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "baikunthapur-forest",
+      "acc": "acc-jal-bhorer-alo",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 9.38,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "baikunthapur-forest",
+      "acc": "acc-jal-hornbill-lataguri",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 34.3,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "baikunthapur-forest",
+      "acc": "acc-jal-dhupjhora-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 51.52,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "chalsa",
+      "acc": "acc-jal-tilabari",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bagrakote",
+      "acc": "acc-jal-banani-murti",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": null,
+      "newKm": 32.73,
+      "min": 35,
+      "note": "OSRM NH-17/Sevoke route from Murti locality reference to Bagrakote."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bagrakote",
+      "acc": "acc-jal-tilabari",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": null,
+      "newKm": 28.04,
+      "min": 23,
+      "note": "OSRM driving route from Chalsa/Tilabari hub to Bagrakote."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jaldapara-national-park",
+      "acc": "acc-apd-jaldapara-lodge",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 7.48,
+      "newKm": 6.35,
+      "min": 15,
+      "note": "Recalculated OSRM route to verified Jaldapara Madarihat Entrance (node/12247305301)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jaldapara-national-park",
+      "acc": "acc-apd-malangi-lodge",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 12.05,
+      "newKm": 12.4,
+      "min": 11,
+      "note": "Recalculated OSRM route to verified Jaldapara Madarihat Entrance (node/12247305301)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jaldapara-national-park",
+      "acc": "acc-apd-rajabhatkhawa-wbfdc",
+      "action": "UPDATED_OSRM_ENTRANCE_OR_NEW_PIN",
+      "oldKm": 36.48,
+      "newKm": 36.83,
+      "min": 33,
+      "note": "Recalculated OSRM route from Rajabhatkhawa reference to Jaldapara Madarihat Entrance (node/12247305301)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-tiger-reserve",
+      "acc": "acc-apd-rajabhatkhawa-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 3.62,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-tiger-reserve",
+      "acc": "acc-apd-jayanti-wbfdc",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 11.86,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-tiger-reserve",
+      "acc": "acc-apd-malangi-lodge",
+      "action": "CLEARED_UNVERIFIED_CENTROID_DRIVE",
+      "oldKm": 30.18,
+      "newKm": null,
+      "oldVer": "verified_osrm_road_driving",
+      "reason": "Destination interior centroid downgraded to map_search_only."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jayanti-river-mahakal-cave",
+      "acc": "acc-apd-jayanti-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "rajabhatkhawa",
+      "acc": "acc-apd-rajabhatkhawa-wbfdc",
+      "action": "CLEARED_FALSE_ZERO_VILLAGE_CENTROID",
+      "oldKm": 0,
+      "newKm": null,
+      "evidence": "Destination and accommodation reused identical village/locality centroid coordinates."
+    }
+  ]
+}

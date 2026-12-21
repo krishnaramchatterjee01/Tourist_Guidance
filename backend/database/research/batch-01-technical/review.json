@@ -1,0 +1,1403 @@
+{
+  "additionalDirectionsHolds": [
+    "morgan-house",
+    "dr-grahams-homes",
+    "neora-valley-national-park",
+    "gorumara-national-park",
+    "chapramari-wildlife-sanctuary",
+    "bengal-safari-park",
+    "baikunthapur-forest",
+    "jaldapara-national-park",
+    "buxa-tiger-reserve",
+    "jayanti-river-mahakal-cave",
+    "chilapata-forest",
+    "rajabhatkhawa",
+    "totopara"
+  ],
+  "publicationColumns": [
+    "slug",
+    "publication",
+    "access",
+    "advisory",
+    "directions",
+    "fee",
+    "hours",
+    "safety"
+  ],
+  "reviews": [
+    [
+      "deolo-hill",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Paragliding should only be booked through licensed Kalimpong operators under clear wind conditions."
+    ],
+    [
+      "zang-dhok-palri-phodang-durpin-monastery",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Maintain respectful silence inside the main prayer hall; remove footwear outside sanctum."
+    ],
+    [
+      "morgan-house",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Respect guest privacy inside this functioning WBTDCL heritage lodge."
+    ],
+    [
+      "mangal-dham",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "pine-view-cactus-nursery",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Do not touch thorny cactus specimens inside narrow greenhouse aisles."
+    ],
+    [
+      "dr-grahams-homes",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Respect academic schedules and student residential privacy; verify visitor pass before entering."
+    ],
+    [
+      "kalimpong-science-centre",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "macfarlane-memorial-church",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Observe Sunday worship times quietly if visiting during services."
+    ],
+    [
+      "lava",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Carry warm woollens year-round evenings; foggy hill curves require cautious daytime driving."
+    ],
+    [
+      "lava-monastery",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "loleygaon",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Slippery forest mosses during rain; adhere strictly to visitor capacity limits on the hanging canopy bridge."
+    ],
+    [
+      "rishop",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Steep last-mile ascent is unsuitable for low-clearance sedans during wet weather."
+    ],
+    [
+      "neora-valley-national-park",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Wild animals & severe mountain weather; strictly accompanied by licensed forest guide; no independent off-trail hiking."
+    ],
+    [
+      "changey-waterfall",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Steep wet steps require sturdy grip shoes; do not climb slippery gorge boulders at base."
+    ],
+    [
+      "jhalong",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "bindu",
+      "publishable_with_advisory",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "thongsa-gumba",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "tharpa-choling-monastery",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "hanuman-mandir-kalimpong",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "lepcha-museum",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "dipankara-shanti-stupa",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "pedong",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "sangchen-dorjee-monastery",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "cross-hill-pedong",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "st-theresa-church-pedong",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "damsang-fort",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Guided walk recommended in dense mist; watch for leeches during post-rain months."
+    ],
+    [
+      "sillery-gaon",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "icchey-gaon",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "ramdhura",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "kolakham",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Avoid travelling after dark; steep stony bends become treacherous in heavy monsoon rains."
+    ],
+    [
+      "charkhole",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jhandi",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "rikkisum",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "nimbong",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "relli-valley",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Do not enter deep rapid currents or camp on low gravel bars during rainy weather."
+    ],
+    [
+      "tiffin-dara-viewpoint",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Start before dawn with warm clothes and reliable headlamp."
+    ],
+    [
+      "munsong",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "yelbong",
+      "publishable_with_advisory",
+      "seasonal",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "High flash-flood & slippery rock hazard; enter gorge ONLY in dry weather with trained local village guide."
+    ],
+    [
+      "chuikhim",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "dalim-fort",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Overgrown ruins with uneven stones; wear sturdy shoes and visit in daylight."
+    ],
+    [
+      "gorubathan",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "paren",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "panbu-viewpoint",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "dalgaon",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "chisang",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "mongpong",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "rishikhola",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "samthar-plateau",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "mouchuki",
+      "informational_only",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "kumai",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "rocky-island",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "suntalekhola",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "todey-tangta",
+      "informational_only",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "gorumara-national-park",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Remain inside designated forest vehicles and watchtowers; wildlife area rules strictly enforced."
+    ],
+    [
+      "chapramari-wildlife-sanctuary",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Active wild elephant crossing zone along highway and forest track; never disembark safari vehicles."
+    ],
+    [
+      "lataguri",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Respect night-time speed restrictions along Lataguri–Chalsa wildlife highway corridor."
+    ],
+    [
+      "murti-river",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Never linger on secluded riverbanks after dusk due to crossing wild elephants & gaur."
+    ],
+    [
+      "gajoldoba",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      "Avoid unauthorized entry onto barrage structural sluice zones; use licensed life-jacket boats only."
+    ],
+    [
+      "bengal-safari-park",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "verified_schedule",
+      null
+    ],
+    [
+      "salugara-monastery",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "iskcon-temple-siliguri",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jalpesh-temple",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "samsing",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "dhupjhora",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "ramsai",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "khuttimari-forest",
+      "publishable_with_advisory",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "bodaganj-bhramari-devi",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "baikunthapur-forest",
+      "publishable_with_advisory",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "pakhibitan-wildlife-sanctuary",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jalpaiguri-rajbari",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jatileshwar-temple",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "devi-chaudhurani-temple",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jubilee-park-jalpaiguri",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "chalsa",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "bagrakote",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "teesta-udyan-jalpaiguri",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jogomaya-kalibari-jalpaiguri",
+      "publishable",
+      "open",
+      "none_identified",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "shikarpur-tea-garden",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "jaldapara-national-park",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Strictly remain inside authorized safari vehicles/mounts with forest mahouts and guides."
+    ],
+    [
+      "buxa-tiger-reserve",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Active wild elephant corridors along forest roads; carry photo ID and avoid off-trail roaming."
+    ],
+    [
+      "buxa-fort-tiger-reserve",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Steep rocky path; bring rain gear, sturdy footwear, and avoid evening descents."
+    ],
+    [
+      "jayanti-river-mahakal-cave",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Respect elephant corridors along Rajabhatkhawa–Jayanti woodland road."
+    ],
+    [
+      "chilapata-forest",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "High wildlife density; no private walk-ins inside forest trails without armed/licensed guard."
+    ],
+    [
+      "rajabhatkhawa",
+      "publishable_with_advisory",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "kunjanagar-eco-park",
+      "publishable",
+      "open",
+      "none_identified",
+      true,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "totopara",
+      "publishable_with_advisory",
+      "restricted",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "raymatang",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "lepchakha",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "sikiajhora",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "nalraja-garh",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Active wild rhino, elephant & leopard habitat inside dense jungle."
+    ],
+    [
+      "mahakal-cave",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Requires sturdy hiking footwear and dry weather; slippery narrow cave approach."
+    ],
+    [
+      "pokhri-lake",
+      "publishable_with_advisory",
+      "permission_required",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Wild elephant zone along forest climb; travel strictly with forest guide."
+    ],
+    [
+      "bhutan-ghat",
+      "publishable_with_advisory",
+      "permission_required",
+      "significant_hazards",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ],
+    [
+      "south-khayerbari",
+      "publishable_with_advisory",
+      "open",
+      "precautions_required",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      "Maintain quiet perimeter distance outside wild animal enclosures."
+    ],
+    [
+      "bakla-beel",
+      "informational_only",
+      "unconfirmed",
+      "insufficient_info",
+      false,
+      "unconfirmed",
+      "unconfirmed",
+      null
+    ]
+  ],
+  "imageColumns": [
+    "district",
+    "slug",
+    "title",
+    "license",
+    "credit",
+    "source"
+  ],
+  "unactivatedCandidates": [
+    [
+      "kalimpong",
+      "deolo-hill",
+      "File:Deolo, Kalimpong, West Bengal 734316, India - panoramio.jpg",
+      "CC BY-SA 3.0",
+      "Biswajit Majumdar",
+      "https://commons.wikimedia.org/wiki/File:Deolo,_Kalimpong,_West_Bengal_734316,_India_-_panoramio.jpg"
+    ],
+    [
+      "kalimpong",
+      "zang-dhok-palri-phodang-durpin-monastery",
+      "File:Zang Dhok Palri Phodang 01.jpg",
+      "CC BY-SA 4.0",
+      "Bernard Gagnon",
+      "https://commons.wikimedia.org/wiki/File:Zang_Dhok_Palri_Phodang_01.jpg"
+    ],
+    [
+      "kalimpong",
+      "morgan-house",
+      "File:Morgan House Kalimpong 2.jpg",
+      "CC0",
+      "Subhrajyoti07",
+      "https://commons.wikimedia.org/wiki/File:Morgan_House_Kalimpong_2.jpg"
+    ],
+    [
+      "kalimpong",
+      "mangal-dham",
+      "File:Mangal Dham Temple - Kalimpong (1).jpg",
+      "CC BY-SA 4.0",
+      "Sumitsurai",
+      "https://commons.wikimedia.org/wiki/File:Mangal_Dham_Temple_-_Kalimpong_(1).jpg"
+    ],
+    [
+      "kalimpong",
+      "pine-view-cactus-nursery",
+      "File:Pine View Nursery - Cactus - Cleistocactus winteri - Golden Rat Tail 01.jpg",
+      "CC BY-SA 4.0",
+      "Sumit Surai",
+      "https://commons.wikimedia.org/wiki/File:Pine_View_Nursery_-_Cactus_-_Cleistocactus_winteri_-_Golden_Rat_Tail_01.jpg"
+    ],
+    [
+      "kalimpong",
+      "macfarlane-memorial-church",
+      "File:MacFarlane Memorial Church - panoramio.jpg",
+      "CC BY-SA 3.0",
+      "Richard Horvath",
+      "https://commons.wikimedia.org/wiki/File:MacFarlane_Memorial_Church_-_panoramio.jpg"
+    ],
+    [
+      "kalimpong",
+      "lava-monastery",
+      "File:Kagyu Thekchen Ling Lava Monastery, Lava, West Bengal, India.jpg",
+      "CC BY-SA 4.0",
+      "Joydeep",
+      "https://commons.wikimedia.org/wiki/File:Kagyu_Thekchen_Ling_Lava_Monastery,_Lava,_West_Bengal,_India.jpg"
+    ],
+    [
+      "kalimpong",
+      "loleygaon",
+      "File:Heritage forest of Loleygaon, Darjeeling, West Bengal.jpg",
+      "CC BY-SA 4.0",
+      "Prithwishc",
+      "https://commons.wikimedia.org/wiki/File:Heritage_forest_of_Loleygaon,_Darjeeling,_West_Bengal.jpg"
+    ],
+    [
+      "kalimpong",
+      "rishop",
+      "File:Sunrise from RISHOP (cropped).jpeg",
+      "CC BY-SA 4.0",
+      "Arindamphotos",
+      "https://commons.wikimedia.org/wiki/File:Sunrise_from_RISHOP_(cropped).jpeg"
+    ],
+    [
+      "kalimpong",
+      "neora-valley-national-park",
+      "File:Neora Valley National Park, West Bengal, India (2016).jpg",
+      "CC BY-SA 4.0",
+      "Saswatamandal",
+      "https://commons.wikimedia.org/wiki/File:Neora_Valley_National_Park,_West_Bengal,_India_(2016).jpg"
+    ],
+    [
+      "kalimpong",
+      "changey-waterfall",
+      "File:Changey Waterfalls.jpg",
+      "CC BY-SA 4.0",
+      "Arkadeep Bhattacharjee",
+      "https://commons.wikimedia.org/wiki/File:Changey_Waterfalls.jpg"
+    ],
+    [
+      "kalimpong",
+      "jhalong",
+      "File:Jhalong Bridge, West Bengal.jpg",
+      "CC BY-SA 4.0",
+      "AbhishekGhosh441",
+      "https://commons.wikimedia.org/wiki/File:Jhalong_Bridge,_West_Bengal.jpg"
+    ],
+    [
+      "kalimpong",
+      "bindu",
+      "File:Himalayan foothills at Bindu Indo-Bhutan border.jpg",
+      "CC BY-SA 4.0",
+      "Diwaskar Dahal",
+      "https://commons.wikimedia.org/wiki/File:Himalayan_foothills_at_Bindu_Indo-Bhutan_border.jpg"
+    ],
+    [
+      "kalimpong",
+      "thongsa-gumba",
+      "File:Thongsa Gompha, Kalimpong India.jpg",
+      "CC BY-SA 4.0",
+      "Prof Ranga Sai",
+      "https://commons.wikimedia.org/wiki/File:Thongsa_Gompha,_Kalimpong_India.jpg"
+    ],
+    [
+      "kalimpong",
+      "tharpa-choling-monastery",
+      "File:Geden Tharpa Choling Monastery premises , Kalimpong 15.jpg",
+      "CC BY 4.0",
+      "Amitabha Gupta",
+      "https://commons.wikimedia.org/wiki/File:Geden_Tharpa_Choling_Monastery_premises_,_Kalimpong_15.jpg"
+    ],
+    [
+      "kalimpong",
+      "lepcha-museum",
+      "File:Statue of Sonam Tshering Lepcha - 1.jpg",
+      "CC BY-SA 4.0",
+      "Kuldeepburjbhalaike",
+      "https://commons.wikimedia.org/wiki/File:Statue_of_Sonam_Tshering_Lepcha_-_1.jpg"
+    ],
+    [
+      "kalimpong",
+      "damsang-fort",
+      "File:Damsang Lepcha Fort - Walk From Sillery Gaon To Damsang Fort 09.jpg",
+      "CC BY-SA 4.0",
+      "Sumit Surai",
+      "https://commons.wikimedia.org/wiki/File:Damsang_Lepcha_Fort_-_Walk_From_Sillery_Gaon_To_Damsang_Fort_09.jpg"
+    ],
+    [
+      "kalimpong",
+      "charkhole",
+      "File:Charkhole ( West Bengal).jpg",
+      "CC BY-SA 4.0",
+      "Anwesa chattopadhyay",
+      "https://commons.wikimedia.org/wiki/File:Charkhole_(_West_Bengal).jpg"
+    ],
+    [
+      "kalimpong",
+      "jhandi",
+      "File:The image displays the scenic views from Jhandi, a serene village nestled in the hills of Kalimpong, West Bengal, India.jpg",
+      "CC BY-SA 4.0",
+      "Samratdas4u",
+      "https://commons.wikimedia.org/wiki/File:The_image_displays_the_scenic_views_from_Jhandi,_a_serene_village_nestled_in_the_hills_of_Kalimpong,_West_Bengal,_India.jpg"
+    ],
+    [
+      "kalimpong",
+      "rikkisum",
+      "File:Swarna Sikhar Tourist Lodge and Home Stay,Rikkisum - panoramio.jpg",
+      "CC BY-SA 3.0",
+      "Biswajit Majumdar",
+      "https://commons.wikimedia.org/wiki/File:Swarna_Sikhar_Tourist_Lodge_and_Home_Stay,Rikkisum_-_panoramio.jpg"
+    ],
+    [
+      "kalimpong",
+      "relli-valley",
+      "File:Relli river.jpg",
+      "CC BY-SA 4.0",
+      "Laluttam",
+      "https://commons.wikimedia.org/wiki/File:Relli_river.jpg"
+    ],
+    [
+      "kalimpong",
+      "tiffin-dara-viewpoint",
+      "File:TIFFEN DHARA , RISHOP.jpeg",
+      "CC BY-SA 4.0",
+      "Arindamphotos",
+      "https://commons.wikimedia.org/wiki/File:TIFFEN_DHARA_,_RISHOP.jpeg"
+    ],
+    [
+      "kalimpong",
+      "munsong",
+      "File:Collecting Cinchona bark, Munsong plantation. Wellcome M0001626.jpg",
+      "CC BY 4.0",
+      "Wikimedia Commons contributor",
+      "https://commons.wikimedia.org/wiki/File:Collecting_Cinchona_bark,_Munsong_plantation._Wellcome_M0001626.jpg"
+    ],
+    [
+      "kalimpong",
+      "yelbong",
+      "File:Yelbong (43785).jpg",
+      "CC0",
+      "Suraj Digrase",
+      "https://commons.wikimedia.org/wiki/File:Yelbong_(43785).jpg"
+    ],
+    [
+      "kalimpong",
+      "dalim-fort",
+      "File:Interiors of ruined Dâling Fort alias Dalim fort near Gorubathan in Kalimpong district 16.jpg",
+      "CC BY 4.0",
+      "Amitabha Gupta",
+      "https://commons.wikimedia.org/wiki/File:Interiors_of_ruined_D%C3%A2ling_Fort_alias_Dalim_fort_near_Gorubathan_in_Kalimpong_district_16.jpg"
+    ],
+    [
+      "kalimpong",
+      "panbu-viewpoint",
+      "File:PXL 20240323 083148692-2 Cloud, Panbu Forest and Teesta River West Bengal India 05.jpg",
+      "CC BY-SA 4.0",
+      "Sourabh.biswas003",
+      "https://commons.wikimedia.org/wiki/File:PXL_20240323_083148692-2_Cloud,_Panbu_Forest_and_Teesta_River_West_Bengal_India_05.jpg"
+    ],
+    [
+      "kalimpong",
+      "mongpong",
+      "File:Mongpong.jpg",
+      "CC BY-SA 4.0",
+      "Aritra Mukherjee",
+      "https://commons.wikimedia.org/wiki/File:Mongpong.jpg"
+    ],
+    [
+      "kalimpong",
+      "rocky-island",
+      "File:Rocky Island, Samsing.jpg",
+      "CC BY-SA 4.0",
+      "KshitizBathwal",
+      "https://commons.wikimedia.org/wiki/File:Rocky_Island,_Samsing.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "gorumara-national-park",
+      "File:Gorumara Gateway Arnab Dutta.JPG",
+      "CC BY-SA 3.0",
+      "Jonoikobangali",
+      "https://commons.wikimedia.org/wiki/File:Gorumara_Gateway_Arnab_Dutta.JPG"
+    ],
+    [
+      "jalpaiguri",
+      "chapramari-wildlife-sanctuary",
+      "File:Chapramari.jpg",
+      "CC BY-SA 4.0",
+      "Ssanyal18",
+      "https://commons.wikimedia.org/wiki/File:Chapramari.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "lataguri",
+      "File:National Highway 31, Lataguri.jpg",
+      "CC BY-SA 3.0",
+      "Tanmoy Bhaduri",
+      "https://commons.wikimedia.org/wiki/File:National_Highway_31,_Lataguri.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "murti-river",
+      "File:Murti River, West Bengal, India 1.jpg",
+      "CC BY-SA 4.0",
+      "Joydeep",
+      "https://commons.wikimedia.org/wiki/File:Murti_River,_West_Bengal,_India_1.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "gajoldoba",
+      "File:Gajoldoba Barrage on Teesta river in Gajoldoba 01.jpg",
+      "CC BY-SA 4.0",
+      "Pinakpani",
+      "https://commons.wikimedia.org/wiki/File:Gajoldoba_Barrage_on_Teesta_river_in_Gajoldoba_01.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "bengal-safari-park",
+      "File:Deer in Bengal Safari.jpg",
+      "CC BY 4.0",
+      "SayandeepDutta",
+      "https://commons.wikimedia.org/wiki/File:Deer_in_Bengal_Safari.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "salugara-monastery",
+      "File:Tashi Gomang stupa, Salugara 01.jpg",
+      "CC BY-SA 4.0",
+      "Christopher J. Fynn",
+      "https://commons.wikimedia.org/wiki/File:Tashi_Gomang_stupa,_Salugara_01.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "iskcon-temple-siliguri",
+      "File:ISKCON Temple, Siliguri, West Bengal, India (2010).jpg",
+      "CC BY-SA 4.0",
+      "Sourik8",
+      "https://commons.wikimedia.org/wiki/File:ISKCON_Temple,_Siliguri,_West_Bengal,_India_(2010).jpg"
+    ],
+    [
+      "jalpaiguri",
+      "jalpesh-temple",
+      "File:Jalpesh Shiva temple 06.jpg",
+      "CC BY-SA 4.0",
+      "Pinakpani",
+      "https://commons.wikimedia.org/wiki/File:Jalpesh_Shiva_temple_06.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "jalpaiguri-rajbari",
+      "File:Jalpaiguri Rajbari Gate.jpg",
+      "CC BY-SA 4.0",
+      "Abdulquadir14",
+      "https://commons.wikimedia.org/wiki/File:Jalpaiguri_Rajbari_Gate.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "devi-chaudhurani-temple",
+      "File:Devi Chaudhurani Temple in Jalpaiguri town 02.jpg",
+      "CC BY-SA 4.0",
+      "Pinakpani",
+      "https://commons.wikimedia.org/wiki/File:Devi_Chaudhurani_Temple_in_Jalpaiguri_town_02.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "chalsa",
+      "File:Hilly Chalsa.jpg",
+      "CC BY-SA 4.0",
+      "Appra Singh",
+      "https://commons.wikimedia.org/wiki/File:Hilly_Chalsa.jpg"
+    ],
+    [
+      "jalpaiguri",
+      "bagrakote",
+      "File:Bagrakote and River Leesh - From The Hills.jpg",
+      "CC BY-SA 4.0",
+      "NLBRT",
+      "https://commons.wikimedia.org/wiki/File:Bagrakote_and_River_Leesh_-_From_The_Hills.jpg"
+    ],
+    [
+      "alipurduar",
+      "jaldapara-national-park",
+      "File:Wallowing rhinos Jaldapara WLS AJT Johnsinhgh.jpg",
+      "CC BY-SA 4.0",
+      "A. J. T. Johnsingh, WWF-India and NCF",
+      "https://commons.wikimedia.org/wiki/File:Wallowing_rhinos_Jaldapara_WLS_AJT_Johnsinhgh.jpg"
+    ],
+    [
+      "alipurduar",
+      "buxa-tiger-reserve",
+      "File:Jayanti river at Buxa tiger reserve 01.jpg",
+      "CC BY-SA 4.0",
+      "Jprojit",
+      "https://commons.wikimedia.org/wiki/File:Jayanti_river_at_Buxa_tiger_reserve_01.jpg"
+    ],
+    [
+      "alipurduar",
+      "chilapata-forest",
+      "File:Chilapata entry.jpg",
+      "CC BY 3.0",
+      "Koustav",
+      "https://commons.wikimedia.org/wiki/File:Chilapata_entry.jpg"
+    ],
+    [
+      "alipurduar",
+      "rajabhatkhawa",
+      "File:Rajabhatkhawa railway station P1020877.jpg",
+      "CC BY-SA 4.0",
+      "PJeganathan",
+      "https://commons.wikimedia.org/wiki/File:Rajabhatkhawa_railway_station_P1020877.jpg"
+    ],
+    [
+      "alipurduar",
+      "totopara",
+      "File:Toto house.jpg",
+      "CC BY-SA 3.0",
+      "Rajibnandi",
+      "https://commons.wikimedia.org/wiki/File:Toto_house.jpg"
+    ],
+    [
+      "alipurduar",
+      "raymatang",
+      "File:Welcome to Raymatang.jpg",
+      "CC BY-SA 4.0",
+      "Subhankar Banerjee",
+      "https://commons.wikimedia.org/wiki/File:Welcome_to_Raymatang.jpg"
+    ],
+    [
+      "alipurduar",
+      "nalraja-garh",
+      "File:Nalraja fort chilapata.jpg",
+      "CC BY 3.0",
+      "Koustav",
+      "https://commons.wikimedia.org/wiki/File:Nalraja_fort_chilapata.jpg"
+    ],
+    [
+      "alipurduar",
+      "mahakal-cave",
+      "File:Mahakal cave entrance WLB DSC 8653.jpg",
+      "CC BY-SA 4.0",
+      "Sandipoutsider",
+      "https://commons.wikimedia.org/wiki/File:Mahakal_cave_entrance_WLB_DSC_8653.jpg"
+    ],
+    [
+      "alipurduar",
+      "bhutan-ghat",
+      "File:Sounak in Bhutanghat.jpg",
+      "CC BY-SA 3.0",
+      "Furrha",
+      "https://commons.wikimedia.org/wiki/File:Sounak_in_Bhutanghat.jpg"
+    ],
+    [
+      "alipurduar",
+      "south-khayerbari",
+      "File:Leopard Khayerbari Dooars.jpg",
+      "CC BY-SA 4.0",
+      "Shamitaksha",
+      "https://commons.wikimedia.org/wiki/File:Leopard_Khayerbari_Dooars.jpg"
+    ]
+  ],
+  "ownerReview": [
+    "Jayanti ID 3 - conflicting ownership and watermark",
+    "Lava - monastery image only",
+    "Hollong operational status",
+    "forest gates and trek trailheads"
+  ]
+}

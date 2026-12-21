@@ -1,0 +1,91 @@
+{
+  "kalimpong": {
+    "manifest": "89b95349cce73eef43188648b70c8193193ee5810d6e13af893c8ff5929b54eb",
+    "oldPlan": "83c2688cf6000169f8abab6c61746999bd3593d583936efb1ffae89df814b36a",
+    "neutralPlan": "78b4cc69acb5009cdd873a05d635514d944f8b6c8d6af21f5b7e9a1bc66f322a",
+    "syntheticInverse": "ecfabc7f77aaeaeb06a6e130989a9d9c44f1207869f42f1f5e86cf59ee868c22",
+    "created": [
+      49,
+      11
+    ],
+    "updates": [
+      41,
+      43,
+      42,
+      44
+    ],
+    "fences": [],
+    "drift": [],
+    "retainedReferences": 156,
+    "collisions": [
+      [],
+      [
+        "GLOBAL_SLUG_COLLISION"
+      ]
+    ],
+    "texts": 51,
+    "links": 126,
+    "cims": 28
+  },
+  "jalpaiguri": {
+    "manifest": "c3bed64cd98bb6afce5c3c2b42c6b20e151970a626d2ca6126ce04878a546fc4",
+    "oldPlan": "f8bb10c23716e4238fe27ab9b328d5728be4e0fde0dd366e0227a01fb648b17e",
+    "neutralPlan": "755c867522a068d3a7c27a48be10e20969bb0b276f3821b990d747209deb805e",
+    "syntheticInverse": "90a113d112c9ceb54b379b6ea859067317e5dc8815a0e6d54faea564a7f8b09f",
+    "created": [
+      21,
+      9
+    ],
+    "updates": [
+      33,
+      34,
+      36,
+      35
+    ],
+    "fences": [
+      34,
+      35
+    ],
+    "drift": [],
+    "retainedReferences": 27,
+    "collisions": [
+      [],
+      [
+        "GLOBAL_SLUG_COLLISION"
+      ]
+    ],
+    "texts": 25,
+    "links": 61,
+    "cims": 14
+  },
+  "alipurduar": {
+    "manifest": "25cf600ebd2c3c4a3c36e99383555819201ebcdb4a5041f6b432baf783451eb1",
+    "oldPlan": "c59d1831344482860109fd4ba7d167001392115ebb333c8ca5879939b6c1747c",
+    "neutralPlan": "beb0bef1d1a67737109052911043628b82f1a75f18f7bd4d63d89d494f7aa049",
+    "syntheticInverse": "6f8c75055122dc1aeb8e84ee614a036f00405e3a4dbda923b9b536f79dd33049",
+    "created": [
+      13,
+      6
+    ],
+    "updates": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "fences": [
+      3
+    ],
+    "drift": [],
+    "retainedReferences": 35,
+    "collisions": [
+      [],
+      [
+        "GLOBAL_SLUG_COLLISION"
+      ]
+    ],
+    "texts": 17,
+    "links": 40,
+    "cims": 11
+  }
+}

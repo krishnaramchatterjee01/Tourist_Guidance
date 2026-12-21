@@ -1,0 +1,56 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "stateSlug": "west-bengal",
+  "districtSlug": "alipurduar",
+  "districtIdExpected": 1,
+  "districtAbout": "Easternmost Dooars foothill district of West Bengal bordering Bhutan and Assam, anchored by Jaldapara National Park, Buxa Tiger Reserve, Jayanti riverbed, Chilapata elephant corridor, and Totopara indigenous heritage.",
+  "inputs": {
+    "destinations": "./alipurduar-destinations.json",
+    "accommodations": "./alipurduar-accommodations.json",
+    "distances": "./alipurduar-distances.json",
+    "imageCandidates": "./alipurduar-image-candidates.json",
+    "sources": "./alipurduar-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "71fcd89952229e8061f3a7cc2b283060a25c4430c7d4db02ca9b96ee70940f26",
+    "accommodations": "569bbf051185738634cc9b2297a3206345db811bb61f580ae53616f19654add4",
+    "distances": "2a81a6840940611593f3f8829c7df3777e6de29ad8f43fe748fd344d8dccd8e3",
+    "imageCandidates": "e32aeb620a1f92edeccccf18ca2d6c947aa7eef81e1a9a4c4ff32ecdc6601f3c",
+    "sources": "4f88d87d8f97fb42a45318205d32644ef5228e4422e3082add61664685ba2a68",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "slug": "jaldapara-national-park",
+      "existingDbPlaceId": 1,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "slug": "buxa-fort-tiger-reserve",
+      "existingDbPlaceId": 2,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "slug": "jayanti-river-mahakal-cave",
+      "existingDbPlaceId": 3,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "slug": "chilapata-forest",
+      "existingDbPlaceId": 4,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

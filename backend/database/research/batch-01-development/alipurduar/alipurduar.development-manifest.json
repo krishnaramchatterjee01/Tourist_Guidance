@@ -1,0 +1,62 @@
+{
+  "$schema": "https://explore-india.internal/schemas/ctdms-manifest-v1.json",
+  "manifestVersion": "1.0.0",
+  "supersedes": [
+    "backend/database/research/batch-01-reconciled/alipurduar/alipurduar.reconciled-manifest.json",
+    "backend/database/research/batch-01-technical/alipurduar.technical-manifest.json",
+    "backend/database/research/batch-01-step3b/alipurduar/alipurduar.step3b-manifest.json",
+    "backend/database/research/batch-01-step3-remediation/alipurduar/alipurduar.step3-remediation-manifest.json"
+  ],
+  "stateSlug": "west-bengal",
+  "districtSlug": "alipurduar",
+  "districtIdExpected": 1,
+  "districtAbout": "Easternmost Dooars foothill district of West Bengal bordering Bhutan and Assam, anchored by Jaldapara National Park, Buxa Tiger Reserve, Jayanti riverbed, Chilapata elephant corridor, and Totopara indigenous heritage.",
+  "inputs": {
+    "destinations": "./alipurduar-destinations.json",
+    "accommodations": "./alipurduar-accommodations.json",
+    "distances": "./alipurduar-distances.json",
+    "imageCandidates": "./alipurduar-image-candidates.json",
+    "sources": "./alipurduar-source-register.json",
+    "reconciliationRules": "../../batch-01-technical/boundary-rules.json"
+  },
+  "inputSha256": {
+    "destinations": "180f49ac7d6e2b3542caca28ab4ee2d3dd27eaf3f0dfd13af675a2956b656334",
+    "accommodations": "655bfb3e79bfd8b2fc141acf4e15e41f90033e4ac071034d0a4b4f865648fd94",
+    "distances": "daa361940981bee7ba8cdd1918ac9a32df9847a1df58f8305c45a5052f65eb98",
+    "imageCandidates": "53df5a34a5b376d6f5be51f0ffecc4e425a6086c46077ee1481cec14f07b9708",
+    "sources": "2988a097beef56a189be4fa0af1d7f615f87aee8a6fd7fd5cfa650a289c87a7e",
+    "reconciliationRules": "e32ec0d8abc56f6acc0e2eadc3ba6af11cef66e9769ab6e75c224f2b6e8e1cd4"
+  },
+  "legacyReconciliation": [
+    {
+      "sourceId": "west-bengal-alipurduar-jaldapara-national-park",
+      "slug": "jaldapara-national-park",
+      "existingDbPlaceId": 1,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "slug": "buxa-fort-tiger-reserve",
+      "existingDbPlaceId": 2,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "slug": "jayanti-river-mahakal-cave",
+      "existingDbPlaceId": 3,
+      "preserveCoreIdentity": true
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-chilapata-forest",
+      "slug": "chilapata-forest",
+      "existingDbPlaceId": 4,
+      "preserveCoreIdentity": true
+    }
+  ],
+  "policyFlags": {
+    "allowNewDistrictInsertion": false,
+    "allowSchemaMigration": false,
+    "activateCimsMappings": false,
+    "requireDryRunApproval": true
+  }
+}

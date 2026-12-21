@@ -1,0 +1,43 @@
+{
+  "generatedAt": "2026-12-09",
+  "districtsCovered": [
+    "kalimpong",
+    "jalpaiguri",
+    "alipurduar",
+    "darjeeling (existing live baseline)"
+  ],
+  "specialBoundaryResolutions": [
+    {
+      "candidate": "Samsing & Suntalekhola (Existing DB ID 35, Jalpaiguri)",
+      "finding": "Samsing tea estate settlement lies principally in Matiali block (Jalpaiguri), whereas Rocky Island & Suntalekhola River Camp lie across the block border in Gorubathan (Kalimpong). Live DB id=35 currently lumps them under Jalpaiguri; Phase 2 integration plan recommends splitting cleanly without deleting URL slug."
+    },
+    {
+      "candidate": "Jhalong, Bindu, Mongpong, Mouchuki",
+      "assignedDistrict": "kalimpong",
+      "excludedFrom": "jalpaiguri",
+      "evidence": "Wikimedia, OSM Nominatim & Kalimpong Gorubathan block jurisdiction."
+    },
+    {
+      "candidate": "Bagrakote",
+      "assignedDistrict": "jalpaiguri",
+      "excludedFrom": "kalimpong",
+      "evidence": "Wikimedia Commons & Malbazar subdivision administration (Pinakpani / NLBRT documentation)."
+    },
+    {
+      "candidate": "Bengal Safari Park, Salugara Monastery, ISKCON Temple Siliguri",
+      "assignedDistrict": "jalpaiguri",
+      "excludedFrom": "darjeeling",
+      "evidence": "OSM boundaries & Rajganj CD block administration (even though postal marketing says Siliguri); verified absent from Darjeeling 78 approved records."
+    },
+    {
+      "candidate": "Rasikbil Bird Sanctuary",
+      "assignedDistrict": "cooch-behar (excluded from Batch 01)",
+      "excludedFrom": "alipurduar",
+      "evidence": "Wikipedia & coordinates 26.4139, 89.7250 in Tufanganj-II block, Cooch Behar."
+    },
+    {
+      "candidate": "Jayanti River & Mahakal Cave (Existing DB ID 3, Alipurduar)",
+      "finding": "Live DB currently assigns Caterpillar_of_Tailed_Jay_Graphium_agamemnon (img_id=1644) instead of Jayanti landscape; replacement staged cleanly in alipurduar-image-candidates.json awaiting Phase 2."
+    }
+  ]
+}

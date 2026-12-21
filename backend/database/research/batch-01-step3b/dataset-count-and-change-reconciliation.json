@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "destinations": 95,
+    "topRated": 31,
+    "offbeat": 64,
+    "accommodations": 26,
+    "distances": 227,
+    "publishable": 35,
+    "publishable_with_advisory": 57,
+    "informational_only": 3,
+    "recordedPins": 41,
+    "searchOnlyDestinations": 54,
+    "searchOnlyAccommodations": 6,
+    "imageCandidates": 51,
+    "imageBacklog": 44,
+    "reportedRoadDistances": 113,
+    "trekRelationships": 12,
+    "unknownRelationships": 102
+  },
+  "step3b": {
+    "destinations": 95,
+    "topRated": 31,
+    "offbeat": 64,
+    "accommodations": 26,
+    "distances": 227,
+    "publishable": 35,
+    "publishable_with_advisory": 57,
+    "informational_only": 3,
+    "verifiedPinsOrEntrances": 39,
+    "searchOnlyDestinations": 56,
+    "directionsEnabledTrue": 32,
+    "directionsEnabledFalse": 63,
+    "searchOnlyAccommodations": 5,
+    "verifiedPinAccommodations": 21,
+    "imageCandidates": 53,
+    "imageBacklog": 42,
+    "verifiedRoadDistances": 94,
+    "trekOnlyDistances": 12,
+    "unknownDistances": 121
+  },
+  "deltas": {
+    "destinationPinDelta": "-2 net (+2 verified landmarks: tharpa-choling-monastery & bagrakote; 4 interior centroids downgraded to map_search_only; +3 park pins upgraded to verified_entrance)",
+    "accommodationPinDelta": "+1 (acc-kal-tashiding upgraded via OSM)",
+    "imageCandidateDelta": "2 net (+6 newly verified replacements for Jayanti ID 3, Lava, Buxa Fort, Dr. Graham's Homes, Sillery Gaon, Samsing; -4 visually rejected subjects demoted to backlog)",
+    "roadDistanceDelta": "-19 (14 false village-centroid 0 km claims + unverified interior-centroid forest routes moved to unknown; updated entrance/landmark OSRM routes computed)"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "generatedAt": "2026-12-21",
+  "task": "Task C — Identity & Collision Protection",
+  "status": "COMPLETE_OFFLINE",
+  "defectsFixed": [
+    {
+      "file": "backend/src/ctdms/reconciliationEngine.js",
+      "issue": "`if (bySlugOtherDistrict.length > 0 && !bySlugDistrict)` suppressed `GLOBAL_SLUG_COLLISION` whenever a matching district-local slug existed alongside a foreign-district duplicate slug.",
+      "fix": "Check `bySlugOtherDistrict.length > 0` unconditionally so cross-district slug collisions ALWAYS block regardless of local slug matches, and add `LOCAL_DUPLICATE_SLUG_COLLISION` when multiple rows in the target district share a slug."
+    },
+    {
+      "file": "backend/src/ctdms/reconciliationEngine.js",
+      "issue": "Matched local place with an existing non-null `source_id` could have `source_id` silently overwritten if resolved via district+slug or explicit ID without `allowSourceIdMigration`.",
+      "fix": "Added `SOURCE_ID_MISMATCH_ON_MATCHED_PLACE` conflict while still permitting `source_id IS NULL` legacy backfill."
+    },
+    {
+      "file": "backend/src/ctdms/reconciliationEngine.js",
+      "issue": "Case-insensitive manifest slug duplicates, duplicate `legacyReconciliation.existingDbPlaceId` mappings, and duplicate manifest accommodation `sourceId` values.",
+      "fix": "Enforced lowercase manifest slug uniqueness (`MANIFEST_DUPLICATE_SLUG`), `DUPLICATE_LEGACY_PLACE_ID_MAPPING`, and `ACCOMMODATION_DUPLICATE_SOURCE_ID`."
+    },
+    {
+      "file": "backend/src/ctdms/dryRunPlanner.js",
+      "issue": "`parent_place_slug` did not resolve through `retainedSlugs` when referencing a matched legacy place whose DB slug differed from its manifest slug.",
+      "fix": "Mapped `spot.parentPlaceSlug` through `retainedSlugs` consistently with `nearby_attractions_json`."
+    }
+  ],
+  "protectedLegacyAnchorsVerified": [3, 34, 35],
+  "offlineChecks": "Verified via `batch01Phase2Remediation.test.js`, `ctdmsPhase4Unit.test.js`, `batch01Step3a.test.js`, and `planner.test.cjs`."
+}

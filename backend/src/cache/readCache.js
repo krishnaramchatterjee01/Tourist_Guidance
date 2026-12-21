@@ -380,8 +380,8 @@ export const CACHE_KEYS = {
   stateDistricts: (stateSlug) => `state:districts:${String(stateSlug).toLowerCase()}`,
   districtDetail: (stateSlug, districtSlug, fields = 'summary') =>
     `district:detail:${String(stateSlug).toLowerCase()}:${String(districtSlug).toLowerCase()}:fields=${fields}`,
-  districtPlaces: (stateSlug, districtSlug, { category = '', search = '', page = '', limit = '', fields = 'summary' } = {}) =>
-    `district:places:${String(stateSlug).toLowerCase()}:${String(districtSlug).toLowerCase()}:cat=${category}:search=${search}:page=${page}:limit=${limit}:fields=${fields}`,
+  districtPlaces: (stateSlug, districtSlug, { category = '', search = '', page = '', limit = '', fields = 'summary', includeInformational = false } = {}) =>
+    `district:places:${String(stateSlug).toLowerCase()}:${String(districtSlug).toLowerCase()}:cat=${category}:search=${search}:page=${page}:limit=${limit}:fields=${fields}:info=${includeInformational ? '1' : '0'}`,
   placeDetail: (stateSlug, districtSlug, spotSlug) =>
     `place:detail:${String(stateSlug).toLowerCase()}:${String(districtSlug).toLowerCase()}:${String(spotSlug).toLowerCase()}`,
   placesList: ({ category = '', page = 1, limit = 100, fields = 'summary' } = {}) =>

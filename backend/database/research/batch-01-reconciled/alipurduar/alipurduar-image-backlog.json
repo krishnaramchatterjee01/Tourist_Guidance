@@ -1,0 +1,84 @@
+{
+  "districtSlug": "alipurduar",
+  "reconciledAt": "2026-12-21",
+  "backlogCount": 7,
+  "backlog": [
+    {
+      "destinationSourceId": "west-bengal-alipurduar-buxa-fort-tiger-reserve",
+      "destinationSlug": "buxa-fort-tiger-reserve",
+      "destinationName": "Buxa Fort",
+      "existingDbPlaceId": 2,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-kunjanagar-eco-park",
+      "destinationSlug": "kunjanagar-eco-park",
+      "destinationName": "Kunjanagar Eco Park",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-lepchakha",
+      "destinationSlug": "lepchakha",
+      "destinationName": "Lepchakha",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-sikiajhora",
+      "destinationSlug": "sikiajhora",
+      "destinationName": "Sikiajhora",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-pokhri-lake",
+      "destinationSlug": "pokhri-lake",
+      "destinationName": "Pokhri Lake (Pokhri Hill)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-bakla-beel",
+      "destinationSlug": "bakla-beel",
+      "destinationName": "Bakla Beel (Buxa Wetlands)",
+      "existingDbPlaceId": null,
+      "reason": "No clean, open-licensed Wikimedia Commons photograph verified without subject mismatch",
+      "existingDbIssueNote": null,
+      "placeholderAction": "Use neutral fallback placeholder until verified CC-licensed field photo is sourced."
+    },
+    {
+      "destinationSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "destinationSlug": "jayanti-river-mahakal-cave",
+      "destinationName": "Jayanti River & Mahakal Cave",
+      "existingDbPlaceId": 3,
+      "reason": "CRITICAL_SEED_DEFECT: Live DB ID 3 renders File:Caterpillar_of_Tailed_Jay_Graphium_agamemnon_WLB_DSC_0397.jpg. Prior Batch 01 backlog twice claimed File:Jayanti river Alipurduar.jpg was staged in image-candidates, which was false. Commons audit confirmed File:Jayanti_river_Alipurduar.jpg (4928x3264, Ratul02, CC BY-SA 4.0) carries a digital watermark/credit tag on Wikimedia Commons, while File:Jayanti_river_at_Buxa_tiger_reserve_01.jpg (2992x2992, Jprojit, CC BY-SA 4.0) is already cleanly staged on buxa-tiger-reserve. Held cleanly for explicit Codex/owner replacement selection without silent reassignment.",
+      "existingDbIssueNote": "Legacy DB id=3 img_id=1644 Caterpillar_of_Tailed_Jay must be replaced during Phase 6 CIMS remediation.",
+      "proposedReplacementOptions": [
+        {
+          "commonsTitle": "File:Jayanti_river_at_Buxa_tiger_reserve_01.jpg",
+          "author": "Jprojit",
+          "license": "CC BY-SA 4.0",
+          "caveat": "Currently staged on west-bengal-alipurduar-buxa-tiger-reserve; requires new clean Buxa Tiger Reserve photo before reassigning or shared handling."
+        },
+        {
+          "commonsTitle": "File:Jayanti_river_Alipurduar.jpg",
+          "author": "Ratul02",
+          "license": "CC BY-SA 4.0",
+          "caveat": "Wikimedia Commons page flags digital watermark/credit; clean non-watermarked replacement preferred."
+        }
+      ],
+      "placeholderAction": "Use neutral fallback or explicitly approved replacement photo on Phase 6 live DB ID 3 remediation."
+    }
+  ]
+}

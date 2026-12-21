@@ -7,6 +7,7 @@ import {
   extractTravelAndSafetyData,
   extractTransportItems,
   formatHotelCards,
+  isClosedOrUnverifiedAccommodation,
   dedupeNearbyAttractions
 } from '../src/utils/spotDetailViewModel.js';
 import { applyPhase1ReferencePreview } from '../src/data/puruliaReferencePreview.js';
@@ -209,5 +210,112 @@ describe('SpotDetail ViewModel & Verification Policy Suite', () => {
       enriched.accommodations.find((a) => a.sourceId === 'acc_maa_lakshi').imageUrl,
       null
     );
+  });
+
+  test('Hollong and other closed, under-reconstruction, or unverified accommodations are excluded from active stays', () => {
+    const hollongClosed = {
+      sourceId: 'acc-apd-hollong-bungalow',
+      name: 'Hollong Forest Bungalow (Jaldapara — Under Reconstruction)',
+      accommodationType: 'Historic Forest Bungalow (Closed)',
+      address: 'Jaldapara National Park, Alipurduar',
+      operationalStatus: 'under_reconstruction',
+      tariffRange: 'Closed — under post-2024 fire reconstruction (not accepting bookings)',
+      verificationStatus: 'unverified',
+      officialWebsite: 'https://wbtdcl.wbtourismgov.in/'
+    };
+    const verifiedStay = {
+      sourceId: 'acc-apd-jaldapara-lodge',
+      name: 'Jaldapara Tourist Lodge (Tilabari)',
+      accommodationType: 'WBTDCL Government Lodge',
+      address: 'Madarihat, Alipurduar',
+      verificationStatus: 'verified',
+      officialWebsite: 'https://wbtdcl.wbtourismgov.in/'
+    };
+
+    assert.equal(isClosedOrUnverifiedAccommodation(hollongClosed), true);
+    assert.equal(isClosedOrUnverifiedAccommodation(verifiedStay), false);
+
+    const cards = formatHotelCards([hollongClosed, verifiedStay]);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0].id, 'acc-apd-jaldapara-lodge');
+
+    // Also verifies search-only directions guard with directionsEnabled === false
+    assert.equal(
+      buildGoogleMapsDestinationUrl(
+        {
+          name: 'Mahakal Cave',
+          latitude: 26.71,
+          longitude: 89.62,
+          mapVerificationStatus: 'verified_pin',
+          directionsEnabled: false,
+          mapQuery: 'Mahakal Cave Buxa Tiger Reserve Alipurduar'
+        },
+        'Alipurduar',
+        'West Bengal'
+      ),
+      'https://www.google.com/maps/search/?api=1&query=Mahakal%20Cave%20Buxa%20Tiger%20Reserve%20Alipurduar'
+    );
+  });
+
+  test('Visitor info renders verified entryFeeText, safely falls back to entryFeeNote, never leaks unconfirmed fees/hours, and renders approval workflow separately', () => {
+    const bengalSafari = {
+      name: 'Bengal Safari Park',
+      visitorInfo: {
+        entryFeeStatus: 'confirmed_paid',
+        entryFeeText: 'Zoo Entry Only: ₹50 (Adult 12+, Child 5–12, Senior, Divyang; under 5 free). Safaris including entry: Combo ₹250, Grand ₹450.',
+        openingHoursStatus: 'verified_schedule',
+        openingHours: '9:30 AM – 4:30 PM (Normal) / 9:30 AM – 4:00 PM (Winter); Closed Mondays.'
+      }
+    };
+    const safariItems = extractVisitorInfoItems(bengalSafari);
+    assert.deepEqual(safariItems.map((i) => i.key), ['openingHours', 'entryFee']);
+    assert.equal(safariItems[1].value.includes('₹50'), true);
+    assert.equal(/₹25\b/.test(safariItems[1].value), false);
+
+    // Compatibility fallback for legacy entryFeeNote when verified
+    const legacyPaid = extractVisitorInfoItems({
+      name: 'Legacy Spot',
+      visitorInfo: { entryFeeStatus: 'confirmed_paid', entryFeeNote: '₹50 entry ticket' }
+    });
+    assert.equal(legacyPaid.find((i) => i.key === 'entryFee')?.value, '₹50 entry ticket');
+
+    // Unconfirmed fees/hours must NEVER emit tiles even if string mentions "free" or office hours
+    const dghUnconfirmed = extractVisitorInfoItems({
+      name: "Dr. Graham's Homes",
+      visitorInfo: {
+        entryFeeStatus: 'unconfirmed',
+        entryFeeText: 'Under 5 free or verify locally',
+        openingHoursStatus: 'unconfirmed',
+        openingHours: 'Admin Office 9:00 AM – 3:00 PM',
+        requiredPermissions: 'Prior School Executive approval required via email or Main Admin Office (Mon–Fri 9:00 AM – 3:00 PM); refundable ₹100 badge deposit.'
+      }
+    });
+    assert.deepEqual(dghUnconfirmed.map((i) => i.key), ['requiredPermissions']);
+
+    // String transportInfo & DB-persisted safetyEvidence operationalStatus round-trip checks
+    assert.deepEqual(
+      extractTransportItems({ transportInfo: 'Approx. 17 km north of Kalchini.' }),
+      [{ key: 'lastMileRoute', label: 'Approach Route', value: 'Approx. 17 km north of Kalchini.' }]
+    );
+    assert.equal(
+      isClosedOrUnverifiedAccommodation({
+        name: 'Hollong Roundtrip',
+        verificationStatus: 'operator_listed',
+        safetyEvidence: { operationalStatus: 'under_reconstruction', operationalNote: 'Not accepting bookings.' }
+      }),
+      true
+    );
+  });
+  test('Neutral approaches preserve trek text and explicit car travel keeps its own label', () => {
+    const trek = 'Trek from Santalabari';
+    for (const transportInfo of [trek, { lastMileRoute: trek }]) {
+      assert.deepEqual(extractTransportItems({ transportInfo }), [
+        { key: 'lastMileRoute', label: 'Approach Route', value: trek }
+      ]);
+    }
+    assert.equal(extractTransportItems({ transportInfo: { byCar: 'Taxi' } })[0].label, 'By Road / Car');
+    assert.equal(isClosedOrUnverifiedAccommodation({
+      operationalStatus: 'verified_operational', safetyEvidence: { operationalStatus: 'closed' }
+    }), true);
   });
 });

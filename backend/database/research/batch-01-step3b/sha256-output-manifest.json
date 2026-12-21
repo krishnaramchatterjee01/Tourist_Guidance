@@ -1,0 +1,192 @@
+{
+  "generatedAt": "2026-12-21",
+  "step": "batch-01-step3b",
+  "totalFiles": 37,
+  "files": [
+    {
+      "relativePath": "CODEX-HANDOFF.md",
+      "bytes": 5069,
+      "sha256": "90212f2ea38a31f0b6356b8eb0c77e5e258aa91107e4f154702af41d06ddb19e"
+    },
+    {
+      "relativePath": "REPORT.md",
+      "bytes": 7876,
+      "sha256": "c62d68cb10e0c461547f73965ed2368c193e7765095d9f6a6d67b172eedc4f71"
+    },
+    {
+      "relativePath": "accommodation-operational-safety-register.json",
+      "bytes": 11909,
+      "sha256": "ddb206abcc0670149bb7a6fdc764a7defda7419000a7f71d4e2dc4c78266345d"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-accommodations.json",
+      "bytes": 7293,
+      "sha256": "569bbf051185738634cc9b2297a3206345db811bb61f580ae53616f19654add4"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-destinations.json",
+      "bytes": 73426,
+      "sha256": "71fcd89952229e8061f3a7cc2b283060a25c4430c7d4db02ca9b96ee70940f26"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-distances.json",
+      "bytes": 32984,
+      "sha256": "2a81a6840940611593f3f8829c7df3777e6de29ad8f43fe748fd344d8dccd8e3"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-image-backlog.json",
+      "bytes": 2888,
+      "sha256": "b27afb06dcb72621d43cb2565cbd13e3c1b50880e053dda702c69174e922c5b1"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-image-candidates.json",
+      "bytes": 11563,
+      "sha256": "e32aeb620a1f92edeccccf18ca2d6c947aa7eef81e1a9a4c4ff32ecdc6601f3c"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar-source-register.json",
+      "bytes": 2870,
+      "sha256": "4f88d87d8f97fb42a45318205d32644ef5228e4422e3082add61664685ba2a68"
+    },
+    {
+      "relativePath": "alipurduar\\alipurduar.step3b-manifest.json",
+      "bytes": 2301,
+      "sha256": "a2a5d02fc11bbce463ddab68494e2b466d5b003c0ece4af9af72cc2968aca4bf"
+    },
+    {
+      "relativePath": "dataset-count-and-change-reconciliation.json",
+      "bytes": 1694,
+      "sha256": "7cb0b62b85e0f596f3a95a5a4b3781c10e9b996d35160d49e214603ab83b3067"
+    },
+    {
+      "relativePath": "image-licensing-and-attribution-register.json",
+      "bytes": 43442,
+      "sha256": "5e262c172a697c75b89b5df0d07fcba797396a7bc30421bdab21fce40f5421bb"
+    },
+    {
+      "relativePath": "image-visual-verification-register.json",
+      "bytes": 19433,
+      "sha256": "a3c04b5094b9bda0f62da914e4b6264b45f7ef26971604925141557d77a632e1"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-accommodations.json",
+      "bytes": 10206,
+      "sha256": "ed5bb247cbf9f7191e087395f7aa021aa902f7bd848527f96fa2d5ee99dfba4e"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-destinations.json",
+      "bytes": 102317,
+      "sha256": "ea5c06ed074961e3d57281a228be75e16bd09ff438ae85a7500b650895ba6041"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-distances.json",
+      "bytes": 51139,
+      "sha256": "5453a7d88ce5b6629bbc3911a4538e4a3e418389ed5fa6f1e1050d8cd11e29de"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-image-backlog.json",
+      "bytes": 5432,
+      "sha256": "134d42672b00eedd8f4e0fab584ee374bbfc739c4305606edf125b3824b29751"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-image-candidates.json",
+      "bytes": 15276,
+      "sha256": "db9318ebd758a55451ec490d75e82321e4ae24f62998b0f9e6f74628d747ea7a"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri-source-register.json",
+      "bytes": 2623,
+      "sha256": "6eec44bdd04a7a4e1006c11c6e84808c423e9b2aa833818cedb5d155729ec362"
+    },
+    {
+      "relativePath": "jalpaiguri\\jalpaiguri.step3b-manifest.json",
+      "bytes": 2266,
+      "sha256": "07d531a3d63f666e460808e7de546d57f1e91228039742fc3db100e1b924c7f3"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-accommodations.json",
+      "bytes": 12808,
+      "sha256": "c8a46cbf42f1c35869a2a2f590cdf821dbf2f5b72f88726e2bc29b77f011551a"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-destinations.json",
+      "bytes": 210330,
+      "sha256": "3237682a544cbcfa6de541f2a584b07504e086a210bf1760b4fce405a744eaad"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-distances.json",
+      "bytes": 98551,
+      "sha256": "0efebee4618cc31925dbc2f907288203729fea6bd702ca68e3e54525e5cc2b56"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-image-backlog.json",
+      "bytes": 11576,
+      "sha256": "5cbf1493223a65da0d326155c6fe7525c214330d38c56ffa8f661a77070ac6b5"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-image-candidates.json",
+      "bytes": 31426,
+      "sha256": "c1347cc1185b5fa427dbd4de817347d3c349605f6cec2245fe2a4b652b610c8a"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong-source-register.json",
+      "bytes": 2089,
+      "sha256": "d00a651fee04d897e065e09d082d22f8f1c208fa44d2c9e76a7868e8b03f57af"
+    },
+    {
+      "relativePath": "kalimpong\\kalimpong.step3b-manifest.json",
+      "bytes": 2314,
+      "sha256": "cb79492a4f8d497cd3819bb4c798bcb416e54b6483e2d8128735ed3d47b17d4c"
+    },
+    {
+      "relativePath": "legacy-identity-preservation-assessment.json",
+      "bytes": 874,
+      "sha256": "6cc3f6a8c74b5df6f016139b6f063dbaebf27e50f1b94ba4016a17f1d86d8682"
+    },
+    {
+      "relativePath": "location-and-entrance-verification-register.json",
+      "bytes": 16120,
+      "sha256": "f129a077f7b49eb2e821d667a2cfc95a79abdd16d57552d8e70b93a4021b9b69"
+    },
+    {
+      "relativePath": "offline-validation-results.json",
+      "bytes": 1699,
+      "sha256": "7c21539ac0982537151e87d907a03e949ef435228a5b6afe2e5fc94543fc41b9"
+    },
+    {
+      "relativePath": "output-file-inventory.json",
+      "bytes": 6661,
+      "sha256": "e46ce5ca1e1d9384c1a65d644d35004439950fa8559700d18a515132f34d95a0"
+    },
+    {
+      "relativePath": "publication-and-advisory-change-register.json",
+      "bytes": 16618,
+      "sha256": "6057632c1a56bc2cc9dcc9cc102bb67167c00e74aaa685e78b2041b637034abc"
+    },
+    {
+      "relativePath": "remaining-unresolved-research-backlog.json",
+      "bytes": 15697,
+      "sha256": "7def0c17a7d1545894d3089481baa46757b0d05d178940cdc09cd915ab879ea0"
+    },
+    {
+      "relativePath": "routing-and-distance-correction-register.json",
+      "bytes": 12355,
+      "sha256": "54ed33853e1b5a1fab82b5dc52e23497f77e5c58da266926fbbc164a4eba1237"
+    },
+    {
+      "relativePath": "safe-git-staging-register.json",
+      "bytes": 1475,
+      "sha256": "acfe76b9e69fa33691f6cc3239a2e9798344a25c7898e19d3acb64bff0ed155c"
+    },
+    {
+      "relativePath": "step3b-checkpoint.json",
+      "bytes": 1199,
+      "sha256": "15e7d2f31cb28ab906b9f589b4e069f8a095db0e81cf0fa7f36fb03ff44ef88d"
+    },
+    {
+      "relativePath": "visitor-information-evidence-register.json",
+      "bytes": 37529,
+      "sha256": "6c14f85840004845bde63938dec602aeb5ecc54880a480c06265396287f72379"
+    }
+  ]
+}

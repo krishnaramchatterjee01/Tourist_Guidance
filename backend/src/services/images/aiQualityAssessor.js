@@ -85,7 +85,9 @@ export class AIQualityAssessor {
     ];
 
     for (const term of nonPhotorealisticTerms) {
-      if (rawText.includes(term)) {
+      // Exclude only the standalone proper name, including Commons filename separators.
+      const text = term === 'manga' ? rawText.replace(/(?<![\p{L}\p{N}])mangal(?![\p{L}\p{N}])/gu, ' ') : rawText;
+      if (text.includes(term)) {
         return {
           isEligible: false,
           rejectionReason: `Non-photorealistic style detected: '${term}'. Only photorealistic cinematic travel imagery is accepted.`,

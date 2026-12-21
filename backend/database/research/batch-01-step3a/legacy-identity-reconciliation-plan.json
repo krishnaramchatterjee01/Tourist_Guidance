@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-21",
+  "phase": "Batch 01 Step 3A — Legacy Identity Reconciliation Specification",
+  "databaseExecutionAuthorized": false,
+  "executionMode": "SYNTHETIC_FIXTURE_ONLY",
+  "protectedIds": [
+    {
+      "existingDbPlaceId": 3,
+      "legacySeedName": "Jayanti River & Mahakal Cave",
+      "districtId": 1,
+      "districtSlug": "alipurduar",
+      "preservedSlug": "jayanti-river-mahakal-cave",
+      "preservedSourceId": "west-bengal-alipurduar-jayanti-river-mahakal-cave",
+      "reconciledDisplayName": "Jayanti",
+      "legacyRoutePaths": [
+        "/api/places/3",
+        "/api/places/jayanti-river-mahakal-cave",
+        "/state/west-bengal/alipurduar/places/jayanti-river-mahakal-cave"
+      ],
+      "separatedNewDestinations": [
+        {
+          "slug": "mahakal-cave",
+          "sourceId": "west-bengal-alipurduar-mahakal-cave",
+          "districtId": 1,
+          "districtSlug": "alipurduar",
+          "tourismTier": "offbeat",
+          "safetyPolicy": "directionsEnabled: false (map_search_only), 4 km boulder/riverbed trek hazard notice"
+        }
+      ],
+      "reconciliationAction": "Preserve primary row id=3, slug jayanti-river-mahakal-cave, and source_id west-bengal-alipurduar-jayanti-river-mahakal-cave while aligning title/description to Jayanti and cross-linking mahakal-cave in nearbyAttractions. Replace broken seed CIMS primary image (Graphium agamemnon caterpillar photo) during Phase 6 CIMS step."
+    },
+    {
+      "existingDbPlaceId": 34,
+      "legacySeedName": "Murti River & Chapramari Wildlife Sanctuary",
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "preservedSlug": "murti-river",
+      "preservedSourceId": "west-bengal-jalpaiguri-murti-river",
+      "reconciledDisplayName": "Murti River",
+      "legacyRoutePaths": [
+        "/api/places/34",
+        "/api/places/murti-river",
+        "/state/west-bengal/jalpaiguri/places/murti-river"
+      ],
+      "separatedNewDestinations": [
+        {
+          "slug": "chapramari-wildlife-sanctuary",
+          "sourceId": "west-bengal-jalpaiguri-chapramari-wildlife-sanctuary",
+          "districtId": 9,
+          "districtSlug": "jalpaiguri",
+          "tourismTier": "top-rated",
+          "safetyPolicy": "permission_required, significant_hazards, Thursday and monsoon closures"
+        }
+      ],
+      "reconciliationAction": "Keep id=34 anchored strictly to murti-river in Jalpaiguri, preserving ID 34 URL continuity while inserting chapramari-wildlife-sanctuary as an independent Top Rated record and cross-linking via nearbyAttractions."
+    },
+    {
+      "existingDbPlaceId": 35,
+      "legacySeedName": "Samsing & Suntalekhola",
+      "districtId": 9,
+      "districtSlug": "jalpaiguri",
+      "preservedSlug": "samsing",
+      "preservedSourceId": "west-bengal-jalpaiguri-samsing",
+      "reconciledDisplayName": "Samsing",
+      "legacyRoutePaths": [
+        "/api/places/35",
+        "/api/places/samsing",
+        "/state/west-bengal/jalpaiguri/places/samsing"
+      ],
+      "separatedNewDestinations": [
+        {
+          "slug": "suntalekhola",
+          "sourceId": "west-bengal-kalimpong-suntalekhola",
+          "districtId": 11,
+          "districtSlug": "kalimpong",
+          "tourismTier": "offbeat"
+        },
+        {
+          "slug": "rocky-island",
+          "sourceId": "west-bengal-kalimpong-rocky-island",
+          "districtId": 11,
+          "districtSlug": "kalimpong",
+          "tourismTier": "offbeat"
+        }
+      ],
+      "reconciliationAction": "Retain legacy id=35 under Matiali CD Block / Jalpaiguri (district_id=9) bound to samsing while reconciling Suntalekhola River Camp and Rocky Island into Gorubathan CD Block / Kalimpong (district_id=11) with explicit cross-district fencing rules in reconciliationEngine."
+    }
+  ]
+}

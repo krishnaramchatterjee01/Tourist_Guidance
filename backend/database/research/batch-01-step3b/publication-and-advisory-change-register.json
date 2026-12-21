@@ -1,0 +1,335 @@
+{
+  "generatedAt": "2026-12-21",
+  "publicationCountsPreserved": {
+    "publishable": 35,
+    "publishable_with_advisory": 57,
+    "informational_only": 3
+  },
+  "informationalOnlySlugs": [
+    "mouchuki",
+    "todey-tangta",
+    "bakla-beel"
+  ],
+  "safetyNotesRemediatedCount": 29,
+  "entries": [
+    {
+      "sourceId": "west-bengal-kalimpong-jhalong",
+      "slug": "jhalong",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Hill-river road beside Jaldapara/Bhutan border belt; exercise caution near fast-flowing Jaldhaka currents and monsoon landslides.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-bindu",
+      "slug": "bindu",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Border hamlet along Jaldhaka barrage; barrage premises and Bhutan border crossings are subject to regulated security access.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-sillery-gaon",
+      "slug": "sillery-gaon",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep narrow unpaved final approach road requiring high-clearance vehicles or local cabs; cold night winds and steep forest trails.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-munsong",
+      "slug": "munsong",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep winding hill cinchona plantation roads with sharp bends; beware fog and monsoon landslips.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-chisang",
+      "slug": "chisang",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Remote border slope roads above Jaldhaka valley; limited medical/ATM services and fog visibility risks.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rishikhola",
+      "slug": "rishikhola",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep riverside descent to Reshi Khola confluence; avoid wading or camping in flood-prone riverbed during heavy rains.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-samthar-plateau",
+      "slug": "samthar-plateau",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Remote steep mountain track across rural ridge; confirm vehicle road condition and weather prior to ascent.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-mouchuki",
+      "slug": "mouchuki",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Core remote forest camp trail inside upper Kalimpong/Gorumara-Neora fringe; requires formal Forest Department permit and experienced local guide; monsoon flash-flood/leech hazards.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-kumai",
+      "slug": "kumai",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep foothill tea garden and forested road sections; watch for fog and wildlife movement near dusk.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-rocky-island",
+      "slug": "rocky-island",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Slippery boulders and sudden strong currents in Murti river valley; avoid swimming during monsoon surges.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-suntalekhola",
+      "slug": "suntalekhola",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Footbridge approach over fast-flowing hillside stream and narrow mountain spur road; beware monsoon rockfalls.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-kalimpong-todey-tangta",
+      "slug": "todey-tangta",
+      "districtSlug": "kalimpong",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Remote Indo-Bhutan border valley settlements with restricted forest/border regulation and limited road connectivity.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-bengal-safari-park",
+      "slug": "bengal-safari-park",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Park closed Mondays. Remain inside enclosed safari vehicles at all times; follow West Bengal Zoo Authority safety instructions.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-samsing",
+      "slug": "samsing",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep foothills tea estate slopes and Murti/Suntalekhola stream approaches; check monsoon road advisories.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-dhupjhora",
+      "slug": "dhupjhora",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Forest elephant camp zone adjacent to Murti River and Gorumara corridor; strictly avoid evening forest wandering.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-ramsai",
+      "slug": "ramsai",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Bordering Gorumara National Park forest edge; follow forest department elephant-corridor alerts and dusk restrictions.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-khuttimari-forest",
+      "slug": "khuttimari-forest",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Protected reserve forest corridor without unrestricted public safari entry; prior Forest Department permission required and post-sunset entry prohibited.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-baikunthapur-forest",
+      "slug": "baikunthapur-forest",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Active elephant and wildlife corridor near Siliguri; movement outside designated daylight zones/eco-resorts after 4:30 PM prohibited; core forest tracks close during monsoon (June 15–Sept 15).",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-pakhibitan-wildlife-sanctuary",
+      "slug": "pakhibitan-wildlife-sanctuary",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Regulated wetland/bird sanctuary inside Teesta-Gajoldoba belt requiring Forest Department permission/boating compliance; follow water-depth safety rules.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-jalpaiguri-rajbari",
+      "slug": "jalpaiguri-rajbari",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Heritage palace ruins in active administrative/residential precincts; exercise structural caution near ageing masonry arches and observe gate access etiquette.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-bagrakote",
+      "slug": "bagrakote",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Foothill tea-belt roads near Leesh/Gish seasonal torrents; beware flash floods across river crossings in monsoon.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-jalpaiguri-shikarpur-tea-garden",
+      "slug": "shikarpur-tea-garden",
+      "districtSlug": "jalpaiguri",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Working tea estate and historical heritage complex; respect estate property rules and avoid roaming after dark near forest borders.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-rajabhatkhawa",
+      "slug": "rajabhatkhawa",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Gateway village inside Buxa Tiger Reserve regulatory fringe; forest transit checkpost rules, dusk limits, and wildlife crossing caution apply.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-totopara",
+      "slug": "totopara",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Protected indigenous Toto village in remote Madarihat block across seasonal Torsa/Holong streams; check non-monsoon road status and respect community privacy.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-raymatang",
+      "slug": "raymatang",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Remote Buxa Tiger Reserve valley hamlet requiring Rajabhatkhawa forest permit; unpaved riverbed crossings impassable during monsoon flash floods.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-lepchakha",
+      "slug": "lepchakha",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Steep uphill mountain trek from Santalabari requiring Buxa Tiger Reserve permit and guide; demanding climb with exposed cliff edges and minimal facilities.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-sikiajhora",
+      "slug": "sikiajhora",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Bordering Buxa Tiger Reserve wetland channel requiring local Forest Department permit/boat ticket and life-jacket compliance.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-bhutan-ghat",
+      "slug": "bhutan-ghat",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Remote forested Indo-Bhutan border Raidak riverbed inside Buxa reserve; prior forest entry permit mandatory and flash-flood/elephant hazards apply.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    },
+    {
+      "sourceId": "west-bengal-alipurduar-bakla-beel",
+      "slug": "bakla-beel",
+      "districtSlug": "alipurduar",
+      "field": "safetyNotes",
+      "originalValue": null,
+      "proposedValue": "Public access status and safe embankment/boating infrastructure are unconfirmed; retained as informational reference only.",
+      "reason": "Advisory or restricted destination lacked explicit safetyNotes explanation (Codex Priority 1 blocker).",
+      "safetyImpact": "high",
+      "verificationStatus": "verified_grounded_remediation"
+    }
+  ]
+}

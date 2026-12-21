@@ -1,0 +1,473 @@
+{
+  "generatedAt": "2026-12-21",
+  "method": "Direct pixel inspection of all 51 existing candidates + 6 proposed replacement candidates rendered in headless Chromium screenshots + Wikimedia Commons imageinfo API verification.",
+  "summary": {
+    "existingCandidatesInspected": 51,
+    "existingRetained": 47,
+    "existingDemotedToBacklog": 4,
+    "newReplacementsAccepted": 6,
+    "finalStagedCandidates": 53
+  },
+  "entries": [
+    {
+      "districtSlug": "kalimpong",
+      "slug": "deolo-hill",
+      "commonsTitle": "File:Deolo, Kalimpong, West Bengal 734316, India - panoramio.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "zang-dhok-palri-phodang-durpin-monastery",
+      "commonsTitle": "File:Zang Dhok Palri Phodang 01.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "morgan-house",
+      "commonsTitle": "File:Morgan House Kalimpong 2.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mangal-dham",
+      "commonsTitle": "File:Mangal Dham Temple - Kalimpong (1).jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "pine-view-cactus-nursery",
+      "commonsTitle": "File:Pine View Nursery - Cactus - Cleistocactus winteri - Golden Rat Tail 01.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "macfarlane-memorial-church",
+      "commonsTitle": "File:MacFarlane Memorial Church - panoramio.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lava-monastery",
+      "commonsTitle": "File:Kagyu Thekchen Ling Lava Monastery, Lava, West Bengal, India.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "loleygaon",
+      "commonsTitle": "File:Heritage forest of Loleygaon, Darjeeling, West Bengal.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rishop",
+      "commonsTitle": "File:Sunrise from RISHOP (cropped).jpeg",
+      "visualInspected": true,
+      "verdict": "ACCEPTED_WITH_NOTE",
+      "note": "Shows golden Kanchenjunga sunrise peak viewed from Rishop; soft/grainy telephoto zoom crop."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "neora-valley-national-park",
+      "commonsTitle": "File:Neora Valley National Park, West Bengal, India (2016).jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "changey-waterfall",
+      "commonsTitle": "File:Changey Waterfalls.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "jhalong",
+      "commonsTitle": "File:Jhalong Bridge, West Bengal.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "bindu",
+      "commonsTitle": "File:Himalayan foothills at Bindu Indo-Bhutan border.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "thongsa-gumba",
+      "commonsTitle": "File:Thongsa Gompha, Kalimpong India.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tharpa-choling-monastery",
+      "commonsTitle": "File:Geden Tharpa Choling Monastery premises , Kalimpong 15.jpg",
+      "visualInspected": true,
+      "verdict": "ACCEPTED_WITH_NOTE",
+      "note": "Monastery facade and chortens clearly depicted with minor right-edge sunlight flare."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lepcha-museum",
+      "commonsTitle": "File:Statue of Sonam Tshering Lepcha - 1.jpg",
+      "visualInspected": true,
+      "verdict": "REJECTED_SUBJECT_MISMATCH",
+      "note": "File:Statue of Sonam Tshering Lepcha - 1.jpg depicts only a close-up gold statue portrait against a wall rather than the Lepcha Heritage Museum exterior or gallery.",
+      "action": "DEMOTED_TO_BACKLOG"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "damsang-fort",
+      "commonsTitle": "File:Damsang Lepcha Fort - Walk From Sillery Gaon To Damsang Fort 09.jpg",
+      "visualInspected": true,
+      "verdict": "REJECTED_SUBJECT_MISMATCH",
+      "note": "File:Damsang Lepcha Fort - Walk From Sillery Gaon To Damsang Fort 09.jpg shows distant misty valley hills from the walking trail rather than historic fort walls/ruins.",
+      "action": "DEMOTED_TO_BACKLOG"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "charkhole",
+      "commonsTitle": "File:Charkhole ( West Bengal).jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "jhandi",
+      "commonsTitle": "File:The image displays the scenic views from Jhandi, a serene village nestled in the hills of Kalimpong, West Bengal, India.jpg",
+      "visualInspected": true,
+      "verdict": "ACCEPTED_WITH_NOTE",
+      "note": "Crisp mountain panorama from Jhandi ridge without locality signage; genuine viewpoint landscape."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rikkisum",
+      "commonsTitle": "File:Swarna Sikhar Tourist Lodge and Home Stay,Rikkisum - panoramio.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "relli-valley",
+      "commonsTitle": "File:Relli river.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "tiffin-dara-viewpoint",
+      "commonsTitle": "File:TIFFEN DHARA , RISHOP.jpeg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "munsong",
+      "commonsTitle": "File:Collecting Cinchona bark, Munsong plantation. Wellcome M0001626.jpg",
+      "visualInspected": true,
+      "verdict": "ACCEPTED_WITH_NOTE",
+      "note": "Authentic monochrome historical Wellcome archive photograph (Wellcome M0001626) depicting cinchona plantation work rather than modern village vista."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "yelbong",
+      "commonsTitle": "File:Yelbong (43785).jpg",
+      "visualInspected": true,
+      "verdict": "REJECTED_SUBJECT_MISMATCH",
+      "note": "File:Yelbong (43785).jpg shows a red-roofed modern concrete homestay cottage with blue water tank rather than Yelbong River Canyon or trek waterfalls.",
+      "action": "DEMOTED_TO_BACKLOG"
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dalim-fort",
+      "commonsTitle": "File:Interiors of ruined Dâling Fort alias Dalim fort near Gorubathan in Kalimpong district 16.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "panbu-viewpoint",
+      "commonsTitle": "File:PXL 20240323 083148692-2 Cloud, Panbu Forest and Teesta River West Bengal India 05.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "mongpong",
+      "commonsTitle": "File:Mongpong.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "rocky-island",
+      "commonsTitle": "File:Rocky Island, Samsing.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "dr-grahams-homes",
+      "commonsTitle": "File:Clock Tower at Dr. Graham's Home, Kalimpong 01.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (2896x5652)."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "sillery-gaon",
+      "commonsTitle": "File:Sillery Gaon, Kalimpong.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (4288x3216)."
+    },
+    {
+      "districtSlug": "kalimpong",
+      "slug": "lava",
+      "commonsTitle": "File:Lava in May, 2025 in Kalimpong, West Bengal 13.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (3746x1836)."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gorumara-national-park",
+      "commonsTitle": "File:Gorumara Gateway Arnab Dutta.JPG",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "chapramari-wildlife-sanctuary",
+      "commonsTitle": "File:Chapramari.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "lataguri",
+      "commonsTitle": "File:National Highway 31, Lataguri.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "murti-river",
+      "commonsTitle": "File:Murti River, West Bengal, India 1.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "gajoldoba",
+      "commonsTitle": "File:Gajoldoba Barrage on Teesta river in Gajoldoba 01.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bengal-safari-park",
+      "commonsTitle": "File:Deer in Bengal Safari.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "salugara-monastery",
+      "commonsTitle": "File:Tashi Gomang stupa, Salugara 01.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "iskcon-temple-siliguri",
+      "commonsTitle": "File:ISKCON Temple, Siliguri, West Bengal, India (2010).jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jalpesh-temple",
+      "commonsTitle": "File:Jalpesh Shiva temple 06.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "jalpaiguri-rajbari",
+      "commonsTitle": "File:Jalpaiguri Rajbari Gate.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "devi-chaudhurani-temple",
+      "commonsTitle": "File:Devi Chaudhurani Temple in Jalpaiguri town 02.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "chalsa",
+      "commonsTitle": "File:Hilly Chalsa.jpg",
+      "visualInspected": true,
+      "verdict": "ACCEPTED_WITH_NOTE",
+      "note": "Green grassy meadow in mist/rain at Chalsa; authentic location photograph though visually minimalist."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "bagrakote",
+      "commonsTitle": "File:Bagrakote and River Leesh - From The Hills.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "jalpaiguri",
+      "slug": "samsing",
+      "commonsTitle": "File:সামসিং চা বাগান ১.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (4080x3060)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jaldapara-national-park",
+      "commonsTitle": "File:Wallowing rhinos Jaldapara WLS AJT Johnsinhgh.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-tiger-reserve",
+      "commonsTitle": "File:Jayanti river at Buxa tiger reserve 01.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "chilapata-forest",
+      "commonsTitle": "File:Chilapata entry.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "rajabhatkhawa",
+      "commonsTitle": "File:Rajabhatkhawa railway station P1020877.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "totopara",
+      "commonsTitle": "File:Toto house.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "raymatang",
+      "commonsTitle": "File:Welcome to Raymatang.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "nalraja-garh",
+      "commonsTitle": "File:Nalraja fort chilapata.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "mahakal-cave",
+      "commonsTitle": "File:Mahakal cave entrance WLB DSC 8653.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "bhutan-ghat",
+      "commonsTitle": "File:Sounak in Bhutanghat.jpg",
+      "visualInspected": true,
+      "verdict": "REJECTED_SUBJECT_MISMATCH",
+      "note": "File:Sounak in Bhutanghat.jpg shows a black-and-white close-up tourist selfie wearing sunglasses rather than the Bhutan Ghat riverbed/hills landscape.",
+      "action": "DEMOTED_TO_BACKLOG"
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "south-khayerbari",
+      "commonsTitle": "File:Leopard Khayerbari Dooars.jpg",
+      "visualInspected": true,
+      "verdict": "VISUALLY_VERIFIED_AUTHENTIC",
+      "note": "Visually inspected in Playwright browser render against target landmark."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "buxa-fort-tiger-reserve",
+      "commonsTitle": "File:Buxa Fort, Alipurduar.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (5184x3888)."
+    },
+    {
+      "districtSlug": "alipurduar",
+      "slug": "jayanti-river-mahakal-cave",
+      "commonsTitle": "File:Serpent River.jpg",
+      "visualInspected": true,
+      "verdict": "NEW_REPLACEMENT_VISUALLY_VERIFIED",
+      "note": "Replaced backlog defect/missing photo using visually verified Commons file (4288x3216)."
+    }
+  ]
+}
