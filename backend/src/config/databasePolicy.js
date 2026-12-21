@@ -1,4 +1,6 @@
 // No driver, dotenv or filesystem access here. Only reviewed profiles may reach a factory.
+import { publicDatabaseTls } from './publicDatabaseTls.js';
+
 export const LIVE = 'LIVE_RUNTIME';
 export const DISPOSABLE = 'INDEPENDENT_DISPOSABLE_ENVIRONMENT';
 const profiles = {
@@ -89,10 +91,15 @@ function driverConfig({ host, port, database, user, password }) {
   return { host, port, database, user, password, multipleStatements: false, flags: '-LOCAL_FILES' };
 }
 
-async function verifiedCheckout(target, acquire) {
+function transport(target) {
+  return target.environment === LIVE && target.role === 'public_api' ? publicDatabaseTls(target) : null;
+}
+
+async function verifiedCheckout(target, acquire, tls) {
   let conn;
   try {
     conn = await acquire();
+    tls?.verify(conn);
     const [rows] = await conn.query(identitySql);
     const row = rows[0];
     const account = target.user + '@' + target.host;
@@ -111,7 +118,8 @@ async function verifiedCheckout(target, acquire) {
 
 export async function openVerifiedConnection(input, createConnection) {
   const target = validateConnection(input);
-  const conn = await verifiedCheckout(target, () => createConnection(driverConfig(target)));
+  const tls = transport(target);
+  const conn = await verifiedCheckout(target, () => createConnection({ ...driverConfig(target), ...tls?.options }), tls);
   return leaseConnection(conn, () => {}, false);
 }
 
@@ -144,16 +152,17 @@ export function createVerifiedPool(input, createPool, limits, checkRuntime) {
   requireSafe(typeof checkRuntime === 'function', 'runtime guard required');
   requireSafe(keys.every(k => Number.isSafeInteger(limits[k]) && limits[k] > 0), 'invalid pool limits');
   checkRuntime();
+  const tls = transport(target);
   let raw;
   try {
-    raw = createPool({ ...driverConfig(target), ...limits, waitForConnections: true,
+    raw = createPool({ ...driverConfig(target), ...tls?.options, ...limits, waitForConnections: true,
       enableKeepAlive: true, keepAliveInitialDelay: 0 });
   } catch {
     throw new Error('DB_POLICY: pool initialization failed');
   }
   async function getConnection() {
     checkRuntime();
-    const conn = await verifiedCheckout(target, () => raw.getConnection());
+    const conn = await verifiedCheckout(target, () => raw.getConnection(), tls);
     return leaseConnection(conn, checkRuntime, true);
   }
   async function run(method, args) {

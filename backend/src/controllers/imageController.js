@@ -4,6 +4,9 @@ import imageVerifier from '../services/images/imageVerifier.js';
 import { getPublicPool, getCimsServicePool } from '../config/db.js';
 
 export async function reportFailure(req, res, next) {
+  if (process.env.LOCAL_READ_ONLY === 'true') {
+    return res.json({ success: true, ignored: true, queued: false });
+  }
   try {
     const { imageId, reason } = req.body || {};
     const parsedId = parseInt(imageId, 10);

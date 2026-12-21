@@ -16,8 +16,10 @@ console.log(' Frontend UI:  http://localhost:3000');
 console.log('====================================================\n');
 
 let browserOpened = false;
+let frontendReady = false;
+let backendReady = false;
 function openBrowserOnce() {
-  if (browserOpened) return;
+  if (browserOpened || !frontendReady || !backendReady || process.env.BROWSER === 'none') return;
   browserOpened = true;
   console.log('\x1b[32m[System] Auto-launching default browser: http://localhost:3000\x1b[0m');
   if (isWindows) {
@@ -32,6 +34,8 @@ function openBrowserOnce() {
 function runProcess(name, args, prefix, colorCode) {
   const child = spawn(npmCmd, args, {
     cwd: rootDir,
+    // Only the launcher opens a browser, after both children are ready.
+    env: prefix === 'Frontend' ? { ...process.env, BROWSER: 'none' } : process.env,
     stdio: ['inherit', 'pipe', 'pipe'],
     shell: true
   });
@@ -45,8 +49,12 @@ function runProcess(name, args, prefix, colorCode) {
       if (line.trim()) {
         console.log(`${color}[${prefix}]${reset} ${line}`);
         if (prefix === 'Frontend' && (line.includes('ready in') || line.includes('Local:'))) {
-          setTimeout(openBrowserOnce, 600);
+          frontendReady = true;
         }
+        if (prefix === 'Backend' && line.includes('[MySQL] Database connection pool verified successfully.')) {
+          backendReady = true;
+        }
+        openBrowserOnce();
       }
     }
   });

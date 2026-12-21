@@ -12,10 +12,13 @@ const allowed = new Set([
   '../../src/ctdms/dbSafety.js', '../helpers/isolatedTestEnv.js', '../helpers/isolatedDb.js',
   '../../src/cache/readCache.js', '../../src/config/schemaCapabilities.js',
   '../../database/migrations/migrate.js', './controlled/migrationPolicy.js',
-  './databasePolicy.js', './db.js', './env.js', './isolatedTestEnv.js'
+  './databasePolicy.js', './publicDatabaseTls.js', './db.js', './env.js', './isolatedTestEnv.js'
 ]);
 const guard = registerHooks({
   resolve(name, context, next) {
+    if (name === 'node:net' && context.parentURL.endsWith('/publicDatabaseTls.js')) {
+      return { shortCircuit: true, url: 'data:text/javascript,export function connect(){throw Error("Offline test")}' };
+    }
     if (name === 'mysql2/promise' || name === 'dotenv') {
       imports.push(name);
       const source = name === 'dotenv'
@@ -46,6 +49,23 @@ const target = Object.freeze({
 const live = { ...target, environment: LIVE, user: 'explore_api_runtime', port: 3306,
   database: 'explore_india', dataDirectory: 'C:/synthetic/service/data', password: randomUUID() };
 const limits = { connectionLimit: 2, maxIdle: 1, idleTimeout: 1000, queueLimit: 2, connectTimeout: 500 };
+
+test('Live public role cannot open an unverified pool or direct connection without TLS trust', async t => {
+  const key = 'DB_TLS_CA_BASE64';
+  const prior = process.env[key];
+  t.after(() => {
+    if (prior === undefined) delete process.env[key];
+    else process.env[key] = prior;
+  });
+  let attempts = 0;
+  const factory = () => { attempts++; };
+  for (const value of ['', 'malformed']) {
+    process.env[key] = value;
+    assert.throws(() => createVerifiedPool(live, factory, limits, () => {}), /certificates required/);
+    await assert.rejects(openVerifiedConnection(live, factory), /certificates required/);
+  }
+  assert.equal(attempts, 0);
+});
 const row = {
   serverUuid: target.serverUuid, port: target.port, dataDirectory: target.dataDirectory.replaceAll('/', '\\') + '\\',
   account: target.user + '@127.0.0.1', login: target.user + '@localhost', db: target.database

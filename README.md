@@ -105,84 +105,85 @@ Ensure you have the following installed on your system:
 
 ## 4. Step-by-Step Installation & Database Setup
 
-### Step 4.1: Configure Backend Environment Variables
-Navigate to the `backend` directory and create your `.env` file:
+### Step 4.1 — Configure the public API
+
+Use an existing, approved local MySQL instance with the catalog already loaded.
+From the repository root, create only missing files. Keep existing credentials private.
+
 ```powershell
-cd backend
-Copy-Item .env.example .env
-```
-Open `backend/.env` and enter your MySQL server password:
-```env
-PORT=5000
-NODE_ENV=development
-
-DB_HOST=127.0.0.1
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_actual_mysql_password
-DB_NAME=explore_india
-
-FRONTEND_URL=http://localhost:3000
+if (-not (Test-Path -LiteralPath backend/.env)) {
+  Copy-Item -LiteralPath backend/.env.example -Destination backend/.env
+}
+if (-not (Test-Path -LiteralPath frontend/.env)) {
+  Copy-Item -LiteralPath frontend/.env.example -Destination frontend/.env
+}
 ```
 
-### Step 4.2: Configure Frontend Environment Variables
-Navigate to the `frontend` directory and create your `.env` file:
-```powershell
-cd ../frontend
-Copy-Item .env.example .env
-```
-Contents of `frontend/.env`:
-```env
-VITE_API_BASE_URL=/api
-```
+For an existing installation, compare the **key names** with [backend/.env.example](backend/.env.example).
+Configure the following in `backend/.env`.
+
+| Settings | Local development values |
+|---|---|
+| `PORT`, `NODE_ENV`, `APP_ROLE` | `5000`, `development`, `public_api` |
+| `DB_ENVIRONMENT` | `LIVE_RUNTIME` selects the approved existing local database. Use it only with authorization for that instance. |
+| `DB_HOST`, `DB_PORT`, `DB_NAME` | `127.0.0.1`, `3306`, `explore_india` |
+| `DB_USER`, `DB_PASSWORD` | `explore_api_runtime` and its own password, delivered privately. Never reuse an administrator or worker password. |
+| `DB_SERVER_UUID` | The actual server UUID from trusted instance records, independently checked against MySQL `server_uuid`. |
+| `DB_DATA_DIRECTORY` | The verified absolute Windows path matching MySQL `datadir`. Use forward slashes. |
+| `DB_TLS_CA_BASE64`, `DB_TLS_SERVER_CERT_BASE64` | Base64 of the verified MySQL CA and server **public certificates** in DER format. Get these from the database owner. Never use private keys or certificates learned from an unverified connection. |
+| `FRONTEND_URL` | `http://localhost:3000` |
+
+Keep `LOCAL_READ_ONLY=true` to bind the API to loopback and ignore image failure reports without creating jobs.
+Use `ENABLE_READ_CACHE=false`, `DISABLE_CTDMS_INVALIDATION_POLLER=true`,
+`DISABLE_CIMS_SCHEDULER=true` and `DISABLE_CIMS_BACKGROUND_RECOVERY=true`.
+Use `CSP_MODE=report-only` for the local template. Leave worker credentials unset.
+Never commit `.env` files or put passwords in commands, screenshots or logs.
+
+### Step 4.2 — Configure the frontend
+
+Set `VITE_API_BASE_URL=/api` in `frontend/.env`. Vite forwards public API requests to
+`http://127.0.0.1:5000`. Keep database settings out of frontend variables.
 
 ---
 
-## 5. Database Initialization, Migration & Seeding
+## 5. Database prerequisites
 
-Run the following commands inside the `backend` directory (or use root workspace scripts):
-
-### 1. Run Schema Migrations:
-Creates the `explore_india` database, schema tables, foreign keys, and unique indexes idempotently:
-```powershell
-cd backend
-npm run migrate
-```
-
-### 2. Seed All Tourism Data:
-Populates all 28 States, 8 Union Territories, 739 Districts, 172 attractions, Explore destinations, and Top Places:
-```powershell
-npm run seed
-```
-
-### 3. Verify Database Integrity:
-Runs automated audit comparing MySQL records against the baseline dataset:
-```powershell
-npm run verify-data
-```
+Ask the database owner to confirm that the approved account exists for the exact
+loopback host and has the required table permissions. Stop if the account, password,
+schema or identity is unavailable. Database provisioning, migrations and seeding are
+separate administrative tasks. Never run them as part of a local startup or retry.
 
 ---
 
 ## 6. Running the Application
 
-To run the full-stack platform, open two PowerShell terminals:
+After saving the configuration, start both servers from the repository root.
 
-### Terminal 1 — Start the Backend REST API Server:
 ```powershell
-cd backend
 npm run dev
 ```
-- API Server starts on: `http://localhost:5000`
-- Health check: `http://localhost:5000/api/health`
-- Readiness check: `http://localhost:5000/api/ready`
 
-### Terminal 2 — Start the React Frontend:
+Open `http://localhost:3000`. The launcher waits for Vite and a verified database
+connection before opening the browser. Set `BROWSER=none` to open it manually.
+Check the API directly and then through Vite.
+
 ```powershell
-cd frontend
-npm run dev
+Invoke-RestMethod http://127.0.0.1:5000/api/health
+Invoke-RestMethod http://127.0.0.1:5000/api/ready
+Invoke-RestMethod http://localhost:3000/api/health
 ```
-- Frontend starts on: `http://localhost:3000`
-- Vite automatically proxies `/api/*` requests to the Express backend on port `5000`.
+
+Expect `UP`, then `READY` with `CONNECTED`, then `UP` through the proxy.
+Readiness tests the connection. Confirm catalog access separately by checking that
+`/api/featured`, `/api/destinations`, `/api/states` and `/api/top-places`
+return successful JSON with the expected content.
+
+- If Vite serves pages but API requests fail, check the backend terminal first.
+  `DB_POLICY` can stop Express before it opens port 5000. Check the named field,
+  including shell overrides, then restart the development command after correcting it.
+- If health works but readiness fails, ask the database owner to recheck account
+  access and the pinned identity. Keep identity checks enabled. Never guess the
+  pins or switch to an administrator account.
 
 ---
 

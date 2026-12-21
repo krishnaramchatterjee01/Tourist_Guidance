@@ -10,12 +10,18 @@ if (!process.env.APP_ROLE) {
   process.env.APP_ROLE = 'public_api';
 }
 const runtimeConfig = validateRuntimeConfiguration({ defaultRole: 'public_api' });
+const localReadOnly = process.env.LOCAL_READ_ONLY === 'true';
+if (localReadOnly && (runtimeConfig.role !== 'public_api' || runtimeConfig.readCacheEnabled ||
+    !runtimeConfig.schedulerDisabled || !runtimeConfig.recoveryDisabled ||
+    process.env.DISABLE_CTDMS_INVALIDATION_POLLER !== 'true')) {
+  throw new Error('Local read-only mode requires the public role with cache and background work disabled');
+}
 const outboxConfig = resolveOutboxOperationalConfig({ strict: true });
 readCache.setEnabled(runtimeConfig.readCacheEnabled);
 const PORT = env.PORT || 5000;
 const POLL_INTERVAL_MS = outboxConfig.pollIntervalMs;
 
-const server = app.listen(PORT, async () => {
+const server = app.listen({ port: PORT, ...(localReadOnly && { host: '127.0.0.1' }) }, async () => {
   console.log('====================================================');
   console.log(`Explore India REST API Server running on port ${PORT}`);
   console.log(`Role: ${runtimeConfig.role} | Env: ${env.NODE_ENV} | Cache: ${runtimeConfig.readCacheEnabled} | CSP: ${runtimeConfig.cspMode}`);
