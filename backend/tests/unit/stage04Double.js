@@ -4,6 +4,7 @@ import { stage04History } from '../../database/stage04/urlEvolution.js';
 import { target } from '../../src/cache/controlled/session.js';
 import { verifiedProducer } from '../../src/cache/controlled/producer.js';
 import { reconciler } from '../../src/cache/controlled/reconcile.js';
+import { safety,syntheticLimits } from '../../src/cache/controlled/safety.js';
 
 export function confirmed(db, writer = db.policy('images')) {
   const inspect = reconciler({ ...db.policy('verify'), incident:async () => true });
@@ -22,7 +23,15 @@ export function fixture() {
   const db = { value:{ writes:0, live:[], commits:[], purges:[] }, next:9007199254740993n,
     log:[], sessions:0, closed:0, saved:[], unexpected:[], maps:[{ state_slug:'goa', resolved_state_id:1 }] };
   let tail = Promise.resolve();
-  db.policy = role => ({ ...policy, role, preserve:async r => { db.saved.push(r); return true; }, async open(pins) {
+  const id=Buffer.alloc(16,1), at=Date.UTC(2026,0,1);
+  db.stamp='2026-01-01 00:00:00.000';
+  const oversight=safety({monitor:{role:'monitor'},freeze:{role:'freeze'},limits:syntheticLimits,independent:{
+    activation:()=>({target,id:id.toString('hex'),at:db.stamp}),
+    health:()=>({target,activation:id.toString('hex'),version:'1',healthy:true,at}),
+    sample:()=>({at,total:100,used:50,ledger:1,receipts:1,backup:1,ingest:1,drain:1,growth:0,previous:'healthy'}),
+    report:()=>true
+  }});
+  db.policy = role => ({ ...policy, role, safety:oversight, preserve:async r => { db.saved.push(r); return true; }, async open(pins) {
     const cid = String(++db.sessions);
     let data, exit, closed = false, tx = false;
     const ok = extra => [{ warningStatus:0,serverStatus:tx ? 3 : 2,affectedRows:1,...extra }];
@@ -33,7 +42,7 @@ export function fixture() {
       async query(sql) {
         assert.ok(!closed);
         if (sql.startsWith('SELECT DATABASE')) return [[{ db:target,uuid:pins.uuid,port:pins.port,sid:13307,dir:pins.directory,
-          account:pins.account,login:pins.account,roles:'NONE',version:'8.0.46',cid,zone:'+00:00',ac:1,fk:1,uq:1,
+          account:pins.account,login:'s412_'+role+'@localhost',roles:'NONE',version:'8.0.46',cid,zone:'+00:00',ac:1,fk:1,uq:1,
           isolation:'REPEATABLE-READ',waitSeconds:5,modes:'STRICT_ALL_TABLES',localFiles:0,secureTransport:1,...db.identity }]];
         if (sql === 'DO 0') return ok();
         if (sql.startsWith('SELECT version')) return [(db.history || stage04History).map(version => ({ version }))];
@@ -73,7 +82,9 @@ export function fixture() {
           }
           return db.memberStatement(sql,args,data,ok,role);
         }
-        if (sql.startsWith('SELECT cleanup_enabled')) return [[{ cleanup_enabled:0,integrity_hold:1,...db.state }]];
+        if (sql.startsWith('SELECT cleanup_enabled')) return [[{cleanup_enabled:0,integrity_hold:role==='verify'?1:0,
+          activation_id:id,activated_at:db.stamp,n:'1',v:'1',...db.state}]];
+        if (sql==='SELECT UTC_TIMESTAMP(3) stamp') return [[{stamp:db.stamp}]];
         if (sql.startsWith('SELECT GET_LOCK')) {
           if (!exit) {
             const prior = tail;

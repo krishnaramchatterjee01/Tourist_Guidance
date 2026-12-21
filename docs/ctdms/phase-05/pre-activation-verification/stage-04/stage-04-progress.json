@@ -1,25 +1,43 @@
 {
   "stage": "Stage 04 — Outbox Recovery, Retry Reliability, Idempotency, Retention & Verification",
-  "status": "STAGE_04_FINAL_CORRECTION_BLOCKED",
+  "status": "STAGE_04_VERIFICATION_DEFERRED",
+  "verdict": "STAGE_04_VERIFICATION_DEFERRED",
   "startedAt": "2026-12-14T15:47:40+05:30",
-  "completedAt": "2026-12-16T12:10:00Z",
+  "deferredAt": "2026-12-20T18:55:00Z",
   "branch": "mcp-and-ctdims-integration",
-  "gitHead": "c4d1657eb22f22725c90856e8491d203a7ab27e8",
+  "gitHead": "f56b9c662f63b3776d7928ddff83f1464363064f",
   "priorCheckpoints": [
     "69201d7328d1cf286dcf5ccba5f22508ba3ed4d2",
-    "b471fe72779d335c02b3cb6cb86f9a79d0ef73cf"
+    "b471fe72779d335c02b3cb6cb86f9a79d0ef73cf",
+    "c4d1657eb22f22725c90856e8491d203a7ab27e8"
   ],
   "checkpoints": {
-    "4A_roadmap_and_code_audit": "DONE",
-    "4B_pre_stage04_baseline_capture": "DONE",
-    "4C_outbox_concurrency_gap_retry_retention_fixes": "DONE",
-    "4D_isolated_failure_simulation_tests": "DONE",
-    "4E_full_regressions_and_live_db_parity": "DONE",
-    "4F_docs_and_manual_git_checkpoint_plan": "DONE",
-    "4G_targeted_final_verification_and_corrections": "DONE",
-    "4H_final_consolidated_late_gap_and_fixture_closure": "DONE",
-    "4I_hardening_s4fix08_to_s4fix13_application_layer": "DONE",
-    "4J_owner_schema_decision_migration_011": "BLOCKED_AWAITING_OWNER_DECISION"
+    "4A_to_4I_app_layer_s4fix01_to_13": "DONE",
+    "4J_owner_schema_decision_migration_011": "BLOCKED_AWAITING_OWNER_DECISION",
+    "B05_to_B12_producer_broker_offline_and_native": "DONE",
+    "B13_to_B17_offline_and_search_browser": "DONE",
+    "B13_to_B17_env_c_terminal_matrix_12_of_12": "DONE_WITH_DEVIATIONS_RECORDED",
+    "R01_evidence_reconciliation": "DONE",
+    "R02_A_env_d_provisioning_and_isolation": "DONE",
+    "R02_B_p01_clock_and_p02_online_activation_reisolated": "DONE",
+    "R02_B_p04_preflight": "DONE",
+    "R02_B_p05_acl_fix_and_resume_iso": "PREPARED_DEFERRED_FOR_GUEST_RUN",
+    "R02_B_p05_to_p07_independent_restore_ix10_19_and_16": "DEFERRED",
+    "R02_C_optional_supplemental_env_c_native_gaps": "DEFERRED_AWAITING_DISPOSITION",
+    "R03_independent_review_and_dpapi_disposal": "DEFERRED_BLOCKED_BY_R02"
   },
-  "verdict": "STAGE_04_FINAL_CORRECTION_BLOCKED"
+  "deferralReason": "Owner temporarily paused remaining Stage 4 verification due to upcoming university examinations. Controlled deferral only — zero waivers, zero Stage 4 closure.",
+  "environmentDStatus": {
+    "vmxPath": "D:\\ExploreIndia\\CTDMS-Stage04-D\\CTDMS-Stage04-D.vmx",
+    "vmxSha256": "DFA44C7316A9F3F6F5BE9842414613233E96FA5B14EAE808047FB5AEE469FF3A",
+    "powerState": "POWERED_OFF_CLEAN (cleanShutdown=TRUE, vmwareProcs=0, locks=0)",
+    "ethernet0Present": false,
+    "preparedResumeIso": "C:\\Users\\krish\\AppData\\Local\\ExploreIndia\\ctdms-stage04-r02-b\\Stage04-D-Auto-P05Fix.iso",
+    "preparedResumeIsoSha256": "DDB2842EFCF8640D50DC0AE1FA83443961101FE1CD81269D89D30435B7F50055",
+    "recoveryIsoSha256": "113F132838A2D2A3B7E4165E0CCEB6FD1B348F712AE5B64E17FB3A6920798240"
+  },
+  "deferralDocs": [
+    "docs/ctdms/phase-05/pre-activation-verification/stage-04/b13-b17/STAGE-04-DEFERRAL-REPORT.md",
+    "docs/ctdms/phase-05/pre-activation-verification/stage-04/b13-b17/STAGE-04-RESUMPTION-PACKAGE.md"
+  ]
 }

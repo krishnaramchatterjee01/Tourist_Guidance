@@ -3,7 +3,7 @@ import { createHash, randomBytes, timingSafeEqual, X509Certificate } from 'node:
 import { TLSSocket } from 'node:tls';
 import { verifyHandoffEventIntegrity, ALLOWED_OPERATION_TYPES } from '../ctdms/cacheInvalidationIntegrity.js';
 
-const memberKey = 'target_database=? AND consumer_id=? AND registration_generation=CAST(? AS UNSIGNED)';
+const memberKey = generation => 'target_database=? AND consumer_id=? AND registration_generation=' + unsignedParameter(generation);
 const maxId = 18446744073709551615n;
 const sha = bytes => createHash('sha256').update(bytes).digest();
 const tokenHash = (key, epoch, token) => createHash('sha256')
@@ -16,6 +16,14 @@ function requireValid(condition) {
 export function exactId(value) {
   requireValid(typeof value === 'string' && /^[1-9][0-9]{0,19}$/.test(value) && BigInt(value) <= maxId);
   return value;
+}
+
+// MySQL 8.0.46 can coerce a prepared CAST parameter to signed BIGINT
+// before the unsigned conversion. Keep the upper half in decimal text
+// until conversion. Both expressions bind exactly one validated string.
+export function unsignedParameter(id) {
+  return BigInt(exactId(id)) > 0x7fffffffffffffffn
+    ? 'CAST(CAST(? AS CHAR) AS UNSIGNED)' : 'CAST(? AS UNSIGNED)';
 }
 
 function bytes32(hex) {
@@ -66,7 +74,7 @@ async function transaction(pool, target, admin, work) {
     const state = await readOne(conn,
       'SELECT activated_at, integrity_hold, cleanup_enabled, CAST(protected_count AS CHAR) AS members ' +
       'FROM cache_invalidation_retention_state WHERE target_database=? ' + (admin ? 'FOR UPDATE' : 'FOR SHARE'), [target]);
-    if (admin) requireValid(Number(state.cleanup_enabled) === 0);
+    if (admin) requireValid(state.cleanup_enabled===0 && state.integrity_hold===0);
     else requireValid(state.activated_at && Number(state.integrity_hold) === 0 && exactId(state.members));
     const value = await work(conn);
     started = false;
@@ -103,18 +111,18 @@ export function membershipAuthority({ pool, target, administratorFingerprint }) 
           BigInt(generation) === BigInt(exactId(prior[0].gen)) + 1n : generation === '1');
         await change(conn, 'INSERT INTO cache_invalidation_consumers ' +
           '(target_database,consumer_id,registration_generation,principal_sha256,registered_at) ' +
-          'VALUES (?,?,CAST(? AS UNSIGNED),?,UTC_TIMESTAMP(3))', [...key, principal]);
+          'VALUES (?,?,' + unsignedParameter(generation) + ',?,UTC_TIMESTAMP(3))', [...key, principal]);
       } else if (action === 'REKEY') {
         // Rotate an expired or revoked identity without releasing history. Old ownership is void.
         const previous = bytes32(request.previousFingerprint);
         requireValid(!timingSafeEqual(previous, principal));
         await change(conn, "UPDATE cache_invalidation_consumers SET lifecycle='OFFLINE', principal_sha256=?, " +
-          'owner_token_hash=NULL, lease_expires_at=NULL WHERE ' + memberKey +
+          'owner_token_hash=NULL, lease_expires_at=NULL WHERE ' + memberKey(generation) +
           " AND principal_sha256=? AND lifecycle IN ('ACTIVE','REGISTERING','OFFLINE')", [principal, ...key, previous]);
       } else {
         requireValid(request.releaseOutstandingHistory === true);
         await change(conn, "UPDATE cache_invalidation_consumers SET lifecycle='RETIRED', retired_at=UTC_TIMESTAMP(3), " +
-          'owner_token_hash=NULL, lease_expires_at=NULL WHERE ' + memberKey +
+          'owner_token_hash=NULL, lease_expires_at=NULL WHERE ' + memberKey(generation) +
           " AND principal_sha256=? AND lifecycle IN ('ACTIVE','REGISTERING','OFFLINE')", [...key, principal]);
       }
       // Only the separate policy owner can pause or re-enable cleanup.
@@ -124,7 +132,7 @@ export function membershipAuthority({ pool, target, administratorFingerprint }) 
       await change(conn, 'INSERT INTO cache_invalidation_membership_audit ' +
         '(target_database,membership_version,consumer_id,registration_generation,principal_sha256,' +
         'action_type,actor_sha256,approval_ref,reason,recorded_at) ' +
-        'SELECT target_database,membership_version,?,CAST(? AS UNSIGNED),?,?,?,?,?,UTC_TIMESTAMP(3) ' +
+        'SELECT target_database,membership_version,?,' + unsignedParameter(generation) + ',?,?,?,?,?,UTC_TIMESTAMP(3) ' +
         'FROM cache_invalidation_retention_state WHERE target_database=?',
         [consumerId, generation, principal, action, actor, approvalRef, reason, target]);
       return { action, consumerId, generation };
@@ -159,21 +167,22 @@ export function validateReceipt(row, target, receipt) {
 
 async function acknowledge(conn, key, epoch, receipt, verifyLease) {
   const id = exactId(receipt.outboxId);
+  const idParam = unsignedParameter(id);
   const eventKey = [key[0], id];
   const row = await readOne(conn, 'SELECT CAST(id AS CHAR) AS outbox_id, event_id, event_digest, ' +
     'operation_id, operation_type, target_database, contract_version, payload_json, delivery_status, state_slug, district_slug ' +
-    'FROM cache_invalidation_outbox WHERE CAST(target_database AS BINARY)=? AND id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
+    'FROM cache_invalidation_outbox WHERE CAST(target_database AS BINARY)=? AND id=' + idParam + ' FOR SHARE', eventKey);
   const digest = validateReceipt(row, key[0], receipt);
   const evidence = await readOne(conn, 'SELECT event_id, event_digest, operation_id, operation_type, evidence_source ' +
-    'FROM cache_invalidation_commits WHERE target_database=? AND outbox_id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
+    'FROM cache_invalidation_commits WHERE target_database=? AND outbox_id=' + idParam + ' FOR SHARE', eventKey);
   requireValid(['COMMIT','BASELINE'].includes(evidence.evidence_source) &&
     evidence.event_id === row.event_id && evidence.operation_id === row.operation_id &&
     evidence.operation_type === row.operation_type && digest.equals(evidence.event_digest));
   const [purged] = await conn.execute('SELECT 1 FROM cache_invalidation_purges ' +
-    'WHERE target_database=? AND outbox_id=CAST(? AS UNSIGNED) FOR SHARE', eventKey);
+    'WHERE target_database=? AND outbox_id=' + idParam + ' FOR SHARE', eventKey);
   requireValid(!purged.length);
   const [prior] = await conn.execute('SELECT event_digest FROM cache_invalidation_consumer_acks WHERE ' +
-    memberKey + ' AND outbox_id=CAST(? AS UNSIGNED) FOR SHARE', [...key, id]);
+    memberKey(key[2]) + ' AND outbox_id=' + idParam + ' FOR SHARE', [...key, id]);
   await verifyLease();
   if (prior.length) {
     requireValid(prior.length === 1 && digest.equals(prior[0].event_digest));
@@ -181,9 +190,9 @@ async function acknowledge(conn, key, epoch, receipt, verifyLease) {
   }
   await change(conn, 'INSERT INTO cache_invalidation_consumer_acks ' +
     '(target_database,consumer_id,registration_generation,outbox_id,event_digest,owner_epoch,acknowledged_at) ' +
-    'SELECT target_database,consumer_id,registration_generation,CAST(? AS UNSIGNED),?,owner_epoch,UTC_TIMESTAMP(3) ' +
-    'FROM cache_invalidation_consumers WHERE ' + memberKey +
-    ' AND owner_epoch=CAST(? AS UNSIGNED) AND lease_expires_at>UTC_TIMESTAMP(3)', [id, digest, ...key, epoch]);
+    'SELECT target_database,consumer_id,registration_generation,' + idParam + ',?,owner_epoch,UTC_TIMESTAMP(3) ' +
+    'FROM cache_invalidation_consumers WHERE ' + memberKey(key[2]) +
+    ' AND owner_epoch=' + unsignedParameter(epoch) + ' AND lease_expires_at>UTC_TIMESTAMP(3)', [id, digest, ...key, epoch]);
   return { duplicate: false, outboxId: id };
 }
 
@@ -199,21 +208,22 @@ export function consumerAuthority({ pool, target, leaseSeconds }) {
     return transaction(pool, target, false, async conn => {
       const member = await readOne(conn,
         'SELECT CAST(owner_epoch AS CHAR) AS epoch, owner_token_hash FROM cache_invalidation_consumers WHERE ' +
-        memberKey + " AND principal_sha256=? AND lifecycle IN ('REGISTERING','ACTIVE','OFFLINE') FOR UPDATE",
+        memberKey(generation) + " AND principal_sha256=? AND lifecycle IN ('REGISTERING','ACTIVE','OFFLINE') FOR UPDATE",
         [...key, fingerprint]);
       if (action === 'ACQUIRE') {
         const token = randomBytes(32);
         const nextEpoch = exactId((BigInt(member.epoch) + 1n).toString());
         await change(conn, "UPDATE cache_invalidation_consumers SET lifecycle='ACTIVE', owner_epoch=owner_epoch+1, " +
           'owner_token_hash=?, last_heartbeat_at=UTC_TIMESTAMP(3), lease_expires_at=DATE_ADD(UTC_TIMESTAMP(3),INTERVAL ? SECOND) ' +
-          'WHERE ' + memberKey + ' AND (lease_expires_at IS NULL OR lease_expires_at<=UTC_TIMESTAMP(3))',
+          'WHERE ' + memberKey(generation) + ' AND (lease_expires_at IS NULL OR lease_expires_at<=UTC_TIMESTAMP(3))',
           [tokenHash(key, nextEpoch, token), leaseSeconds, ...key]);
         return { epoch: nextEpoch, capability: token.toString('hex'), leaseSeconds };
       }
       requireValid(member.epoch === exactId(epoch) && Buffer.isBuffer(member.owner_token_hash) &&
         member.owner_token_hash.length === 32 &&
         timingSafeEqual(member.owner_token_hash, tokenHash(key, epoch, bytes32(capability))));
-      const current = memberKey + " AND lifecycle='ACTIVE' AND owner_epoch=CAST(? AS UNSIGNED) AND lease_expires_at>UTC_TIMESTAMP(3)";
+      const current = memberKey(generation) + " AND lifecycle='ACTIVE' AND owner_epoch=" +
+        unsignedParameter(epoch) + ' AND lease_expires_at>UTC_TIMESTAMP(3)';
       const verifyLease = () => readOne(conn, 'SELECT 1 FROM cache_invalidation_consumers WHERE ' +
         current + ' FOR UPDATE', [...key, epoch]);
       if (action === 'HEARTBEAT') {

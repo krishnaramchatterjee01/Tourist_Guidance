@@ -9,7 +9,9 @@ const host = '127.0.0.1';
 const port = 13307;
 const uuid = '04772715-fa51-11f1-966c-14d424ec1aaa';
 const hash = value => createHash('sha256').update(value).digest('hex');
-const roleName = /^(apply|rollback|images|verify|membership|receipts)$/;
+// The two diagnostic logins are confined to the P15 test controller. They
+// never receive a production or controlled transaction lease from dedicated().
+const roleName = /^(apply|rollback|images|verify|membership|receipts|public|publish|monitor|freeze|activate|enable|delivery|cleanup)$/;
 const version = createRequire(import.meta.url)('mysql2/package.json').version;
 
 function endpoint({caPem, serverPem, ca, leaf}) {

@@ -1,4 +1,5 @@
 import { independent, unresolved } from './controlled/reconcile.js';
+import { target as controlledTarget } from './controlled/session.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -706,7 +707,7 @@ function evaluateConsumerCheckpointWatermarks(consumerCheckpoints) {
 
 /**
  * Bounded retention cleanup (or dry-run preview) for expired DB outbox rows and aged ctdms-inv-*.json disk files.
- * Fails closed unless consumer watermarks are explicitly supplied OR allowUnverifiedTimeRetention is explicitly enabled.
+ * Legacy 010 only. No watermark or time override applies to a protected stream.
  * Strictly preserves pending, failed_permanent, null-expiry, non-expired rows, unconsumed consumer watermarks, and DB-referenced files.
  */
 export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
@@ -720,6 +721,17 @@ export async function cleanupOutboxAndHandoffArtifacts(connOrNull, {
   consumerCheckpoints = null,
   allowUnverifiedTimeRetention = false
 } = {}) {
+  const protectedName = name => typeof name === 'string' && name.trim().toLowerCase() === controlledTarget;
+  if (protectedName(targetDatabase)) throw new Error('CTDMS_PROTECTED_RETENTION_REQUIRED');
+  if (connOrNull) {
+    const [identity] = await connOrNull.query('SELECT DATABASE() AS db, EXISTS(' +
+      "SELECT 1 FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='cache_invalidation_retention_state') AS foundation");
+    const [scope] = identity;
+    if (identity.length !== 1 || !scope?.db || protectedName(scope.db) ||
+        ![0,'0'].includes(scope.foundation) || (targetDatabase !== null && scope.db !== targetDatabase)) {
+      throw new Error('CTDMS_PROTECTED_RETENTION_REQUIRED');
+    }
+  }
   const safeBatchSize = resolvePositiveBoundedInt(batchSize, DEFAULT_CLEANUP_BATCH_SIZE, 1, 2000);
   const safeMaxBatches = resolvePositiveBoundedInt(maxBatches, DEFAULT_CLEANUP_MAX_BATCHES, 1, 100);
   const maxBoundedDelete = safeBatchSize * safeMaxBatches;

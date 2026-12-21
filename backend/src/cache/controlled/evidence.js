@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { buildInvalidationHandoffEvent } from '../../ctdms/cacheInvalidationHandoff.js';
 import { check, target } from './session.js';
-import { exactId, validEvidenceEvent } from '../consumerAuthority.js';
+import { exactId, unsignedParameter, validEvidenceEvent } from '../consumerAuthority.js';
 
 function canonical(value) {
   if (Array.isArray(value)) return value.map(canonical);
@@ -87,9 +87,9 @@ export async function readSet(conn, op, proof, lock = false) {
   const suffix = lock ? ' FOR SHARE' : '';
   const ids = proof?.bindings.map(b => b.id) || [];
   const eventIds = proof?.bindings.map(b => b.event) || [];
-  const list = a => a.map(() => a === eventIds ? '?' : 'CAST(? AS UNSIGNED)').join(',');
+  const list = a => a.map(unsignedParameter).join(',');
   const lookup = async (table, id, extra) => {
-    const condition = ids.length ? ' OR ' + id + ' IN (' + list(ids) + ') OR event_id IN (' + list(eventIds) + ')' : '';
+    const condition = ids.length ? ' OR ' + id + ' IN (' + list(ids) + ') OR event_id IN (' + eventIds.map(() => '?').join(',') + ')' : '';
     const [rows] = await conn.execute('SELECT CAST(' + id + ' AS CHAR) oid, operation_id, operation_type, event_id, ' +
       'target_database, event_digest, ' + extra + ' FROM cache_invalidation_' + table +
       ' WHERE operation_id LIKE ?' + condition + ' ORDER BY operation_id LIMIT 129' + suffix, [op.root + '%', ...ids, ...eventIds]);

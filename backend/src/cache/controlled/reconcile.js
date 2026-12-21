@@ -1,5 +1,6 @@
 import { check, dedicated, target } from './session.js';
 import { intent, readSet, verifyDescriptor, verifySet } from './evidence.js';
+import { activated, trusted } from './safety.js';
 
 const authorities = new WeakMap();
 export const independent = authority => authorities.has(authority);
@@ -12,14 +13,18 @@ export function unresolved(operationId, reason) {
     dispatchResult:null, retryAllowed:false, reason };
 }
 
-async function snapshot(pool, previous, read) {
+async function snapshot(pool, previous, read, policy) {
   const c = await pool.getConnection();
   try {
     check(c.cid !== previous, 'SESSION_REUSED');
     await c.beginTransaction();
-    const [state] = await c.execute('SELECT cleanup_enabled,integrity_hold FROM cache_invalidation_retention_state ' +
+    const [state] = await c.execute('SELECT cleanup_enabled,integrity_hold,activation_id,activated_at FROM cache_invalidation_retention_state ' +
       'WHERE target_database=?',[target]);
-    check(state.length === 1 && state[0].cleanup_enabled === 0, 'UNSAFE');
+    check(state.length===1 && [0,1].includes(state[0].cleanup_enabled),'UNSAFE');
+    if (state[0].cleanup_enabled===1) {
+      check(policy?.independent && trusted(policy.safety,policy.independent),'AUTHORITY');
+      activated(state[0],await policy.independent.activation());
+    }
     const result = await read(c,state[0]);
     await c.commit();
     return result;
@@ -70,7 +75,7 @@ export function reconciler(policy) {
     }
     let observed;
     try {
-      observed = await snapshot(pool,previousSession,c => readSet(c,op,proof));
+      observed = await snapshot(pool,previousSession,c => readSet(c,op,proof),policy);
     } catch {
       return unknown('VISIBILITY_UNVERIFIED');
     }

@@ -1,8 +1,10 @@
 import { check, dedicated, stage, target } from './session.js';
 import { commands, mutate } from './mutations.js';
 import { describe, eventsFor, intent, readSet, verifySet } from './evidence.js';
-import { exactId } from '../consumerAuthority.js';
+import { exactId, unsignedParameter } from '../consumerAuthority.js';
 import { independent, reportConflict } from './reconcile.js';
+import { trusted } from './safety.js';
+import { clock } from './stream.js';
 
 async function append(conn, op, scopes) {
   const entries = [];
@@ -21,7 +23,7 @@ async function append(conn, op, scopes) {
   for (const { event, id } of entries) {
     const [packet] = await conn.execute('INSERT INTO cache_invalidation_commits ' +
       '(target_database,outbox_id,operation_id,operation_type,event_id,event_digest,evidence_source,recorded_at) ' +
-      "VALUES (?,CAST(? AS UNSIGNED),?,?,?,?,'COMMIT',UTC_TIMESTAMP(3))",
+      "VALUES (?," + unsignedParameter(id) + ",?,?,?,?,'COMMIT',UTC_TIMESTAMP(3))",
       [target,id,event.operationId,op.type,event.eventId,Buffer.from(event.eventDigest,'hex')]);
     check(packet.affectedRows === 1, 'COMMIT_RECORD');
   }
@@ -32,7 +34,7 @@ async function append(conn, op, scopes) {
 // The trusted controller must durably preserve the expected descriptor before
 // COMMIT, including the compensation artifact when the operation is an apply.
 export function producer(policy) {
-  const { role, preserve } = policy;
+  const { role, preserve, safety } = policy;
   const artifacts = structuredClone(policy.artifacts);
   const pool = dedicated(policy);
   check(['apply','rollback','images'].includes(role) && typeof preserve === 'function', 'AUTHORITY');
@@ -46,13 +48,16 @@ export function producer(policy) {
       phase = 'start';
       await conn.beginTransaction();
       phase = 'preflight';
-      const [state] = await conn.execute('SELECT cleanup_enabled FROM cache_invalidation_retention_state ' +
+      const [state] = await conn.execute('SELECT cleanup_enabled,integrity_hold,activation_id,activated_at,' +
+        'CAST(membership_version AS CHAR) v,CAST(protected_count AS CHAR) n FROM cache_invalidation_retention_state ' +
         'WHERE target_database=? FOR SHARE', [target]);
-      check(state.length === 1 && state[0].cleanup_enabled === 0, 'STATE');
+      check(state.length === 1 && state[0].integrity_hold === 0 && [0,1].includes(state[0].cleanup_enabled),'STATE');
       // Stream-wide serialization for this bounded verification surface. The
       // dedicated physical session owns this lock until disconnect.
       const [lock] = await conn.execute('SELECT GET_LOCK(?,5) acquired', ['s412.'+target]);
       check(lock.length === 1 && [1, '1'].includes(lock[0].acquired), 'LOCK');
+      check(trusted(safety) && state[0].activated_at!==null && exactId(state[0].n),'ADMISSION');
+      await safety.admit(state[0],await clock(conn));
       const prior = await readSet(conn,op,undefined,true);
       if (prior.commits.length || prior.live.length || prior.purges.length) {
         duplicate = true;

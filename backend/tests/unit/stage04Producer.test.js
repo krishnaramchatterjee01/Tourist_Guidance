@@ -104,6 +104,9 @@ test('B10-T14 maximum unsigned outbox ID is exact',async () => {
   db.next = 18446744073709551615n;
   const result = await submit(db);
   assert.equal(result.proof.bindings[0].id,'18446744073709551615');
+  const insert = db.log.find(e=>e.sql.startsWith('INSERT INTO cache_invalidation_commits'));
+  assert.ok(insert.sql.includes('VALUES (?,CAST(CAST(? AS CHAR) AS UNSIGNED),'));
+  assert.ok(!insert.sql.includes(result.proof.bindings[0].id));
 });
 test('B10-T15 unauthorized account, role or target cannot submit',async () => {
   const db = fixture();
@@ -377,6 +380,10 @@ test('P13 controller adapters reject disabled, unscoped and unpinned input befor
   const config = {...fixture().policy('images'),authorized:true,password:'placeholder',record:()=>assert.fail(),
     caPem:rootCertificates[0],serverPem:rootCertificates[1]};
   assert.throws(()=>nativeOpener({...config,role:'public_api'}),/S4_POLICY/);
+  for (const role of ['public','publish']) {
+    assert.throws(()=>nativeOpener({...config,role}),/S4_PIN/);
+    assert.throws(()=>dedicated(fixture().policy(role)),/S4_POLICY/);
+  }
   assert.throws(()=>nativeOpener(config),/S4_PIN/);
   assert.throws(()=>brokerClient({...config,role:'receipts',key:'invalid',cert:'invalid'}),/S4_PIN/);
 });
@@ -424,4 +431,19 @@ test('P13 legacy collector and recovery preserve caller boundaries on handoff fa
     assert.deepEqual(calls,['begin','commit','release','begin','UPDATE entity_images','UPDATE images',
       'UPDATE entity_images','INSERT INTO','rollback','release']);
   } finally { stub.deregister(); }
+});
+
+test('P15 C loopback login and authenticated grant host have distinct exact pins',async()=>{
+  const db = fixture();
+  db.identity={login:'s412_images@localhost'};
+  const conn = await dedicated(db.policy('images')).getConnection();
+  conn.destroy();
+  clean(db);
+  for (const bad of [{account:'s412_images@localhost'}, {login:'s412_images@127.0.0.1'},
+    {login:'s412_verify@localhost'}, {login:'s412_images@other'}]) {
+    const denied = fixture();
+    denied.identity = {login:'s412_images@localhost',...bad};
+    await assert.rejects(dedicated(denied.policy('images')).getConnection(),/IDENTITY/);
+    clean(denied);
+  }
 });

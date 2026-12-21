@@ -1,4 +1,5 @@
 import { queryWithTimeout } from '../config/db.js';
+import { getSchemaCapabilities, withSchemaRetry } from '../config/schemaCapabilities.js';
 import { resolveEntityImageContract } from '../utils/imageContract.js';
 
 export class SearchModel {
@@ -106,8 +107,13 @@ export class SearchModel {
     });
 
     // 3. Search Tourist Places (CIMS-aware)
-    const [places] = await queryWithTimeout(
-      `SELECT p.id, p.name, p.category, p.location, p.badge, p.description,
+    const [places] = await withSchemaRetry(async () => {
+      const { enrichedColumns } = await getSchemaCapabilities();
+      const visibility = enrichedColumns
+        ? " AND COALESCE(p.publication_status, 'publishable') IN ('publishable', 'publishable_with_advisory', 'informational_only')"
+        : '';
+      return queryWithTimeout(
+        `SELECT p.id, p.name, p.category, p.location, p.badge, p.description,
               p.image_url AS local_image_url,
               i.id AS online_image_id, i.provider_image_id, i.display_url AS online_image_url,
               COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
@@ -124,10 +130,11 @@ export class SearchModel {
        LEFT JOIN images i ON (ei.image_id = i.id AND i.status NOT IN ('broken', 'rejected'))
        LEFT JOIN entity_images eib ON (eib.entity_type = 'tourist_place' AND eib.place_id = p.id AND eib.image_role = 'backup' AND eib.is_active = TRUE)
        LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
-       WHERE p.name LIKE ? OR p.location LIKE ? OR p.description LIKE ? OR p.category LIKE ?
+       WHERE (p.name LIKE ? OR p.location LIKE ? OR p.description LIKE ? OR p.category LIKE ?)${visibility}
        LIMIT 8`,
-      [searchPattern, searchPattern, searchPattern, searchPattern]
-    );
+        [searchPattern, searchPattern, searchPattern, searchPattern]
+      );
+    });
 
     places.forEach((p) => {
       const imgContract = resolveEntityImageContract(p);

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { producer, verifiedProducer } from '../../src/cache/controlled/producer.js';
 import { reconciler } from '../../src/cache/controlled/reconcile.js';
 import { target } from '../../src/cache/controlled/session.js';
+import { unsignedParameter } from '../../src/cache/consumerAuthority.js';
 import { reconcileOperationOutcome } from '../../src/cache/invalidationOutbox.js';
 import { fixture, request, copy } from './stage04Double.js';
 
@@ -142,6 +143,34 @@ test('B12-T14 matched independent synthetic purge, missing approval and double d
   assert.equal(r.outcome,'CONFIRMED_COMMITTED');
   assert.equal(r.purged,1);
   db.value.live.unshift(event);
+  discrepancy(await inspect(expected));
+});
+test('B12-T21 bind across the signed boundary without converting through a JS number',()=>{
+  assert.equal(unsignedParameter('9223372036854775807'),'CAST(? AS UNSIGNED)');
+  for (const id of ['9223372036854775808','18446744073709551600','18446744073709551615'])
+    assert.equal(unsignedParameter(id),'CAST(CAST(? AS CHAR) AS UNSIGNED)');
+  for (const invalid of ['0','0001',1,1n,'-1','1.0','18446744073709551616','1) OR 1'])
+    assert.throws(()=>unsignedParameter(invalid));
+});
+test('B12-T14 purge lookup and both identity probes preserve the upper unsigned range',async()=>{
+  const db = fixture();
+  db.next = 18446744073709551600n;
+  const {proof,session} = await producer(db.policy('images'))(request);
+  const [b] = proof.bindings;
+  const a = {target,id:b.id,digest:b.digest,version:'1',reference:'approved',purgedAt:'2026-01-02 00:00:00.000'};
+  const {inspect} = controls(db,{approvedPurges:[a]});
+  db.value.live = [];
+  db.value.purges.push({oid:b.id,target_database:Buffer.from(target),event_digest:Buffer.from(b.digest,'hex'),
+    version:a.version,authorization_ref:Buffer.from(a.reference),purged_at:a.purgedAt});
+  const expected = {request,operationId:request.id,targetDatabase:target,proof,previousSession:session};
+  const start = db.log.length;
+  const result = await inspect(expected);
+  assert.equal(result.outcome,'CONFIRMED_COMMITTED');
+  assert.equal(result.purged,1);
+  const lookups = db.log.slice(start).filter(r=>r.sql.includes(' IN ('));
+  assert.equal(lookups.length,3);
+  for (const {sql} of lookups) assert.ok(sql.includes('id IN (CAST(CAST(? AS CHAR) AS UNSIGNED))'));
+  db.value.purges[0].oid = '9223372036854775807';
   discrepancy(await inspect(expected));
 });
 test('B12-T18 no replay when both COMMIT and verifier responses uncertain',async()=>{

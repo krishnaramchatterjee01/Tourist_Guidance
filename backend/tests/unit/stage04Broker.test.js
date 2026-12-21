@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rootCertificates, TLSSocket } from 'node:tls';
+import { rootCertificates, Server, TLSSocket } from 'node:tls';
 import { X509Certificate, createHash } from 'node:crypto';
 import { fixture, request, confirmed } from './stage04Double.js';
 import { handler, processThenAck, startPrivateBroker } from '../../src/cache/controlled/broker.js';
@@ -277,6 +277,29 @@ test('B11-T30 invalid, duplicate or oversized input denied before checkout',asyn
     denied(await receive(peer(client),Buffer.from(frame)));
   assert.equal(db.sessions,0);
 });
+test('B11-T31 keep high generation, epoch and ACK IDs exact on every predicate',async()=>{
+  const {db,send,change} = setup();
+  db.next = 18446744073709551600n;
+  const [b] = (await confirmed(db)(request)).proof.bindings;
+  const generation = '9223372036854775808';
+  db.value.members.push({id:base.consumerId,gen:'9223372036854775807',lifecycle:'RETIRED'});
+  const start = db.log.length;
+  assert.ok((await change({...register,generation})).ok);
+  db.value.members.at(-1).epoch = '18446744073709551614';
+  const {result} = await send({...acquire,generation});
+  const owner = {...base,generation,epoch:result.epoch,capability:result.capability};
+  assert.ok((await send({...owner,action:'HEARTBEAT'})).ok);
+  const msg = {...owner,action:'ACK',receipt:{outboxId:b.id,digest:b.digest,eventId:b.event}};
+  assert.ok((await send(msg)).ok);
+  assert.ok((await send(msg)).result.duplicate);
+  assert.equal(db.value.acks.length,1);
+  assert.equal(db.value.acks[0].oid,'18446744073709551600');
+  const sql = db.log.slice(start).map(r=>r.sql).join('\n');
+  assert.ok(sql.includes('owner_epoch=CAST(CAST(? AS CHAR) AS UNSIGNED)'));
+  assert.ok(sql.includes('registration_generation=CAST(CAST(? AS CHAR) AS UNSIGNED)'));
+  assert.ok(sql.includes('outbox_id=CAST(CAST(? AS CHAR) AS UNSIGNED)'));
+  assert.ok(!sql.includes('CAST(? AS UNSIGNED)'));
+});
 test('B11-T31 unsigned epoch max and overflow',async()=>{
   const {send,db} = await ready();
   db.value.members[0].epoch='18446744073709551614';
@@ -304,6 +327,22 @@ for (const fail of ['clear','persist',null]) test((fail?'B11-T32 ':'B11-T33 ')+'
   }
 });
 test('B11-T34 broker disabled by default',()=>assert.throws(()=>startPrivateBroker(),/DISABLED/));
+
+test('P15 closes a failed handshake before it can occupy a broker slot',async t=>{
+  const db = fixture();
+  let disposed = 0;
+  t.mock.method(Server.prototype,'listen',function(options,ready) {
+    assert.equal(options.host,'127.0.0.1');
+    assert.equal(options.port,14311);
+    this.emit('tlsClientError',Object.assign(Error(),{code:'ERR_TLS_HANDSHAKE_TIMEOUT'}),
+      {destroy(){disposed++;}});
+    ready();
+    return this;
+  });
+  await startPrivateBroker({authorized:true,ca:admin.toString(),caPin:pin(admin),
+    policy:{...db.policy('receipts'),leaseSeconds:5}});
+  assert.equal(disposed,1);
+});
 test('B11-T35 offline boundary rejects plain object and resumed session, real TLS pending',async()=>{
   const {receive,db} = setup();
   denied(await receive({authorized:true},encode(acquire)));
@@ -321,6 +360,13 @@ test('B11-T36 long absence never releases membership or held receipts',async()=>
   assert.equal(db.value.count,1);
   assert.equal(db.value.audit.length,1);
   assert.equal(db.value.live.length,1);
+});
+test('B13 a latched incident prevents a membership change from releasing obligations',async()=>{
+  const {db,change}=await ready();
+  db.state={integrity_hold:1};
+  denied(await change(retire));
+  assert.equal(db.value.count,1);
+  assert.equal(db.value.audit.length,1);
 });
 
 test('P13 processing refuses a foreign owner scope before invalidation or ACK',async()=>{

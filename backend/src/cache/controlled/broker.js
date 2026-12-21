@@ -96,6 +96,9 @@ export function startPrivateBroker(options = {}) {
       }).catch(() => socket.destroy());
     });
   });
+  // A handshake timeout emits tlsClientError before the secure callback.
+  // Release the slot even when the peer never sends a ClientHello.
+  server.on('tlsClientError', (_error, socket) => socket.destroy());
   server.maxConnections = 16;
   return new Promise((resolve,reject) => {
     server.on('error', () => {
