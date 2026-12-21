@@ -33,6 +33,16 @@ export function writeJsonAtomic(filePath, payload) {
     fs.closeSync(fd);
     fd = null;
     fs.renameSync(tmpPath, filePath);
+    try {
+      const dirFd = fs.openSync(path.dirname(filePath), 'r');
+      try {
+        fs.fsyncSync(dirFd);
+      } finally {
+        fs.closeSync(dirFd);
+      }
+    } catch {
+      // Directory fsync is unsupported on some Windows filesystems; file fsync + atomic rename already completed.
+    }
   } catch (err) {
     if (fd !== null) {
       try { fs.closeSync(fd); } catch {}

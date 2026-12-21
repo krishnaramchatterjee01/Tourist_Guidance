@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-21",
+  "executionMode": "PURE_OFFLINE_NODE_TEST_RUNNER",
+  "liveDatabaseTestsRun": false,
+  "runs": [
+    {
+      "label": "Offline Backend Security, CTDMS, Bounded Remediation & Step 3 Suites",
+      "command": "node --test backend/tests/unit/readonlyTlsPolicy.test.js backend/tests/unit/databasePolicy.test.js backend/tests/unit/batch01Phase2Remediation.test.js backend/tests/unit/stage04Producer.test.js backend/tests/integration/ctdmsPhase4Unit.test.js backend/tests/unit/batch01Step3a.test.js backend/tests/unit/batch01Technical.test.js backend/tests/unit/stage04Search.test.js",
+      "tests": 113,
+      "pass": 113,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 30787.1871
+    },
+    {
+      "label": "Offline Frontend, Stage 4 Outbox/Safety/Migration Policy & Acceptance Planner Suites",
+      "command": "node --test frontend/tests/districtPlaces.test.mjs frontend/tests/spotDetailViewModel.test.mjs frontend/tests/attractionsCarousel.test.mjs frontend/tests/imageFallback.test.mjs frontend/tests/adminDashboard.test.mjs backend/tests/unit/stage04Outbox010.test.js backend/tests/unit/stage04Safety.test.js backend/tests/unit/migrationPolicy.test.js backend/database/research/batch-01-development-acceptance/planner.test.cjs",
+      "tests": 86,
+      "pass": 86,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 8259.5669
+    }
+  ],
+  "totals": {
+    "testsExecuted": 199,
+    "passed": 199,
+    "failed": 0,
+    "skipped": 0
+  },
+  "historicalDistrictPlacesCoverageResolution": {
+    "excludedFile": "backend/tests/districtPlaces.test.js",
+    "reason": "Imports historical isolatedTestEnv.js which intentionally throws DB_POLICY pending verified fixture setup.",
+    "offlineReplacement": "All 4 district controller API contracts (?category=all scoping, unpopulated top-rated/offbeat classificationAvailable=false, whitespace-trimmed case-insensitive search without cross-district leakage, 400 invalidCategory & 404 unknown district) added and verified in backend/tests/unit/batch01Step3a.test.js using existing in-memory SQLite + districtController test fixture."
+  }
+}

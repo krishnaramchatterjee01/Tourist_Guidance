@@ -1,0 +1,107 @@
+{
+    "generatedAt":  "2026-12-21",
+    "algorithm":  "sha256",
+    "fileCount":  20,
+    "files":  [
+                  {
+                      "relativePath":  "CODEX-DELTA-REVIEW-HANDOFF.md",
+                      "bytes":  2085,
+                      "sha256":  "7c056e7bdc5672788f10ce9d407877e31878243653d66e3983407f77faa96764"
+                  },
+                  {
+                      "relativePath":  "consolidated-safe-git-staging-register.json",
+                      "bytes":  1114,
+                      "sha256":  "925d34b406d78057b2a80ea532c9cebd11d685441abf40236ed1f8261bf95a7d"
+                  },
+                  {
+                      "relativePath":  "data-preservation-and-collation-summary.md",
+                      "bytes":  1917,
+                      "sha256":  "7de5bdb341c53fa9beb14996af9d01fd865a8da3c3d15fd9ff348bc838477cb5"
+                  },
+                  {
+                      "relativePath":  "executable-plan-schema.json",
+                      "bytes":  1213,
+                      "sha256":  "af156a6e7d7399d4fb7552b0068e41fc0112b6008818aa0ebeaaa19735fde5c7"
+                  },
+                  {
+                      "relativePath":  "execution-checkpoint.json",
+                      "bytes":  961,
+                      "sha256":  "7c46c9e45e721df51a5d1606fede8fb92633fa1fcc0b37be0b8cc57dca10c5c3"
+                  },
+                  {
+                      "relativePath":  "finding-status-matrix.json",
+                      "bytes":  5590,
+                      "sha256":  "390ce140b5e931787fc3004bad87a444b4bcc1001f2fc6ad1cd1419caff87d21"
+                  },
+                  {
+                      "relativePath":  "least-privilege-account-manifest.json",
+                      "bytes":  4566,
+                      "sha256":  "9385e0090335c57bd3607933c696c8d5f9551c5656acf988277a92d376de256f"
+                  },
+                  {
+                      "relativePath":  "native-rehearsal-and-recovery-proposal.md",
+                      "bytes":  2209,
+                      "sha256":  "afdb9ac0ad86b0e88ed06a8bfc2b9c3ed2aab990372cfaf8610c4a71b4fc076a"
+                  },
+                  {
+                      "relativePath":  "protected-identity-resolution-proposals.json",
+                      "bytes":  4232,
+                      "sha256":  "a3147ce8d140545a2b14a9a4f8546c5b39facf0c08b83d26793a36e4acb5eaa4"
+                  },
+                  {
+                      "relativePath":  "readonly-reconciliation-spec.json",
+                      "bytes":  1903,
+                      "sha256":  "228a00ca61d761f66e76ff7cd5ec1f95709b33628ad0c9f8a861b67d1e5f3988"
+                  },
+                  {
+                      "relativePath":  "reference-district-compatibility-report.md",
+                      "bytes":  2258,
+                      "sha256":  "7a09285ce88ff2a06869a664fff28f6aa300b1f59c75ac0f76c4c0e4eed72967"
+                  },
+                  {
+                      "relativePath":  "regenerated-synthetic-plans/alipurduar-offline-dry-run-plan.json",
+                      "bytes":  199079,
+                      "sha256":  "089e89dea909d455aec1c1aae493387e89750c961f78412ac8923bf3bc595c55"
+                  },
+                  {
+                      "relativePath":  "regenerated-synthetic-plans/jalpaiguri-offline-dry-run-plan.json",
+                      "bytes":  271552,
+                      "sha256":  "b99431664594945f52e6e835d55daa6aa843484597517a8d8016ab8c76b836f6"
+                  },
+                  {
+                      "relativePath":  "regenerated-synthetic-plans/kalimpong-offline-dry-run-plan.json",
+                      "bytes":  533338,
+                      "sha256":  "4f5f3e3580fe83230135375ab9aff9731d1894f10b148bd89fedde964f99e1cb"
+                  },
+                  {
+                      "relativePath":  "REPORT.md",
+                      "bytes":  4895,
+                      "sha256":  "a44464ba745c91249a5198331fb10e25b6fa1f0faf77a422628535e332645f79"
+                  },
+                  {
+                      "relativePath":  "requirement-based-test-results.json",
+                      "bytes":  2130,
+                      "sha256":  "45bfd8c924609a667b4571f2bb17fb96c2e4332de4fd18c416d164fc23444494"
+                  },
+                  {
+                      "relativePath":  "rollback-reliability-summary.md",
+                      "bytes":  1806,
+                      "sha256":  "45b96c1918721dc82625053f4689f884f4acf5021b3b87cfd3cca9f8e8f536bf"
+                  },
+                  {
+                      "relativePath":  "security-remediation-summary.md",
+                      "bytes":  1716,
+                      "sha256":  "eb423c5a8133fdcfd74ab52dde03b3baa46c54bd9b2fc4b29a2180d09d5fd3ab"
+                  },
+                  {
+                      "relativePath":  "source-file-sha256-register.json",
+                      "bytes":  3738,
+                      "sha256":  "5de5fc68e2b153ccae704d3e8b3606d39cc51292ac292420c4e39941da707768"
+                  },
+                  {
+                      "relativePath":  "stage04-010-011-dependency-matrix.json",
+                      "bytes":  1963,
+                      "sha256":  "bf93a1ce5ebf58f9a304c7e6c5d66724dd6c7d0b3293b1c72c4ded9e4def16af"
+                  }
+              ]
+}

@@ -128,10 +128,6 @@ export async function mutate(tx, { kind, input, id:operationId }, artifacts) {
       createHash('sha256').update(canonicalJson(core)).digest('hex') === rollbackSha256, 'ARTIFACT');
     const scope = await district(tx,core);
     check(core.beforeRows.district?.state_id === scope.stateId && core.beforeRows.district.id === core.districtId, 'DISTRICT');
-    if (core.districtAboutUpdated) {
-      const [districts] = await tx.query('SELECT id, about_description FROM districts WHERE id = ? FOR UPDATE',[core.districtId]);
-      check(districts.length === 1 && districts[0].about_description === core.districtAfterAbout,'STALE');
-    }
     return executeScopedRollback(tx, input.artifact, { operationId });
   }
   return imageMutation(tx, kind, input);

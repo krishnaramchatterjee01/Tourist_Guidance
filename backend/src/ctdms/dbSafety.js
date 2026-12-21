@@ -223,6 +223,30 @@ export function scanSqlFileForDatabaseHazards(filePath) {
 }
 
 /**
+ * Acquires a district-scoped MySQL advisory lock and prevents concurrent writes/rollbacks to the same district.
+ */
+export async function acquireDistrictAdvisoryLock(conn, dbName, stateSlug, districtSlug, timeoutSec = 2) {
+  const safeDb = assertAllowedTargetDatabaseName(dbName);
+  const lockName = `ctdms_${safeDb}_${stateSlug || 'unknown'}_${districtSlug || 'unknown'}`.slice(0, 64);
+  const [rows] = await conn.query('SELECT GET_LOCK(?, ?) AS got_lock', [lockName, timeoutSec]);
+  if (Number(rows?.[0]?.got_lock) !== 1) {
+    throw new Error(
+      `CTDMS_CONCURRENT_EXECUTION_BLOCKED: Could not acquire advisory lock '${lockName}' within ${timeoutSec}s.`
+    );
+  }
+  return lockName;
+}
+
+export async function releaseDistrictAdvisoryLock(conn, lockName) {
+  if (!lockName) return;
+  try {
+    await conn.query('SELECT RELEASE_LOCK(?)', [lockName]);
+  } catch {
+    // Ignore errors during cleanup release
+  }
+}
+
+/**
  * Resolves the MySQL mysqldump binary cleanly on Windows or Unix environments.
  */
 export function resolveMysqldumpBinary() {

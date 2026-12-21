@@ -11,8 +11,10 @@ import {
 } from '../cache/invalidationOutbox.js';
 import { canonicalJson, computeDatabaseFingerprint } from './ctdmsRepository.js';
 import {
+  acquireDistrictAdvisoryLock,
   assertAllowedTargetDatabaseName,
   assertSafeSql,
+  releaseDistrictAdvisoryLock,
   verifyConnectionDatabase
 } from './dbSafety.js';
 import { loadManifest } from './manifestLoader.js';
@@ -20,7 +22,9 @@ import {
   buildRollbackArtifact,
   writeRollbackArtifact,
   computeStayLinksDigest,
-  computeSourcesDigest
+  computeSourcesDigest,
+  computePlaceRowDigest,
+  computeAccRowDigest
 } from './rollbackGenerator.js';
 import { DEFAULT_ARTIFACT_DIR, capturePreChangeSnapshot } from './snapshotBackup.js';
 
@@ -75,6 +79,8 @@ export function computeDeterministicPlanHash(plan) {
     baselineFingerprintSha256: plan.baselineFingerprintSha256,
     validationValid: plan.validationValid,
     hasBlockingConflicts: plan.hasBlockingConflicts,
+    approvedOwnerClears: plan.approvedOwnerClears ?? null,
+    approvedOwnerChildRemovals: plan.approvedOwnerChildRemovals ?? null,
     districtUpdate: plan.districtUpdate,
     accommodations: plan.accommodations,
     places: plan.places,
@@ -119,29 +125,6 @@ function loadAndVerifyPlan(planInput, planFilePath, approvalHash, confirmApprova
   }
 
   return plan;
-}
-
-/**
- * Acquires a district-scoped MySQL advisory lock and prevents concurrent writes to the same district.
- */
-async function acquireDistrictAdvisoryLock(conn, dbName, stateSlug, districtSlug, timeoutSec = 2) {
-  const lockName = `ctdms_${dbName}_${stateSlug}_${districtSlug}`.slice(0, 64);
-  const [rows] = await conn.query('SELECT GET_LOCK(?, ?) AS got_lock', [lockName, timeoutSec]);
-  if (Number(rows?.[0]?.got_lock) !== 1) {
-    throw new Error(
-      `CTDMS_CONCURRENT_EXECUTION_BLOCKED: Could not acquire advisory lock '${lockName}' within ${timeoutSec}s.`
-    );
-  }
-  return lockName;
-}
-
-async function releaseDistrictAdvisoryLock(conn, lockName) {
-  if (!lockName) return;
-  try {
-    await conn.query('SELECT RELEASE_LOCK(?)', [lockName]);
-  } catch {
-    // Ignore errors during cleanup release
-  }
 }
 
 /**
@@ -247,6 +230,8 @@ export async function applyApprovedPlan(conn, {
 
     const createdPlaceIds = [];
     const createdAccIds = [];
+    const createdPlacePostExpectations = [];
+    const createdAccPostExpectations = [];
     const updatedPlacePostExpectations = [];
     const updatedPlaceChildPostExpectations = [];
     const stayLinksMutatedPlaceIds = [];
@@ -267,6 +252,7 @@ export async function applyApprovedPlan(conn, {
     let inTransaction = !staged;
     let dbCommitted = false;
     let rollbackArtifact = null;
+    let preCommitWrittenRollback = { filePath: null, rollbackSha256: null };
     let outboxEntry = null;
     const stateId = snapshot.snapshotArtifact.rows?.district?.state_id || null;
 
@@ -298,6 +284,12 @@ export async function applyApprovedPlan(conn, {
           const [insRes] = await conn.query(insertSql, vals);
           accIdBySourceId.set(accOp.sourceId, insRes.insertId);
           createdAccIds.push(insRes.insertId);
+          createdAccPostExpectations.push({
+            id: insRes.insertId,
+            sourceId: accOp.sourceId,
+            expectedName: accOp.fields.name,
+            expectedPostDigest: computeAccRowDigest(accOp.fields)
+          });
           affectedAccommodationIds.push(insRes.insertId);
           accAdded += 1;
         } else if (accOp.operation === 'UPDATED') {
@@ -312,7 +304,8 @@ export async function applyApprovedPlan(conn, {
             updatedAccPostExpectations.push({
               id: accOp.existingId,
               expectedName: accOp.fields.name,
-              expectedVerificationStatus: accOp.fields.verification_status
+              expectedVerificationStatus: accOp.fields.verification_status,
+              expectedPostDigest: computeAccRowDigest(accOp.fields)
             });
             affectedAccommodationIds.push(accOp.existingId);
           }
@@ -347,6 +340,16 @@ export async function applyApprovedPlan(conn, {
           const [insRes] = await conn.query(insertSql, vals);
           placeId = insRes.insertId;
           createdPlaceIds.push(placeId);
+          createdPlacePostExpectations.push({
+            id: placeId,
+            slug: pOp.slug,
+            expectedName: pOp.fields.name,
+            expectedPostDigest: computePlaceRowDigest(pOp.fields),
+            expectedLinkCount: (pOp.desiredStayLinks || []).length,
+            expectedSourceCount: (pOp.desiredSources || []).length,
+            expectedLinkDigest: computeStayLinksDigest(pOp.desiredStayLinks || []),
+            expectedSourceDigest: computeSourcesDigest(pOp.desiredSources || [])
+          });
           affectedPlaceIds.push(placeId);
           affectedPlaceSlugs.push(pOp.slug);
           placesAdded += 1;
@@ -363,7 +366,8 @@ export async function applyApprovedPlan(conn, {
               id: placeId,
               expectedName: pOp.fields.name,
               expectedPublicationStatus: pOp.fields.publication_status,
-              expectedIsTopRated: pOp.fields.is_top_rated
+              expectedIsTopRated: pOp.fields.is_top_rated,
+              expectedPostDigest: computePlaceRowDigest(pOp.fields)
             });
           }
           if (pOp.stayLinksChanged) {
@@ -379,12 +383,13 @@ export async function applyApprovedPlan(conn, {
               expectedName: pOp.fields.name,
               expectedPublicationStatus: pOp.fields.publication_status,
               expectedIsTopRated: pOp.fields.is_top_rated,
+              expectedPostDigest: computePlaceRowDigest(pOp.fields),
               stayLinksChanged: Boolean(pOp.stayLinksChanged),
               sourcesChanged: Boolean(pOp.sourcesChanged),
               expectedLinkCount: (pOp.desiredStayLinks || []).length,
               expectedSourceCount: (pOp.desiredSources || []).length,
-              expectedLinkDigest: pOp.stayLinksChanged ? computeStayLinksDigest(pOp.desiredStayLinks || []) : null,
-              expectedSourceDigest: pOp.sourcesChanged ? computeSourcesDigest(pOp.desiredSources || []) : null
+              expectedLinkDigest: computeStayLinksDigest(pOp.desiredStayLinks || []),
+              expectedSourceDigest: computeSourcesDigest(pOp.desiredSources || [])
             });
           }
           affectedPlaceIds.push(placeId);
@@ -462,6 +467,8 @@ export async function applyApprovedPlan(conn, {
         snapshotFilePath: snapshot.filePath,
         createdPlaceIds,
         createdAccIds,
+        createdPlacePostExpectations,
+        createdAccPostExpectations,
         updatedPlacePostExpectations,
         updatedAccPostExpectations,
         updatedPlaceChildPostExpectations,
@@ -489,6 +496,10 @@ export async function applyApprovedPlan(conn, {
         });
       }
 
+      // Persist durable rollback compensation artifact BEFORE conn.commit() (B5)
+      // so commit ambiguity preserves exact recovery instructions on disk.
+      preCommitWrittenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
+
       try {
         await conn.commit();
         inTransaction = false;
@@ -502,6 +513,8 @@ export async function applyApprovedPlan(conn, {
             message: 'Commit response unconfirmed',
             planHash: approvedPlan.planHash,
             operationId: resolvedOperationId,
+            rollbackFilePath: preCommitWrittenRollback.filePath,
+            rollbackSha256: preCommitWrittenRollback.rollbackSha256,
             stateSlug: approvedPlan.stateSlug,
             districtSlug: approvedPlan.districtSlug,
             targetDatabase: safeTargetDb
@@ -514,13 +527,23 @@ export async function applyApprovedPlan(conn, {
         ambErr.code = 'CTDMS_COMMIT_AMBIGUOUS';
         ambErr.ambiguousCommit = true;
         ambErr.operationId = resolvedOperationId;
+        ambErr.rollbackFilePath = preCommitWrittenRollback.filePath;
+        ambErr.rollbackSha256 = preCommitWrittenRollback.rollbackSha256;
         throw ambErr;
       }
     } catch (txErr) {
       if (inTransaction) {
-        try { await conn.rollback(); }
-        catch { throw Object.assign(new Error('CTDMS_ROLLBACK_UNCONFIRMED'),
-          { operationId:resolvedOperationId, outcome:'OUTCOME_UNKNOWN' }); }
+        try {
+          await conn.rollback();
+          // Safe to remove pre-commit rollback artifact ONLY when DB rollback deterministically succeeded
+          if (preCommitWrittenRollback.filePath && fs.existsSync(preCommitWrittenRollback.filePath)) {
+            try { fs.unlinkSync(preCommitWrittenRollback.filePath); } catch {}
+            preCommitWrittenRollback = { filePath: null, rollbackSha256: null };
+          }
+        } catch {
+          throw Object.assign(new Error('CTDMS_ROLLBACK_UNCONFIRMED'),
+            { operationId:resolvedOperationId, outcome:'OUTCOME_UNKNOWN' });
+        }
       }
       if (!staged && !txErr?.ambiguousCommit) {
         writeAuditEvent(
@@ -538,11 +561,13 @@ export async function applyApprovedPlan(conn, {
 
     // Post-commit phase: DB is durably committed (`dbCommitted === true`).
     // Never log APPLY_ROLLED_BACK for post-commit artifact or handoff delivery failures.
-    let writtenRollback = { filePath: null, rollbackSha256: rollbackArtifact?.rollbackSha256 || null };
+    let writtenRollback = preCommitWrittenRollback;
     let postFingerprint = { fingerprintSha256: null };
     let postCommitError = null;
     try {
-      writtenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
+      if (!writtenRollback?.filePath) {
+        writtenRollback = writeRollbackArtifact(rollbackArtifact, artifactDir);
+      }
       postFingerprint = await computeDatabaseFingerprint(conn, safeTargetDb, approvedPlan.districtId);
     } catch (artErr) {
       postCommitError = artErr.message;

@@ -1,0 +1,97 @@
+{
+  "generatedAt": "2026-12-21",
+  "status": "BLOCKED_BY_DEFERRED_PREREQUISITE",
+  "liveProvisioningExecuted": false,
+  "principals": [
+    {
+      "account": "mcp_readonly@127.0.0.1",
+      "profileRole": "readonly_audit",
+      "statusOnLive": "PROVISIONED_AND_PINNED",
+      "exactGrantsRequired": [
+        "GRANT USAGE ON *.* TO `mcp_readonly`@`127.0.0.1`",
+        "GRANT SELECT ON `explore_india`.* TO `mcp_readonly`@`127.0.0.1`"
+      ],
+      "enforcedClientAndSessionControls": [
+        "SET SESSION TRANSACTION READ ONLY (mandatory on open)",
+        "Pre-auth TLSv1.2+ CA + leaf SHA-256 & timing-safe raw cert pinning",
+        "openReadonlyAuditConnection bound solely to immutable READONLY_AUDIT_SQL_TEMPLATES",
+        "Zero active/mandatory roles (CURRENT_ROLE()='NONE')"
+      ]
+    },
+    {
+      "account": "explore_api_runtime@127.0.0.1",
+      "profileRole": "public_api",
+      "statusOnLive": "EXISTING_UNTOUCHED",
+      "exactOperationPermissions": {
+        "explore_india.states": ["SELECT"],
+        "explore_india.districts": ["SELECT"],
+        "explore_india.tourist_places": ["SELECT"],
+        "explore_india.accommodations": ["SELECT"],
+        "explore_india.tourist_place_accommodations": ["SELECT"],
+        "explore_india.tourist_place_sources": ["SELECT"],
+        "explore_india.images": ["SELECT"],
+        "explore_india.entity_images": ["SELECT"],
+        "explore_india.collections": ["SELECT"]
+      },
+      "forbidden": ["INSERT", "UPDATE", "DELETE", "CREATE", "ALTER", "DROP", "GRANT OPTION"]
+    },
+    {
+      "account": "explore_cims_admin@127.0.0.1",
+      "profileRole": "cims_worker",
+      "statusOnLive": "EXISTING_UNTOUCHED",
+      "exactOperationPermissions": {
+        "explore_india.images": ["SELECT", "INSERT", "UPDATE"],
+        "explore_india.entity_images": ["SELECT", "INSERT", "UPDATE"],
+        "explore_india.image_jobs": ["SELECT", "INSERT", "UPDATE"],
+        "explore_india.image_verification_logs": ["SELECT", "INSERT"],
+        "explore_india.states": ["SELECT"],
+        "explore_india.districts": ["SELECT"],
+        "explore_india.tourist_places": ["SELECT"]
+      },
+      "forbidden": ["DELETE on places/accommodations", "DDL", "GRANT OPTION"]
+    },
+    {
+      "account": "explore_ctdms_importer@127.0.0.1",
+      "profileRole": "ctdms_apply_future",
+      "statusOnLive": "UNPROVISIONED_BLOCKED",
+      "exactOperationPermissions": {
+        "explore_india.states": ["SELECT (id, name, slug, region_type)"],
+        "explore_india.districts": ["SELECT", "UPDATE (about_description)"],
+        "explore_india.tourist_places": ["SELECT", "INSERT", "UPDATE"],
+        "explore_india.accommodations": ["SELECT", "INSERT", "UPDATE"],
+        "explore_india.tourist_place_accommodations": ["SELECT", "INSERT", "DELETE (scoped by place_id)"],
+        "explore_india.tourist_place_sources": ["SELECT", "INSERT", "DELETE (scoped by place_id)"],
+        "explore_india.entity_images": ["SELECT"],
+        "explore_india.images": ["SELECT"],
+        "explore_india.schema_migrations": ["SELECT"],
+        "explore_india.cache_invalidation_outbox": ["SELECT", "INSERT"]
+      },
+      "forbidden": ["DELETE on states/districts/tourist_places/accommodations/images/entity_images", "DDL", "FILE", "SUPER", "GRANT OPTION"],
+      "blockedBy": [
+        "dbSafety.js live write block",
+        "AWAITING_INDEPENDENT_DELTA_ACCEPTANCE",
+        "STAGE_04_VERIFICATION_DEFERRED"
+      ]
+    },
+    {
+      "account": "explore_ctdms_rollback@127.0.0.1",
+      "profileRole": "ctdms_rollback_future",
+      "statusOnLive": "UNPROVISIONED_BLOCKED",
+      "exactOperationPermissions": {
+        "explore_india.states": ["SELECT"],
+        "explore_india.districts": ["SELECT", "UPDATE (about_description)"],
+        "explore_india.tourist_places": ["SELECT", "UPDATE", "DELETE (createdPlaceIds only)"],
+        "explore_india.accommodations": ["SELECT", "UPDATE", "DELETE (createdAccIds only)"],
+        "explore_india.tourist_place_accommodations": ["SELECT", "INSERT (id-preserving restore)", "DELETE (scoped by place_id)"],
+        "explore_india.tourist_place_sources": ["SELECT", "INSERT (id-preserving restore)", "DELETE (scoped by place_id)"],
+        "explore_india.cache_invalidation_outbox": ["SELECT", "INSERT"]
+      },
+      "forbidden": ["TRUNCATE", "DDL", "FILE", "SUPER", "GRANT OPTION", "operational stale overrides"],
+      "blockedBy": [
+        "dbSafety.js live write block",
+        "AWAITING_INDEPENDENT_DELTA_ACCEPTANCE",
+        "STAGE_04_VERIFICATION_DEFERRED"
+      ]
+    }
+  ]
+}

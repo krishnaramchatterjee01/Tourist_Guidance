@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-21",
+  "reusedFromVerifiedCommit": "3018e0410c9cda08c749e23020a97b3ab6b9dfbc",
+  "option1OfflineVerificationRunAfterFinalEdit": true,
+  "liveTaskE2E3Executed": true,
+  "liveDatabaseMutations": 0,
+  "checks": [
+    {
+      "name": "Option 1 Dedicated TLS-Pinned Read-Only Policy, Timeout & CLI Guard Suite (node --test)",
+      "command": "node --test backend/tests/unit/readonlyTlsPolicy.test.js backend/tests/unit/databasePolicy.test.js",
+      "result": "37/37 PASS (0 failed, 0 skipped)"
+    },
+    {
+      "name": "Live Task E2–E3 Read-Only Target Verification & Reconciliation (TLSv1.3 + CA/Leaf Pinning)",
+      "command": "node backend/scripts/ctdmsReadOnlyReconcile.js (owner transient MCP_READONLY_DB_PASSWORD)",
+      "result": "PASS — E2 verified 8.0.46 / e76d96f5-e17c-11f1-9830-7deb24ee4072 / TLSv1.3 TLS_AES_256_GCM_SHA384 / tx_read_only=1 / USAGE+SELECT grants only; E3 inspected 16 tables, migrations 001-009 (outbox010Present=false), 78 Darjeeling / 56 Purulia, 95 Batch 01 places (83 net-new, 12 matched, 3 blocked IDs [3,34,35])"
+    },
+    {
+      "name": "Prior Offline Requirement-Based Regression & Remediation Suites (reused at 3018e04)",
+      "command": "node --test backend/tests/integration/ctdmsPhase4Unit.test.js backend/tests/unit/batch01Phase2Remediation.test.js backend/tests/unit/batch01Step3a.test.js backend/tests/unit/stage04Search.test.js frontend/tests/districtPlaces.test.mjs frontend/tests/spotDetailViewModel.test.mjs",
+      "result": "48/48 PASS across 5 suites (reused)"
+    },
+    {
+      "name": "Step 2/3 Historical Integrity, Planner Compatibility, Modal Render & Vite Build (reused at 3018e04)",
+      "result": "10/10 PASS + 3/3 PASS + modal-render PASS + vite build PASS (68 modules)"
+    }
+  ]
+}

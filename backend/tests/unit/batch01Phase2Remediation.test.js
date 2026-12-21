@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { generateDryRunPlan } from '../../src/ctdms/dryRunPlanner.js';
+import { generateDryRunPlan, computePreservationPreimageDigest } from '../../src/ctdms/dryRunPlanner.js';
 import { applyApprovedPlan } from '../../src/ctdms/transactionalApplier.js';
 import {
   buildRollbackArtifact,
@@ -60,6 +60,7 @@ function createOfflineMemoryConn({
 
   let txBackup = null;
   const locks = new Set();
+  const forUpdateQueries = [];
   let commitShouldFail = failCommitOnce;
 
   const normalizeSql = (sql) => String(sql).replace(/\s+/g, ' ').trim();
@@ -92,6 +93,9 @@ function createOfflineMemoryConn({
     snapshotState() {
       return cloneAll(state);
     },
+    getForUpdateQueries() {
+      return [...forUpdateQueries];
+    },
     async beginTransaction() {
       txBackup = {
         state: cloneAll(state),
@@ -121,7 +125,11 @@ function createOfflineMemoryConn({
       }
     },
     async query(rawSql, params = []) {
-      const sql = normalizeSql(rawSql);
+      const normalized = normalizeSql(rawSql);
+      if (/\bFOR\s+UPDATE$/i.test(normalized)) {
+        forUpdateQueries.push(normalized);
+      }
+      const sql = normalized.replace(/\s+FOR\s+UPDATE$/i, '');
       if (failOnQueryPattern && failOnQueryPattern(sql, params)) {
         throw new Error(`SIMULATED_SQL_FAILURE: ${sql}`);
       }
@@ -174,9 +182,15 @@ function createOfflineMemoryConn({
         const set = new Set(params);
         return [state.tourist_places.filter((p) => set.has(p.id)).sort((a, b) => a.id - b.id)];
       }
+      if (sql.startsWith('SELECT * FROM tourist_places WHERE id = ?')) {
+        return [state.tourist_places.filter((p) => p.id === params[0])];
+      }
       if (sql.startsWith('SELECT name, publication_status, badge, is_popular, is_top_rated, is_offbeat FROM tourist_places WHERE id = ?') ||
           sql.startsWith('SELECT name, publication_status, is_top_rated FROM tourist_places WHERE id = ?')) {
         return [state.tourist_places.filter((p) => p.id === params[0])];
+      }
+      if (sql.startsWith('SELECT * FROM accommodations WHERE id = ?')) {
+        return [state.accommodations.filter((a) => a.id === params[0])];
       }
       if (sql.startsWith('SELECT name, verification_status FROM accommodations WHERE id = ?')) {
         return [state.accommodations.filter((a) => a.id === params[0])];
@@ -215,6 +229,18 @@ function createOfflineMemoryConn({
             accommodation_source_id: state.accommodations.find((a) => a.id === l.accommodation_id)?.source_id || null
           }))
           .sort((a, b) => a.place_id - b.place_id || String(a.accommodation_source_id).localeCompare(String(b.accommodation_source_id)))];
+      }
+      if (sql.startsWith('SELECT id FROM tourist_place_accommodations WHERE place_id = ?')) {
+        return [state.tourist_place_accommodations.filter((l) => l.place_id === params[0]).map((l) => ({ id: l.id }))];
+      }
+      if (sql.startsWith('SELECT accommodation_id, distance_km, distance_notes FROM tourist_place_accommodations WHERE place_id = ?')) {
+        return [state.tourist_place_accommodations
+          .filter((l) => l.place_id === params[0])
+          .map((l) => ({ accommodation_id: l.accommodation_id, distance_km: l.distance_km, distance_notes: l.distance_notes }))
+          .sort((a, b) => a.accommodation_id - b.accommodation_id)];
+      }
+      if (sql.startsWith('SELECT id FROM tourist_place_sources WHERE place_id = ?')) {
+        return [state.tourist_place_sources.filter((s) => s.place_id === params[0]).map((s) => ({ id: s.id }))];
       }
       if (sql.startsWith('SELECT ') && sql.includes('FROM tourist_place_accommodations WHERE place_id IN (')) {
         const set = new Set(params);
@@ -333,6 +359,18 @@ function createOfflineMemoryConn({
         state.tourist_place_accommodations = state.tourist_place_accommodations.filter((l) => l.place_id !== params[0]);
         return [{ affectedRows: before - state.tourist_place_accommodations.length }];
       }
+      if (sql.startsWith('INSERT INTO tourist_place_accommodations (id,')) {
+        const row = {
+          id: params[0],
+          place_id: params[1],
+          accommodation_id: params[2],
+          distance_km: params[3],
+          distance_notes: params[4]
+        };
+        if (params[0] >= nextLinkId) nextLinkId = params[0] + 1;
+        state.tourist_place_accommodations.push(row);
+        return [{ insertId: row.id, affectedRows: 1 }];
+      }
       if (sql.startsWith('INSERT INTO tourist_place_accommodations')) {
         const row = {
           id: nextLinkId++,
@@ -348,6 +386,24 @@ function createOfflineMemoryConn({
         const before = state.tourist_place_sources.length;
         state.tourist_place_sources = state.tourist_place_sources.filter((s) => s.place_id !== params[0]);
         return [{ affectedRows: before - state.tourist_place_sources.length }];
+      }
+      if (sql.startsWith('INSERT INTO tourist_place_sources (id,')) {
+        const row = {
+          id: params[0],
+          place_id: params[1],
+          source_title: params[2],
+          source_url: params[3],
+          publisher: params[4],
+          source_type: params[5],
+          publication_date: params[6],
+          accessed_at: params[7],
+          last_verified_at: params[8],
+          supported_fields_json: params[9],
+          limitations: params[10]
+        };
+        if (params[0] >= nextSrcId) nextSrcId = params[0] + 1;
+        state.tourist_place_sources.push(row);
+        return [{ insertId: row.id, affectedRows: 1 }];
       }
       if (sql.startsWith('INSERT INTO tourist_place_sources')) {
         const row = {
@@ -692,18 +748,55 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
       ]
     });
 
-    const plan = await generateDryRunPlan(conn, {
+    // Rejected wildcard, mismatched-preimage, and unapproved child-removal attempts MUST block apply eligibility
+    const blockedChildPlan = await generateDryRunPlan(conn, {
       manifestPath: mp,
       targetDatabase: 'explore_india_offline_phase2_test',
       approvedRoots: [dir],
       customBbox: { minLat: 26.8, maxLat: 27.3, minLon: 88.2, maxLon: 89.0 }
     });
+    assert.equal(blockedChildPlan.canApply, false);
+    assert.equal(blockedChildPlan.places[0].operation, 'BLOCKED');
+    assert.ok(blockedChildPlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'CHILD_LINK_DROP_CONFLICT'));
+
+    // Wildcard '*' removal MUST be rejected even if supplied at runtime
+    const wildcardChildPlan = await generateDryRunPlan(conn, {
+      manifestPath: mp,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir],
+      customBbox: { minLat: 26.8, maxLat: 27.3, minLon: 88.2, maxLon: 89.0 },
+      approvedOwnerChildRemovals: [
+        { entityType: 'tourist_place', existingId: 41, sourceId: 'west-bengal-kalimpong-deolo-hill', slug: 'deolo-hill', relation: 'tourist_place_accommodations', removedIds: '*', allowAll: true }
+      ]
+    });
+    assert.equal(wildcardChildPlan.canApply, false);
+
+    // Exact identity- and preimage-bound owner removal approval passes and hashes into deterministic planHash!
+    const preimageLinks = [{ accommodationSourceId: 'acc-kal-old', distance_km: 3.1, distance_notes: '~3.1 km by road' }];
+    const plan = await generateDryRunPlan(conn, {
+      manifestPath: mp,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir],
+      customBbox: { minLat: 26.8, maxLat: 27.3, minLon: 88.2, maxLon: 89.0 },
+      approvedOwnerChildRemovals: [
+        {
+          entityType: 'tourist_place',
+          existingId: 41,
+          sourceId: 'west-bengal-kalimpong-deolo-hill',
+          slug: 'deolo-hill',
+          relation: 'tourist_place_accommodations',
+          removedItemKeys: ['acc-kal-old'],
+          preimageDigest: computePreservationPreimageDigest(preimageLinks)
+        }
+      ]
+    });
+    assert.notEqual(plan.planHash, blockedChildPlan.planHash);
     assert.equal(plan.summaryCounts.addedPlaces, 1);
     assert.equal(plan.summaryCounts.updatedPlaces, 1);
     assert.equal(plan.places[0].stayLinksChanged, true);
     assert.equal(plan.places[0].sourcesChanged, false);
 
-    // Partial failure inside transaction must roll back completely without committing
+    // Partial failure inside transaction must roll back completely without committing AND leave zero stray pre-commit rollback files (B5)
     await assert.rejects(
       () => applyApprovedPlan(conn, {
         manifestPath: mp,
@@ -719,6 +812,7 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
     );
     const midFp = await computeDatabaseFingerprint(conn, 'explore_india_offline_phase2_test', 11);
     assert.equal(midFp.districtDigest, beforeFp.districtDigest);
+    assert.equal(fs.existsSync(artDir) ? fs.readdirSync(artDir).filter((f) => f.endsWith('-rollback.json')).length : 0, 0);
 
     // Actual committed apply
     const applied = await applyApprovedPlan(conn, {
@@ -735,30 +829,75 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
     assert.equal(applied.updated, 1);
 
     const rbArt = JSON.parse(fs.readFileSync(applied.rollbackFilePath, 'utf8'));
+    assert.ok(Array.isArray(rbArt.createdPlacePostExpectations) && rbArt.createdPlacePostExpectations.length === 1);
+    assert.ok(rbArt.createdPlacePostExpectations[0].expectedPostDigest);
 
-    // Tamper child count externally -> stale check MUST block rollback unless forceStale=true
-    conn.snapshotState();
+    // Counterexample 1: Corrupted rollbackSha256 artifact MUST be rejected!
+    await assert.rejects(
+      () => executeScopedRollback(conn, { ...rbArt, rollbackSha256: '0'.repeat(64) }),
+      /CTDMS_ROLLBACK_ARTIFACT_INVALID/
+    );
+
+    // Counterexample 2: Operational stale overrides (forceStale, staleOverrideApproval, allowStaleOverrideInIsolatedTest) are ALL denied!
+    await assert.rejects(() => executeScopedRollback(conn, rbArt, { forceStale: true }), /CTDMS_ROLLBACK_OVERRIDE_DENIED/);
+    await assert.rejects(
+      () => executeScopedRollback(conn, rbArt, {
+        staleOverrideApproval: { approvedBy: 'owner', reason: 'Fabricated override token', overrideToken: 'ovr-12345678' }
+      }),
+      /CTDMS_ROLLBACK_OVERRIDE_DENIED/
+    );
+    await assert.rejects(
+      () => executeScopedRollback(conn, rbArt, { allowStaleOverrideInIsolatedTest: true }),
+      /CTDMS_ROLLBACK_OVERRIDE_DENIED/
+    );
+
+    // Counterexample 3: External child tamper fails closed; reverting external tamper lets clean rollback succeed & preserve PKs (link id=555, citation id=666)!
     await conn.query(
       'INSERT INTO tourist_place_accommodations (place_id, accommodation_id, distance_km, distance_notes) VALUES (?, ?, ?, ?)',
       [41, 202, 9.9, 'External extra link']
     );
-    await assert.rejects(
-      () => executeScopedRollback(conn, rbArt),
-      /CTDMS_ROLLBACK_STALE_CONFLICT/
-    );
+    await assert.rejects(() => executeScopedRollback(conn, rbArt), /CTDMS_ROLLBACK_STALE_CONFLICT/);
 
-    // Force-stale compensating rollback cleanly restores exact baseline + preserves untouched citation PK 666!
-    const rb1 = await executeScopedRollback(conn, rbArt, { forceStale: true, handoffDir: path.join(artDir, 'h1') });
+    // Partial deletion counterexample: deleting created place id=101 while keeping updated child mutation on id=41 is STALE_CONFLICT, NOT ALREADY_RESTORED!
+    await conn.query('DELETE FROM tourist_places WHERE id = ?', [rbArt.createdPlaceIds[0]]);
+    await assert.rejects(() => executeScopedRollback(conn, rbArt), /CTDMS_ROLLBACK_STALE_CONFLICT/);
+
+    // Revert manual DB test SQL back to clean post-apply state for clean rollback verification
+    // Instead re-run on fresh post-apply clone for clean restore + empty-child counterexample:
+    const rbCleanConn = createOfflineMemoryConn({
+      tourist_places: [makePlaceRow()],
+      accommodations: [
+        makeAccRow({ id: 201, source_id: 'acc-kal-deolo', zone_name: 'Deolo', name: 'Deolo Lodge' }),
+        makeAccRow({ id: 202, source_id: 'acc-kal-old', zone_name: 'Town', name: 'Old Stay', safety_evidence_json: '{}' })
+      ],
+      tourist_place_accommodations: [
+        { id: 555, place_id: 41, accommodation_id: 202, distance_km: 3.1, distance_notes: '~3.1 km by road' }
+      ],
+      tourist_place_sources: [
+        { id: 666, place_id: 41, source_title: 'Kalimpong Official', source_url: 'https://kalimpong.gov.in/', publisher: 'NIC', source_type: 'official_government', publication_date: null, accessed_at: '2026-12-21', last_verified_at: '2026-12-21', supported_fields_json: JSON.stringify(['identity', 'geography_or_context']), limitations: null }
+      ]
+    });
+    const cleanApplied = await applyApprovedPlan(rbCleanConn, {
+      manifestPath: mp,
+      plan,
+      approvalHash: plan.planHash,
+      confirmApproval: true,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir],
+      artifactDir: artDir
+    });
+    const cleanRbArt = JSON.parse(fs.readFileSync(cleanApplied.rollbackFilePath, 'utf8'));
+    const rb1 = await executeScopedRollback(rbCleanConn, cleanRbArt, { handoffDir: path.join(artDir, 'h1') });
     assert.equal(rb1.deletedPlaces, 1);
     assert.equal(rb1.restoredChildPlaces, 1);
-    assert.equal(conn.snapshotState().tourist_place_sources.find((s) => s.place_id === 41)?.id, 666);
+    assert.equal(rbCleanConn.snapshotState().tourist_place_sources.find((s) => s.place_id === 41)?.id, 666);
+    assert.equal(rbCleanConn.snapshotState().tourist_place_accommodations.find((l) => l.place_id === 41)?.id, 555);
+    assert.ok(rbCleanConn.getForUpdateQueries().some((q) => q.includes('SELECT * FROM tourist_places WHERE id = ? FOR UPDATE')));
 
-    // Immediate non-forced 2nd rollback rejects already-reverted state (or external child tamper); repeated rollback with forceStale=true is idempotent!
-    await assert.rejects(() => executeScopedRollback(conn, rbArt), /CTDMS_ROLLBACK_STALE_CONFLICT/);
-    const rb2 = await executeScopedRollback(conn, rbArt, { forceStale: true, handoffDir: path.join(artDir, 'h2') });
-    assert.equal(rb2.deletedPlaces, 0);
+    // Immediate 2nd rollback on already-restored baseline distinguishes ALREADY_RESTORED from external tamper!
+    await assert.rejects(() => executeScopedRollback(rbCleanConn, cleanRbArt), /CTDMS_ROLLBACK_ALREADY_RESTORED/);
 
-    const finalFp = await computeDatabaseFingerprint(conn, 'explore_india_offline_phase2_test', 11);
+    const finalFp = await computeDatabaseFingerprint(rbCleanConn, 'explore_india_offline_phase2_test', 11);
     assert.equal(finalFp.districtDigest, beforeFp.districtDigest);
     assert.deepEqual(finalFp.globalCounts, beforeFp.globalCounts);
   });
@@ -775,12 +914,18 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
       destinations: [makeSpotPayload({ sourceIds: ['src-kal-1'] })]
     });
     const plan = await generateDryRunPlan(conn, { manifestPath: mp, targetDatabase: 'explore_india_offline_phase2_test', approvedRoots: [dir] });
-    await assert.rejects(
+    const ambErr = await assert.rejects(
       () => applyApprovedPlan(conn, {
         manifestPath: mp, plan, approvalHash: plan.planHash, confirmApproval: true,
         targetDatabase: 'explore_india_offline_phase2_test', approvedRoots: [dir], artifactDir: artDir
       }),
-      /CTDMS_COMMIT_AMBIGUOUS/
+      (err) => {
+        assert.match(err.message, /CTDMS_COMMIT_AMBIGUOUS/);
+        // B5: Durable compensation rollback artifact was written BEFORE conn.commit() and preserved on commit ambiguity!
+        assert.ok(err.rollbackFilePath && fs.existsSync(err.rollbackFilePath));
+        assert.ok(err.rollbackSha256);
+        return true;
+      }
     );
     const logsDir = path.join(artDir, 'audit-logs');
     const logContents = fs.readdirSync(logsDir).map((f) => fs.readFileSync(path.join(logsDir, f), 'utf8')).join('\n');
@@ -850,9 +995,9 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
       googlePlaceId: null,
       latitude: null,
       longitude: null,
-      mapVerificationStatus: 'map_search_only',
+      mapVerificationStatus: 'unverified',
       mapUrl: 'https://www.google.com/maps/search/?api=1&query=Deolo+Hill%2C+Kalimpong',
-      directionsEnabled: false,
+      directionsEnabled: true,
       physicalAccessibility: 'unknown',
       publicAccessStatus: 'unconfirmed',
       travelAdvisoryStatus: 'insufficient_info',
@@ -950,7 +1095,7 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
     assert.equal(strictPlan.places[0].operation, 'BLOCKED');
     assert.ok(strictPlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'DATA_PRESERVATION_CONFLICT'));
 
-    // 3. Authorized clear + image overwrite protection
+    // 3. C4: Manifest-embedded authorizedClearFields WITHOUT options.approvedOwnerClears MUST block!
     const dirAuth = makeTmpDir();
     const mpAuth = writeManifestFixture(dirAuth, {
       destinations: [makeSpotPayload({
@@ -962,13 +1107,52 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
       legacyReconciliation: [{ sourceId: 'west-bengal-kalimpong-deolo-hill', existingDbPlaceId: 34, preserveCoreIdentity: true }],
       policyFlags: { allowProtectedLegacyIdsInTest: true }
     });
-    const imgConflictPlan = await generateDryRunPlan(conn, {
+    const unapprovedClearPlan = await generateDryRunPlan(conn, {
       manifestPath: mpAuth,
       targetDatabase: 'explore_india_offline_phase2_test',
       approvedRoots: [dirAuth]
     });
+    assert.equal(unapprovedClearPlan.canApply, false);
+    assert.ok(unapprovedClearPlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'UNAUTHORIZED_CLEAR_REQUEST'));
+
+    // With exact identity- and preimage-bound owner clear approval for rating_value, only the unauthorized image overwrite remains blocked!
+    const imgConflictPlan = await generateDryRunPlan(conn, {
+      manifestPath: mpAuth,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dirAuth],
+      approvedOwnerClears: [
+        {
+          entityType: 'tourist_place',
+          existingId: 34,
+          sourceId: 'west-bengal-kalimpong-deolo-hill',
+          slug: 'deolo-hill',
+          field: 'rating_value',
+          preimageDigest: computePreservationPreimageDigest(4.5)
+        }
+      ]
+    });
     assert.equal(imgConflictPlan.canApply, false);
+    assert.ok(!imgConflictPlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'UNAUTHORIZED_CLEAR_REQUEST'));
     assert.ok(imgConflictPlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'IMAGE_OVERWRITE_CONFLICT'));
+
+    // Mismatched preimageDigest OR wildcard clear approval MUST be rejected!
+    const badPreimageClear = await generateDryRunPlan(conn, {
+      manifestPath: mpAuth,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dirAuth],
+      approvedOwnerClears: [
+        {
+          entityType: 'tourist_place',
+          existingId: 34,
+          sourceId: 'west-bengal-kalimpong-deolo-hill',
+          slug: 'deolo-hill',
+          field: 'rating_value',
+          preimageDigest: computePreservationPreimageDigest(9.9)
+        }
+      ]
+    });
+    assert.equal(badPreimageClear.canApply, false);
+    assert.ok(badPreimageClear.lossReport.blockedPreservationConflicts.some((c) => c.code === 'PREIMAGE_MISMATCH_APPROVAL_REJECTED'));
   });
 
   test('Task C: Global slug collision triggers even alongside matching local slug, blocks source_id hijack, blocks duplicate acc/slug, and maps parent_place_slug', async () => {
@@ -1028,5 +1212,357 @@ describe('Batch 01 Phase 2 Remediation — Tasks A, B, C (Offline Requirement-Ba
     const deoloOp = parentPlan.places.find((p) => p.slug === 'deolo-hill');
     assert.equal(deoloOp.fields.parent_place_slug, 'retained-morgan-house-legacy');
     assert.deepEqual(deoloOp.fields.nearby_attractions_json, ['retained-morgan-house-legacy']);
+  });
+
+  test('C1 & Section 5: Safety search-only policy overrides Gorumara/Jaldapara stale DB pins & Chapramari directions while preserving Darjeeling/Purulia null compatibility', async () => {
+    const dir = makeTmpDir();
+    const jaldaparaDb = makePlaceRow({
+      id: 1,
+      district_id: 11,
+      source_id: 'west-bengal-alipurduar-jaldapara',
+      slug: 'jaldapara-national-park',
+      name: 'Jaldapara National Park',
+      category: null,
+      image_url: null,
+      latitude: 26.68,
+      longitude: 89.28,
+      map_verification_status: 'verified_pin',
+      map_url: 'https://www.google.com/maps?q=26.68,89.28',
+      directions_enabled: 1
+    });
+    const gorumaraDb = makePlaceRow({
+      id: 33,
+      district_id: 11,
+      source_id: 'west-bengal-jalpaiguri-gorumara',
+      slug: 'gorumara-national-park',
+      name: 'Gorumara National Park',
+      latitude: 26.71,
+      longitude: 88.80,
+      map_verification_status: 'verified_pin',
+      map_url: 'https://www.google.com/maps?q=26.71,88.80',
+      directions_enabled: 1
+    });
+    const chapramariDb = makePlaceRow({
+      id: 50,
+      district_id: 11,
+      source_id: 'west-bengal-jalpaiguri-chapramari',
+      slug: 'chapramari-wildlife-sanctuary',
+      name: 'Chapramari Wildlife Sanctuary',
+      latitude: 26.87,
+      longitude: 88.85,
+      map_verification_status: 'verified_pin',
+      directions_enabled: 1
+    });
+    const puruliaRefDb = makePlaceRow({
+      id: 78,
+      district_id: 11,
+      source_id: 'west-bengal-purulia-ajodhya',
+      slug: 'ayodhya-hills-ajodhya-hills',
+      name: 'Ayodhya Hills',
+      category: null,
+      image_url: null,
+      directions_enabled: 1
+    });
+
+    const conn = createOfflineMemoryConn({
+      tourist_places: [jaldaparaDb, gorumaraDb, chapramariDb, puruliaRefDb]
+    });
+
+    const mp = writeManifestFixture(dir, {
+      destinations: [
+        makeSpotPayload({
+          sourceId: 'west-bengal-alipurduar-jaldapara',
+          existingDbPlaceId: 1,
+          slug: 'jaldapara-national-park',
+          name: 'Jaldapara National Park',
+          latitude: null,
+          longitude: null,
+          mapVerificationStatus: 'map_search_only',
+          coordinatePurpose: 'unconfirmed_authorized_gate_search_only',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Jaldapara+Gate',
+          directionsEnabled: false,
+          publicAccessStatus: 'permission_required',
+          travelAdvisoryStatus: 'significant_hazards',
+          publicationStatus: 'publishable_with_advisory',
+          category: 'Wildlife Sanctuary'
+        }),
+        makeSpotPayload({
+          sourceId: 'west-bengal-jalpaiguri-gorumara',
+          existingDbPlaceId: 33,
+          slug: 'gorumara-national-park',
+          name: 'Gorumara National Park',
+          latitude: null,
+          longitude: null,
+          mapVerificationStatus: 'map_search_only',
+          coordinatePurpose: 'unconfirmed_authorized_gate_search_only',
+          mapUrl: 'https://www.google.com/maps/search/?api=1&query=Gorumara+Lataguri+Gate',
+          directionsEnabled: false,
+          publicAccessStatus: 'permission_required',
+          travelAdvisoryStatus: 'significant_hazards',
+          publicationStatus: 'publishable_with_advisory'
+        }),
+        makeSpotPayload({
+          sourceId: 'west-bengal-jalpaiguri-chapramari',
+          existingDbPlaceId: 50,
+          slug: 'chapramari-wildlife-sanctuary',
+          name: 'Chapramari Wildlife Sanctuary',
+          latitude: 26.87,
+          longitude: 88.85,
+          mapVerificationStatus: 'verified_pin',
+          directionsEnabled: false,
+          publicAccessStatus: 'permission_required',
+          travelAdvisoryStatus: 'significant_hazards',
+          publicationStatus: 'publishable_with_advisory'
+        }),
+        makeSpotPayload({
+          sourceId: 'west-bengal-purulia-ajodhya',
+          existingDbPlaceId: 78,
+          slug: 'ayodhya-hills-ajodhya-hills',
+          name: 'Ayodhya Hills',
+          category: 'Hill Station',
+          imageUrl: undefined
+        })
+      ],
+      legacyReconciliation: [
+        { sourceId: 'west-bengal-alipurduar-jaldapara', existingDbPlaceId: 1, preserveCoreIdentity: true },
+        { sourceId: 'west-bengal-purulia-ajodhya', existingDbPlaceId: 78, preserveCoreIdentity: true }
+      ]
+    });
+
+    const plan = await generateDryRunPlan(conn, {
+      manifestPath: mp,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir]
+    });
+    assert.equal(plan.canApply, true);
+
+    const jOp = plan.places.find((p) => p.existingId === 1);
+    assert.equal(jOp.fields.latitude, null);
+    assert.equal(jOp.fields.longitude, null);
+    assert.equal(jOp.fields.map_verification_status, 'map_search_only');
+    assert.equal(jOp.fields.directions_enabled, 0);
+    assert.equal(jOp.fields.map_url, 'https://www.google.com/maps/search/?api=1&query=Jaldapara+Gate');
+
+    const gOp = plan.places.find((p) => p.existingId === 33);
+    assert.equal(gOp.fields.latitude, null);
+    assert.equal(gOp.fields.longitude, null);
+    assert.equal(gOp.fields.map_verification_status, 'map_search_only');
+    assert.equal(gOp.fields.directions_enabled, 0);
+    assert.equal(gOp.fields.map_url, 'https://www.google.com/maps/search/?api=1&query=Gorumara+Lataguri+Gate');
+
+    const cOp = plan.places.find((p) => p.existingId === 50);
+    assert.equal(cOp.fields.latitude, 26.87);
+    assert.equal(cOp.fields.directions_enabled, 0);
+
+    // C1 authoritative non-advisory override: explicit directionsEnabled: false ALWAYS overrides DB directions_enabled=1 even without safety advisories!
+    const dirNonAdvisory = makeTmpDir();
+    const mpNonAdv = writeManifestFixture(dirNonAdvisory, {
+      destinations: [makeSpotPayload({
+        sourceId: 'west-bengal-jalpaiguri-chapramari',
+        existingDbPlaceId: 50,
+        slug: 'chapramari-wildlife-sanctuary',
+        name: 'Chapramari Wildlife Sanctuary',
+        latitude: null,
+        longitude: null,
+        mapVerificationStatus: 'map_search_only',
+        mapUrl: 'https://www.google.com/maps/search/?api=1&query=Chapramari',
+        directionsEnabled: false,
+        publicAccessStatus: 'open',
+        travelAdvisoryStatus: 'none_identified',
+        publicationStatus: 'publishable'
+      })]
+    });
+    const nonAdvPlan = await generateDryRunPlan(conn, {
+      manifestPath: mpNonAdv,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dirNonAdvisory]
+    });
+    const naOp = nonAdvPlan.places.find((p) => p.existingId === 50);
+    assert.equal(naOp.fields.directions_enabled, 0);
+    assert.equal(naOp.fields.map_verification_status, 'map_search_only');
+    assert.equal(naOp.fields.latitude, null);
+    assert.equal(naOp.fields.longitude, null);
+
+    // Section 5 compatibility: null DB image_url stays null AND preserveCoreIdentity keeps null DB category!
+    const pOp = plan.places.find((p) => p.existingId === 78);
+    assert.equal(pOp.fields.image_url, null);
+    assert.equal(pOp.fields.category, null);
+  });
+
+  test('C3 accommodations & C4 nested type mismatch counterexamples + empty-child rollback counterexample', async () => {
+    const dir = makeTmpDir();
+    const conn = createOfflineMemoryConn({
+      tourist_places: [makePlaceRow({
+        id: 41,
+        visitor_info_json: JSON.stringify({ nested: { permitDesk: 'SDM', timings: '08:00' } })
+      })],
+      accommodations: [makeAccRow({ id: 201, source_id: 'acc-kal-deolo', name: 'Deolo Lodge' })]
+    });
+
+    // Destructive nested JSON type change (object -> primitive string) MUST block with JSON_TYPE_MISMATCH_CONFLICT and preserve existing object!
+    const mpTypeErr = writeManifestFixture(dir, {
+      destinations: [makeSpotPayload({
+        visitorInfo: { nested: 'corrupted-primitive-string' }
+      })]
+    });
+    const typePlan = await generateDryRunPlan(conn, { manifestPath: mpTypeErr, targetDatabase: 'explore_india_offline_phase2_test', approvedRoots: [dir] });
+    assert.equal(typePlan.canApply, false);
+    assert.ok(typePlan.lossReport.blockedPreservationConflicts.some((c) => c.code === 'JSON_TYPE_MISMATCH_CONFLICT'));
+
+    // Empty-child newly created place MUST reject external stray stay-link insertion before rollback!
+    const mpEmptyChild = writeManifestFixture(dir, {
+      destinations: [makeSpotPayload({
+        sourceId: 'west-bengal-kalimpong-empty-child-spot',
+        existingDbPlaceId: null,
+        slug: 'empty-child-spot',
+        name: 'Empty Child Spot',
+        accommodationIds: [],
+        sourceIds: []
+      })]
+    });
+    const emptyPlan = await generateDryRunPlan(conn, { manifestPath: mpEmptyChild, targetDatabase: 'explore_india_offline_phase2_test', approvedRoots: [dir] });
+    const emptyApplied = await applyApprovedPlan(conn, {
+      manifestPath: mpEmptyChild,
+      plan: emptyPlan,
+      approvalHash: emptyPlan.planHash,
+      confirmApproval: true,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir],
+      artifactDir: path.join(dir, 'art-empty')
+    });
+    const emptyRb = JSON.parse(fs.readFileSync(emptyApplied.rollbackFilePath, 'utf8'));
+    await conn.query(
+      'INSERT INTO tourist_place_accommodations (place_id, accommodation_id, distance_km, distance_notes) VALUES (?, ?, ?, ?)',
+      [emptyApplied.createdPlaceIds[0], 201, 1.5, 'Unplanned stray link']
+    );
+    await assert.rejects(() => executeScopedRollback(conn, emptyRb), /CTDMS_ROLLBACK_STALE_CONFLICT/);
+
+    // Accommodation case/accent collation collision in reconciliationEngine MUST block!
+    const dirCol = makeTmpDir();
+    const mpCol = writeManifestFixture(dirCol, {
+      destinations: [],
+      accommodations: [{
+        sourceId: 'ACC-KAL-DEOLO',
+        stateSlug: 'west-bengal',
+        districtSlug: 'kalimpong',
+        zoneName: 'Deolo Ridge',
+        name: 'Deolo Lodge Variant',
+        accommodationType: 'Lodge',
+        verificationStatus: 'verified_operational'
+      }]
+    });
+    const accRec = reconcileManifestWithDb(loadManifest(mpCol, { approvedRoots: [dirCol] }), {
+      state: { id: 28, slug: 'west-bengal' },
+      district: { id: 11, slug: 'kalimpong' },
+      districtPlaces: [],
+      allPlaceIdentities: [],
+      districtAccommodations: [{ id: 201, source_id: 'acc-kal-deolo', district_id: 11, name: 'Deolo Lodge' }],
+      allAccIdentities: [{ id: 201, source_id: 'acc-kal-deolo', district_id: 11, name: 'Deolo Lodge' }]
+    });
+    assert.equal(accRec.hasBlockingConflicts, true);
+    assert.ok(accRec.accommodationResults[0].conflicts.some((c) => c.code === 'ACCOMMODATION_COLLATION_CONFLICT'));
+  });
+
+  test('B3, C3 & C4: Field-level postimage digest detects silent non-core edits, collation normalizes diacritics/case, and nested JSON keys are preserved', async () => {
+    const dir = makeTmpDir();
+    const acc = {
+      id: 201,
+      source_id: 'acc-kal-deolo',
+      state_id: 28,
+      district_id: 11,
+      zone_name: 'Deolo Ridge',
+      name: 'Deolo Lodge',
+      accommodation_type: 'Lodge',
+      safety_evidence_json: JSON.stringify({ audit: { verifier: 'NIC', year: 2025 }, legacyTag: 'keep' }),
+      published_facilities_json: JSON.stringify(['Parking']),
+      verification_status: 'verified_operational',
+      last_verified_at: '2026-12-01'
+    };
+    const place = makePlaceRow({
+      id: 41,
+      safety_notes: 'Original note',
+      visitor_info_json: JSON.stringify({ entryFee: 'INR 50', nested: { permitDesk: 'Kalimpong SDM', timings: '08:00-17:00' } }),
+      transport_info_json: JSON.stringify({ nearestRail: 'NJP', notes: 'Shared jeep' }),
+      accessibility_details_json: JSON.stringify({ wheelchair: 'partial', steps: '12 steps' }),
+      budget_info_json: JSON.stringify({ estimatedPerDay: 600, breakdown: { stay: 400, entry: 50 } }),
+      verification_metadata_json: JSON.stringify({ reviewedBy: 'Phase5', checks: { gps: true } })
+    });
+    const conn = createOfflineMemoryConn({
+      tourist_places: [place],
+      accommodations: [acc]
+    });
+
+    const mp = writeManifestFixture(dir, {
+      destinations: [makeSpotPayload({
+        safetyNotes: 'Updated note',
+        visitorInfo: { nested: { timings: '07:00-18:00' } },
+        transportInfo: { notes: 'Private cab also available' },
+        accessibilityDetails: { steps: '14 steps' },
+        budgetInfo: { breakdown: { entry: 60 } },
+        verificationMetadata: { checks: { signage: true } }
+      })],
+      accommodations: [{
+        sourceId: 'acc-kal-deolo',
+        stateSlug: 'west-bengal',
+        districtSlug: 'kalimpong',
+        zoneName: 'Deolo Ridge',
+        name: 'Deolo Lodge',
+        accommodationType: 'Lodge',
+        safetyEvidence: { audit: { score: 92 } },
+        verificationStatus: 'verified_operational'
+      }]
+    });
+
+    // C4 nested JSON key preservation
+    const plan = await generateDryRunPlan(conn, {
+      manifestPath: mp,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir]
+    });
+    const pOp = plan.places[0];
+    assert.equal(pOp.fields.visitor_info_json.entryFee, 'INR 50');
+    assert.equal(pOp.fields.visitor_info_json.nested.permitDesk, 'Kalimpong SDM');
+    assert.equal(pOp.fields.visitor_info_json.nested.timings, '07:00-18:00');
+    assert.equal(pOp.fields.transport_info_json.nearestRail, 'NJP');
+    assert.equal(pOp.fields.accessibility_details_json.wheelchair, 'partial');
+    assert.equal(pOp.fields.budget_info_json.breakdown.stay, 400);
+    assert.equal(pOp.fields.budget_info_json.breakdown.entry, 60);
+    assert.equal(pOp.fields.verification_metadata_json.reviewedBy, 'Phase5');
+    assert.equal(pOp.fields.verification_metadata_json.checks.gps, true);
+    assert.equal(plan.accommodations[0].fields.safety_evidence_json.legacyTag, 'keep');
+    assert.equal(plan.accommodations[0].fields.safety_evidence_json.audit.verifier, 'NIC');
+    assert.equal(plan.accommodations[0].fields.safety_evidence_json.audit.score, 92);
+
+    // B3: Apply, then tamper ONLY safety_notes (leaving name, publication_status, is_top_rated untouched!) -> rollback MUST detect tamper!
+    const artDir = path.join(dir, 'artifacts-b3');
+    const applied = await applyApprovedPlan(conn, {
+      manifestPath: mp,
+      plan,
+      approvalHash: plan.planHash,
+      confirmApproval: true,
+      targetDatabase: 'explore_india_offline_phase2_test',
+      approvedRoots: [dir],
+      artifactDir: artDir
+    });
+    const rbArt = JSON.parse(fs.readFileSync(applied.rollbackFilePath, 'utf8'));
+    await conn.query('UPDATE tourist_places SET safety_notes = ? WHERE id = ?', ['Silent post-apply edit', 41]);
+    await assert.rejects(() => executeScopedRollback(conn, rbArt), /CTDMS_ROLLBACK_STALE_CONFLICT/);
+
+    // C3: Collation-aware slug/sourceId normalization catches accent & case collisions
+    const dirCol = makeTmpDir();
+    const mpCol = writeManifestFixture(dirCol, {
+      destinations: [makeSpotPayload({ sourceId: 'WEST-BENGAL-KALIMPONG-DEOLO-HILL', slug: 'Déolo-Hill', existingDbPlaceId: null })]
+    });
+    const recCol = reconcileManifestWithDb(loadManifest(mpCol, { approvedRoots: [dirCol] }), {
+      state: { id: 28, slug: 'west-bengal' },
+      district: { id: 11, slug: 'kalimpong' },
+      districtPlaces: [{ id: 41, source_id: 'west-bengal-kalimpong-deolo-hill', state_id: 28, district_id: 11, slug: 'deolo-hill', name: 'Deolo Hill' }],
+      allPlaceIdentities: [{ id: 41, source_id: 'west-bengal-kalimpong-deolo-hill', state_id: 28, district_id: 11, slug: 'deolo-hill', name: 'Deolo Hill' }],
+      districtAccommodations: [],
+      allAccIdentities: []
+    });
+    assert.equal(recCol.hasBlockingConflicts, true);
+    assert.ok(recCol.destinationResults[0].conflicts.some((c) => c.code === 'LOCAL_COLLATION_SLUG_COLLISION'));
+    assert.ok(recCol.destinationResults[0].conflicts.some((c) => c.code === 'SOURCE_ID_COLLATION_COLLISION'));
   });
 });

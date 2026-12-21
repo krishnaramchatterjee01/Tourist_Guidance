@@ -22,13 +22,266 @@ function isEmptyPreservationValue(val) {
   return false;
 }
 
-function getAuthorizedClearSet(entity, policyFlags = {}) {
-  const fields = [
+function isPlainObject(val) {
+  return Boolean(val) && typeof val === 'object' && !Array.isArray(val) && !(val instanceof Date);
+}
+
+export function computePreservationPreimageDigest(val) {
+  return crypto.createHash('sha256').update(canonicalJson(val ?? null)).digest('hex');
+}
+
+function getRequestedClearFields(entity, policyFlags = {}) {
+  return [
     ...(Array.isArray(entity?.authorizedClears) ? entity.authorizedClears : []),
     ...(Array.isArray(entity?.authorizedClearFields) ? entity.authorizedClearFields : []),
     ...(Array.isArray(policyFlags?.authorizedClearFields) ? policyFlags.authorizedClearFields : [])
-  ];
-  return new Set(fields);
+  ].filter((f) => typeof f === 'string' && f.trim().length > 0);
+}
+
+function isWildcardToken(val) {
+  if (typeof val !== 'string') return false;
+  const trimmed = val.trim().toLowerCase();
+  return trimmed === '*' || trimmed === 'all' || trimmed.includes('*');
+}
+
+function validateAndMatchOwnerClearApprovals({
+  entity,
+  existingRow = null,
+  policyFlags = {},
+  entityType,
+  entityKey,
+  approvedOwnerClears = null,
+  existingValuesByField = null,
+  conflicts = []
+}) {
+  const requested = getRequestedClearFields(entity, policyFlags);
+  if (requested.length === 0 && !approvedOwnerClears) {
+    return new Set();
+  }
+
+  // Reject any wildcards in manifest clear declarations immediately
+  for (const r of requested) {
+    if (isWildcardToken(r)) {
+      conflicts.push({
+        code: 'AMBIGUOUS_APPROVAL_REJECTED',
+        detail: `${entityType} '${entityKey}' specified forbidden wildcard clear field '${r}'.`
+      });
+    }
+  }
+
+  if (approvedOwnerClears != null && !Array.isArray(approvedOwnerClears)) {
+    conflicts.push({
+      code: 'AMBIGUOUS_APPROVAL_REJECTED',
+      detail: 'approvedOwnerClears must be an explicit array of identity- and preimage-bound approval records.'
+    });
+    return new Set();
+  }
+
+  const list = Array.isArray(approvedOwnerClears) ? approvedOwnerClears : [];
+  const blockContradiction = Boolean(policyFlags?.blockAmbiguousOverwrites || entity?.rejectDestructiveOverwrites);
+
+  const authorized = new Set();
+  const seenFieldEntries = new Map();
+
+  for (const entry of list) {
+    if (!entry || typeof entry !== 'object') {
+      conflicts.push({ code: 'AMBIGUOUS_APPROVAL_REJECTED', detail: 'Malformed owner clear entry rejected.' });
+      continue;
+    }
+    if (entry.allowAll === true || isWildcardToken(entry.target) || isWildcardToken(entry.field) || isWildcardToken(entry.slug) || isWildcardToken(entry.sourceId)) {
+      conflicts.push({ code: 'AMBIGUOUS_APPROVAL_REJECTED', detail: 'Wildcard or allowAll owner clear entry is forbidden.' });
+      continue;
+    }
+    const matchesEntity =
+      entry.entityType === entityType &&
+      Number.isInteger(entry.existingId) &&
+      existingRow &&
+      entry.existingId === existingRow.id &&
+      typeof entry.sourceId === 'string' &&
+      entry.sourceId === existingRow.source_id &&
+      (entityType !== 'tourist_place' || (typeof entry.slug === 'string' && entry.slug === existingRow.slug));
+
+    if (!matchesEntity) {
+      if (entry.slug === entityKey || entry.sourceId === entityKey) {
+        conflicts.push({
+          code: 'UNAUTHORIZED_CLEAR_REQUEST',
+          detail: `${entityType} '${entityKey}' clear approval missing exact DB identity binding (entityType, existingId, sourceId, slug).`
+        });
+      }
+      continue;
+    }
+
+    const fields = Array.isArray(entry.fields) ? entry.fields : (typeof entry.field === 'string' ? [entry.field] : []);
+    if (fields.length !== 1 || !fields[0] || isWildcardToken(fields[0])) {
+      conflicts.push({
+        code: 'AMBIGUOUS_APPROVAL_REJECTED',
+        detail: `${entityType} '${entityKey}' clear approval must bind exactly one specific field per preimageDigest.`
+      });
+      continue;
+    }
+    const f = fields[0];
+    if (typeof entry.preimageDigest !== 'string' || !/^[0-9a-f]{64}$/i.test(entry.preimageDigest)) {
+      conflicts.push({
+        code: 'UNAUTHORIZED_CLEAR_REQUEST',
+        detail: `${entityType} '${entityKey}' clear approval for '${f}' missing 64-hex preimageDigest.`
+      });
+      continue;
+    }
+    if (seenFieldEntries.has(f) && seenFieldEntries.get(f) !== entry.preimageDigest) {
+      conflicts.push({
+        code: 'CONTRADICTORY_APPROVAL_CONFLICT',
+        detail: `${entityType} '${entityKey}' has contradictory clear approvals for '${f}'.`
+      });
+      continue;
+    }
+    seenFieldEntries.set(f, entry.preimageDigest);
+
+    const existingVal = existingValuesByField && Object.hasOwn(existingValuesByField, f)
+      ? existingValuesByField[f]
+      : existingRow[f];
+    const actualDigest = computePreservationPreimageDigest(existingVal);
+    if (actualDigest !== entry.preimageDigest.toLowerCase()) {
+      conflicts.push({
+        code: 'PREIMAGE_MISMATCH_APPROVAL_REJECTED',
+        detail: `${entityType} '${entityKey}' field '${f}' preimageDigest does not match current DB value.`
+      });
+      continue;
+    }
+    if (blockContradiction) {
+      conflicts.push({
+        code: 'CONTRADICTORY_APPROVAL_CONFLICT',
+        detail: `${entityType} '${entityKey}' sets rejectDestructiveOverwrites/blockAmbiguousOverwrites while requesting clear of '${f}'.`
+      });
+      continue;
+    }
+    authorized.add(f);
+  }
+
+  const unauthorized = requested.filter((f) => !isWildcardToken(f) && !authorized.has(f));
+  if (unauthorized.length > 0) {
+    conflicts.push({
+      code: 'UNAUTHORIZED_CLEAR_REQUEST',
+      detail: `${entityType} '${entityKey}' requested clear of [${unauthorized.join(', ')}] without bound owner approval.`
+    });
+  }
+  return authorized;
+}
+
+function resolvePreservedNestedJsonObject({
+  field,
+  existingObj,
+  incomingObj,
+  hasExisting,
+  authorizedClears = new Set(),
+  blockAmbiguousOverwrites = false,
+  auditEvents = null,
+  conflicts = null,
+  entityLabel = 'place',
+  pathPrefix = ''
+}) {
+  const prefix = pathPrefix || field;
+  if (!hasExisting || !isPlainObject(existingObj) || Object.keys(existingObj).length === 0) {
+    if (hasExisting && existingObj != null && !isEmptyPreservationValue(existingObj) && incomingObj != null && !isEmptyPreservationValue(incomingObj)) {
+      if ((Array.isArray(existingObj) !== Array.isArray(incomingObj)) || (typeof existingObj !== typeof incomingObj)) {
+        conflicts?.push({
+          code: 'JSON_TYPE_MISMATCH_CONFLICT',
+          detail: `${entityLabel} field '${field}' attempted destructive metadata type change.`
+        });
+        return existingObj;
+      }
+    }
+    return isPlainObject(incomingObj) ? incomingObj : existingObj;
+  }
+  if (authorizedClears.has(field)) {
+    return isPlainObject(incomingObj) ? incomingObj : {};
+  }
+  if (incomingObj !== undefined && incomingObj !== null && !isEmptyPreservationValue(incomingObj) && !isPlainObject(incomingObj)) {
+    conflicts?.push({
+      code: 'JSON_TYPE_MISMATCH_CONFLICT',
+      detail: `${entityLabel} field '${field}' cannot replace JSON object with ${Array.isArray(incomingObj) ? 'array' : typeof incomingObj}.`
+    });
+    return existingObj;
+  }
+  if (!isPlainObject(incomingObj) || Object.keys(incomingObj).length === 0) {
+    return existingObj;
+  }
+
+  const merged = { ...existingObj };
+  const keys = new Set([...Object.keys(existingObj), ...Object.keys(incomingObj)]);
+  for (const key of keys) {
+    const nestedPath = `${prefix}.${key}`;
+    const hasKeyInExisting = Object.hasOwn(existingObj, key);
+    const hasKeyInIncoming = Object.hasOwn(incomingObj, key);
+    const exVal = existingObj[key];
+    const inVal = incomingObj[key];
+
+    if (hasKeyInExisting && (!hasKeyInIncoming || isEmptyPreservationValue(inVal)) && !isEmptyPreservationValue(exVal)) {
+      if (authorizedClears.has(nestedPath)) {
+        merged[key] = inVal ?? null;
+        auditEvents?.push({
+          field: nestedPath,
+          classification: 'AUTHORIZED_CLEAR',
+          existingValue: exVal,
+          incomingValue: inVal ?? null,
+          plannedValue: merged[key],
+          action: 'CLEARED_BY_AUTHORIZATION'
+        });
+      } else {
+        merged[key] = exVal;
+        auditEvents?.push({
+          field: nestedPath,
+          classification: !hasKeyInIncoming || inVal === undefined
+            ? 'MISSING_NESTED_KEY'
+            : (inVal === null ? 'EXPLICIT_NULL_NESTED_KEY' : 'EMPTY_NESTED_KEY'),
+          existingValue: exVal,
+          incomingValue: inVal,
+          plannedValue: exVal,
+          action: 'PRESERVED_EXISTING'
+        });
+        if (blockAmbiguousOverwrites && (inVal === null || isEmptyPreservationValue(inVal)) && hasKeyInIncoming) {
+          conflicts?.push({
+            code: 'DATA_PRESERVATION_CONFLICT',
+            detail: `${entityLabel} nested key '${nestedPath}' attempted unauthorized overwrite of existing value.`
+          });
+        }
+      }
+      continue;
+    }
+
+    // Prevent destructive nested metadata type changes when both keys are non-empty
+    if (hasKeyInExisting && hasKeyInIncoming && !isEmptyPreservationValue(exVal) && !isEmptyPreservationValue(inVal)) {
+      const sameShape =
+        (isPlainObject(exVal) && isPlainObject(inVal)) ||
+        (Array.isArray(exVal) && Array.isArray(inVal)) ||
+        (!isPlainObject(exVal) && !Array.isArray(exVal) && !isPlainObject(inVal) && !Array.isArray(inVal) && typeof exVal === typeof inVal);
+      if (!sameShape && !authorizedClears.has(nestedPath)) {
+        merged[key] = exVal;
+        conflicts?.push({
+          code: 'JSON_TYPE_MISMATCH_CONFLICT',
+          detail: `${entityLabel} nested key '${nestedPath}' attempted destructive type change.`
+        });
+        continue;
+      }
+    }
+
+    if (isPlainObject(exVal) && isPlainObject(inVal)) {
+      merged[key] = resolvePreservedNestedJsonObject({
+        field,
+        existingObj: exVal,
+        incomingObj: inVal,
+        hasExisting,
+        authorizedClears,
+        blockAmbiguousOverwrites,
+        auditEvents,
+        conflicts,
+        entityLabel,
+        pathPrefix: nestedPath
+      });
+    } else if (hasKeyInIncoming) {
+      merged[key] = inVal;
+    }
+  }
+  return merged;
 }
 
 function getAuthorizedOverwriteSet(entity, policyFlags = {}) {
@@ -177,13 +430,28 @@ function normalizeHighlightsValue(val) {
   return Array.isArray(val) ? val.map(String).join(', ') : String(val);
 }
 
-function buildTargetAccommodationFields(acc, stateId, districtId, existingAcc, policyFlags = {}) {
+function buildTargetAccommodationFields(acc, stateId, districtId, existingAcc, policyFlags = {}, approvedOwnerClears = null) {
   const preserveNonNullImg = policyFlags.preserveExistingNonNullAccImages !== false;
-  const authorizedClears = getAuthorizedClearSet(acc, policyFlags);
   const blockAmbiguousOverwrites = Boolean(policyFlags.blockAmbiguousOverwrites || acc?.rejectDestructiveOverwrites);
   const hasExisting = Boolean(existingAcc);
   const auditEvents = [];
   const conflicts = [];
+  const existingSafety = parseDbJson(existingAcc?.safety_evidence_json, null);
+  const existingFacilities = parseDbJson(existingAcc?.published_facilities_json, []);
+  const authorizedClears = validateAndMatchOwnerClearApprovals({
+    entity: acc,
+    existingRow: existingAcc,
+    policyFlags,
+    entityType: 'accommodation',
+    entityKey: acc.sourceId,
+    approvedOwnerClears,
+    existingValuesByField: existingAcc ? {
+      rating_value: existingAcc.rating_value,
+      safety_evidence_json: existingSafety,
+      published_facilities_json: existingFacilities
+    } : null,
+    conflicts
+  });
 
   const resolveAcc = (field, existingVal, incomingVal, defaultForNew = null) =>
     resolvePreservedField({
@@ -237,7 +505,6 @@ function buildTargetAccommodationFields(acc, stateId, districtId, existingAcc, p
     });
   }
 
-  const existingSafety = parseDbJson(existingAcc?.safety_evidence_json, null);
   const incomingSafetyPayload =
     acc.safetyEvidence && typeof acc.safetyEvidence === 'object'
       ? { ...acc.safetyEvidence }
@@ -251,12 +518,21 @@ function buildTargetAccommodationFields(acc, stateId, districtId, existingAcc, p
   if (acc.directionsEnabled !== undefined) incomingSafetyPayload.directionsEnabled = Boolean(acc.directionsEnabled);
 
   const safetyPayload = hasExisting && existingSafety && typeof existingSafety === 'object' && !authorizedClears.has('safety_evidence_json')
-    ? { ...existingSafety, ...incomingSafetyPayload }
+    ? resolvePreservedNestedJsonObject({
+        field: 'safety_evidence_json',
+        existingObj: existingSafety,
+        incomingObj: incomingSafetyPayload,
+        hasExisting,
+        authorizedClears,
+        blockAmbiguousOverwrites,
+        auditEvents,
+        conflicts,
+        entityLabel: 'accommodation'
+      })
     : (Object.keys(incomingSafetyPayload).length > 0
         ? incomingSafetyPayload
         : { note: null, coordVerificationStatus: acc.coordVerificationStatus || null });
 
-  const existingFacilities = parseDbJson(existingAcc?.published_facilities_json, []);
   const publishedFacilities = resolveAcc('published_facilities_json', existingFacilities, acc.publishedFacilities, []);
 
   const incomingLat = acc.latitude !== undefined ? normalizeDecimal(acc.latitude) : undefined;
@@ -333,14 +609,30 @@ function buildTargetPlaceFields(
   districtId,
   idx,
   existingPlace,
-  { preserveCoreIdentity = false, retainedSlugs = new Map(), policyFlags = {} } = {}
+  { preserveCoreIdentity = false, retainedSlugs = new Map(), policyFlags = {}, approvedOwnerClears = null } = {}
 ) {
   const hasExisting = Boolean(existingPlace);
-  const authorizedClears = getAuthorizedClearSet(spot, policyFlags);
   const authorizedOverwrites = getAuthorizedOverwriteSet(spot, policyFlags);
   const blockAmbiguousOverwrites = Boolean(policyFlags.blockAmbiguousOverwrites || spot?.rejectDestructiveOverwrites);
   const auditEvents = [];
   const conflicts = [];
+  const authorizedClears = validateAndMatchOwnerClearApprovals({
+    entity: spot,
+    existingRow: existingPlace,
+    policyFlags,
+    entityType: 'tourist_place',
+    entityKey: spot.slug || spot.sourceId,
+    approvedOwnerClears,
+    existingValuesByField: existingPlace ? {
+      rating_value: normalizeDecimal(existingPlace.rating_value),
+      visitor_info_json: parseDbJson(existingPlace.visitor_info_json, {}),
+      transport_info_json: parseDbJson(existingPlace.transport_info_json, {}),
+      accessibility_details_json: parseDbJson(existingPlace.accessibility_details_json, {}),
+      budget_info_json: parseDbJson(existingPlace.budget_info_json, null),
+      verification_metadata_json: parseDbJson(existingPlace.verification_metadata_json, {})
+    } : null,
+    conflicts
+  });
 
   const resolvePlace = (field, existingVal, incomingVal, defaultForNew = null, isCore = false) =>
     resolvePreservedField({
@@ -358,11 +650,12 @@ function buildTargetPlaceFields(
       entityLabel: 'tourist_place'
     });
 
-  // Preserve verified live image_url if DB already holds a valid non-placeholder URL
+  // Preserve verified live image_url if DB already holds a valid non-placeholder URL,
+  // and preserve null image_url on existing rows when incoming supplies none (Darjeeling/Purulia compatibility).
   const existingImg = existingPlace?.image_url ?? null;
   const hasExistingRealImage =
     !isEmptyPreservationValue(existingImg) && existingImg !== PLACE_PLACEHOLDER;
-  let targetImageUrl = existingPlace ? (existingImg ?? PLACE_PLACEHOLDER) : PLACE_PLACEHOLDER;
+  let targetImageUrl = existingPlace ? existingImg : PLACE_PLACEHOLDER;
   if (!hasExisting) {
     targetImageUrl = !isEmptyPreservationValue(spot.imageUrl) ? spot.imageUrl : PLACE_PLACEHOLDER;
   } else if (authorizedClears.has('image_url')) {
@@ -409,11 +702,17 @@ function buildTargetPlaceFields(
     });
   }
 
-  // Coordinates & map fields preservation
+  // Coordinates & map fields preservation + authoritative C1 disabled-directions & search-only overrides
   const existingLat = normalizeDecimal(existingPlace?.latitude);
   const existingLon = normalizeDecimal(existingPlace?.longitude);
   const incomingLat = spot.latitude !== undefined ? normalizeDecimal(spot.latitude) : undefined;
   const incomingLon = spot.longitude !== undefined ? normalizeDecimal(spot.longitude) : undefined;
+
+  const isSearchOnlyPolicyLock =
+    spot.directionsEnabled === false &&
+    (spot.mapVerificationStatus === 'map_search_only' ||
+      spot.coordinatePurpose === 'unconfirmed_authorized_gate_search_only');
+  const isDirectionsExplicitlyDisabled = spot.directionsEnabled === false;
 
   let targetLat;
   let targetLon;
@@ -423,6 +722,19 @@ function buildTargetPlaceFields(
     targetLat = incomingLat ?? null;
     targetLon = incomingLon ?? null;
     targetMapStatus = spot.mapVerificationStatus;
+  } else if (isSearchOnlyPolicyLock) {
+    // Explicit search-only + disabled directions policy overrides stale DB coordinates and pin status for every destination.
+    targetLat = incomingLat ?? null;
+    targetLon = incomingLon ?? null;
+    targetMapStatus = spot.mapVerificationStatus || 'map_search_only';
+    auditEvents.push({
+      field: 'coordinates',
+      classification: 'SAFETY_SEARCH_ONLY_ENFORCED',
+      existingValue: existingLat != null && existingLon != null ? [existingLat, existingLon] : null,
+      incomingValue: incomingLat != null && incomingLon != null ? [incomingLat, incomingLon] : null,
+      plannedValue: targetLat != null && targetLon != null ? [targetLat, targetLon] : null,
+      action: 'OVERRIDDEN_BY_SEARCH_ONLY_POLICY'
+    });
   } else {
     const clearCoords = authorizedClears.has('coordinates') || authorizedClears.has('latitude') || authorizedClears.has('longitude');
     const existingHasCoords = existingLat != null && existingLon != null;
@@ -482,20 +794,22 @@ function buildTargetPlaceFields(
     }
   }
 
-  // Directions flag: respect explicit safety restriction disablement, otherwise preserve active directions when coords preserved
-  const isSafetyDirectionsLock =
-    spot.directionsEnabled === false &&
-    (spot.publicationStatus === 'informational_only' ||
-      spot.publicAccessStatus === 'restricted' ||
-      spot.publicAccessStatus === 'closed' ||
-      spot.travelAdvisoryStatus === 'do_not_visit' ||
-      spot.travelAdvisoryStatus === 'restricted_or_caution');
+  // Authoritative disabled-directions policy: explicit directionsEnabled === false always wins; preserve only when omitted (`undefined`).
   let targetDirectionsEnabled = spot.directionsEnabled ? 1 : 0;
-  if (
+  if (hasExisting && isDirectionsExplicitlyDisabled && Number(existingPlace.directions_enabled) === 1) {
+    targetDirectionsEnabled = 0;
+    auditEvents.push({
+      field: 'directions_enabled',
+      classification: 'EXPLICIT_DIRECTIONS_DISABLED',
+      existingValue: 1,
+      incomingValue: 0,
+      plannedValue: 0,
+      action: 'OVERRIDDEN_BY_DISABLED_DIRECTIONS_POLICY'
+    });
+  } else if (
     hasExisting &&
     Number(existingPlace.directions_enabled) === 1 &&
-    !spot.directionsEnabled &&
-    !isSafetyDirectionsLock &&
+    spot.directionsEnabled === undefined &&
     !authorizedClears.has('directions_enabled') &&
     targetLat != null &&
     targetLon != null
@@ -505,7 +819,7 @@ function buildTargetPlaceFields(
       field: 'directions_enabled',
       classification: 'VERIFIED_PIN_DIRECTIONS_PRESERVED',
       existingValue: 1,
-      incomingValue: 0,
+      incomingValue: undefined,
       plannedValue: 1,
       action: 'PRESERVED_EXISTING'
     });
@@ -628,17 +942,96 @@ function buildTargetPlaceFields(
       ? existingPlace.travel_advisory_status
       : (spot.travelAdvisoryStatus || 'insufficient_info');
 
+  const incomingVisitorInfo =
+    spot.visitorInfo != null && !isEmptyPreservationValue(spot.visitorInfo)
+      ? resolvePreservedNestedJsonObject({
+          field: 'visitor_info_json',
+          existingObj: existingVisitorInfo,
+          incomingObj: spot.visitorInfo,
+          hasExisting,
+          authorizedClears,
+          blockAmbiguousOverwrites,
+          auditEvents,
+          conflicts,
+          entityLabel: 'tourist_place'
+        })
+      : spot.visitorInfo;
+  const mergedTransportInfo =
+    incomingTransport != null && !isEmptyPreservationValue(incomingTransport)
+      ? resolvePreservedNestedJsonObject({
+          field: 'transport_info_json',
+          existingObj: existingTransportInfo,
+          incomingObj: incomingTransport,
+          hasExisting,
+          authorizedClears,
+          blockAmbiguousOverwrites,
+          auditEvents,
+          conflicts,
+          entityLabel: 'tourist_place'
+        })
+      : incomingTransport;
+  const incomingAccessibilityDetails =
+    spot.accessibilityDetails != null && !isEmptyPreservationValue(spot.accessibilityDetails)
+      ? resolvePreservedNestedJsonObject({
+          field: 'accessibility_details_json',
+          existingObj: existingAccessibilityDetails,
+          incomingObj: spot.accessibilityDetails,
+          hasExisting,
+          authorizedClears,
+          blockAmbiguousOverwrites,
+          auditEvents,
+          conflicts,
+          entityLabel: 'tourist_place'
+        })
+      : spot.accessibilityDetails;
+  const incomingBudgetInfo =
+    spot.budgetInfo != null && !isEmptyPreservationValue(spot.budgetInfo)
+      ? resolvePreservedNestedJsonObject({
+          field: 'budget_info_json',
+          existingObj: existingBudgetInfo,
+          incomingObj: spot.budgetInfo,
+          hasExisting,
+          authorizedClears,
+          blockAmbiguousOverwrites,
+          auditEvents,
+          conflicts,
+          entityLabel: 'tourist_place'
+        })
+      : spot.budgetInfo;
+  const incomingVerificationMeta =
+    spot.verificationMetadata != null && !isEmptyPreservationValue(spot.verificationMetadata)
+      ? resolvePreservedNestedJsonObject({
+          field: 'verification_metadata_json',
+          existingObj: existingVerificationMeta,
+          incomingObj: spot.verificationMetadata,
+          hasExisting,
+          authorizedClears,
+          blockAmbiguousOverwrites,
+          auditEvents,
+          conflicts,
+          entityLabel: 'tourist_place'
+        })
+      : spot.verificationMetadata;
+
+  const targetMapUrl = isSearchOnlyPolicyLock && !isEmptyPreservationValue(spot.mapUrl)
+    ? spot.mapUrl
+    : resolvePlace('map_url', existingPlace?.map_url, spot.mapUrl, null, true);
+
   return {
     fields: {
       source_id: existingPlace?.source_id || spot.sourceId,
       state_id: stateId,
       district_id: districtId,
       administrative_block: resolvePlace('administrative_block', existingPlace?.administrative_block, spot.administrativeBlock, null),
-      name: resolvePlace('name', existingPlace?.name, spot.name, spot.name, true),
+      name: preserveCoreIdentity && existingPlace && !authorizedClears.has('name')
+        ? existingPlace.name
+        : resolvePlace('name', existingPlace?.name, spot.name, spot.name, true),
       bengali_name: resolvePlace('bengali_name', existingPlace?.bengali_name, spot.bengaliName, null),
       alternative_names: resolvePlace('alternative_names', existingAltNames, spot.alternativeNames, []),
       slug: existingPlace ? existingPlace.slug : spot.slug,
-      category: resolvePlace('category', existingPlace?.category, spot.category, spot.category, true),
+      category: preserveCoreIdentity && existingPlace && !authorizedClears.has('category')
+        ? existingPlace.category
+        : resolvePlace('category', existingPlace?.category, spot.category, spot.category, true),
       secondary_categories: resolvePlace('secondary_categories', existingSecondaryCats, spot.secondaryCategories, []),
       location: resolvePlace('location', existingPlace?.location, spot.location, null, true),
       nearest_town_village: resolvePlace('nearest_town_village', existingPlace?.nearest_town_village, spot.nearestTownVillage, null),
@@ -655,7 +1048,7 @@ function buildTargetPlaceFields(
       local_legends: resolvePlace('local_legends', existingPlace?.local_legends, spot.localLegends, null),
       image_url: targetImageUrl,
       map_query: resolvePlace('map_query', existingPlace?.map_query, spot.mapQuery, null, true),
-      map_url: resolvePlace('map_url', existingPlace?.map_url, spot.mapUrl, null, true),
+      map_url: targetMapUrl,
       latitude: targetLat,
       longitude: targetLon,
       map_verification_status: targetMapStatus,
@@ -676,12 +1069,12 @@ function buildTargetPlaceFields(
         []
       ),
       best_time_to_visit: resolvePlace('best_time_to_visit', existingPlace?.best_time_to_visit, spot.bestTimeToVisit, null),
-      visitor_info_json: resolvePlace('visitor_info_json', existingVisitorInfo, spot.visitorInfo, {}),
-      transport_info_json: resolvePlace('transport_info_json', existingTransportInfo, incomingTransport, {}),
-      accessibility_details_json: resolvePlace('accessibility_details_json', existingAccessibilityDetails, spot.accessibilityDetails, {}),
+      visitor_info_json: resolvePlace('visitor_info_json', existingVisitorInfo, incomingVisitorInfo, {}),
+      transport_info_json: resolvePlace('transport_info_json', existingTransportInfo, mergedTransportInfo, {}),
+      accessibility_details_json: resolvePlace('accessibility_details_json', existingAccessibilityDetails, incomingAccessibilityDetails, {}),
       safety_notes: resolvePlace('safety_notes', existingPlace?.safety_notes, spot.safetyNotes, null),
-      budget_info_json: resolvePlace('budget_info_json', existingBudgetInfo, spot.budgetInfo, null),
-      verification_metadata_json: resolvePlace('verification_metadata_json', existingVerificationMeta, spot.verificationMetadata, {}),
+      budget_info_json: resolvePlace('budget_info_json', existingBudgetInfo, incomingBudgetInfo, null),
+      verification_metadata_json: resolvePlace('verification_metadata_json', existingVerificationMeta, incomingVerificationMeta, {}),
       badge: resolvePlace('badge', existingPlace?.badge, spot.badge || 'Attraction', 'Attraction', true),
       is_popular: spot.isPopular === undefined && hasExisting ? (Number(existingPlace.is_popular) ? 1 : 0) : (spot.isPopular ? 1 : 0),
       is_offbeat: spot.isOffbeat === undefined && hasExisting ? (Number(existingPlace.is_offbeat) ? 1 : 0) : (spot.isOffbeat ? 1 : 0),
@@ -856,7 +1249,9 @@ export async function generateDryRunPlan(conn, {
   targetDatabase,
   approvedRoots,
   customBbox = null,
-  allowProtectedLegacyIdsInTest = false
+  allowProtectedLegacyIdsInTest = false,
+  approvedOwnerClears = null,
+  approvedOwnerChildRemovals = null
 }) {
   const safeTargetDb = assertAllowedTargetDatabaseName(targetDatabase);
   const loaded = manifestLoaded || loadManifest(manifestPath, { approvedRoots });
@@ -921,7 +1316,14 @@ export async function generateDryRunPlan(conn, {
       });
       continue;
     }
-    const builtAcc = buildTargetAccommodationFields(acc, stateId, districtId, res.matchedAcc, loaded.policyFlags);
+    const builtAcc = buildTargetAccommodationFields(
+      acc,
+      stateId,
+      districtId,
+      res.matchedAcc,
+      loaded.policyFlags,
+      approvedOwnerClears
+    );
     const targetFields = builtAcc.fields;
     for (const evt of builtAcc.auditEvents) {
       lossReportEntries.push({ entityType: 'accommodation', sourceId: acc.sourceId, id: res.matchedAcc?.id ?? null, ...evt });
@@ -1051,7 +1453,8 @@ export async function generateDryRunPlan(conn, {
     const builtPlace = buildTargetPlaceFields(spot, stateId, districtId, idx, res.matchedPlace, {
       preserveCoreIdentity: res.preserveCoreIdentity,
       retainedSlugs,
-      policyFlags: loaded.policyFlags
+      policyFlags: loaded.policyFlags,
+      approvedOwnerClears
     });
     const targetFields = builtPlace.fields;
     for (const evt of builtPlace.auditEvents) {
@@ -1066,11 +1469,50 @@ export async function generateDryRunPlan(conn, {
 
     const placePreservationConflicts = [...builtPlace.conflicts];
 
+    const isChildRemovalApproved = (existingPlace, relation, droppedKeys, existingPreimageRows) => {
+      if (loaded.policyFlags?.blockAmbiguousOverwrites || spot?.rejectDestructiveOverwrites) {
+        return false;
+      }
+      if (!Array.isArray(approvedOwnerChildRemovals)) return false;
+      const preimageDigest = computePreservationPreimageDigest(existingPreimageRows);
+      const matchingEntries = approvedOwnerChildRemovals.filter((entry) => {
+        if (!entry || typeof entry !== 'object') return false;
+        if (entry.allowAll === true || isWildcardToken(entry.removedIds)) return false;
+        if (entry.entityType && entry.entityType !== 'tourist_place') return false;
+        if (!Number.isInteger(entry.existingId) || entry.existingId !== existingPlace.id) return false;
+        if (typeof entry.sourceId !== 'string' || entry.sourceId !== existingPlace.source_id) return false;
+        if (typeof entry.slug !== 'string' || entry.slug !== existingPlace.slug) return false;
+        return entry.relation === relation;
+      });
+      if (matchingEntries.length !== 1) return false;
+      const entry = matchingEntries[0];
+      if (typeof entry.preimageDigest !== 'string' || entry.preimageDigest.toLowerCase() !== preimageDigest) {
+        return false;
+      }
+      if (!Array.isArray(entry.removedItemKeys) || entry.removedItemKeys.length === 0 || entry.removedItemKeys.some(isWildcardToken)) {
+        return false;
+      }
+      const approvedSet = new Set(entry.removedItemKeys);
+      return droppedKeys.every((k) => approvedSet.has(k));
+    };
+
     if (res.matchedPlace) {
       const existingLinks = existingLinksByPlace.get(res.matchedPlace.id) || [];
       const existingSources = existingSourcesByPlace.get(res.matchedPlace.id) || [];
-      const spotAuthorizedClears = getAuthorizedClearSet(spot, loaded.policyFlags);
-      const blockChildDrops = Boolean(loaded.policyFlags?.blockChildDrops || loaded.policyFlags?.blockAmbiguousOverwrites || spot.rejectDestructiveOverwrites);
+      const spotAuthorizedClears = validateAndMatchOwnerClearApprovals({
+        entity: spot,
+        existingRow: res.matchedPlace,
+        policyFlags: loaded.policyFlags,
+        entityType: 'tourist_place',
+        entityKey: spot.slug || spot.sourceId,
+        approvedOwnerClears,
+        existingValuesByField: {
+          desiredStayLinks: existingLinks,
+          desiredSources: existingSources
+        },
+        conflicts: placePreservationConflicts
+      });
+      const blockChildDrops = true;
 
       if (existingLinks.length > 0 && desiredStayLinks.length === 0 && !spotAuthorizedClears.has('desiredStayLinks')) {
         desiredStayLinks = existingLinks;
@@ -1096,16 +1538,24 @@ export async function generateDryRunPlan(conn, {
         const nextAccIds = new Set(desiredStayLinks.map((l) => l.accommodationSourceId));
         const droppedLinks = existingLinks.filter((l) => !nextAccIds.has(l.accommodationSourceId));
         if (droppedLinks.length > 0) {
+          const droppedKeys = droppedLinks.map((l) => l.accommodationSourceId);
+          const approvedAll = isChildRemovalApproved(
+            res.matchedPlace,
+            'tourist_place_accommodations',
+            droppedKeys,
+            existingLinks
+          );
           childDrops.push({
             placeId: res.matchedPlace.id,
             slug: spot.slug,
             relation: 'tourist_place_accommodations',
-            droppedItems: droppedLinks
+            droppedItems: droppedLinks,
+            approvedByOwner: approvedAll
           });
-          if (blockChildDrops) {
+          if (blockChildDrops && !approvedAll) {
             placePreservationConflicts.push({
               code: 'CHILD_LINK_DROP_CONFLICT',
-              detail: `tourist_place '${spot.slug}' would drop ${droppedLinks.length} existing stay link(s).`
+              detail: `tourist_place '${spot.slug}' would drop ${droppedLinks.length} existing stay link(s) without exact identity- and preimage-bound owner removal approval.`
             });
           }
         }
@@ -1135,16 +1585,24 @@ export async function generateDryRunPlan(conn, {
         const nextSrcKeys = new Set(desiredSources.map((s) => `${s.source_title}|${s.source_url ?? ''}`));
         const droppedSources = existingSources.filter((s) => !nextSrcKeys.has(`${s.source_title}|${s.source_url ?? ''}`));
         if (droppedSources.length > 0) {
+          const droppedKeys = droppedSources.map((s) => `${s.source_title}|${s.source_url ?? ''}`);
+          const approvedAll = isChildRemovalApproved(
+            res.matchedPlace,
+            'tourist_place_sources',
+            droppedKeys,
+            existingSources
+          );
           childDrops.push({
             placeId: res.matchedPlace.id,
             slug: spot.slug,
             relation: 'tourist_place_sources',
-            droppedItems: droppedSources
+            droppedItems: droppedSources,
+            approvedByOwner: approvedAll
           });
-          if (blockChildDrops) {
+          if (blockChildDrops && !approvedAll) {
             placePreservationConflicts.push({
               code: 'CHILD_SOURCE_DROP_CONFLICT',
-              detail: `tourist_place '${spot.slug}' would drop ${droppedSources.length} existing citation(s).`
+              detail: `tourist_place '${spot.slug}' would drop ${droppedSources.length} existing citation(s) without exact identity- and preimage-bound owner removal approval.`
             });
           }
         }
@@ -1266,6 +1724,8 @@ export async function generateDryRunPlan(conn, {
     baselineFingerprintSha256: baselineFingerprint.fingerprintSha256,
     validationValid: validation.valid,
     hasBlockingConflicts: reconciliation.hasBlockingConflicts,
+    approvedOwnerClears: approvedOwnerClears ?? null,
+    approvedOwnerChildRemovals: approvedOwnerChildRemovals ?? null,
     districtUpdate,
     accommodations: accOperations,
     places: placeOperations,
@@ -1286,7 +1746,18 @@ export async function generateDryRunPlan(conn, {
     blockedPreservationConflicts: [
       ...accOperations.filter((o) => o.operation === 'BLOCKED').flatMap((o) => o.reasons || []),
       ...placeOperations.filter((o) => o.operation === 'BLOCKED').flatMap((o) => o.reasons || [])
-    ].filter((r) => ['DATA_PRESERVATION_CONFLICT', 'IMAGE_OVERWRITE_CONFLICT', 'AMBIGUOUS_COORDINATE_OVERWRITE_CONFLICT', 'CHILD_LINK_DROP_CONFLICT', 'CHILD_SOURCE_DROP_CONFLICT'].includes(r.code)),
+    ].filter((r) => [
+      'DATA_PRESERVATION_CONFLICT',
+      'UNAUTHORIZED_CLEAR_REQUEST',
+      'AMBIGUOUS_APPROVAL_REJECTED',
+      'CONTRADICTORY_APPROVAL_CONFLICT',
+      'PREIMAGE_MISMATCH_APPROVAL_REJECTED',
+      'JSON_TYPE_MISMATCH_CONFLICT',
+      'IMAGE_OVERWRITE_CONFLICT',
+      'AMBIGUOUS_COORDINATE_OVERWRITE_CONFLICT',
+      'CHILD_LINK_DROP_CONFLICT',
+      'CHILD_SOURCE_DROP_CONFLICT'
+    ].includes(r.code)),
     entries: lossReportEntries,
     childDrops
   };
@@ -1327,6 +1798,7 @@ export function formatDryRunHumanReport(plan) {
 
 export default {
   PLACE_PLACEHOLDER,
+  computePreservationPreimageDigest,
   generateDryRunPlan,
   formatDryRunHumanReport
 };

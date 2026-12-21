@@ -1,0 +1,26 @@
+{
+  "generatedAt": "2026-12-21",
+  "gitWritesExecutedByAgent": false,
+  "committedBaselineHead": "3018e0410c9cda08c749e23020a97b3ab6b9dfbc",
+  "option1ApprovedCodeAndTestFiles": [
+    "backend/src/config/databasePolicy.js",
+    "backend/scripts/ctdmsReadOnlyReconcile.js",
+    "backend/tests/unit/readonlyTlsPolicy.test.js"
+  ],
+  "successorIntegrationPackage": [
+    "backend/database/research/batch-01-final-integration/"
+  ],
+  "preservedSealedAndPriorPackages": [
+    "backend/database/research/batch-01/",
+    "backend/database/research/batch-01-reconciled/",
+    "backend/database/research/batch-01-technical/",
+    "backend/database/research/batch-01-step3a/",
+    "backend/database/research/batch-01-step3b/",
+    "backend/database/research/batch-01-final-acceptance/",
+    "backend/database/research/batch-01-step3-remediation/",
+    "backend/database/research/batch-01-final-delta/",
+    "backend/database/research/batch-01-development/",
+    "backend/database/research/batch-01-development-acceptance/",
+    "backend/database/research/batch-01-phase2-completion/"
+  ]
+}

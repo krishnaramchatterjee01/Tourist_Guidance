@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-21",
+  "baseCommit": "3018e0410c9cda08c749e23020a97b3ab6b9dfbc",
+  "files": [
+    { "path": "backend/src/config/publicDatabaseTls.js", "status": "M", "lines": 110, "bytes": 4269, "sha256": "be5d7fa057b9aa8be5bfea970b5e7c8bf4b845fa15db4709443fdfb50778c03e" },
+    { "path": "backend/src/config/databasePolicy.js", "status": "M", "lines": 353, "bytes": 17013, "sha256": "d743677524c419004bd85ecf2776d995f8742d272843961e03b44e43c9de4239" },
+    { "path": "backend/scripts/ctdmsReadOnlyReconcile.js", "status": "??", "lines": 726, "bytes": 28359, "sha256": "60b75ced2e192d47628b2cff40fca122b126aefc9d537583103e5dd8cbdefd80" },
+    { "path": "backend/src/ctdms/dbSafety.js", "status": "M", "lines": 286, "bytes": 10439, "sha256": "dfff612d3cb3fe1e5d84e8386b89c59871326df02cb4a2610b629c3a4e4318ec" },
+    { "path": "backend/src/ctdms/rollbackGenerator.js", "status": "M", "lines": 939, "bytes": 41034, "sha256": "2669ab0b02f0151c49147dd162f3890ef5b8a59d0171fc81db7fc38531dabf56" },
+    { "path": "backend/src/ctdms/transactionalApplier.js", "status": "M", "lines": 692, "bytes": 28350, "sha256": "6e6df6dd7b37a4b715743ff8af0d0b41fee7e448d1c610d0f746ede0fb778f32" },
+    { "path": "backend/src/ctdms/dryRunPlanner.js", "status": "M", "lines": 1804, "bytes": 75288, "sha256": "d2d2195ee4327ac2a9abdc98b25d2dfa18153c18795fc8526386097f4f3a9463" },
+    { "path": "backend/src/ctdms/reconciliationEngine.js", "status": "M", "lines": 397, "bytes": 15980, "sha256": "77852f33a526892ae9eae98395d46b80ed7c8be1614631df690f71c19b4a0fc6" },
+    { "path": "backend/src/cache/controlled/mutations.js", "status": "M", "lines": 134, "bytes": 8316, "sha256": "4226be88db34cfd33b0a1632c2ec1e905f34c0a3450ff7e615f0e04adf5ad9c6" },
+    { "path": "backend/src/ctdms/snapshotBackup.js", "status": "M", "lines": 185, "bytes": 5833, "sha256": "47786812484ba3b73c8cf1de21f70781db6eabc455d9b0233dc60c4854d092e4" },
+    { "path": "backend/tests/unit/readonlyTlsPolicy.test.js", "status": "??", "lines": 692, "bytes": 29686, "sha256": "88d010d6a860dcd2e438fd7f5eb6ae2ad4e32420ad579c27fc2481233505bff4" },
+    { "path": "backend/tests/unit/batch01Phase2Remediation.test.js", "status": "M", "lines": 1568, "bytes": 73812, "sha256": "02b9de8c3915e8fd2c892b3ed041d76497077c76108ece9bc4365cd2a773c1d4" },
+    { "path": "backend/tests/unit/batch01Step3a.test.js", "status": "M", "lines": 496, "bytes": 23606, "sha256": "8e7fb852354a1004e1be3a529504d6bce4b874142e3ef1d97588db549acd84f5" }
+  ],
+  "regeneratedSyntheticPlans": [
+    {
+      "district": "kalimpong",
+      "path": "backend/database/research/batch-01-phase2-critical-remediation/regenerated-synthetic-plans/kalimpong-offline-dry-run-plan.json",
+      "places": 53,
+      "canApply": true,
+      "planHash": "0ad9875d78057c9728b646bcd0c44e472964b194057d466f6f45adf2333cee82",
+      "fileSha256": "4f5f3e3580fe83230135375ab9aff9731d1894f10b148bd89fedde964f99e1cb"
+    },
+    {
+      "district": "jalpaiguri",
+      "path": "backend/database/research/batch-01-phase2-critical-remediation/regenerated-synthetic-plans/jalpaiguri-offline-dry-run-plan.json",
+      "places": 25,
+      "canApply": true,
+      "planHash": "46559d901fcb13f9728b646b5cfa31ce79f83b3b8d1a53c2b1cc76db968b5e24b",
+      "fileSha256": "b99431664594945f52e6e835d55daa6aa843484597517a8d8016ab8c76b836f6"
+    },
+    {
+      "district": "alipurduar",
+      "path": "backend/database/research/batch-01-phase2-critical-remediation/regenerated-synthetic-plans/alipurduar-offline-dry-run-plan.json",
+      "places": 17,
+      "canApply": true,
+      "planHash": "ec4d04c066f53ec5d65dfd992628c9b3e8ae8c0fee0cd55443b3be0129d811a4",
+      "fileSha256": "089e89dea909d455aec1c1aae493387e89750c961f78412ac8923bf3bc595c55"
+    }
+  ]
+}

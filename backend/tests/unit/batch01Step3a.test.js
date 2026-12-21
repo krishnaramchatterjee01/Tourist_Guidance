@@ -398,4 +398,99 @@ describe('Batch 01 Step 3A — Visibility, Advisory, Search & Legacy Reconciliat
     const plan = JSON.parse(fs.readFileSync('backend/database/research/batch-01-step3a/legacy-identity-reconciliation-plan.json', 'utf8'));
     assert.deepEqual(plan.protectedIds.map((x) => x.existingDbPlaceId), [3, 34, 35]);
   });
+
+  test('District API controller contracts (replaces historical districtPlaces.test.js cleanly offline): scoping, unpopulated top-rated/offbeat honesty, search isolation, 400 invalidCategory & 404 unknown district', async () => {
+    const invokeController = async (fn, req) => {
+      let statusCode = 200;
+      let body = null;
+      const res = {
+        status(code) { statusCode = code; return this; },
+        json(payload) { body = payload; return this; },
+        send(payload) { body = typeof payload === 'string' ? JSON.parse(payload) : payload; return this; },
+        setHeader() {},
+        vary() {},
+        getHeader() { return undefined; },
+        end() { return this; }
+      };
+      await fn(req, res, (err) => { if (err) throw err; });
+      return { statusCode, body };
+    };
+
+    // 1. Scoped listing returns only requested district places (zero cross-district Darjeeling leak)
+    const scoped = await invokeController(getDistrictPlaces, {
+      params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+      query: { category: 'all' },
+      headers: {}
+    });
+    assert.equal(scoped.statusCode, 200);
+    assert.equal(scoped.body.success, true);
+    assert.equal(scoped.body.data.classificationAvailable, true);
+    assert.equal(scoped.body.data.places.every((p) => p.slug !== 'darjeeling-ridge'), true);
+
+    // 2. Unpopulated top-rated & offbeat metadata honestly reports classificationAvailable: false without fabricating ratings
+    const prevTopRated = db.prepare('SELECT id FROM tourist_places').all();
+    assert.ok(prevTopRated.length >= 1);
+    const { DistrictModel: DM } = await import('../../src/models/District.js');
+    const origGetAttractions = DM.getAttractionsFiltered;
+    DM.getAttractionsFiltered = async () => [
+      { id: 999, name: 'Unclassified Spot', slug: 'unclassified-spot', badge: 'Attraction', category: 'Scenic' }
+    ];
+    try {
+      const topUnpop = await invokeController(getDistrictPlaces, {
+        params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+        query: { category: 'top-rated' },
+        headers: {}
+      });
+      assert.equal(topUnpop.statusCode, 200);
+      assert.equal(topUnpop.body.data.classificationAvailable, false);
+      assert.equal(topUnpop.body.data.places.length, 0);
+      assert.ok(topUnpop.body.data.unavailableReason.length > 10);
+
+      const offUnpop = await invokeController(getDistrictPlaces, {
+        params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+        query: { category: 'offbeat' },
+        headers: {}
+      });
+      assert.equal(offUnpop.statusCode, 200);
+      assert.equal(offUnpop.body.data.classificationAvailable, false);
+      assert.equal(offUnpop.body.data.places.length, 0);
+      assert.ok(offUnpop.body.data.unavailableReason.length > 10);
+    } finally {
+      DM.getAttractionsFiltered = origGetAttractions;
+    }
+
+    // 3. Whitespace-trimmed case-insensitive partial search isolates Alipurduar from Darjeeling
+    const matchSearch = await invokeController(getDistrictPlaces, {
+      params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+      query: { search: '  BUXA  ' },
+      headers: {}
+    });
+    assert.equal(matchSearch.statusCode, 200);
+    assert.equal(matchSearch.body.data.places.length, 1);
+    assert.equal(matchSearch.body.data.places[0].slug, 'buxa-fort-tiger-reserve');
+
+    const crossDistrictSearch = await invokeController(getDistrictPlaces, {
+      params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+      query: { search: 'Darjeeling Ridge' },
+      headers: {}
+    });
+    assert.equal(crossDistrictSearch.statusCode, 200);
+    assert.equal(crossDistrictSearch.body.data.places.length, 0);
+
+    // 4. Invalid category returns 400 with invalidCategory: true; unknown district returns 404
+    const badCat = await invokeController(getDistrictPlaces, {
+      params: { stateSlug: 'west-bengal', districtSlug: 'alipurduar' },
+      query: { category: 'luxury-hotels' },
+      headers: {}
+    });
+    assert.equal(badCat.statusCode, 400);
+    assert.equal(badCat.body.invalidCategory, true);
+
+    const missingDist = await invokeController(getDistrictPlaces, {
+      params: { stateSlug: 'west-bengal', districtSlug: 'non-existent-district' },
+      query: { category: 'all' },
+      headers: {}
+    });
+    assert.equal(missingDist.statusCode, 404);
+  });
 });

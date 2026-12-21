@@ -1,0 +1,89 @@
+{
+  "generatedAt": "2026-12-21",
+  "status": "AWAITING_OWNER_DECISION",
+  "context": "Historical E3 target reconciliation (batch-01-final-integration/target-reconciliation-report.json) identified protected legacy Batch 01 place IDs blocking default plan application. Requires explicit owner decision before target-bound E4 plan approval or isolated native rehearsal.",
+  "cases": [
+    {
+      "placeId": 34,
+      "district": "jalpaiguri",
+      "manifestSlug": "murti-river",
+      "manifestSourceId": "west-bengal-jalpaiguri-murti-river",
+      "liveSourceId": "west-bengal-jalpaiguri-murti-river-chapramari-wildlife-sanctuary",
+      "blockingCodes": [
+        "SOURCE_ID_MISMATCH_ON_MATCHED_PLACE",
+        "LEGACY_BATCH01_ANCHOR_PROTECTED"
+      ],
+      "proposals": [
+        {
+          "option": "A_RECOMMENDED_PRESERVE_LIVE_SOURCE_ID",
+          "description": "Preserve live source_id='west-bengal-jalpaiguri-murti-river-chapramari-wildlife-sanctuary' in manifest/legacyReconciliation and add Chapramari as distinct net-new if missing or confirm separation, avoiding breaking historical source_id references.",
+          "impact": "Zero source_id churn; deterministic match via existingDbPlaceId=34."
+        },
+        {
+          "option": "B_EXPLICIT_SOURCE_ID_MIGRATION",
+          "description": "Approve allowSourceIdMigration=true on legacyReconciliation[id=34] to rename DB source_id to 'west-bengal-jalpaiguri-murti-river' after verifying no downstream external CIMS/URL/audit table indexes depend on the legacy string.",
+          "impact": "Requires audited migration authorization and full pre/post check."
+        }
+      ]
+    },
+    {
+      "placeId": 35,
+      "district": "jalpaiguri",
+      "manifestSlug": "samsing",
+      "manifestSourceId": "west-bengal-jalpaiguri-samsing",
+      "liveSourceId": "west-bengal-jalpaiguri-samsing-suntalekhola",
+      "blockingCodes": [
+        "SOURCE_ID_MISMATCH_ON_MATCHED_PLACE",
+        "LEGACY_BATCH01_ANCHOR_PROTECTED"
+      ],
+      "proposals": [
+        {
+          "option": "A_RECOMMENDED_PRESERVE_LIVE_SOURCE_ID",
+          "description": "Preserve live source_id='west-bengal-jalpaiguri-samsing-suntalekhola' in legacyReconciliation[id=35] while keeping existing slug & Kalimpong/Jalpaiguri boundary separation documented in boundary-rules.json.",
+          "impact": "Preserves live immutable source_id cleanly."
+        },
+        {
+          "option": "B_EXPLICIT_SOURCE_ID_MIGRATION",
+          "description": "Approve allowSourceIdMigration=true on legacyReconciliation[id=35] if owner prefers strict standardized source_id naming.",
+          "impact": "Mutates source_id column on ID 35; reversible via B1-B5 rollback artifact."
+        }
+      ]
+    },
+    {
+      "placeId": 3,
+      "district": "alipurduar",
+      "manifestSlug": "jayanti-river-mahakal-cave",
+      "blockingCodes": [
+        "LEGACY_BATCH01_ANCHOR_PROTECTED"
+      ],
+      "proposals": [
+        {
+          "option": "A_EXPLICIT_OWNER_LEGACY_ANCHOR_UNLOCK",
+          "description": "Keep preserveCoreIdentity=true (route-preserving update enriching safety/stay links/sources only after C1-C4 & B1-B5 delta acceptance and owner unlock of protected legacy Batch 01 anchor ID 3)."
+        },
+        {
+          "option": "B_EXCLUDE_FROM_BATCH01_MUTATION",
+          "description": "Keep ID 3 frozen/excluded from Batch 01 write plan until a dedicated legacy enrichment pass."
+        }
+      ]
+    },
+    {
+      "placeId": 2,
+      "district": "alipurduar",
+      "liveName": "Buxa Fort & Tiger Reserve",
+      "candidateSlug": "buxa-tiger-reserve",
+      "fuzzyScore": 0.75,
+      "status": "ADVISORY_ONLY_NO_AUTO_MERGE",
+      "proposals": [
+        {
+          "option": "A_KEEP_DISTINCT_ENTITIES",
+          "description": "Keep ID 2 ('Buxa Fort & Tiger Reserve', core landmark) distinct from net-new 'buxa-tiger-reserve' (reserve-level advisory/entry record) with explicit parent_place_slug cross-referencing if desired."
+        },
+        {
+          "option": "B_MERGE_OR_DEFER_NET_NEW",
+          "description": "Defer or merge 'buxa-tiger-reserve' into ID 2 if owner considers two Buxa entries redundant on the Alipurduar listing."
+        }
+      ]
+    }
+  ]
+}

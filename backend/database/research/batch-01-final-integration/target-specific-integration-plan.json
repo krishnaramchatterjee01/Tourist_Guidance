@@ -1,0 +1,142 @@
+{
+  "generatedAt": "2026-12-21T16:27:45.328Z",
+  "status": "TASK_E4_READONLY_TARGET_PLAN_READY_FOR_TASK_F_REVIEW",
+  "targetBoundPlanHash": "bb58d73b8c75e42a9d795d51a7f52341ecf4d4fda0bb3c228ed866271d4ebe39",
+  "plansByDistrict": {
+    "kalimpong": {
+      "targetSchema": "explore_india",
+      "targetServerUuid": "e76d96f5-e17c-11f1-9830-7deb24ee4072",
+      "districtSlug": "kalimpong",
+      "districtId": 11,
+      "inputChecksum": "25c77ce037aa92c053aa1ee486d61b155b66d24f7d45eb1908a56d4883f60092",
+      "targetPreimageSha256": "6fd86a49986a59b07e6200359ef170b48068f2a25730d4b9eb349981e2770469",
+      "netNewCount": 49,
+      "matchedCount": 4,
+      "blockedCount": 0,
+      "existingProtectedAnchors": [
+        {
+          "id": 41,
+          "slug": "deolo-hill",
+          "dbSlug": "deolo-hill",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 43,
+          "slug": "zang-dhok-palri-phodang-durpin-monastery",
+          "dbSlug": "zang-dhok-palri-phodang-durpin-monastery",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 42,
+          "slug": "morgan-house",
+          "dbSlug": "morgan-house",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 44,
+          "slug": "pine-view-cactus-nursery",
+          "dbSlug": "pine-view-cactus-nursery",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        }
+      ]
+    },
+    "jalpaiguri": {
+      "targetSchema": "explore_india",
+      "targetServerUuid": "e76d96f5-e17c-11f1-9830-7deb24ee4072",
+      "districtSlug": "jalpaiguri",
+      "districtId": 9,
+      "inputChecksum": "d4865f41d18041ea26b0de8acb7a6ddcbff4bdc5168c3677ca008303e991fc36",
+      "targetPreimageSha256": "f18d378bc0bbae49fe1a437c51e7ca7c9b7de9fb672b234fb6f9030c820748a6",
+      "netNewCount": 21,
+      "matchedCount": 4,
+      "blockedCount": 2,
+      "existingProtectedAnchors": [
+        {
+          "id": 33,
+          "slug": "gorumara-national-park",
+          "dbSlug": "gorumara-national-park",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 34,
+          "slug": "murti-river",
+          "dbSlug": "murti-river-chapramari-wildlife-sanctuary",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 36,
+          "slug": "jalpesh-temple",
+          "dbSlug": "jalpesh-temple",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 35,
+          "slug": "samsing",
+          "dbSlug": "samsing-suntalekhola",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        }
+      ]
+    },
+    "alipurduar": {
+      "targetSchema": "explore_india",
+      "targetServerUuid": "e76d96f5-e17c-11f1-9830-7deb24ee4072",
+      "districtSlug": "alipurduar",
+      "districtId": 1,
+      "inputChecksum": "9fcf363b45c2c2c8537f7f284e6b38608a93e239f10c55ecd39e232a10582243",
+      "targetPreimageSha256": "158c653d0a53005e9789f22f5bea8a2dc3a07aa98653cb73c8171dbd926cd3f3",
+      "netNewCount": 13,
+      "matchedCount": 4,
+      "blockedCount": 1,
+      "existingProtectedAnchors": [
+        {
+          "id": 1,
+          "slug": "jaldapara-national-park",
+          "dbSlug": "jaldapara-national-park",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 2,
+          "slug": "buxa-fort-tiger-reserve",
+          "dbSlug": "buxa-fort-tiger-reserve",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 3,
+          "slug": "jayanti-river-mahakal-cave",
+          "dbSlug": "jayanti-river-mahakal-cave",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        },
+        {
+          "id": 4,
+          "slug": "chilapata-forest",
+          "dbSlug": "chilapata-forest",
+          "hasLinks": false,
+          "hasSources": false,
+          "hasActiveCims": true
+        }
+      ]
+    }
+  }
+}

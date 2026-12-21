@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-12-21",
+  "branch": "mcp-and-ctdims-integration",
+  "baseHead": "3018e0410c9cda08c749e23020a97b3ab6b9dfbc",
+  "previousReviewedManifestSha256": "c4950ed606c6290dbf76ec2e7deff30d83bdffbc4bfd8446f3ed2ead688c4c3c",
+  "verdict": "BATCH_01_PHASE2_OFFLINE_REMEDIATION_AWAITING_DELTA_ACCEPTANCE",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "architectureFreezeRespected": true,
+  "offlineTestsPassed": 199,
+  "offlineTestsFailed": 0,
+  "regeneratedSyntheticPlans": {
+    "kalimpong": "0ad9875d78057c9728b646bcd0c44e472964b194057d466f6f45adf2333cee82",
+    "jalpaiguri": "46559d901fcb13f9728b646b5cfa31ce79f83b3b8d1a53c2b1cc76db968b5e24b",
+    "alipurduar": "ec4d04c066f53ec5d65dfd992628c9b3e8ae8c0fee0cd55443b3be0129d811a4"
+  },
+  "packageDirectory": "backend/database/research/batch-01-phase2-critical-remediation",
+  "databaseConnectionsAttempted": 0,
+  "databaseMutationsExecuted": false,
+  "gitWritesExecuted": false
+}

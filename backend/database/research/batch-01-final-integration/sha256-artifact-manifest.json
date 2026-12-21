@@ -1,0 +1,67 @@
+{
+  "generatedAt": "2026-12-21",
+  "algorithm": "sha256",
+  "fileCount": 12,
+  "files": [
+    {
+      "relativePath": "authorization-register.json",
+      "bytes": 1806,
+      "sha256": "897f3ae4a40bdf31337be12d2248bcef0f4c555a7e113d93dae9ad0b16a08cab"
+    },
+    {
+      "relativePath": "CODEX-CRITICAL-REVIEW-HANDOFF.md",
+      "bytes": 4566,
+      "sha256": "f445f3f18cbb9ef72c000c44d2c29034976133eda5467db85bf627c2c453b1c9"
+    },
+    {
+      "relativePath": "consolidated-safe-git-staging-register.json",
+      "bytes": 1081,
+      "sha256": "b87701d7587c40db56288c1d0fec831e36d37e2a30af59f262cdba6c3dcebf2b"
+    },
+    {
+      "relativePath": "execution-checkpoint.json",
+      "bytes": 1032,
+      "sha256": "7159104e30cdda81f6604bfe45efb29a02fe58f1450b421a1a0db4f2ccf5e945"
+    },
+    {
+      "relativePath": "integration-prerequisites-matrix.json",
+      "bytes": 3454,
+      "sha256": "dcdc5364952b0d80ee442e76f87a6957620df65e34c8f1d0ab06013b12a0aebd"
+    },
+    {
+      "relativePath": "output-file-inventory.json",
+      "bytes": 1970,
+      "sha256": "711b392e77c8b1bf46e9a2b22daff4e148abeb4b7a0991985682ae220e2f82c0"
+    },
+    {
+      "relativePath": "REPORT.md",
+      "bytes": 2585,
+      "sha256": "bd47846c239538c98d1c666514e8a6b218ec86ac46096164694ee0b4b5a60edc"
+    },
+    {
+      "relativePath": "requirement-based-test-results.json",
+      "bytes": 1781,
+      "sha256": "501cc614581a941046804fbb2a12aaa207f2ec063befa7d85a2d3546c8fa45d7"
+    },
+    {
+      "relativePath": "target-reconciliation-report.json",
+      "bytes": 4166,
+      "sha256": "24d08d728a53cf317b251a5c717afbd5a9d35cfc5f7ab7f3578fc8d8b99633b4"
+    },
+    {
+      "relativePath": "target-specific-integration-plan.json",
+      "bytes": 4371,
+      "sha256": "21947f24cba13082571b6a05692251e290eded1f6aacf520e557d4d45535f28a"
+    },
+    {
+      "relativePath": "task-status-matrix.json",
+      "bytes": 1125,
+      "sha256": "ce21ca6a3f70e81a63c8e5bdde5b74fe17c57e3cd2521da834b416c5d8ea0fac"
+    },
+    {
+      "relativePath": "tls-remediation-proposal.md",
+      "bytes": 5836,
+      "sha256": "2d4a9402370fd4e9ddb8a6feefd6a079c9e63c0a0cc9e8169598cd3b0e389988"
+    }
+  ]
+}

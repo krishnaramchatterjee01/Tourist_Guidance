@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-12-21",
+  "stage04StatusPreserved": "STAGE_04_VERIFICATION_DEFERRED",
+  "taskE_ReadOnlyReconciliation": {
+    "status": "COMPLETE",
+    "verifiedAt": "2026-12-21T16:27:44.971Z",
+    "targetEndpoint": "127.0.0.1:3306",
+    "schema": "explore_india",
+    "version": "8.0.46",
+    "serverUuid": "e76d96f5-e17c-11f1-9830-7deb24ee4072",
+    "datadir": "C:\\ProgramData\\MySQL\\MySQL Server 8.0\\Data\\",
+    "principal": "mcp_readonly@127.0.0.1",
+    "sslVersion": "TLSv1.3",
+    "sslCipher": "TLS_AES_256_GCM_SHA384",
+    "migrationsApplied": [
+      "001_initial_schema.sql",
+      "002_centralized_image_system.sql",
+      "003_ai_enhanced_cims.sql",
+      "004_cims_phase5_ai_generation.sql",
+      "005_purulia_pilot_enrichment.sql",
+      "006_ctdms_cims_lookup_indexes.sql",
+      "007_ctdms_district_listing_indexes.sql",
+      "008_ctdms_redundant_index_cleanup.sql",
+      "009_ctdms_admin_fk_integrity.sql"
+    ],
+    "outbox010Present": false,
+    "actualCounts": {
+      "kalimpong": { "matched": 4, "netNew": 49, "blocked": 0, "existingAcc": 0 },
+      "jalpaiguri": { "matched": 4, "netNew": 21, "blocked": 2, "existingAcc": 0 },
+      "alipurduar": { "matched": 4, "netNew": 13, "blocked": 1, "existingAcc": 0 },
+      "darjeelingExisting": 78,
+      "puruliaExisting": 56
+    },
+    "targetConflictsIdentified": [
+      "ID 34: SOURCE_ID_MISMATCH_ON_MATCHED_PLACE ('west-bengal-jalpaiguri-murti-river-chapramari-wildlife-sanctuary' vs 'west-bengal-jalpaiguri-murti-river') + LEGACY_BATCH01_ANCHOR_PROTECTED",
+      "ID 35: SOURCE_ID_MISMATCH_ON_MATCHED_PLACE ('west-bengal-jalpaiguri-samsing-suntalekhola' vs 'west-bengal-jalpaiguri-samsing') + LEGACY_BATCH01_ANCHOR_PROTECTED",
+      "ID 3: LEGACY_BATCH01_ANCHOR_PROTECTED ('jayanti-river-mahakal-cave')",
+      "Alipurduar fuzzy advisory: 'buxa-tiger-reserve' vs ID 2 'Buxa Fort & Tiger Reserve' (score 0.75, ADVISORY_ONLY_NO_AUTO_MERGE)"
+    ]
+  },
+  "taskF_ExecutionPrerequisitesAnalysis": {
+    "f1RollbackAndPreservationOnLivePreimages": "Confirmed all 12 matched live anchors have hasLinks=false, hasSources=false, hasActiveCims=true, and no populated ratings. Empty-preimage child rollback remediation (Task A) directly protects all 12 live anchors on rollback.",
+    "f2ApplicationCompatibility": "Darjeeling (78 places) and Purulia (56 places) verified intact on live; existing offline frontend/API tests (48/48 + 10/10 + 3/3 + modal render + Vite build) remain valid.",
+    "f3DbSafetyAndWritePathBlocker": "dbSafety.js unconditionally blocks live 'explore_india' and disables Phase 4 helpers. Live explore_ctdms_importer / explore_ctdms_rollback accounts are unprovisioned. outbox010Present is empirically false on live (STAGE_04_VERIFICATION_DEFERRED preserved). Neither disabled cache nor read-only E4 authorizes bypassing dbSafety.js.",
+    "f4NativeIsolatedRehearsalPlan": "Bounded isolated rehearsal plan ready (never on live explore_india): mirror 001-009 live schema + seed 12 legacy anchors (incl. IDs 3, 34, 35 with live source_ids & empty child tables + synthetic rating 4.5 case), execute forward apply, child-only rollback (empty & non-empty preimages), collision blocks, and full mysqldump backup + restore verification. Requires separate owner authorization.",
+    "f5CodexAcceptanceGate": "Consolidated Codex critical review requested before native rehearsal/backup/write steps."
+  },
+  "taskG_TaskH_BlockedStatus": "NOT_STARTED_BLOCKED"
+}

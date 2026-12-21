@@ -1,0 +1,28 @@
+{
+  "generatedAt": "2026-12-21",
+  "gitWritesExecutedByAgent": false,
+  "branch": "mcp-and-ctdims-integration",
+  "baseHead": "3018e0410c9cda08c749e23020a97b3ab6b9dfbc",
+  "modifiedTrackedFiles": [
+    "backend/src/cache/controlled/mutations.js",
+    "backend/src/config/databasePolicy.js",
+    "backend/src/config/publicDatabaseTls.js",
+    "backend/src/ctdms/dbSafety.js",
+    "backend/src/ctdms/dryRunPlanner.js",
+    "backend/src/ctdms/reconciliationEngine.js",
+    "backend/src/ctdms/rollbackGenerator.js",
+    "backend/src/ctdms/snapshotBackup.js",
+    "backend/src/ctdms/transactionalApplier.js",
+    "backend/tests/unit/batch01Phase2Remediation.test.js",
+    "backend/tests/unit/batch01Step3a.test.js"
+  ],
+  "newUntrackedCodeAndTestFiles": [
+    "backend/scripts/ctdmsReadOnlyReconcile.js",
+    "backend/tests/unit/readonlyTlsPolicy.test.js"
+  ],
+  "historicalEvidenceDirsPreserved": [
+    "backend/database/research/batch-01-development/",
+    "backend/database/research/batch-01-final-integration/"
+  ],
+  "successorPackageDirectory": "backend/database/research/batch-01-phase2-critical-remediation/"
+}

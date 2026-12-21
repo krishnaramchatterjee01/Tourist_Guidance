@@ -1,0 +1,9 @@
+# Rollback & Commit Durability Remediation Summary (`B1–B5`)
+
+**Status:** `OFFLINE_CORRECTED` (`AWAITING_INDEPENDENT_DELTA_ACCEPTANCE`; native InnoDB verification `AWAITING_NATIVE_VERIFICATION`; Stage 4/010/011 `BLOCKED_BY_DEFERRED_PREREQUISITE`)
+
+- **`B1` Child PK Preservation:** `executeScopedRollback` restores original `id` values in `tourist_place_accommodations` and `tourist_place_sources`.
+- **`B2` Unified Validator & Outer TX Preservation:** Deleted duplicate `districtAboutUpdated` stale check from `backend/src/cache/controlled/mutations.js` and removed the `if (!staged)` skip in `rollbackGenerator.js`. Both controlled (`stage()`) and standalone transactions now run the single shared `validateRollbackPostimages()` with `FOR UPDATE` locking reads while preserving caller TX/lock ownership.
+- **`B3` Full Postimage & Empty-Child Digests:** Computes canonical postimage digests over all place/accommodation columns for updated, child-updated-parent, and created entities, and checks `expectedLinkDigest` / `expectedSourceDigest` unconditionally even when empty (`[]`).
+- **`B4` Fail-Closed Without Operational Overrides:** Deleted `validateStaleOverrideApproval`, `forceStale`, `staleOverrideApproval`, and `allowStaleOverrideInIsolatedTest`. Verifies `rollbackSha256` on entry (`CTDMS_ROLLBACK_ARTIFACT_INVALID`), rejects any override option (`CTDMS_ROLLBACK_OVERRIDE_DENIED`), and requires every target entity to match `beforeRows` before classifying `CTDMS_ROLLBACK_ALREADY_RESTORED` (partial deletion stays `CTDMS_ROLLBACK_STALE_CONFLICT`).
+- **`B5` Pre-Commit Artifact Durability:** `snapshotBackup.js` fsyncs file and parent directory (best-effort on Windows); `writeRollbackArtifact` verifies read-back SHA-256 and runs before `conn.commit()`, preserved on `CTDMS_COMMIT_AMBIGUOUS`.

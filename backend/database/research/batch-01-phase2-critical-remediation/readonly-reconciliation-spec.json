@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-12-21",
+  "status": "AWAITING_FRESH_RECONCILIATION",
+  "executionPolicy": "Templates upgraded offline in backend/scripts/ctdmsReadOnlyReconcile.js; ZERO live SQL executed during this offline remediation pass.",
+  "e2SecurityTemplates": [
+    "SET_SESSION_READ_ONLY",
+    "E2_SERVER_IDENTITY",
+    "E2_EFFECTIVE_ROLES",
+    "E2_SSL_STATUS",
+    "E2_SHOW_GRANTS"
+  ],
+  "e3BaselineCaptureTemplates": [
+    "E3_SHOW_TABLES",
+    "E3_TABLE_COLLATIONS",
+    "E3_COLUMN_COLLATIONS",
+    "E3_SCHEMA_MIGRATIONS",
+    "E3_COLUMNS_STATES",
+    "E3_COLUMNS_DISTRICTS",
+    "E3_COLUMNS_PLACES",
+    "E3_COLUMNS_ACCOMMODATIONS",
+    "E3_COLUMNS_PLACE_ACCOMMODATIONS",
+    "E3_COLUMNS_PLACE_SOURCES",
+    "E3_COLUMNS_ENTITY_IMAGES",
+    "E3_COLUMNS_IMAGES",
+    "E3_STATES_WB",
+    "E3_DISTRICTS_ALL_WB",
+    "E3_ALL_PLACE_IDENTITIES",
+    "E3_PLACES_BY_DISTRICTS",
+    "E3_ALL_ACCOMMODATIONS",
+    "E3_ALL_PLACE_ACCOMMODATIONS_GLOBAL",
+    "E3_PLACE_ACCOMMODATIONS_BY_PLACES",
+    "E3_PLACE_SOURCES_BY_PLACES",
+    "E3_ENTITY_IMAGES_BY_PLACES"
+  ],
+  "requiredBaselineCategories": [
+    "Full tourist_places preimages across Kalimpong, Jalpaiguri, Alipurduar, Darjeeling, Purulia",
+    "Full accommodations catalog + global cross-district stay links",
+    "Exact primary keys tpa.id and tps.id on tourist_place_accommodations and tourist_place_sources",
+    "Active and inactive CIMS mappings (entity_images + images roles, display_order, provider IDs, content_hash, status, is_locked)",
+    "Schema inventory, migration ledger (schema_migrations), and outbox table presence check",
+    "information_schema TABLE_COLLATION and COLUMN COLLATION_NAME for C3 validation",
+    "Deterministic canonicalJson baselineFingerprintSha256 across all captured datasets"
+  ],
+  "defaultOutputDirAfterAuthorizedRun": "backend/database/research/batch-01-phase2-critical-remediation/fresh-reconciliation"
+}
