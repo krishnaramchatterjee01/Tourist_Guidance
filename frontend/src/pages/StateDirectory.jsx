@@ -57,7 +57,6 @@ export default function StateDirectory() {
 
   useEffect(() => {
     document.title = `Explore ${stateName} — ${totalCount} Districts | Explore India`;
-    window.scrollTo(0, 0);
   }, [stateName, totalCount]);
 
   const filteredDistricts = useMemo(() => {

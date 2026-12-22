@@ -1,30 +1,67 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
 import RestrictionBadge from './common/RestrictionBadge';
 import { formatAccessWarningSummary } from '../utils/districtPlaces';
 import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
+import {
+  acquireScrollLock,
+  releaseScrollLock,
+  registerOverlayEscape,
+  unregisterOverlayEscape,
+  getTopmostOverlayId
+} from '../utils/scrollPolicy';
+
+const DESTINATION_MODAL_LOCK_OWNER = 'destination-modal';
+const DESTINATION_MODAL_PRIORITY = 2000;
 
 export default function DestinationModal({ item, onClose, type = 'explore' }) {
+  const closeBtnRef = useRef(null);
+  const openerFocusRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  const restoreFocusOnCloseRef = useRef(false);
+  onCloseRef.current = onClose;
+
+  const dismissByUser = () => {
+    restoreFocusOnCloseRef.current = true;
+    onCloseRef.current();
+  };
+
   useEffect(() => {
-    if (item) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (!item) {
+      releaseScrollLock(DESTINATION_MODAL_LOCK_OWNER);
+      unregisterOverlayEscape(DESTINATION_MODAL_LOCK_OWNER);
+      return undefined;
     }
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && item) {
-        onClose();
+    openerFocusRef.current = typeof document !== 'undefined' ? document.activeElement : null;
+    restoreFocusOnCloseRef.current = false;
+    acquireScrollLock(DESTINATION_MODAL_LOCK_OWNER);
+    registerOverlayEscape(DESTINATION_MODAL_LOCK_OWNER, {
+      priority: DESTINATION_MODAL_PRIORITY,
+      onEscape: dismissByUser,
+      restoreFocus: () => {
+        closeBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+
+    if (getTopmostOverlayId() === DESTINATION_MODAL_LOCK_OWNER) {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    }
+
+    return () => {
+      releaseScrollLock(DESTINATION_MODAL_LOCK_OWNER);
+      const remaining = unregisterOverlayEscape(DESTINATION_MODAL_LOCK_OWNER);
+      if (restoreFocusOnCloseRef.current) {
+        restoreFocusOnCloseRef.current = false;
+        if (remaining && typeof remaining.restoreFocus === 'function') {
+          remaining.restoreFocus();
+        } else if (openerFocusRef.current?.isConnected && typeof openerFocusRef.current.focus === 'function') {
+          openerFocusRef.current.focus({ preventScroll: true });
+        }
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [item, onClose]);
+  }, [Boolean(item)]);
 
   if (!item) return null;
 
@@ -51,21 +88,26 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
     <div
       className={`detail-modal-overlay ${item ? 'active' : ''}`}
       id="detail-modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) dismissByUser();
       }}
     >
-      <div className="detail-modal-card">
+      <div className="detail-modal detail-modal-card">
         <button
+          ref={closeBtnRef}
+          type="button"
           className="detail-modal-close"
           id="modal-close-btn"
           aria-label="Close modal"
-          onClick={onClose}
+          onClick={dismissByUser}
         >
           &times;
         </button>
 
-        <div className="detail-modal-image">
+        <div className="detail-modal-header detail-modal-image">
           <SmartImage
             id="modal-img"
             src={item.img || item.image}
@@ -84,7 +126,7 @@ export default function DestinationModal({ item, onClose, type = 'explore' }) {
           </span>
         </div>
 
-        <div className="detail-modal-content">
+        <div className="detail-modal-body detail-modal-content">
           <h3 className="detail-modal-title" id="modal-title">{item.name}</h3>
           <span className="detail-modal-location" id="modal-location">
             {item.state || item.location}

@@ -39,7 +39,6 @@ export default function TopPlaces() {
 
   useEffect(() => {
     document.title = "Explore India — India's Most Loved Destinations";
-    window.scrollTo(0, 0);
 
     const controller = new AbortController();
     fetchPlaces(controller.signal);

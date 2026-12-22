@@ -48,6 +48,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   const animStartTimeRef = useRef(0);
   const animDurationRef = useRef(450);
   const isSlidingRef = useRef(false);
+  const slideSourceRef = useRef('autoplay');
   const interruptedSlideRef = useRef(false);
   const animFrameIdRef = useRef(null);
   const restTimerRef = useRef(null);
@@ -58,6 +59,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   const gestureLockRef = useRef(null);
   const dragStartXRef = useRef(0);
   const suppressClickUntilRef = useRef(0);
+  const suppressOutsideClearUntilRef = useRef(0);
 
   // Number of repeated sets for seamless infinite loop (5 sets)
   const SET_COUNT = 5;
@@ -137,7 +139,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   // Apply track transform
   const setTrackTransform = (x) => {
     if (trackRef.current) {
-      trackRef.current.style.transform = `translateX(${x}px)`;
+      trackRef.current.style.transform = `translate3d(${x}px, 0, 0)`;
     }
   };
 
@@ -246,7 +248,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
 
   // Smooth slide to target position with duration (ms)
   const startSlideTo = useCallback(
-    (targetX, duration = 450, onDone = null) => {
+    (targetX, duration = 450, onDone = null, source = 'autoplay') => {
       if (animFrameIdRef.current) {
         cancelAnimationFrame(animFrameIdRef.current);
         animFrameIdRef.current = null;
@@ -255,6 +257,8 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
         clearTimeout(restTimerRef.current);
         restTimerRef.current = null;
       }
+
+      slideSourceRef.current = source;
 
       if (prefersReducedMotion || duration <= 0) {
         currentXRef.current = targetX;
@@ -314,13 +318,13 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
           triggerAutoplaySlide();
         }, 3000);
       }
-    });
+    }, 'autoplay');
   }, [allFitStationary, prefersReducedMotion, getStep, getBaseOffset, startSlideTo, wrapPosition]);
 
   // Manage Autoplay cycle and immediate pause / mid-slide resume
   useEffect(() => {
     if (isPaused) {
-      if (animFrameIdRef.current) {
+      if (animFrameIdRef.current && slideSourceRef.current === 'autoplay') {
         cancelAnimationFrame(animFrameIdRef.current);
         animFrameIdRef.current = null;
         if (isSlidingRef.current) {
@@ -332,6 +336,8 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
         clearTimeout(restTimerRef.current);
         restTimerRef.current = null;
       }
+    } else if (isSlidingRef.current) {
+      // A user-initiated slide is already in flight; its onDone schedules autoplay
     } else {
       if (interruptedSlideRef.current && Math.abs(targetXRef.current - currentXRef.current) > 0.5) {
         const stepSize = getStep();
@@ -343,7 +349,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
               triggerAutoplaySlide();
             }, 3000);
           }
-        });
+        }, 'autoplay');
       } else {
         restTimerRef.current = setTimeout(() => {
           triggerAutoplaySlide();
@@ -351,6 +357,15 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
       }
     }
 
+    return () => {
+      if (restTimerRef.current) {
+        clearTimeout(restTimerRef.current);
+        restTimerRef.current = null;
+      }
+    };
+  }, [isPaused, triggerAutoplaySlide, startSlideTo, getStep]);
+
+  useEffect(() => {
     return () => {
       if (animFrameIdRef.current) {
         cancelAnimationFrame(animFrameIdRef.current);
@@ -361,7 +376,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
         restTimerRef.current = null;
       }
     };
-  }, [isPaused, triggerAutoplaySlide, startSlideTo, getStep]);
+  }, []);
 
   // Arrow controls: move row 1 card in indicated direction
   const handleArrowClick = (direction) => {
@@ -391,7 +406,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
           triggerAutoplaySlide();
         }, 3000);
       }
-    });
+    }, 'user');
   };
 
   // Touch drag / swipe handlers
@@ -471,7 +486,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
             triggerAutoplaySlide();
           }, 3000);
         }
-      });
+      }, 'user');
     }
   };
 
@@ -485,6 +500,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   useEffect(() => {
     const handleOutside = (e) => {
       if (selectedFlatIdx === null) return;
+      if (Date.now() < suppressOutsideClearUntilRef.current) return;
       if (viewportRef.current && !viewportRef.current.contains(e.target)) {
         setSelectedFlatIdx(null);
       }
@@ -503,22 +519,46 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     revealCard: (name) => {
       if (!name || !destinations.length) return false;
       const cleanName = name.toLowerCase().trim();
-      const matchIdx = destinations.findIndex(
+      let matchIdx = destinations.findIndex(
         (d) =>
-          (d.title && d.title.toLowerCase().includes(cleanName)) ||
-          (d.destination && d.destination.toLowerCase().includes(cleanName))
+          (d.title && d.title.toLowerCase().trim() === cleanName) ||
+          (d.destination && d.destination.toLowerCase().trim() === cleanName)
       );
+      if (matchIdx === -1) {
+        matchIdx = destinations.findIndex(
+          (d) =>
+            (d.title && d.title.toLowerCase().includes(cleanName)) ||
+            (d.destination && d.destination.toLowerCase().includes(cleanName))
+        );
+      }
 
-      if (matchIdx !== -1) {
-        const targetFlatIdx = MIDDLE_SET_INDEX * n + matchIdx;
-        setSelectedFlatIdx(targetFlatIdx);
+      if (matchIdx === -1) return false;
+
+      if (restTimerRef.current) {
+        clearTimeout(restTimerRef.current);
+        restTimerRef.current = null;
+      }
+      interruptedSlideRef.current = false;
+      suppressOutsideClearUntilRef.current = Date.now() + 450;
+
+      const targetFlatIdx = MIDDLE_SET_INDEX * n + matchIdx;
+      setSelectedFlatIdx(targetFlatIdx);
+
+      if (!allFitStationary) {
+        wrapPosition();
         const stepSize = getStep();
         const base = getBaseOffset();
         const targetX = base - matchIdx * stepSize;
-        startSlideTo(targetX, 500);
-        return true;
+        startSlideTo(targetX, 500, null, 'user');
       }
-      return false;
+
+      if (sectionRef.current) {
+        sectionRef.current.scrollIntoView({
+          behavior: prefersReducedMotion ? 'auto' : 'smooth',
+          block: 'center'
+        });
+      }
+      return true;
     }
   }));
 

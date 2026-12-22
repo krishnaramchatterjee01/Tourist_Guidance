@@ -1,7 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
 import logoImg from '../assets/images/logo.png';
+import {
+  acquireScrollLock,
+  releaseScrollLock,
+  registerOverlayEscape,
+  unregisterOverlayEscape,
+  getTopmostOverlayId,
+  scheduleSearchFocus
+} from '../utils/scrollPolicy';
+
+const NAVBAR_LOCK_OWNER = 'navbar-mobile-menu';
+const NAVBAR_OVERLAY_PRIORITY = 9999;
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -9,10 +20,15 @@ export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
+  const cancelFocusRef = useRef(null);
+  const mobileCloseBtnRef = useRef(null);
+  const openerFocusRef = useRef(null);
+  const restoreFocusOnCloseRef = useRef(false);
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const next = window.scrollY > 40;
+      setIsScrolled((prev) => (prev === next ? prev : next));
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -20,45 +36,94 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
+  // Close mobile menu and cancel pending search focus when route changes
   useEffect(() => {
+    restoreFocusOnCloseRef.current = false;
     setIsMobileMenuOpen(false);
-    document.body.style.overflow = '';
-  }, [location.pathname]);
+    releaseScrollLock(NAVBAR_LOCK_OWNER);
+    unregisterOverlayEscape(NAVBAR_LOCK_OWNER);
+    if (cancelFocusRef.current) {
+      cancelFocusRef.current();
+      cancelFocusRef.current = null;
+    }
+  }, [location.pathname, location.search]);
 
-  // Handle escape key to close mobile menu
+  // Coordinate scroll lock, topmost-only Escape handling, and focus restoration
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && isMobileMenuOpen) {
+    if (!isMobileMenuOpen) {
+      releaseScrollLock(NAVBAR_LOCK_OWNER);
+      unregisterOverlayEscape(NAVBAR_LOCK_OWNER);
+      return undefined;
+    }
+
+    openerFocusRef.current = typeof document !== 'undefined' ? document.activeElement : null;
+    restoreFocusOnCloseRef.current = false;
+    acquireScrollLock(NAVBAR_LOCK_OWNER);
+    registerOverlayEscape(NAVBAR_LOCK_OWNER, {
+      priority: NAVBAR_OVERLAY_PRIORITY,
+      onEscape: () => {
+        restoreFocusOnCloseRef.current = true;
         setIsMobileMenuOpen(false);
-        document.body.style.overflow = '';
+      },
+      restoreFocus: () => {
+        mobileCloseBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+
+    if (getTopmostOverlayId() === NAVBAR_LOCK_OWNER) {
+      mobileCloseBtnRef.current?.focus({ preventScroll: true });
+    }
+
+    return () => {
+      releaseScrollLock(NAVBAR_LOCK_OWNER);
+      const remaining = unregisterOverlayEscape(NAVBAR_LOCK_OWNER);
+      if (restoreFocusOnCloseRef.current) {
+        restoreFocusOnCloseRef.current = false;
+        if (remaining && typeof remaining.restoreFocus === 'function') {
+          remaining.restoreFocus();
+        } else if (openerFocusRef.current?.isConnected && typeof openerFocusRef.current.focus === 'function') {
+          openerFocusRef.current.focus({ preventScroll: true });
+        }
       }
     };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
+  useEffect(() => {
+    return () => {
+      if (cancelFocusRef.current) {
+        cancelFocusRef.current();
+        cancelFocusRef.current = null;
+      }
+    };
+  }, []);
+
   const toggleMobileMenu = () => {
-    setIsMobileMenuOpen((prev) => {
-      const next = !prev;
-      document.body.style.overflow = next ? 'hidden' : '';
-      return next;
-    });
+    restoreFocusOnCloseRef.current = isMobileMenuOpen;
+    setIsMobileMenuOpen((prev) => !prev);
   };
 
-  const closeMobileMenu = () => {
+  const dismissMobileMenu = () => {
+    restoreFocusOnCloseRef.current = true;
     setIsMobileMenuOpen(false);
-    document.body.style.overflow = '';
+  };
+
+  const closeMobileMenuForNav = () => {
+    restoreFocusOnCloseRef.current = false;
+    setIsMobileMenuOpen(false);
   };
 
   const handleSearchShortcut = (e) => {
     e.preventDefault();
+    if (isMobileMenuOpen) {
+      restoreFocusOnCloseRef.current = false;
+      setIsMobileMenuOpen(false);
+    }
+    if (cancelFocusRef.current) {
+      cancelFocusRef.current();
+      cancelFocusRef.current = null;
+    }
     if (location.pathname === '/' || location.pathname === '/index.html') {
-      const searchInput = document.getElementById('search-input');
-      if (searchInput) {
-        searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        setTimeout(() => searchInput.focus(), 450);
-      }
+      cancelFocusRef.current = scheduleSearchFocus();
     } else {
       navigate('/#search');
     }
@@ -162,22 +227,29 @@ export default function Navbar() {
 
       {/* ===== 2. MOBILE MENU OVERLAY ===== */}
       <div className={`mobile-menu ${isMobileMenuOpen ? 'active' : ''}`} id="mobile-menu" aria-hidden={!isMobileMenuOpen}>
-        <button className="mobile-menu-close" id="mobile-menu-close" onClick={closeMobileMenu} aria-label="Close menu" type="button">
+        <button
+          ref={mobileCloseBtnRef}
+          className="mobile-menu-close"
+          id="mobile-menu-close"
+          onClick={dismissMobileMenu}
+          aria-label="Close menu"
+          type="button"
+        >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
-        <NavLink to="/" end onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink to="/" end onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
           Home
         </NavLink>
-        <NavLink to="/states" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive || isStatesActive ? 'active' : ''}`}>
+        <NavLink to="/states" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive || isStatesActive ? 'active' : ''}`}>
           States
         </NavLink>
-        <NavLink to="/top-places" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink to="/top-places" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
           Top Places
         </NavLink>
-        <NavLink to="/explore" onClick={closeMobileMenu} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink to="/explore" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
           Explore
         </NavLink>
       </div>

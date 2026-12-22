@@ -1,29 +1,66 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import SmartImage from './common/SmartImage';
 import RestrictionBadge from './common/RestrictionBadge';
 import { formatAccessWarningSummary } from '../utils/districtPlaces';
 import { buildGoogleMapsDestinationUrl } from '../utils/spotDetailViewModel';
+import {
+  acquireScrollLock,
+  releaseScrollLock,
+  registerOverlayEscape,
+  unregisterOverlayEscape,
+  getTopmostOverlayId
+} from '../utils/scrollPolicy';
+
+const ATTRACTION_MODAL_LOCK_OWNER = 'attraction-modal';
+const ATTRACTION_MODAL_PRIORITY = 10000;
 
 export default function AttractionModal({ spot, onClose }) {
+  const closeBtnRef = useRef(null);
+  const openerFocusRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  const restoreFocusOnCloseRef = useRef(false);
+  onCloseRef.current = onClose;
+
+  const dismissByUser = () => {
+    restoreFocusOnCloseRef.current = true;
+    onCloseRef.current();
+  };
+
   useEffect(() => {
-    if (spot) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
+    if (!spot) {
+      releaseScrollLock(ATTRACTION_MODAL_LOCK_OWNER);
+      unregisterOverlayEscape(ATTRACTION_MODAL_LOCK_OWNER);
+      return undefined;
     }
 
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && spot) {
-        onClose();
+    openerFocusRef.current = typeof document !== 'undefined' ? document.activeElement : null;
+    restoreFocusOnCloseRef.current = false;
+    acquireScrollLock(ATTRACTION_MODAL_LOCK_OWNER);
+    registerOverlayEscape(ATTRACTION_MODAL_LOCK_OWNER, {
+      priority: ATTRACTION_MODAL_PRIORITY,
+      onEscape: dismissByUser,
+      restoreFocus: () => {
+        closeBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+
+    if (getTopmostOverlayId() === ATTRACTION_MODAL_LOCK_OWNER) {
+      closeBtnRef.current?.focus({ preventScroll: true });
+    }
+
+    return () => {
+      releaseScrollLock(ATTRACTION_MODAL_LOCK_OWNER);
+      const remaining = unregisterOverlayEscape(ATTRACTION_MODAL_LOCK_OWNER);
+      if (restoreFocusOnCloseRef.current) {
+        restoreFocusOnCloseRef.current = false;
+        if (remaining && typeof remaining.restoreFocus === 'function') {
+          remaining.restoreFocus();
+        } else if (openerFocusRef.current?.isConnected && typeof openerFocusRef.current.focus === 'function') {
+          openerFocusRef.current.focus({ preventScroll: true });
+        }
       }
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [spot, onClose]);
+  }, [Boolean(spot)]);
 
   if (!spot) return null;
 
@@ -45,15 +82,17 @@ export default function AttractionModal({ spot, onClose }) {
       aria-modal="true"
       aria-hidden={!spot}
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) dismissByUser();
       }}
     >
       <div className="attraction-modal">
         <button
+          ref={closeBtnRef}
+          type="button"
           className="modal-close-btn"
           id="modal-close-btn"
           aria-label="Close attraction details"
-          onClick={onClose}
+          onClick={dismissByUser}
         >
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>

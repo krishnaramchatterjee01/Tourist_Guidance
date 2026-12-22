@@ -826,6 +826,7 @@
   align-items: center;
   justify-content: center;
   padding: 24px;
+  overscroll-behavior: contain;
   opacity: 0;
   visibility: hidden;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
@@ -846,6 +847,8 @@
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
   box-shadow: var(--shadow-lg);
   transform: scale(0.92) translateY(20px);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
@@ -857,9 +860,11 @@
 }
 
 .modal-close-btn {
-  position: absolute;
-  top: 18px;
-  right: 18px;
+  position: sticky;
+  top: 16px;
+  align-self: flex-end;
+  flex-shrink: 0;
+  margin: 16px 16px -54px 0;
   width: 38px;
   height: 38px;
   border-radius: 50%;
@@ -884,6 +889,7 @@
 .modal-media {
   position: relative;
   aspect-ratio: 16 / 10;
+  flex-shrink: 0;
   background: var(--bg-secondary);
   overflow: hidden;
 }
@@ -1447,6 +1453,8 @@
   box-shadow: var(--shadow-lg);
   max-height: 280px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   z-index: 30;
   text-align: left;
 }

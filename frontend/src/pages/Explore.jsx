@@ -39,7 +39,6 @@ export default function Explore() {
 
   useEffect(() => {
     document.title = 'Explore India — Curated Indian Travel Destinations';
-    window.scrollTo(0, 0);
 
     const controller = new AbortController();
     fetchDestinations(controller.signal);

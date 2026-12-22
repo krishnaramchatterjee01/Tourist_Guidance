@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
+import React, { useEffect, useLayoutEffect, useRef } from 'react';
+import { Routes, Route, useLocation, useNavigationType } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
@@ -13,24 +13,164 @@ import DistrictPlaces from './pages/DistrictPlaces';
 import SpotDetail from './pages/SpotDetail';
 import ComingSoon from './pages/ComingSoon';
 import AdminImages from './pages/AdminImages';
+import {
+  getLogicalPageKey,
+  classifyRouteScrollAction,
+  createScrollPositionStore,
+  scheduleSearchFocus,
+  scheduleScrollRestoration,
+  prefersReducedMotion
+} from './utils/scrollPolicy';
 
 export default function App() {
   const location = useLocation();
+  const navigationType = useNavigationType();
 
-  // Scroll to top on route change unless hash is present
-  useEffect(() => {
-    if (location.hash === '#search') {
-      setTimeout(() => {
-        const el = document.getElementById('search-input');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          el.focus();
-        }
-      }, 350);
-    } else if (!location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  const currentEntry = {
+    key: location.key || 'default',
+    pathname: location.pathname,
+    search: location.search,
+    hash: location.hash,
+    logicalPageKey: getLogicalPageKey(location.pathname, location.search)
+  };
+
+  const storeRef = useRef(null);
+  if (!storeRef.current) {
+    storeRef.current = createScrollPositionStore({ maxEntries: 50 });
+  }
+
+  const committedEntryRef = useRef(null);
+  const activeKeyRef = useRef(currentEntry.key);
+  const blockScrollWritesRef = useRef(false);
+  const cancelPendingRef = useRef(null);
+
+  // Synchronously seal the outgoing history entry BEFORE React mutates the DOM
+  // so browser scroll clamping on route collapse cannot overwrite its saved Y.
+  if (committedEntryRef.current && committedEntryRef.current.key !== currentEntry.key) {
+    if (!blockScrollWritesRef.current && typeof window !== 'undefined') {
+      storeRef.current.set(committedEntryRef.current.key, {
+        x: window.scrollX,
+        y: window.scrollY
+      });
     }
-  }, [location.pathname, location.search, location.hash]);
+    blockScrollWritesRef.current = true;
+  }
+
+  // Coordinate browser native scroll restoration without permanently mutating global setting
+  useEffect(() => {
+    if (typeof window === 'undefined' || !window.history || !('scrollRestoration' in window.history)) {
+      return undefined;
+    }
+    const previousRestoration = window.history.scrollRestoration;
+    try {
+      window.history.scrollRestoration = 'manual';
+    } catch {
+      return undefined;
+    }
+
+    const restoreSetting = () => {
+      try {
+        window.history.scrollRestoration = previousRestoration;
+      } catch {
+        // Ignore read-only environments
+      }
+    };
+
+    window.addEventListener('pagehide', restoreSetting);
+    return () => {
+      window.removeEventListener('pagehide', restoreSetting);
+      restoreSetting();
+    };
+  }, []);
+
+  // Track settled scroll position per history key
+  useEffect(() => {
+    const recordScroll = () => {
+      if (blockScrollWritesRef.current) return;
+      storeRef.current.set(activeKeyRef.current, {
+        x: window.scrollX,
+        y: window.scrollY
+      });
+    };
+
+    const handlePopStateCapture = () => {
+      // Save outgoing scroll position if not already collapsed
+      if (!blockScrollWritesRef.current) {
+        storeRef.current.set(activeKeyRef.current, {
+          x: window.scrollX,
+          y: window.scrollY
+        });
+      }
+      blockScrollWritesRef.current = true;
+    };
+
+    window.addEventListener('scroll', recordScroll, { passive: true });
+    window.addEventListener('popstate', handlePopStateCapture, { capture: true });
+    return () => {
+      window.removeEventListener('scroll', recordScroll);
+      window.removeEventListener('popstate', handlePopStateCapture, { capture: true });
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    if (cancelPendingRef.current) {
+      cancelPendingRef.current();
+      cancelPendingRef.current = null;
+    }
+
+    const prevEntry = committedEntryRef.current;
+    const savedPos = storeRef.current.get(currentEntry.key);
+    const action = classifyRouteScrollAction({
+      prevEntry,
+      nextEntry: currentEntry,
+      navigationType,
+      hasSavedPosition: Boolean(savedPos)
+    });
+
+    activeKeyRef.current = currentEntry.key;
+    committedEntryRef.current = currentEntry;
+
+    if (action === 'reset-top') {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      storeRef.current.set(currentEntry.key, { x: 0, y: 0 });
+      blockScrollWritesRef.current = false;
+    } else if (action === 'restore') {
+      blockScrollWritesRef.current = true;
+      cancelPendingRef.current = scheduleScrollRestoration(savedPos, {
+        onSettled: () => {
+          blockScrollWritesRef.current = false;
+          storeRef.current.set(currentEntry.key, {
+            x: window.scrollX,
+            y: window.scrollY
+          });
+        }
+      });
+    } else if (action === 'focus-search') {
+      blockScrollWritesRef.current = false;
+      cancelPendingRef.current = scheduleSearchFocus();
+    } else if (action === 'anchor') {
+      blockScrollWritesRef.current = false;
+      const targetId = currentEntry.hash.replace(/^#/, '');
+      if (targetId) {
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.scrollIntoView({
+            behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+            block: 'start'
+          });
+        }
+      }
+    } else {
+      blockScrollWritesRef.current = false;
+    }
+
+    return () => {
+      if (cancelPendingRef.current) {
+        cancelPendingRef.current();
+        cancelPendingRef.current = null;
+      }
+    };
+  }, [currentEntry.key, currentEntry.pathname, currentEntry.search, currentEntry.hash, currentEntry.logicalPageKey, navigationType]);
 
   return (
     <>

@@ -39,7 +39,6 @@ export default function States() {
 
   useEffect(() => {
     document.title = 'Explore India by State — 28 States & 8 Union Territories';
-    window.scrollTo(0, 0);
 
     const controller = new AbortController();
     fetchRegions(controller.signal);

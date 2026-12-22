@@ -38,8 +38,12 @@ export default function DistrictPlaces() {
   const [invalidCategoryError, setInvalidCategoryError] = useState(null);
   const [searchInput, setSearchInput] = useState(trimmedSearch);
   const [activeSpot, setActiveSpot] = useState(null);
+  const [minResultsHeight, setMinResultsHeight] = useState(null);
 
   const requestTrackerRef = useRef(createLatestRequestTracker());
+  const resultsSectionRef = useRef(null);
+  const loadedDistrictKeyRef = useRef(null);
+  const requestDistrictKey = `${stateHint}:${districtSlug}`;
 
   useEffect(() => {
     setSearchInput(trimmedSearch);
@@ -48,6 +52,15 @@ export default function DistrictPlaces() {
   const fetchPlaces = useCallback(
     (signal) => {
       const seq = requestTrackerRef.current.begin();
+      const isSameDistrict = loadedDistrictKeyRef.current === requestDistrictKey;
+      if (!isSameDistrict) {
+        loadedDistrictKeyRef.current = null;
+        setPayload(null);
+        setMinResultsHeight(null);
+      } else {
+        const currentHeight = resultsSectionRef.current?.offsetHeight || 0;
+        setMinResultsHeight(currentHeight > 0 ? currentHeight : null);
+      }
       setLoading(true);
       setError(null);
       setInvalidCategoryError(null);
@@ -62,14 +75,19 @@ export default function DistrictPlaces() {
       })
         .then((data) => {
           if (!requestTrackerRef.current.isCurrent(seq, signal)) return;
+          loadedDistrictKeyRef.current = requestDistrictKey;
           setPayload(data);
+          setMinResultsHeight(null);
           setLoading(false);
         })
         .catch((err) => {
           if (err.name === 'AbortError') return;
           if (!requestTrackerRef.current.isCurrent(seq, signal)) return;
 
+          setMinResultsHeight(null);
+
           if (err.status === 400 && err.data?.invalidCategory) {
+            loadedDistrictKeyRef.current = err.data?.district ? requestDistrictKey : null;
             setPayload(err.data?.district ? { district: err.data.district, places: [] } : null);
             setInvalidCategoryError(err.message || `Unsupported category '${err.data.requestedCategory}'`);
             setLoading(false);
@@ -77,18 +95,20 @@ export default function DistrictPlaces() {
           }
 
           if (err.status === 404) {
+            loadedDistrictKeyRef.current = null;
             setPayload(null);
             setError(null);
             setLoading(false);
             return;
           }
 
+          loadedDistrictKeyRef.current = null;
           setPayload(null);
           setError(err.message || 'Unable to connect to the database');
           setLoading(false);
         });
     },
-    [stateHint, districtSlug, categoryState.valid, categoryState.category, rawCategory, trimmedSearch]
+    [stateHint, districtSlug, requestDistrictKey, categoryState.valid, categoryState.category, rawCategory, trimmedSearch]
   );
 
   useEffect(() => {
@@ -163,7 +183,11 @@ export default function DistrictPlaces() {
     );
   };
 
-  if (loading) {
+  const hasLoadedSameDistrict = Boolean(
+    payload?.district && loadedDistrictKeyRef.current === requestDistrictKey
+  );
+
+  if (loading && !hasLoadedSameDistrict) {
     return (
       <main className="dpl-page" id="main-content">
         <div className="dpl-state-box" id="dpl-loading" role="status" aria-live="polite">
@@ -246,7 +270,9 @@ export default function DistrictPlaces() {
               </p>
             </div>
             <span className="district-counter-badge" id="dpl-count-badge">
-              {places.length} {places.length === 1 ? 'Tourist Spot' : 'Tourist Spots'}
+              {loading
+                ? 'Updating...'
+                : `${places.length} ${places.length === 1 ? 'Tourist Spot' : 'Tourist Spots'}`}
             </span>
           </div>
 
@@ -298,9 +324,21 @@ export default function DistrictPlaces() {
       </header>
 
       {/* Main Content Area */}
-      <section className="dpl-results-section" aria-label={`${district.name} tourist spots list`}>
+      <section
+        ref={resultsSectionRef}
+        className="dpl-results-section"
+        aria-label={`${district.name} tourist spots list`}
+        style={minResultsHeight ? { minHeight: `${minResultsHeight}px` } : undefined}
+      >
+        {loading && (
+          <div className="dpl-state-box" id="dpl-loading" role="status" aria-live="polite">
+            <div className="dl-spinner" aria-hidden="true" />
+            <p>Updating tourist places in {district.name}...</p>
+          </div>
+        )}
+
         {/* Unsupported Category State */}
-        {(invalidCategoryError || !categoryState.valid) && (
+        {!loading && (invalidCategoryError || !categoryState.valid) && (
           <div className="no-results-card dpl-empty-card" id="dpl-invalid-category" style={{ display: 'block' }}>
             <div className="no-results-icon" aria-hidden="true">🧭</div>
             <h2>Unsupported Category</h2>
@@ -319,7 +357,7 @@ export default function DistrictPlaces() {
         )}
 
         {/* Honest Unavailable-Data State for Top Rated / Offbeat when DB lacks classification metadata */}
-        {categoryState.valid && !invalidCategoryError && isClassificationUnavailable && (
+        {!loading && categoryState.valid && !invalidCategoryError && isClassificationUnavailable && (
           <div className="no-results-card dpl-empty-card" id="dpl-unavailable-state" style={{ display: 'block' }}>
             <div className="no-results-icon" aria-hidden="true">
               {categoryState.category === 'top-rated' ? '⭐' : '🌿'}
@@ -345,7 +383,8 @@ export default function DistrictPlaces() {
         )}
 
         {/* Empty Results State (e.g. search term matched no spots in this district) */}
-        {categoryState.valid &&
+        {!loading &&
+          categoryState.valid &&
           !invalidCategoryError &&
           !isClassificationUnavailable &&
           places.length === 0 && (
@@ -369,7 +408,7 @@ export default function DistrictPlaces() {
           )}
 
         {/* Tourist Spot Cards Grid (Reusing shared .attractions-grid & .dpl-spots-grid styles) */}
-        {categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && places.length > 0 && (
+        {!loading && categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && places.length > 0 && (
           <div className="attractions-grid dpl-spots-grid" id="dpl-spots-grid">
             {places.map((spot, idx) => {
               const isSearchOnlyMap =
@@ -456,7 +495,7 @@ export default function DistrictPlaces() {
           </div>
         )}
 
-        {categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && informationalPlaces.length > 0 && (
+        {!loading && categoryState.valid && !invalidCategoryError && !isClassificationUnavailable && informationalPlaces.length > 0 && (
           <aside className="dpl-informational-section" id="dpl-informational-references" aria-label="Informational reference entries">
             <h2 className="dpl-informational-heading">Informational &amp; Access-Restricted References</h2>
             <p className="dpl-informational-subtitle">

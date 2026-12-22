@@ -8,7 +8,6 @@ export default function ComingSoon() {
 
   useEffect(() => {
     document.title = `${decodedTitle} — Explore India`;
-    window.scrollTo(0, 0);
   }, [decodedTitle]);
 
   return (

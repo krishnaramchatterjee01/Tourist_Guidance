@@ -495,7 +495,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
         if (sectionRef.current) {
           sectionRef.current.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
-            block: 'nearest'
+            block: 'center'
           });
         }
         return true;
@@ -526,7 +526,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       if (sectionRef.current) {
         sectionRef.current.scrollIntoView({
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
-          block: 'nearest'
+          block: 'center'
         });
       }
       startSlideTo(base - targetStart * stepSize, 450, null, 'user');
