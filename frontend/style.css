@@ -458,6 +458,9 @@ input {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--bg-glass-heavy);
   backdrop-filter: blur(var(--glass-blur-heavy));
   -webkit-backdrop-filter: blur(var(--glass-blur-heavy));
@@ -542,6 +545,7 @@ input {
    ------------------------------------------------------------ */
 .hero {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -979,7 +983,7 @@ input {
   box-sizing: border-box !important;
   overflow-x: clip !important;
   overflow-y: visible !important;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   overscroll-behavior-x: contain;
 }
 
@@ -1372,7 +1376,7 @@ input {
   padding-left: var(--td-pad-x, 18px) !important;
   padding-right: var(--td-pad-x, 18px) !important;
   box-sizing: border-box !important;
-  touch-action: pan-y !important;
+  touch-action: pan-y pinch-zoom !important;
   overscroll-behavior-x: contain !important;
 }
 
@@ -2552,6 +2556,7 @@ input {
   .hero {
     padding: 110px 16px 50px;
     min-height: 85vh;
+    min-height: 85svh;
   }
 
   .desktop-break {
@@ -2792,7 +2797,7 @@ input {
   box-shadow: var(--shadow-sm);
   max-width: 100%;
   overflow-x: auto;
-  touch-action: pan-x;
+  touch-action: auto;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;

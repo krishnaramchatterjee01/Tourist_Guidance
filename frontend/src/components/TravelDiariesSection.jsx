@@ -410,10 +410,21 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     }, 'user');
   };
 
-  // Touch drag / swipe handlers
+  // Touch drag / swipe handlers (avoid React state churn during vertical page swipes)
   const handleTouchStart = (e) => {
-    setIsTouchingCard(true);
     if (allFitStationary) return;
+    if (e.touches && e.touches.length > 1) {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsTouchingCard(false);
+        const stepSize = getStep();
+        const base = getBaseOffset();
+        const snappedOffset = Math.round((currentXRef.current - base) / stepSize) * stepSize + base;
+        startSlideTo(snappedOffset, 200, null, 'user');
+      }
+      gestureLockRef.current = 'multitouch';
+      return;
+    }
     if (animFrameIdRef.current) {
       cancelAnimationFrame(animFrameIdRef.current);
       animFrameIdRef.current = null;
@@ -427,7 +438,8 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
       restTimerRef.current = null;
     }
 
-    const touch = e.touches[0];
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
     touchStartPosRef.current = { x: touch.clientX, y: touch.clientY };
     dragStartXRef.current = currentXRef.current;
     isDraggingRef.current = false;
@@ -435,20 +447,34 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   };
 
   const handleTouchMove = (e) => {
-    if (allFitStationary || gestureLockRef.current === 'vertical') return;
-    const touch = e.touches[0];
+    if (allFitStationary || gestureLockRef.current === 'vertical' || gestureLockRef.current === 'multitouch') return;
+    if (e.touches && e.touches.length > 1) {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsTouchingCard(false);
+        const stepSize = getStep();
+        const base = getBaseOffset();
+        const snappedOffset = Math.round((currentXRef.current - base) / stepSize) * stepSize + base;
+        startSlideTo(snappedOffset, 200, null, 'user');
+      }
+      gestureLockRef.current = 'multitouch';
+      return;
+    }
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
     const dx = touch.clientX - touchStartPosRef.current.x;
     const dy = touch.clientY - touchStartPosRef.current.y;
 
     if (!isDraggingRef.current) {
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+      if (Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) > 6) {
         gestureLockRef.current = 'vertical';
         return; // Preserve normal vertical page scroll momentum
       }
-      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         gestureLockRef.current = 'horizontal';
         isDraggingRef.current = true;
         interruptedSlideRef.current = false;
+        setIsTouchingCard(true);
       }
     }
 
@@ -470,11 +496,16 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     }
   };
 
-  const handleTouchEnd = () => {
-    setIsTouchingCard(false);
+  const handleTouchEnd = (e) => {
+    const remainingTouches = e?.touches ? e.touches.length : 0;
+    if (e?.type !== 'touchcancel' && remainingTouches > 0) return;
+    const wasDragging = isDraggingRef.current;
+    if (wasDragging) {
+      setIsTouchingCard(false);
+    }
     gestureLockRef.current = null;
     if (allFitStationary) return;
-    if (isDraggingRef.current) {
+    if (wasDragging) {
       isDraggingRef.current = false;
       suppressClickUntilRef.current = Date.now() + 250;
       const stepSize = getStep();
@@ -488,6 +519,10 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
           }, 3000);
         }
       }, 'user');
+    } else if (!isPausedRef.current && !restTimerRef.current) {
+      restTimerRef.current = setTimeout(() => {
+        triggerAutoplaySlide();
+      }, 3000);
     }
   };
 

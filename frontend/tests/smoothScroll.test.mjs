@@ -307,4 +307,35 @@ describe('Phase 2 Lenis + GSAP Smooth Scroll Integration', () => {
       assert.match(code, /data-lenis-prevent-horizontal/);
     }
   });
+
+  test('Phase 3 mobile touch-action, pinch-zoom, ScrollTrigger mobile resize guard, and carousel touch-start invariants hold', () => {
+    const styleCss = fs.readFileSync(path.join(frontendRoot, 'style.css'), 'utf8');
+    const filterTabsBlock = styleCss.match(/\.filter-tabs\s*\{[\s\S]*?\}/)?.[0] || '';
+    assert.match(filterTabsBlock, /touch-action:\s*auto/);
+    const attractionsViewportBlock = styleCss.match(/#attractions\s+\.attractions-viewport\s*\{[\s\S]*?\}/)?.[0] || '';
+    assert.match(attractionsViewportBlock, /touch-action:\s*pan-y\s+pinch-zoom/);
+    const diariesViewportBlock = styleCss.match(/#top-places\s+\.travel-diaries-viewport\s*\{[\s\S]*?\}/)?.[0] || '';
+    assert.match(diariesViewportBlock, /touch-action:\s*pan-y\s+pinch-zoom/);
+    assert.match(styleCss, /min-height:\s*100svh/);
+    assert.match(styleCss, /height:\s*100dvh/);
+
+    const homeCode = fs.readFileSync(path.join(frontendRoot, 'src/pages/Home.jsx'), 'utf8');
+    assert.match(homeCode, /ScrollTrigger\.config\(\{\s*ignoreMobileResize:\s*true\s*\}\)/);
+    assert.match(homeCode, /min-width:\s*769px/);
+    assert.match(homeCode, /max-width:\s*768px/);
+
+    const attCode = fs.readFileSync(path.join(frontendRoot, 'src/components/AttractionsSection.jsx'), 'utf8');
+    const attTouchStart = attCode.match(/const handleTouchStart\s*=\s*\(e\)\s*=>\s*\{[\s\S]*?\n  \};/)?.[0] || '';
+    assert.equal(/setIsInteracting\(true\)/.test(attTouchStart), false);
+    assert.match(attTouchStart, /e\.touches\.length\s*>\s*1/);
+    const attTouchMove = attCode.match(/const handleTouchMove\s*=\s*\(e\)\s*=>\s*\{[\s\S]*?\n  \};/)?.[0] || '';
+    assert.match(attTouchMove, /e\.touches\.length\s*>\s*1/);
+
+    const tdCode = fs.readFileSync(path.join(frontendRoot, 'src/components/TravelDiariesSection.jsx'), 'utf8');
+    const tdTouchStart = tdCode.match(/const handleTouchStart\s*=\s*\(e\)\s*=>\s*\{[\s\S]*?\n  \};/)?.[0] || '';
+    assert.equal(/setIsTouchingCard\(true\)/.test(tdTouchStart), false);
+    assert.match(tdTouchStart, /e\.touches\.length\s*>\s*1/);
+    const tdTouchMove = tdCode.match(/const handleTouchMove\s*=\s*\(e\)\s*=>\s*\{[\s\S]*?\n  \};/)?.[0] || '';
+    assert.match(tdTouchMove, /e\.touches\.length\s*>\s*1/);
+  });
 });

@@ -537,10 +537,22 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     }
   }));
 
-  // Touch swipe handlers
+  // Touch swipe handlers (avoid React state churn during vertical page swipes)
   const handleTouchStart = (e) => {
-    setIsInteracting(true);
     if (allFitStationary) return;
+    if (e.touches && e.touches.length > 1) {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsInteracting(false);
+        const activeLayout = layoutRef.current;
+        const stepSize = activeLayout.stepWidth;
+        const base = -(MIDDLE_SET_INDEX * n * stepSize);
+        const snapIdx = Math.round((currentXRef.current - base) / stepSize);
+        startSlideTo(base + snapIdx * stepSize, 200, null, 'user');
+      }
+      gestureLockRef.current = 'multitouch';
+      return;
+    }
     if (animFrameIdRef.current) {
       cancelAnimationFrame(animFrameIdRef.current);
       animFrameIdRef.current = null;
@@ -554,7 +566,8 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       autoplayTimerRef.current = null;
     }
 
-    const touch = e.touches[0];
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
     touchStartPosRef.current = { x: touch.clientX, y: touch.clientY };
     dragStartXRef.current = currentXRef.current;
     isDraggingRef.current = false;
@@ -562,20 +575,35 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   };
 
   const handleTouchMove = (e) => {
-    if (allFitStationary || gestureLockRef.current === 'vertical') return;
-    const touch = e.touches[0];
+    if (allFitStationary || gestureLockRef.current === 'vertical' || gestureLockRef.current === 'multitouch') return;
+    if (e.touches && e.touches.length > 1) {
+      if (isDraggingRef.current) {
+        isDraggingRef.current = false;
+        setIsInteracting(false);
+        const activeLayout = layoutRef.current;
+        const stepSize = activeLayout.stepWidth;
+        const base = -(MIDDLE_SET_INDEX * n * stepSize);
+        const snapIdx = Math.round((currentXRef.current - base) / stepSize);
+        startSlideTo(base + snapIdx * stepSize, 200, null, 'user');
+      }
+      gestureLockRef.current = 'multitouch';
+      return;
+    }
+    const touch = e.touches && e.touches[0];
+    if (!touch) return;
     const dx = touch.clientX - touchStartPosRef.current.x;
     const dy = touch.clientY - touchStartPosRef.current.y;
 
     if (!isDraggingRef.current) {
-      if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 6) {
+      if (Math.abs(dy) >= Math.abs(dx) && Math.abs(dy) > 6) {
         gestureLockRef.current = 'vertical';
         return;
       }
-      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+      if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.2) {
         gestureLockRef.current = 'horizontal';
         isDraggingRef.current = true;
         interruptedSlideRef.current = false;
+        setIsInteracting(true);
       }
     }
 
@@ -591,10 +619,15 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   };
 
   const handleTouchEnd = (e) => {
-    setIsInteracting(false);
+    const remainingTouches = e?.touches ? e.touches.length : 0;
+    if (e?.type !== 'touchcancel' && remainingTouches > 0) return;
+    const wasDragging = isDraggingRef.current;
+    if (wasDragging) {
+      setIsInteracting(false);
+    }
     gestureLockRef.current = null;
     if (allFitStationary) return;
-    if (isDraggingRef.current) {
+    if (wasDragging) {
       isDraggingRef.current = false;
       suppressClickUntilRef.current = Date.now() + 250;
 
@@ -618,6 +651,10 @@ const AttractionsSection = forwardRef(function AttractionsSection(
           }, AUTOPLAY_INTERVAL_MS);
         }
       }, 'user');
+    } else if (!isAutoplayPausedRef.current && !autoplayTimerRef.current) {
+      autoplayTimerRef.current = setTimeout(() => {
+        triggerAutoplaySlide();
+      }, AUTOPLAY_INTERVAL_MS);
     }
   };
 

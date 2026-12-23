@@ -12,7 +12,7 @@ export const LENIS_TRIAL_OPTIONS = Object.freeze({
   autoRaf: false,
   anchors: false,
   wheelMultiplier: 1,
-  lerp: 0.12,
+  lerp: 0.16,
   respectReducedMotion: true,
   stopInertiaOnNavigate: false,
   allowNestedScroll: false

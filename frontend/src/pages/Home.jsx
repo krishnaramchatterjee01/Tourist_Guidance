@@ -8,6 +8,7 @@ import { getFeaturedDestinations, getDestinations } from '../services/api';
 import { normalizeAttractionSlides, selectAttractionsSource } from '../utils/attractionsCarousel';
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export default function Home() {
   const mainRef = useRef(null);
@@ -114,12 +115,11 @@ export default function Home() {
     }
   }, []);
 
-  // Above-the-fold Hero entrance animation (scoped, compositor-only, reduced-motion safe)
+  // Above-the-fold Hero entrance animation (desktop vs mobile responsive, reduced-motion safe)
   useEffect(() => {
     document.title = 'Explore India — Discover Breathtaking Destinations';
 
-    const mm = gsap.matchMedia(mainRef);
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const playHeroEntrance = ({ yBadge, yTitle, ySearch, durScale, offsetScale }) => {
       const heroTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
 
       const heroBadge = mainRef.current?.querySelector('.hero-badge-wrapper');
@@ -129,41 +129,48 @@ export default function Home() {
       if (heroBadge) {
         heroTl.fromTo(
           heroBadge,
-          { y: 18, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.45, clearProps: 'transform,opacity' },
-          0.05
+          { y: yBadge, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.45 * durScale, clearProps: 'transform,opacity' },
+          0.05 * offsetScale
         );
       }
 
       if (heroTitle) {
         heroTl.fromTo(
           heroTitle,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55, clearProps: 'transform,opacity' },
-          0.14
+          { y: yTitle, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.55 * durScale, clearProps: 'transform,opacity' },
+          0.14 * offsetScale
         );
       }
 
       if (searchContainer) {
         heroTl.fromTo(
           searchContainer,
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5, clearProps: 'transform,opacity' },
-          0.25
+          { y: ySearch, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5 * durScale, clearProps: 'transform,opacity' },
+          0.25 * offsetScale
         );
       }
+    };
+
+    const mm = gsap.matchMedia(mainRef);
+    mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+      playHeroEntrance({ yBadge: 18, yTitle: 24, ySearch: 20, durScale: 1, offsetScale: 1 });
+    });
+    mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      playHeroEntrance({ yBadge: 8, yTitle: 10, ySearch: 8, durScale: 0.5, offsetScale: 0.4 });
     });
 
     return () => mm.revert();
   }, []);
 
-  // Lightweight ScrollTrigger reveals for below-the-fold sections (never pins, scrubs, or hides on fast scroll)
+  // Lightweight ScrollTrigger reveals for below-the-fold sections (desktop vs mobile, POP/fast-flick safe)
   useEffect(() => {
     if (loading || error) return;
     if (!featured.explore.length && !featured.topPlaces.length) return;
 
-    const mm = gsap.matchMedia(mainRef);
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
+    const registerRevealTriggers = ({ yOffset, duration }) => {
       const rootEl = mainRef.current;
       if (!rootEl) return;
 
@@ -182,14 +189,21 @@ export default function Home() {
           trigger: el,
           start: 'top 92%',
           once: true,
-          onEnter: () => {
+          onEnter: (self) => {
+            const rect = el.getBoundingClientRect();
+            const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+            // On rapid flick or history POP below trigger, reveal cleanly without late opacity dip
+            if (self.progress >= 0.99 || rect.bottom < vh * 0.15) {
+              gsap.set(el, { clearProps: 'transform,opacity' });
+              return;
+            }
             gsap.fromTo(
               el,
-              { y: 24, opacity: 0 },
+              { y: yOffset, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.48,
+                duration,
                 ease: 'power2.out',
                 clearProps: 'transform,opacity',
                 overwrite: 'auto'
@@ -200,6 +214,14 @@ export default function Home() {
       });
 
       ScrollTrigger.refresh();
+    };
+
+    const mm = gsap.matchMedia(mainRef);
+    mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+      registerRevealTriggers({ yOffset: 20, duration: 0.42 });
+    });
+    mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      registerRevealTriggers({ yOffset: 10, duration: 0.24 });
     });
 
     return () => mm.revert();

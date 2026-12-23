@@ -191,7 +191,8 @@ export default function Explore() {
                   <SmartImage
                     src={item.img || item.image}
                     alt={item.name}
-                    loading="lazy"
+                    loading={idx < 3 ? 'eager' : 'lazy'}
+                    decoding="async"
                     onlineImageId={item.onlineImageId}
                     provider={item.provider}
                     photographer={item.photographer}
