@@ -771,7 +771,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                       src={dest.image}
                       alt={isCanonicalSet ? (dest.alt || title) : ''}
                       className="attraction-card-img"
-                      loading={!shouldClone || (dest._setIndex >= 1 && dest._setIndex <= 3) ? 'eager' : 'lazy'}
+                      loading={!shouldClone || isCanonicalSet ? 'eager' : 'lazy'}
                       decoding="async"
                       {...getEntityImageProps(dest)}
                     />

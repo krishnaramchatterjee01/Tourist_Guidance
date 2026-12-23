@@ -18,6 +18,7 @@ import {
   classifyWheelGesture,
   evaluateIdleAlignment,
   getProximityRangePx,
+  easeSmoothSectionTransition,
   ALIGNMENT_MIN_MOVEMENT_PX,
   ALIGNMENT_DEADZONE_PX
 } from '../src/utils/homeSectionScroll.js';
@@ -132,8 +133,9 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     );
     assert.deepEqual(
       model.stops.map((s) => `${s.sectionId}:${s.y}:${s.isFooter}`),
-      ['hero:0:false', 'attractions:900:false', 'top-places:1635:false', 'footer:1900:true']
+      ['hero:0:false', 'attractions:900:false', 'top-places:1635:false']
     );
+    assert.equal(model.footerStopY, 1900);
 
     // Tight/zoomed layout where padding is small lifts entryY just enough to clear fixed navbar
     const tightModel = computeHomeSectionModel({
@@ -152,7 +154,7 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     assert.equal(tightModel.sections[1].trailingY, 780);
   });
 
-  test('resolveDiscreteStepTarget steps cleanly through hero -> attractions -> top-places -> footer and reverses, while preserving full end-to-end travel on tall sections', () => {
+  test('resolveDiscreteStepTarget steps cleanly through hero -> attractions -> top-places, lets footer scroll naturally downward, allows upward return, and preserves tall-section end-to-end travel', () => {
     const normalModel = computeHomeSectionModel({
       vh: 900,
       maxScrollY: 1900,
@@ -167,10 +169,11 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
 
     assert.equal(resolveDiscreteStepTarget({ y: 0, direction: 1, model: normalModel })?.sectionId, 'attractions');
     assert.equal(resolveDiscreteStepTarget({ y: 900, direction: 1, model: normalModel })?.sectionId, 'top-places');
-    assert.equal(resolveDiscreteStepTarget({ y: 1635, direction: 1, model: normalModel })?.sectionId, 'footer');
+    // Footer does NOT aggressively snap downward from #top-places
+    assert.equal(resolveDiscreteStepTarget({ y: 1635, direction: 1, model: normalModel }), null);
     assert.equal(resolveDiscreteStepTarget({ y: 1900, direction: 1, model: normalModel }), null);
 
-    // Reverse through same stops
+    // Reverse cleanly from footer back to top-places -> attractions -> hero
     assert.equal(resolveDiscreteStepTarget({ y: 1900, direction: -1, model: normalModel })?.sectionId, 'top-places');
     assert.equal(resolveDiscreteStepTarget({ y: 1635, direction: -1, model: normalModel })?.sectionId, 'attractions');
     assert.equal(resolveDiscreteStepTarget({ y: 900, direction: -1, model: normalModel })?.sectionId, 'hero');
@@ -229,6 +232,29 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     const mouseAfter = classifyWheelGesture({ deltaX: 0, deltaY: -100, deltaMode: 0, now: 1300, recentSmallStreamUntil: tp2.nextSmallStreamUntil });
     assert.equal(mouseAfter.kind, 'discrete');
     assert.equal(mouseAfter.direction, -1);
+
+    // High-resolution mouse sub-ticks (3 x 30px @ 10ms) accumulate into one discrete notch, whereas trackpad <28px does not
+    const hr1 = classifyWheelGesture({ deltaX: 0, deltaY: 30, deltaMode: 0, now: 2000, recentSmallStreamUntil: 0, hiResAcc: 0, hiResLastT: 0 });
+    assert.equal(hr1.kind, 'continuous');
+    const hr2 = classifyWheelGesture({ deltaX: 0, deltaY: 30, deltaMode: 0, now: 2010, recentSmallStreamUntil: hr1.nextSmallStreamUntil, hiResAcc: hr1.nextHiResAcc, hiResLastT: hr1.nextHiResLastT });
+    assert.equal(hr2.kind, 'continuous');
+    const hr3 = classifyWheelGesture({ deltaX: 0, deltaY: 30, deltaMode: 0, now: 2020, recentSmallStreamUntil: hr2.nextSmallStreamUntil, hiResAcc: hr2.nextHiResAcc, hiResLastT: hr2.nextHiResLastT });
+    assert.equal(hr3.kind, 'discrete');
+    assert.equal(hr3.direction, 1);
+
+    // Real 60-80Hz trackpad stream (24px every 14ms) stays continuous and never triggers A
+    const tpFast1 = classifyWheelGesture({ deltaX: 0, deltaY: 24, deltaMode: 0, now: 3000, recentSmallStreamUntil: 0, hiResAcc: 0, hiResLastT: 0 });
+    const tpFast2 = classifyWheelGesture({ deltaX: 0, deltaY: 24, deltaMode: 0, now: 3014, recentSmallStreamUntil: tpFast1.nextSmallStreamUntil, hiResAcc: tpFast1.nextHiResAcc, hiResLastT: tpFast1.nextHiResLastT });
+    const tpFast3 = classifyWheelGesture({ deltaX: 0, deltaY: 24, deltaMode: 0, now: 3028, recentSmallStreamUntil: tpFast2.nextSmallStreamUntil, hiResAcc: tpFast2.nextHiResAcc, hiResLastT: tpFast2.nextHiResLastT });
+    assert.equal(tpFast1.kind, 'continuous');
+    assert.equal(tpFast2.kind, 'continuous');
+    assert.equal(tpFast3.kind, 'continuous');
+
+    // Symmetric smooth section easing avoids extreme early surge while delivering immediate initial motion
+    assert.equal(easeSmoothSectionTransition(0), 0);
+    assert.equal(Number(easeSmoothSectionTransition(0.5).toFixed(2)), 0.5);
+    assert.equal(easeSmoothSectionTransition(1), 1);
+    assert.ok(easeSmoothSectionTransition(0.24) > 0.12 && easeSmoothSectionTransition(0.24) < 0.25);
   });
 
   test('evaluateIdleAlignment aligns only within bounded proximity after real movement, leaves mid-section & footer untouched, and skips when zoomed', () => {

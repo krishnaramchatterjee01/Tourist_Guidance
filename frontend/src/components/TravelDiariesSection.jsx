@@ -702,7 +702,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
                         src={item.image}
                         alt={item.alt || title}
                         className="travel-diaries-card-img"
-                        loading={item._setIndex >= 1 && item._setIndex <= 3 ? 'eager' : 'lazy'}
+                        loading={item._setIndex === MIDDLE_SET_INDEX ? 'eager' : 'lazy'}
                         decoding="async"
                         {...getEntityImageProps(item)}
                       />

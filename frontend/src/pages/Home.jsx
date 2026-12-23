@@ -298,10 +298,10 @@ export default function Home() {
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(max-width: 768px)').matches;
 
-      const yOffset = isMobile ? 8 : 16;
-      const headerDur = isMobile ? 0.22 : 0.36;
-      const bodyDur = isMobile ? 0.24 : 0.4;
-      const bodyDelay = isMobile ? 0.03 : 0.06;
+      const yOffset = isMobile ? 5 : 10;
+      const headerDur = isMobile ? 0.16 : 0.26;
+      const bodyDur = isMobile ? 0.18 : 0.28;
+      const bodyDelay = isMobile ? 0.02 : 0.03;
 
       const tl = gsap.timeline({
         defaults: { ease: 'power2.out' },
@@ -321,7 +321,7 @@ export default function Home() {
       if (bodyEl) {
         tl.fromTo(
           bodyEl,
-          { y: yOffset + (isMobile ? 2 : 4), opacity: 0 },
+          { y: yOffset + (isMobile ? 2 : 3), opacity: 0 },
           { y: 0, opacity: 1, duration: bodyDur, clearProps: 'transform,opacity', overwrite: 'auto' },
           headerEl ? bodyDelay : 0
         );

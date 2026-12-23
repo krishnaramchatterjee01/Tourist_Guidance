@@ -3,16 +3,20 @@ import { shouldPreventLenisScroll } from './smoothScroll.js';
 export const HOME_SECTION_IDS = Object.freeze(['hero', 'attractions', 'top-places']);
 
 export const DISCRETE_WHEEL_MIN_PX = 48;
+export const DISCRETE_HIRES_SUBTICK_MIN_PX = 28;
+export const DISCRETE_HIRES_BURST_PX = 64;
+export const DISCRETE_HIRES_WINDOW_MS = 45;
 export const TRACKPAD_STREAM_WINDOW_MS = 140;
-export const SAME_GESTURE_SUPPRESS_QUIET_MS = 160;
+export const SAME_GESTURE_SUPPRESS_QUIET_MS = 140;
+export const CHAIN_LOCKOUT_MS = 230;
 export const BOUNDARY_TOLERANCE_PX = 40;
 export const ALIGNMENT_MAX_PROXIMITY_DESKTOP_PX = 96;
 export const ALIGNMENT_MAX_PROXIMITY_MOBILE_PX = 84;
 export const ALIGNMENT_MIN_MOVEMENT_PX = 16;
 export const ALIGNMENT_DEADZONE_PX = 2;
 export const FOOTER_CLEAR_BOTTOM_MARGIN_PX = 120;
-export const TRANSITION_DURATION_S = 0.58;
-export const ALIGNMENT_DURATION_S = 0.32;
+export const TRANSITION_DURATION_S = 0.42;
+export const ALIGNMENT_DURATION_S = 0.28;
 export const PROGRAMMATIC_SUPPRESS_WINDOW_MS = 380;
 
 const NAVIGATION_KEYS = new Set([
@@ -28,6 +32,12 @@ const NAVIGATION_KEYS = new Set([
 
 export function clampScroll(val, min, max) {
   return Math.max(min, Math.min(max, val));
+}
+
+export function easeSmoothSectionTransition(t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  const sine = -(Math.cos(Math.PI * clamped) - 1) / 2;
+  return 0.15 * clamped + 0.85 * sine;
 }
 
 export function easeOutQuartic(t) {
@@ -133,22 +143,10 @@ export function computeHomeSectionModel({
   const lastSection = builtSections[builtSections.length - 1] || null;
   const lastSectionTrailingY = lastSection ? lastSection.trailingY : null;
 
-  let footerStopY = null;
+  let footerTopY = null;
   if (footer && typeof footer.top === 'number' && typeof footer.bottom === 'number') {
-    const footerHeight = Math.max(0, footer.bottom - footer.top);
     if (safeMax - (lastSectionTrailingY ?? 0) > 24) {
-      if (footerHeight <= safeVh - navClearance) {
-        footerStopY = safeMax;
-      } else {
-        const footerEntryY = clampScroll(Math.round(footer.top - navClearance), 0, safeMax);
-        footerStopY = Math.max((lastSectionTrailingY ?? 0) + 24, footerEntryY);
-      }
-      pushUniqueStop({
-        y: footerStopY,
-        sectionId: 'footer',
-        edge: 'entry',
-        isFooter: true
-      });
+      footerTopY = clampScroll(Math.round(footer.top - navClearance), 0, safeMax);
     }
   }
 
@@ -159,7 +157,7 @@ export function computeHomeSectionModel({
     sections: builtSections,
     stops,
     lastSectionTrailingY,
-    footerStopY
+    footerStopY: footerTopY
   };
 }
 
@@ -206,12 +204,20 @@ export function resolveDiscreteStepTarget({
     return null;
   }
 
-  // Inside footer below last section: allow ordinary downward travel and tall-footer scroll; only handle UP from footer entry or fitting footer.
-  if (inFooterZone && model.footerStopY !== null) {
-    if (dir > 0 && safeY >= model.footerStopY - boundaryTol) {
+  // Inside footer below last section: scroll naturally down into Footer without forced snapping;
+  // allow crisp UP return back to last section when reversing from inside a fitting footer or near its top.
+  if (inFooterZone) {
+    if (dir > 0) {
       return null;
     }
-    if (dir < 0 && model.maxScrollY - model.footerStopY > 24 && safeY > model.footerStopY + boundaryTol) {
+    const footerScrollSpan =
+      model.lastSectionTrailingY !== null ? model.maxScrollY - model.lastSectionTrailingY : 0;
+    const isTallFooter = footerScrollSpan > model.vh * 0.75;
+    if (
+      isTallFooter &&
+      model.lastSectionTrailingY !== null &&
+      safeY > model.lastSectionTrailingY + model.vh * 0.35
+    ) {
       return null;
     }
   }
@@ -254,38 +260,89 @@ export function resolveReverseInterruptionTarget({ y = 0, activeTransition, mode
 /**
  * Classifies vertical wheel events into:
  * - 'ignore': horizontal or zero delta
- * - 'discrete': single clear notched mouse wheel click
- * - 'continuous': precision trackpad / momentum / uncertain high-res wheel stream
+ * - 'discrete': clear notched mouse wheel click or rapid high-res vertical wheel burst
+ * - 'continuous': precision trackpad / momentum / soft small stream
  */
 export function classifyWheelGesture({
   deltaX = 0,
   deltaY = 0,
   deltaMode = 0,
   now = 0,
-  recentSmallStreamUntil = 0
+  recentSmallStreamUntil = 0,
+  hiResAcc = 0,
+  hiResLastT = 0
 } = {}) {
   const absX = Math.abs(Number(deltaX) || 0);
   const absY = Math.abs(Number(deltaY) || 0);
 
   if (absY < 0.5 || absX > absY) {
-    return { kind: 'ignore', nextSmallStreamUntil: recentSmallStreamUntil };
+    return {
+      kind: 'ignore',
+      nextSmallStreamUntil: recentSmallStreamUntil,
+      nextHiResAcc: 0,
+      nextHiResLastT: 0
+    };
   }
 
+  const dir = deltaY > 0 ? 1 : -1;
+
   if (deltaMode === 1 && absY >= 1) {
-    return { kind: 'discrete', direction: deltaY > 0 ? 1 : -1, nextSmallStreamUntil: 0 };
+    return {
+      kind: 'discrete',
+      direction: dir,
+      nextSmallStreamUntil: 0,
+      nextHiResAcc: 0,
+      nextHiResLastT: 0
+    };
   }
 
   const inSmallStream = now > 0 && now <= recentSmallStreamUntil;
   const mostlyVertical = absX <= Math.max(4, absY * 0.15);
 
   if (absY >= DISCRETE_WHEEL_MIN_PX && mostlyVertical && !inSmallStream) {
-    return { kind: 'discrete', direction: deltaY > 0 ? 1 : -1, nextSmallStreamUntil: 0 };
+    return {
+      kind: 'discrete',
+      direction: dir,
+      nextSmallStreamUntil: 0,
+      nextHiResAcc: 0,
+      nextHiResLastT: 0
+    };
+  }
+
+  // Accumulate rapid high-resolution notched wheel sub-ticks (>= 28px, strictly vertical) inside 45ms
+  const withinBurst =
+    absX === 0 &&
+    now > 0 &&
+    hiResLastT > 0 &&
+    now - hiResLastT <= DISCRETE_HIRES_WINDOW_MS &&
+    Math.sign(hiResAcc || dir) === dir;
+
+  if (mostlyVertical && absY >= DISCRETE_HIRES_SUBTICK_MIN_PX && absX === 0 && !inSmallStream) {
+    const nextAcc = withinBurst ? hiResAcc + deltaY : deltaY;
+    if (Math.abs(nextAcc) >= DISCRETE_HIRES_BURST_PX) {
+      return {
+        kind: 'discrete',
+        direction: dir,
+        nextSmallStreamUntil: 0,
+        nextHiResAcc: 0,
+        nextHiResLastT: 0
+      };
+    }
+    return {
+      kind: 'continuous',
+      direction: dir,
+      nextSmallStreamUntil: recentSmallStreamUntil,
+      nextHiResAcc: nextAcc,
+      nextHiResLastT: now
+    };
   }
 
   return {
     kind: 'continuous',
-    direction: deltaY > 0 ? 1 : -1,
-    nextSmallStreamUntil: now + TRACKPAD_STREAM_WINDOW_MS
+    direction: dir,
+    nextSmallStreamUntil: now + TRACKPAD_STREAM_WINDOW_MS,
+    nextHiResAcc: 0,
+    nextHiResLastT: 0
   };
 }
 
@@ -411,6 +468,8 @@ export function createHomeSectionScrollController({
   let modelRafId = null;
 
   let recentSmallStreamUntil = 0;
+  let hiResAcc = 0;
+  let hiResLastT = 0;
   let lastSuppressedWheelT = -Infinity;
   let suppressUntilT = 0;
 
@@ -665,29 +724,13 @@ export function createHomeSectionScrollController({
     };
     activeA = token;
 
-    if (targetStop.sectionId === 'attractions' || targetStop.sectionId === 'top-places') {
-      aRevealTimeoutId = window.setTimeout(() => {
-        aRevealTimeoutId = null;
-        if (activeA === token && !destroyed) {
-          onRevealSection(targetStop.sectionId);
-        }
-      }, Math.round(TRANSITION_DURATION_S * 550));
-    }
-
     lenis.scrollTo(clampedTarget, {
       duration: TRANSITION_DURATION_S,
-      easing: easeOutQuartic,
+      easing: easeSmoothSectionTransition,
       programmatic: true,
       userData: { phase4Kind: 'A', sectionId: targetStop.sectionId },
       onComplete: () => {
         if (activeA === token) {
-          if (aRevealTimeoutId !== null) {
-            window.clearTimeout(aRevealTimeoutId);
-            aRevealTimeoutId = null;
-          }
-          if (targetStop.sectionId === 'attractions' || targetStop.sectionId === 'top-places') {
-            onRevealSection(targetStop.sectionId);
-          }
           activeA = null;
           pendingBSource = null;
         }
@@ -719,15 +762,47 @@ export function createHomeSectionScrollController({
       deltaY,
       deltaMode: event.deltaMode || 0,
       now,
-      recentSmallStreamUntil
+      recentSmallStreamUntil,
+      hiResAcc,
+      hiResLastT
     });
     recentSmallStreamUntil = cls.nextSmallStreamUntil;
+    hiResAcc = cls.nextHiResAcc;
+    hiResLastT = cls.nextHiResLastT;
 
     if (cls.kind === 'ignore') return true;
 
     // If an A transition is currently running:
     if (activeA) {
       if (cls.direction === activeA.direction) {
+        const elapsedSinceStart = now - activeA.startedAt;
+        const quietSinceTail = now - lastSuppressedWheelT >= SAME_GESTURE_SUPPRESS_QUIET_MS;
+        const canChainNextStep =
+          allowStepA &&
+          cls.kind === 'discrete' &&
+          elapsedSinceStart >= CHAIN_LOCKOUT_MS &&
+          quietSinceTail;
+
+        if (canChainNextStep) {
+          const currentModel = model || measureModelNow();
+          const nextStop = resolveDiscreteStepTarget({
+            y: activeA.targetY,
+            direction: cls.direction,
+            model: currentModel
+          });
+          if (nextStop) {
+            if (event.cancelable) event.preventDefault();
+            cancelActiveA({ haltLenisAtCurrent: false });
+            startTransitionA(nextStop, cls.direction, lenis.animatedScroll, now);
+            return false;
+          }
+          // Reached natural zone (e.g. entering Footer from last section): yield to smooth wheel cleanly
+          if (activeA.targetY >= (currentModel?.lastSectionTrailingY ?? Infinity) - BOUNDARY_TOLERANCE_PX) {
+            cancelActiveA({ haltLenisAtCurrent: false });
+            return true;
+          }
+        }
+
         if (event.cancelable) event.preventDefault();
         lastSuppressedWheelT = now;
         return false;

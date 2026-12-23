@@ -100,9 +100,12 @@ export default function App() {
     };
   }, []);
 
-  // Track settled scroll position per history key
+  // Track settled scroll position per history key (rAF-coalesced to avoid per-frame Map churn)
   useEffect(() => {
-    const recordScroll = () => {
+    let rafId = null;
+
+    const flushScrollRecord = () => {
+      rafId = null;
       if (blockScrollWritesRef.current) return;
       storeRef.current.set(activeKeyRef.current, {
         x: window.scrollX,
@@ -110,7 +113,16 @@ export default function App() {
       });
     };
 
+    const recordScroll = () => {
+      if (blockScrollWritesRef.current || rafId !== null) return;
+      rafId = window.requestAnimationFrame(flushScrollRecord);
+    };
+
     const handlePopStateCapture = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       // Save outgoing scroll position if not already collapsed
       if (!blockScrollWritesRef.current) {
         storeRef.current.set(activeKeyRef.current, {
@@ -124,6 +136,10 @@ export default function App() {
     window.addEventListener('scroll', recordScroll, { passive: true });
     window.addEventListener('popstate', handlePopStateCapture, { capture: true });
     return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
       window.removeEventListener('scroll', recordScroll);
       window.removeEventListener('popstate', handlePopStateCapture, { capture: true });
     };
