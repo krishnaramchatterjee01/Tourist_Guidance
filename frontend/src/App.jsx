@@ -19,12 +19,16 @@ import {
   createScrollPositionStore,
   scheduleSearchFocus,
   scheduleScrollRestoration,
+  syncSmoothScrollPosition,
   prefersReducedMotion
 } from './utils/scrollPolicy';
+import { useSmoothScroll } from './hooks/useSmoothScroll';
 
 export default function App() {
   const location = useLocation();
   const navigationType = useNavigationType();
+
+  useSmoothScroll(location.pathname);
 
   const currentEntry = {
     key: location.key || 'default',
@@ -76,9 +80,22 @@ export default function App() {
       }
     };
 
+    const handlePageShow = (e) => {
+      try {
+        window.history.scrollRestoration = 'manual';
+      } catch {
+        // Ignore read-only environments
+      }
+      if (e?.persisted) {
+        syncSmoothScrollPosition();
+      }
+    };
+
     window.addEventListener('pagehide', restoreSetting);
+    window.addEventListener('pageshow', handlePageShow);
     return () => {
       window.removeEventListener('pagehide', restoreSetting);
+      window.removeEventListener('pageshow', handlePageShow);
       restoreSetting();
     };
   }, []);
@@ -131,11 +148,14 @@ export default function App() {
     committedEntryRef.current = currentEntry;
 
     if (action === 'reset-top') {
+      syncSmoothScrollPosition();
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      syncSmoothScrollPosition();
       storeRef.current.set(currentEntry.key, { x: 0, y: 0 });
       blockScrollWritesRef.current = false;
     } else if (action === 'restore') {
       blockScrollWritesRef.current = true;
+      syncSmoothScrollPosition();
       cancelPendingRef.current = scheduleScrollRestoration(savedPos, {
         onSettled: () => {
           blockScrollWritesRef.current = false;
@@ -147,9 +167,11 @@ export default function App() {
       });
     } else if (action === 'focus-search') {
       blockScrollWritesRef.current = false;
+      syncSmoothScrollPosition();
       cancelPendingRef.current = scheduleSearchFocus();
     } else if (action === 'anchor') {
       blockScrollWritesRef.current = false;
+      syncSmoothScrollPosition();
       const targetId = currentEntry.hash.replace(/^#/, '');
       if (targetId) {
         const el = document.getElementById(targetId);

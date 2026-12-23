@@ -203,15 +203,23 @@ export function createScrollPositionStore({ maxEntries = 50 } = {}) {
  */
 export function createScrollLockManager(doc = typeof document !== 'undefined' ? document : null, win = typeof window !== 'undefined' ? window : null) {
   const owners = new Set();
+  const listeners = new Set();
   let snapshot = null;
 
   const isLocked = () => owners.size > 0;
+
+  const notify = (locked) => {
+    for (const listener of Array.from(listeners)) {
+      listener(locked);
+    }
+  };
 
   const acquire = (ownerId) => {
     if (!ownerId || !doc || !win) return false;
     if (owners.has(ownerId)) return true;
 
-    if (owners.size === 0) {
+    const wasUnlocked = owners.size === 0;
+    if (wasUnlocked) {
       const rootEl = doc.documentElement;
       const bodyEl = doc.body;
       const scrollbarWidth = Math.max(0, win.innerWidth - rootEl.clientWidth);
@@ -238,6 +246,9 @@ export function createScrollLockManager(doc = typeof document !== 'undefined' ? 
     }
 
     owners.add(ownerId);
+    if (wasUnlocked) {
+      notify(true);
+    }
     return true;
   };
 
@@ -245,7 +256,8 @@ export function createScrollLockManager(doc = typeof document !== 'undefined' ? 
     if (!ownerId || !owners.has(ownerId)) return false;
     owners.delete(ownerId);
 
-    if (owners.size === 0 && doc && snapshot) {
+    const becameUnlocked = owners.size === 0;
+    if (becameUnlocked && doc && snapshot) {
       const rootEl = doc.documentElement;
       const bodyEl = doc.body;
       rootEl.style.overflow = snapshot.htmlOverflow;
@@ -260,12 +272,24 @@ export function createScrollLockManager(doc = typeof document !== 'undefined' ? 
       }
       snapshot = null;
     }
+    if (becameUnlocked) {
+      notify(false);
+    }
     return true;
+  };
+
+  const subscribe = (listener) => {
+    if (typeof listener !== 'function') return () => {};
+    listeners.add(listener);
+    listener(isLocked());
+    return () => {
+      listeners.delete(listener);
+    };
   };
 
   const activeOwners = () => Array.from(owners);
 
-  return { acquire, release, isLocked, activeOwners };
+  return { acquire, release, isLocked, subscribe, activeOwners };
 }
 
 const sharedScrollLock = createScrollLockManager();
@@ -276,6 +300,34 @@ export function acquireScrollLock(ownerId) {
 
 export function releaseScrollLock(ownerId) {
   return sharedScrollLock.release(ownerId);
+}
+
+export function subscribeScrollLock(listener) {
+  return sharedScrollLock.subscribe(listener);
+}
+
+export function isScrollLocked() {
+  return sharedScrollLock.isLocked();
+}
+
+const smoothScrollSyncHandlers = new Set();
+
+/**
+ * Registers an external smooth-scroll controller reset hook so router resets,
+ * POP restoration, and focus reveals stop stale inertia and re-sync to native scroll.
+ */
+export function registerSmoothScrollSync(handler) {
+  if (typeof handler !== 'function') return () => {};
+  smoothScrollSyncHandlers.add(handler);
+  return () => {
+    smoothScrollSyncHandlers.delete(handler);
+  };
+}
+
+export function syncSmoothScrollPosition() {
+  for (const handler of Array.from(smoothScrollSyncHandlers)) {
+    handler();
+  }
 }
 
 /**
@@ -398,6 +450,7 @@ export function scheduleSearchFocus({ maxAttempts = 20, onComplete } = {}) {
       const rect = el.getBoundingClientRect();
       const isComfortablyVisible = rect.top >= 88 && rect.bottom <= window.innerHeight - 24;
       if (!isComfortablyVisible) {
+        syncSmoothScrollPosition();
         el.scrollIntoView({
           behavior: reduced ? 'auto' : 'smooth',
           block: 'center'
@@ -438,7 +491,9 @@ export function scheduleScrollRestoration(
   const targetY = Math.max(0, Number(target.y) || 0);
 
   if (targetY === 0 && targetX === 0) {
+    syncSmoothScrollPosition();
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    syncSmoothScrollPosition();
     if (onSettled) onSettled(true);
     return () => {};
   }
@@ -486,14 +541,18 @@ export function scheduleScrollRestoration(
     const maxScrollY = Math.max(0, root.scrollHeight - window.innerHeight);
 
     if (maxScrollY >= targetY) {
+      syncSmoothScrollPosition();
       window.scrollTo({ left: targetX, top: targetY, behavior: 'instant' });
+      syncSmoothScrollPosition();
       stop(true, true);
       return;
     }
 
     if (allowPartial) {
       if (maxScrollY > 0) {
+        syncSmoothScrollPosition();
         window.scrollTo({ left: targetX, top: maxScrollY, behavior: 'instant' });
+        syncSmoothScrollPosition();
       }
       stop(false, true);
     }

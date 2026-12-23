@@ -114,7 +114,7 @@ export default function Explore() {
 
           {/* Category Filter Tabs */}
           <div className="filter-tabs-container">
-            <div className="filter-tabs" role="tablist">
+            <div className="filter-tabs" role="tablist" data-lenis-prevent-horizontal="">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.key}

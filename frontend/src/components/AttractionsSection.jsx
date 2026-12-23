@@ -11,6 +11,7 @@ import React, {
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
 import { getEntityImageProps } from '../utils/imageFallback';
+import { syncSmoothScrollPosition } from '../utils/scrollPolicy';
 import {
   computeAttractionsLayout,
   computeRevealStartIndex,
@@ -493,6 +494,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       if (!activeLayout.hasOverflow) {
         setSelectedFlatIdx(matchIdx);
         if (sectionRef.current) {
+          syncSmoothScrollPosition();
           sectionRef.current.scrollIntoView({
             behavior: prefersReducedMotion ? 'auto' : 'smooth',
             block: 'center'
@@ -524,6 +526,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
 
       setSelectedFlatIdx(targetFlatIdx);
       if (sectionRef.current) {
+        syncSmoothScrollPosition();
         sectionRef.current.scrollIntoView({
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'center'

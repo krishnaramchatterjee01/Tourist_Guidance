@@ -9,6 +9,7 @@ import React, {
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
 import { getEntityImageProps } from '../utils/imageFallback';
+import { syncSmoothScrollPosition } from '../utils/scrollPolicy';
 
 const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   {
@@ -553,6 +554,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
       }
 
       if (sectionRef.current) {
+        syncSmoothScrollPosition();
         sectionRef.current.scrollIntoView({
           behavior: prefersReducedMotion ? 'auto' : 'smooth',
           block: 'center'

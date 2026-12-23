@@ -127,7 +127,7 @@ export default function States() {
 
           {/* Segmented Category Filter Tabs */}
           <div className="filter-tabs-container">
-            <div className="filter-tabs" role="tablist">
+            <div className="filter-tabs" role="tablist" data-lenis-prevent-horizontal="">
               {TABS.map((tab) => (
                 <button
                   key={tab.key}

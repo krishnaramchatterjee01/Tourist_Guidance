@@ -5,6 +5,7 @@ import App from './App';
 import { ThemeProvider } from './context/ThemeContext';
 
 // Import shared stylesheets
+import 'lenis/dist/lenis.css';
 import '../style.css';
 import '../districts.css';
 
