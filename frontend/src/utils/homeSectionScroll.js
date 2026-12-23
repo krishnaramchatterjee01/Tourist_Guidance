@@ -1,0 +1,981 @@
+import { shouldPreventLenisScroll } from './smoothScroll.js';
+
+export const HOME_SECTION_IDS = Object.freeze(['hero', 'attractions', 'top-places']);
+
+export const DISCRETE_WHEEL_MIN_PX = 48;
+export const TRACKPAD_STREAM_WINDOW_MS = 140;
+export const SAME_GESTURE_SUPPRESS_QUIET_MS = 160;
+export const BOUNDARY_TOLERANCE_PX = 40;
+export const ALIGNMENT_MAX_PROXIMITY_DESKTOP_PX = 96;
+export const ALIGNMENT_MAX_PROXIMITY_MOBILE_PX = 84;
+export const ALIGNMENT_MIN_MOVEMENT_PX = 16;
+export const ALIGNMENT_DEADZONE_PX = 2;
+export const FOOTER_CLEAR_BOTTOM_MARGIN_PX = 120;
+export const TRANSITION_DURATION_S = 0.58;
+export const ALIGNMENT_DURATION_S = 0.32;
+export const PROGRAMMATIC_SUPPRESS_WINDOW_MS = 380;
+
+const NAVIGATION_KEYS = new Set([
+  'ArrowUp',
+  'ArrowDown',
+  'PageUp',
+  'PageDown',
+  'Home',
+  'End',
+  ' ',
+  'Tab'
+]);
+
+export function clampScroll(val, min, max) {
+  return Math.max(min, Math.min(max, val));
+}
+
+export function easeOutQuartic(t) {
+  const clamped = Math.max(0, Math.min(1, t));
+  return 1 - (1 - clamped) ** 4;
+}
+
+export function getProximityRangePx(vh = 900, isTouchDevice = false) {
+  const safeVh = Math.max(320, Number(vh) || 900);
+  if (isTouchDevice || safeVh < 700) {
+    return Math.min(ALIGNMENT_MAX_PROXIMITY_MOBILE_PX, Math.round(safeVh * 0.1));
+  }
+  return Math.min(ALIGNMENT_MAX_PROXIMITY_DESKTOP_PX, Math.round(safeVh * 0.11));
+}
+
+/**
+ * Pure geometry model builder for rendered, ready Home sections and shared Footer.
+ * Accounts for built-in top padding before moving up for navbar obstruction once,
+ * distinguishes fitting vs tall sections so tall sections stay readable end-to-end,
+ * and deduplicates clamped stops.
+ */
+export function computeHomeSectionModel({
+  vh = 900,
+  maxScrollY = 0,
+  navBottom = 0,
+  sections = [],
+  footer = null
+} = {}) {
+  const safeVh = Math.max(240, Number(vh) || 900);
+  const safeMax = Math.max(0, Math.round(Number(maxScrollY) || 0));
+  const navClearance = navBottom > 0 ? Math.ceil(navBottom + 8) : 0;
+
+  const builtSections = [];
+  const stops = [];
+
+  const pushUniqueStop = (stop) => {
+    const prev = stops[stops.length - 1];
+    if (prev && Math.abs(prev.y - stop.y) <= 2) {
+      return;
+    }
+    stops.push(stop);
+  };
+
+  for (let i = 0; i < sections.length; i += 1) {
+    const sec = sections[i];
+    if (!sec || !sec.id) continue;
+
+    const rawTop = Math.max(0, Number(sec.top) || 0);
+    const rawBottom = Math.max(rawTop, Number(sec.bottom) || rawTop);
+    const contentBottom = Math.max(rawTop, Number(sec.contentBottom ?? rawBottom) || rawBottom);
+    const headingTop = typeof sec.headingTop === 'number' ? sec.headingTop : rawTop;
+
+    let entryY;
+    if (sec.id === 'hero' || i === 0) {
+      entryY = 0;
+    } else {
+      const headingClearTop = headingTop - navClearance;
+      const idealTop = Math.min(rawTop, Math.max(0, headingClearTop));
+      entryY = clampScroll(Math.round(idealTop), 0, safeMax);
+    }
+
+    const tallByContent = contentBottom > entryY + safeVh - 4;
+    const tallByHeight = rawBottom - entryY > safeVh + 48;
+    const isTall = sec.id !== 'hero' && (tallByContent || tallByHeight);
+
+    let trailingY = entryY;
+    if (isTall) {
+      const desiredTrail = Math.max(contentBottom - safeVh + 24, rawBottom - safeVh);
+      trailingY = clampScroll(Math.round(desiredTrail), entryY, safeMax);
+    }
+
+    const resolvedIsTall = trailingY - entryY > 24;
+    if (!resolvedIsTall) {
+      trailingY = entryY;
+    }
+
+    const sectionRecord = {
+      id: sec.id,
+      entryY,
+      trailingY,
+      isTall: resolvedIsTall,
+      rawTop: Math.round(rawTop),
+      rawBottom: Math.round(rawBottom)
+    };
+    builtSections.push(sectionRecord);
+
+    pushUniqueStop({
+      y: entryY,
+      sectionId: sec.id,
+      edge: 'entry',
+      isFooter: false
+    });
+    if (resolvedIsTall) {
+      pushUniqueStop({
+        y: trailingY,
+        sectionId: sec.id,
+        edge: 'trailing',
+        isFooter: false
+      });
+    }
+  }
+
+  const lastSection = builtSections[builtSections.length - 1] || null;
+  const lastSectionTrailingY = lastSection ? lastSection.trailingY : null;
+
+  let footerStopY = null;
+  if (footer && typeof footer.top === 'number' && typeof footer.bottom === 'number') {
+    const footerHeight = Math.max(0, footer.bottom - footer.top);
+    if (safeMax - (lastSectionTrailingY ?? 0) > 24) {
+      if (footerHeight <= safeVh - navClearance) {
+        footerStopY = safeMax;
+      } else {
+        const footerEntryY = clampScroll(Math.round(footer.top - navClearance), 0, safeMax);
+        footerStopY = Math.max((lastSectionTrailingY ?? 0) + 24, footerEntryY);
+      }
+      pushUniqueStop({
+        y: footerStopY,
+        sectionId: 'footer',
+        edge: 'entry',
+        isFooter: true
+      });
+    }
+  }
+
+  return {
+    vh: safeVh,
+    maxScrollY: safeMax,
+    navClearance,
+    sections: builtSections,
+    stops,
+    lastSectionTrailingY,
+    footerStopY
+  };
+}
+
+/**
+ * Resolves the target stop for one deliberate discrete mouse-wheel step (A).
+ * Returns null when the user is mid-way through a tall section (so all content
+ * stays scrollable), between distant anchors, or already at an outer edge.
+ */
+export function resolveDiscreteStepTarget({
+  y = 0,
+  direction = 1,
+  model,
+  boundaryTol = BOUNDARY_TOLERANCE_PX
+} = {}) {
+  if (!model || !Array.isArray(model.stops) || model.stops.length === 0) {
+    return null;
+  }
+  const safeY = Number(y) || 0;
+  const dir = direction >= 0 ? 1 : -1;
+
+  // Preserve end-to-end reading inside tall sections unless at the exiting edge.
+  for (let i = 0; i < model.sections.length; i += 1) {
+    const sec = model.sections[i];
+    if (!sec.isTall) continue;
+    if (dir > 0 && safeY >= sec.entryY - boundaryTol && safeY < sec.trailingY - boundaryTol) {
+      return null;
+    }
+    if (dir < 0 && safeY > sec.entryY + boundaryTol && safeY <= sec.trailingY + boundaryTol) {
+      return null;
+    }
+  }
+
+  // Must start near an aligned stop, exiting a tall section's trailing band, or in footer moving up.
+  const isNearStop = model.stops.some((stop) => Math.abs(stop.y - safeY) <= boundaryTol);
+  const inTallTrailingExitBand =
+    dir > 0 &&
+    model.sections.some(
+      (sec) => sec.isTall && safeY >= sec.trailingY - boundaryTol && safeY <= sec.rawBottom
+    );
+  const inFooterZone =
+    model.lastSectionTrailingY !== null && safeY > model.lastSectionTrailingY + boundaryTol;
+
+  if (!isNearStop && !inTallTrailingExitBand && !inFooterZone) {
+    return null;
+  }
+
+  // Inside footer below last section: allow ordinary downward travel and tall-footer scroll; only handle UP from footer entry or fitting footer.
+  if (inFooterZone && model.footerStopY !== null) {
+    if (dir > 0 && safeY >= model.footerStopY - boundaryTol) {
+      return null;
+    }
+    if (dir < 0 && model.maxScrollY - model.footerStopY > 24 && safeY > model.footerStopY + boundaryTol) {
+      return null;
+    }
+  }
+
+  if (dir > 0) {
+    for (let i = 0; i < model.stops.length; i += 1) {
+      if (model.stops[i].y > safeY + boundaryTol) {
+        return model.stops[i];
+      }
+    }
+    return null;
+  }
+
+  for (let i = model.stops.length - 1; i >= 0; i -= 1) {
+    if (model.stops[i].y < safeY - boundaryTol) {
+      return model.stops[i];
+    }
+  }
+  return null;
+}
+
+/**
+ * Resolves the reverse stop when interrupting an active A transition mid-flight.
+ */
+export function resolveReverseInterruptionTarget({ y = 0, activeTransition, model } = {}) {
+  if (!model || !Array.isArray(model.stops) || model.stops.length === 0) return null;
+  if (activeTransition && typeof activeTransition.fromY === 'number') {
+    const fromStop =
+      model.stops.find((s) => Math.abs(s.y - activeTransition.fromY) <= 4) || {
+        y: activeTransition.fromY,
+        sectionId: 'hero',
+        edge: 'entry',
+        isFooter: false
+      };
+    return fromStop;
+  }
+  return resolveDiscreteStepTarget({ y, direction: -1, model });
+}
+
+/**
+ * Classifies vertical wheel events into:
+ * - 'ignore': horizontal or zero delta
+ * - 'discrete': single clear notched mouse wheel click
+ * - 'continuous': precision trackpad / momentum / uncertain high-res wheel stream
+ */
+export function classifyWheelGesture({
+  deltaX = 0,
+  deltaY = 0,
+  deltaMode = 0,
+  now = 0,
+  recentSmallStreamUntil = 0
+} = {}) {
+  const absX = Math.abs(Number(deltaX) || 0);
+  const absY = Math.abs(Number(deltaY) || 0);
+
+  if (absY < 0.5 || absX > absY) {
+    return { kind: 'ignore', nextSmallStreamUntil: recentSmallStreamUntil };
+  }
+
+  if (deltaMode === 1 && absY >= 1) {
+    return { kind: 'discrete', direction: deltaY > 0 ? 1 : -1, nextSmallStreamUntil: 0 };
+  }
+
+  const inSmallStream = now > 0 && now <= recentSmallStreamUntil;
+  const mostlyVertical = absX <= Math.max(4, absY * 0.15);
+
+  if (absY >= DISCRETE_WHEEL_MIN_PX && mostlyVertical && !inSmallStream) {
+    return { kind: 'discrete', direction: deltaY > 0 ? 1 : -1, nextSmallStreamUntil: 0 };
+  }
+
+  return {
+    kind: 'continuous',
+    direction: deltaY > 0 ? 1 : -1,
+    nextSmallStreamUntil: now + TRACKPAD_STREAM_WINDOW_MS
+  };
+}
+
+/**
+ * Evaluates whether idle boundary alignment (B) should run after an eligible
+ * trackpad or touch scroll settles. Returns null when far from anchors,
+ * movement < minMovementPx, zoomed, or near/entering Footer.
+ */
+export function evaluateIdleAlignment({
+  y = 0,
+  gestureStartY = 0,
+  model,
+  proximityPx = ALIGNMENT_MAX_PROXIMITY_DESKTOP_PX,
+  minMovementPx = ALIGNMENT_MIN_MOVEMENT_PX,
+  deadzonePx = ALIGNMENT_DEADZONE_PX,
+  zoomed = false
+} = {}) {
+  if (zoomed || !model || !Array.isArray(model.stops)) return null;
+
+  const safeY = Number(y) || 0;
+  const startY = Number(gestureStartY) || 0;
+  if (Math.abs(safeY - startY) < minMovementPx) {
+    return null;
+  }
+
+  const lastTrailing = model.lastSectionTrailingY;
+  if (lastTrailing !== null) {
+    const movedDownIntoFooter = startY <= lastTrailing + 40 && safeY > lastTrailing + deadzonePx;
+    const nearPageBottomWithFooter =
+      model.footerStopY !== null && safeY >= model.maxScrollY - FOOTER_CLEAR_BOTTOM_MARGIN_PX;
+    if (safeY > lastTrailing + proximityPx || movedDownIntoFooter || nearPageBottomWithFooter) {
+      return null;
+    }
+  }
+
+  let best = null;
+  for (let i = 0; i < model.stops.length; i += 1) {
+    const stop = model.stops[i];
+    if (stop.isFooter) continue;
+    const dist = Math.abs(stop.y - safeY);
+    if (dist > deadzonePx && dist <= proximityPx) {
+      if (!best || dist < best.dist) {
+        best = {
+          targetY: stop.y,
+          sectionId: stop.sectionId,
+          edge: stop.edge,
+          dist
+        };
+      }
+    }
+  }
+
+  return best;
+}
+
+function hasVerticalScrollableAncestor(target, deltaY) {
+  let node = target;
+  while (node && node !== document.body && node !== document.documentElement) {
+    if (node.nodeType === 1) {
+      if (shouldPreventLenisScroll(node) || node.hasAttribute('data-lenis-prevent-wheel')) {
+        return true;
+      }
+      const style = window.getComputedStyle(node);
+      const oy = style?.overflowY;
+      if (oy === 'auto' || oy === 'scroll' || oy === 'overlay') {
+        if (node.scrollHeight > node.clientHeight + 1) {
+          const canDown = deltaY > 0 && Math.ceil(node.scrollTop + node.clientHeight) < node.scrollHeight;
+          const canUp = deltaY < 0 && node.scrollTop > 0;
+          if (canDown || canUp) return true;
+        }
+      }
+    }
+    node = node.parentNode;
+  }
+  return false;
+}
+
+function isWheelPreventedByNode(event) {
+  const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
+  for (let i = 0; i < path.length; i += 1) {
+    const node = path[i];
+    if (!node || node === window || node === document || node === document.documentElement) continue;
+    if (shouldPreventLenisScroll(node)) return true;
+    if (typeof node.hasAttribute === 'function' && node.hasAttribute('data-lenis-prevent-wheel')) {
+      return true;
+    }
+    if (node.tagName === 'INPUT' && node.type === 'number' && document.activeElement === node) {
+      return true;
+    }
+  }
+  return hasVerticalScrollableAncestor(event.target, event.deltaY);
+}
+
+/**
+ * Coordinates Home section stepping (A), gentle idle alignment (B), and
+ * transition-coupled section reveals (C) on top of the single Lenis + GSAP ticker.
+ */
+export function createHomeSectionScrollController({
+  rootEl,
+  gsapInstance,
+  allowStepA = false,
+  allowIdleAlignB = false,
+  isLocked = () => false,
+  getController = () => null,
+  registerVirtualScroll = () => () => {},
+  subscribeController = () => () => {},
+  subscribeLock = () => () => {},
+  registerSync = () => () => {},
+  onRevealSection = () => {}
+} = {}) {
+  if (typeof window === 'undefined' || typeof document === 'undefined' || !rootEl) {
+    return {
+      recompute: () => null,
+      getModel: () => null,
+      suppressProgrammatic: () => {},
+      cancelMotion: () => {},
+      destroy: () => {}
+    };
+  }
+
+  let destroyed = false;
+  let model = null;
+  let modelRafId = null;
+
+  let recentSmallStreamUntil = 0;
+  let lastSuppressedWheelT = -Infinity;
+  let suppressUntilT = 0;
+
+  // Transition A state (managed via single Lenis instance)
+  let activeA = null;
+  let aRevealTimeoutId = null;
+
+  // Alignment B state
+  let pendingBSource = null; // 'trackpad-wheel' | 'touch' | null
+  let gestureStartY = window.scrollY;
+  let isTouching = false;
+  let touchWasPinch = false;
+  let touchHadMove = false;
+  let nativeIdleTimerId = null;
+  let trackpadSettleTimerId = null;
+  let activeBTween = null;
+  let lenisBRunning = false;
+
+  let offControllerSub = null;
+  let offLenisScroll = null;
+  let offVirtualScroll = null;
+  let offLockSub = null;
+  let offSyncSub = null;
+  let resizeObserver = null;
+
+  const isZoomed = () => Boolean(window.visualViewport && window.visualViewport.scale > 1.02);
+
+  const clearTimers = () => {
+    if (aRevealTimeoutId !== null) {
+      window.clearTimeout(aRevealTimeoutId);
+      aRevealTimeoutId = null;
+    }
+    if (nativeIdleTimerId !== null) {
+      window.clearTimeout(nativeIdleTimerId);
+      nativeIdleTimerId = null;
+    }
+    if (trackpadSettleTimerId !== null) {
+      window.clearTimeout(trackpadSettleTimerId);
+      trackpadSettleTimerId = null;
+    }
+  };
+
+  const stopBTween = () => {
+    if (activeBTween) {
+      activeBTween.kill();
+      activeBTween = null;
+    }
+    if (lenisBRunning) {
+      lenisBRunning = false;
+      const lenis = getController()?.getInstance?.();
+      if (lenis && lenis.isScrolling === 'smooth' && !activeA) {
+        lenis.reset();
+      }
+    }
+  };
+
+  const cancelActiveA = ({ haltLenisAtCurrent = false } = {}) => {
+    if (aRevealTimeoutId !== null) {
+      window.clearTimeout(aRevealTimeoutId);
+      aRevealTimeoutId = null;
+    }
+    if (!activeA) return;
+    const prevA = activeA;
+    activeA = null;
+    if (haltLenisAtCurrent) {
+      const lenis = getController()?.getInstance?.();
+      if (lenis) {
+        lenis.reset();
+      }
+    }
+    return prevA;
+  };
+
+  const cancelAllMotion = ({ haltLenisAtCurrent = false, clearPendingB = true } = {}) => {
+    clearTimers();
+    stopBTween();
+    cancelActiveA({ haltLenisAtCurrent });
+    if (clearPendingB) {
+      pendingBSource = null;
+    }
+  };
+
+  const suppressProgrammatic = (durationMs = PROGRAMMATIC_SUPPRESS_WINDOW_MS) => {
+    suppressUntilT = performance.now() + durationMs;
+    cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+  };
+
+  const measureModelNow = () => {
+    if (destroyed || !rootEl) return null;
+    const scrollY = window.scrollY;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    const maxScrollY = Math.max(0, document.documentElement.scrollHeight - vh);
+
+    const navEl = document.querySelector('.navbar-inner') || document.querySelector('.navbar');
+    let navBottom = 0;
+    if (navEl) {
+      const navStyle = window.getComputedStyle(document.querySelector('.navbar') || navEl);
+      if (navStyle?.position === 'fixed' && navStyle?.display !== 'none') {
+        const nr = navEl.getBoundingClientRect();
+        if (nr.height > 0 && nr.bottom > 0) {
+          navBottom = nr.bottom;
+        }
+      }
+    }
+
+    const measuredSections = [];
+    for (const id of HOME_SECTION_IDS) {
+      const el = rootEl.querySelector(`#${id}`);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.height <= 0) continue;
+
+      let headingEl = null;
+      let endEl = null;
+      if (id === 'attractions') {
+        headingEl = el.querySelector('.attractions-title') || el.querySelector('.attractions-header');
+        endEl = el.querySelector('.attractions-cta-wrapper') || el.querySelector('.attractions-container');
+      } else if (id === 'top-places') {
+        headingEl = el.querySelector('.travel-diaries-title') || el.querySelector('.travel-diaries-header');
+        endEl = el.querySelector('.travel-diaries-cta-wrapper') || el.querySelector('.travel-diaries-container');
+      } else if (id === 'hero') {
+        headingEl = el.querySelector('.hero-content');
+        endEl = headingEl;
+      }
+
+      const headingRect = headingEl ? headingEl.getBoundingClientRect() : r;
+      const endRect = endEl ? endEl.getBoundingClientRect() : r;
+
+      measuredSections.push({
+        id,
+        top: r.top + scrollY,
+        bottom: r.bottom + scrollY,
+        headingTop: headingRect.top + scrollY,
+        contentBottom: Math.max(endRect.bottom + scrollY, r.top + scrollY)
+      });
+    }
+
+    const footerEl = document.querySelector('footer.footer');
+    let footerRectObj = null;
+    if (footerEl) {
+      const fr = footerEl.getBoundingClientRect();
+      if (fr.height > 0) {
+        footerRectObj = { top: fr.top + scrollY, bottom: fr.bottom + scrollY };
+      }
+    }
+
+    model = computeHomeSectionModel({
+      vh,
+      maxScrollY,
+      navBottom,
+      sections: measuredSections,
+      footer: footerRectObj
+    });
+    return model;
+  };
+
+  const scheduleRecompute = () => {
+    if (destroyed || modelRafId !== null) return;
+    modelRafId = window.requestAnimationFrame(() => {
+      modelRafId = null;
+      measureModelNow();
+    });
+  };
+
+  const runAlignmentB = (source) => {
+    if (destroyed || !allowIdleAlignB) return;
+    if (pendingBSource !== source) return;
+    pendingBSource = null;
+
+    const now = performance.now();
+    if (now < suppressUntilT || activeA || isLocked() || isTouching || touchWasPinch || isZoomed()) {
+      return;
+    }
+
+    const currentModel = model || measureModelNow();
+    if (!currentModel) return;
+
+    const lenis = getController()?.getInstance?.();
+    const curY = lenis ? lenis.animatedScroll : window.scrollY;
+    const isTouchRun = source === 'touch';
+    const proximityPx = getProximityRangePx(currentModel.vh, isTouchRun);
+
+    const candidate = evaluateIdleAlignment({
+      y: curY,
+      gestureStartY,
+      model: currentModel,
+      proximityPx,
+      minMovementPx: ALIGNMENT_MIN_MOVEMENT_PX,
+      deadzonePx: ALIGNMENT_DEADZONE_PX,
+      zoomed: isZoomed()
+    });
+
+    if (!candidate) return;
+
+    if (lenis && allowStepA && !isTouchRun) {
+      lenisBRunning = true;
+      lenis.scrollTo(candidate.targetY, {
+        duration: ALIGNMENT_DURATION_S,
+        easing: easeOutQuartic,
+        programmatic: true,
+        userData: { phase4Kind: 'B' },
+        onComplete: () => {
+          lenisBRunning = false;
+        }
+      });
+    } else if (gsapInstance?.to) {
+      const proxy = { y: window.scrollY };
+      activeBTween = gsapInstance.to(proxy, {
+        y: candidate.targetY,
+        duration: ALIGNMENT_DURATION_S,
+        ease: 'power2.out',
+        onUpdate: () => {
+          if (isTouching || isLocked()) {
+            stopBTween();
+            return;
+          }
+          window.scrollTo({ top: proxy.y, behavior: 'instant' });
+        },
+        onComplete: () => {
+          activeBTween = null;
+        }
+      });
+    }
+  };
+
+  const startTransitionA = (targetStop, dir, fromY, now) => {
+    const lenis = getController()?.getInstance?.();
+    if (!lenis || lenis.isStopped || lenis.isLocked) return false;
+
+    clearTimers();
+    stopBTween();
+    pendingBSource = null;
+
+    const currentModel = model || measureModelNow();
+    const clampedTarget = clampScroll(
+      targetStop.y,
+      0,
+      Math.max(0, Math.min(lenis.limit ?? currentModel.maxScrollY, currentModel.maxScrollY))
+    );
+
+    if (Math.abs(clampedTarget - lenis.animatedScroll) <= 1.5) {
+      return false;
+    }
+
+    const token = {
+      type: 'A',
+      direction: dir,
+      fromY,
+      targetY: clampedTarget,
+      sectionId: targetStop.sectionId,
+      startedAt: now
+    };
+    activeA = token;
+
+    if (targetStop.sectionId === 'attractions' || targetStop.sectionId === 'top-places') {
+      aRevealTimeoutId = window.setTimeout(() => {
+        aRevealTimeoutId = null;
+        if (activeA === token && !destroyed) {
+          onRevealSection(targetStop.sectionId);
+        }
+      }, Math.round(TRANSITION_DURATION_S * 550));
+    }
+
+    lenis.scrollTo(clampedTarget, {
+      duration: TRANSITION_DURATION_S,
+      easing: easeOutQuartic,
+      programmatic: true,
+      userData: { phase4Kind: 'A', sectionId: targetStop.sectionId },
+      onComplete: () => {
+        if (activeA === token) {
+          if (aRevealTimeoutId !== null) {
+            window.clearTimeout(aRevealTimeoutId);
+            aRevealTimeoutId = null;
+          }
+          if (targetStop.sectionId === 'attractions' || targetStop.sectionId === 'top-places') {
+            onRevealSection(targetStop.sectionId);
+          }
+          activeA = null;
+          pendingBSource = null;
+        }
+      }
+    });
+
+    return true;
+  };
+
+  const handleVirtualScroll = (data) => {
+    if (destroyed || !data || !data.event) return true;
+    const { event, deltaX, deltaY } = data;
+    if (event.type !== 'wheel') return true;
+    if (isLocked() || isTouching || isZoomed()) return true;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return true;
+    if (isWheelPreventedByNode(event)) return true;
+
+    const now = performance.now();
+    if (now < suppressUntilT) {
+      recentSmallStreamUntil = 0;
+      return true;
+    }
+
+    const lenis = getController()?.getInstance?.();
+    if (!lenis || lenis.isStopped || lenis.isLocked) return true;
+
+    const cls = classifyWheelGesture({
+      deltaX,
+      deltaY,
+      deltaMode: event.deltaMode || 0,
+      now,
+      recentSmallStreamUntil
+    });
+    recentSmallStreamUntil = cls.nextSmallStreamUntil;
+
+    if (cls.kind === 'ignore') return true;
+
+    // If an A transition is currently running:
+    if (activeA) {
+      if (cls.direction === activeA.direction) {
+        if (event.cancelable) event.preventDefault();
+        lastSuppressedWheelT = now;
+        return false;
+      }
+      // Deliberate reverse discrete input interrupts cleanly and returns toward previous boundary
+      if (cls.kind === 'discrete') {
+        const curY = lenis.animatedScroll;
+        const currentModel = model || measureModelNow();
+        const reverseTarget = resolveReverseInterruptionTarget({
+          y: curY,
+          activeTransition: activeA,
+          model: currentModel
+        });
+        cancelActiveA({ haltLenisAtCurrent: false });
+        if (reverseTarget) {
+          if (event.cancelable) event.preventDefault();
+          startTransitionA(reverseTarget, cls.direction, curY, now);
+          return false;
+        }
+      }
+      // Small reverse trackpad input yields immediately to free scrolling
+      cancelActiveA({ haltLenisAtCurrent: true });
+      gestureStartY = lenis.animatedScroll;
+      pendingBSource = allowIdleAlignB ? 'trackpad-wheel' : null;
+      return true;
+    }
+
+    // Cancel any ongoing gentle B tween immediately on fresh wheel input
+    if (lenisBRunning || activeBTween) {
+      stopBTween();
+    }
+
+    if (allowStepA && cls.kind === 'discrete') {
+      // Suppress tail arriving right after an A suppression burst
+      const withinTailWindow = now - lastSuppressedWheelT < SAME_GESTURE_SUPPRESS_QUIET_MS;
+      if (withinTailWindow) {
+        if (event.cancelable) event.preventDefault();
+        lastSuppressedWheelT = now;
+        return false;
+      }
+
+      const currentModel = model || measureModelNow();
+      const curY = lenis.animatedScroll;
+      const targetStop = resolveDiscreteStepTarget({
+        y: curY,
+        direction: cls.direction,
+        model: currentModel
+      });
+
+      if (targetStop) {
+        if (event.cancelable) event.preventDefault();
+        const started = startTransitionA(targetStop, cls.direction, curY, now);
+        if (started) return false;
+      }
+    }
+
+    // Continuous trackpad or non-boundary wheel flows through Lenis smooth wheel cleanly
+    if (allowIdleAlignB) {
+      if (pendingBSource !== 'trackpad-wheel') {
+        gestureStartY = lenis.animatedScroll;
+      }
+      pendingBSource = 'trackpad-wheel';
+      if (trackpadSettleTimerId !== null) {
+        window.clearTimeout(trackpadSettleTimerId);
+        trackpadSettleTimerId = null;
+      }
+    }
+    return true;
+  };
+
+  // Track Lenis idle completion for trackpad B settlement
+  const bindController = (controller) => {
+    if (offLenisScroll) {
+      offLenisScroll();
+      offLenisScroll = null;
+    }
+    const lenis = controller?.getInstance?.();
+    if (!lenis) return;
+
+    offLenisScroll = lenis.on('scroll', (inst) => {
+      if (destroyed) return;
+      if (pendingBSource === 'trackpad-wheel' && inst.isScrolling === false && !activeA && !isTouching) {
+        if (trackpadSettleTimerId !== null) window.clearTimeout(trackpadSettleTimerId);
+        trackpadSettleTimerId = window.setTimeout(() => {
+          trackpadSettleTimerId = null;
+          if (!destroyed && pendingBSource === 'trackpad-wheel' && inst.isScrolling === false) {
+            runAlignmentB('trackpad-wheel');
+          }
+        }, 120);
+      } else if (pendingBSource === 'trackpad-wheel' && inst.isScrolling === 'smooth' && trackpadSettleTimerId !== null) {
+        window.clearTimeout(trackpadSettleTimerId);
+        trackpadSettleTimerId = null;
+      }
+    });
+  };
+
+  // Native touch + interruption handlers (works seamlessly when Lenis is absent on mobile/hybrid touch)
+  const onTouchStart = (e) => {
+    cancelAllMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+    isTouching = true;
+    touchHadMove = false;
+    if ((e.touches && e.touches.length > 1) || isZoomed()) {
+      touchWasPinch = true;
+    } else if (!touchWasPinch || (e.touches && e.touches.length <= 1)) {
+      touchWasPinch = Boolean(e.touches && e.touches.length > 1) || isZoomed();
+      gestureStartY = window.scrollY;
+    }
+  };
+
+  const onTouchMove = (e) => {
+    if (e.touches && e.touches.length > 1) {
+      touchWasPinch = true;
+      cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+      return;
+    }
+    touchHadMove = true;
+  };
+
+  const scheduleTouchIdleAlign = () => {
+    if (nativeIdleTimerId !== null) window.clearTimeout(nativeIdleTimerId);
+    nativeIdleTimerId = window.setTimeout(() => {
+      nativeIdleTimerId = null;
+      if (!destroyed && pendingBSource === 'touch' && !isTouching) {
+        runAlignmentB('touch');
+      }
+    }, 210);
+  };
+
+  const onTouchEndOrCancel = (e) => {
+    const remaining = e.touches ? e.touches.length : 0;
+    if (e.type !== 'touchcancel' && remaining > 0) return;
+    isTouching = false;
+    const hadMove = touchHadMove;
+    touchHadMove = false;
+    if (touchWasPinch || isZoomed() || !hadMove || !allowIdleAlignB) {
+      touchWasPinch = false;
+      pendingBSource = null;
+      return;
+    }
+    pendingBSource = 'touch';
+    scheduleTouchIdleAlign();
+  };
+
+  const onNativeScroll = () => {
+    if (activeBTween) return;
+    if (pendingBSource === 'touch' && !isTouching) {
+      scheduleTouchIdleAlign();
+    } else if (!isTouching && !touchHadMove && !activeA && !lenisBRunning && pendingBSource === null) {
+      // Unrelated native scroll (scrollbar drag, keyboard, focus jump)
+      gestureStartY = window.scrollY;
+    }
+  };
+
+  const onNativeScrollEnd = () => {
+    if (pendingBSource === 'touch' && !isTouching) {
+      if (nativeIdleTimerId !== null) {
+        window.clearTimeout(nativeIdleTimerId);
+        nativeIdleTimerId = null;
+      }
+      runAlignmentB('touch');
+    }
+  };
+
+  const onKeyDown = (e) => {
+    if (!NAVIGATION_KEYS.has(e.key)) return;
+    cancelAllMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+    suppressProgrammatic(220);
+  };
+
+  const onPointerDown = (e) => {
+    if (e.pointerType === 'mouse' && e.clientX >= document.documentElement.clientWidth) {
+      // Scrollbar interaction cancels any pending/active smoothing cleanly
+      cancelAllMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+      suppressProgrammatic(350);
+    } else if (activeA || lenisBRunning || activeBTween) {
+      stopBTween();
+    }
+  };
+
+  const onVisualViewportChange = () => {
+    if (isZoomed()) {
+      cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+    }
+    scheduleRecompute();
+  };
+
+  // Wire subscriptions and listeners once
+  offVirtualScroll = registerVirtualScroll(handleVirtualScroll);
+  offControllerSub = subscribeController(bindController);
+  offLockSub = subscribeLock((locked) => {
+    if (locked) {
+      cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+    }
+  });
+  offSyncSub = registerSync(() => {
+    suppressProgrammatic(PROGRAMMATIC_SUPPRESS_WINDOW_MS);
+  });
+
+  window.addEventListener('touchstart', onTouchStart, { passive: true });
+  window.addEventListener('touchmove', onTouchMove, { passive: true });
+  window.addEventListener('touchend', onTouchEndOrCancel, { passive: true });
+  window.addEventListener('touchcancel', onTouchEndOrCancel, { passive: true });
+  window.addEventListener('scroll', onNativeScroll, { passive: true });
+  window.addEventListener('scrollend', onNativeScrollEnd, { passive: true });
+  window.addEventListener('keydown', onKeyDown, true);
+  window.addEventListener('pointerdown', onPointerDown, true);
+  window.addEventListener('resize', scheduleRecompute, { passive: true });
+  window.visualViewport?.addEventListener('resize', onVisualViewportChange);
+
+  if (typeof ResizeObserver !== 'undefined') {
+    resizeObserver = new ResizeObserver(() => {
+      scheduleRecompute();
+    });
+    resizeObserver.observe(rootEl);
+    if (document.body) resizeObserver.observe(document.body);
+  }
+
+  measureModelNow();
+
+  return {
+    recompute: measureModelNow,
+    getModel: () => model,
+    suppressProgrammatic,
+    cancelMotion: cancelAllMotion,
+    destroy: () => {
+      if (destroyed) return;
+      destroyed = true;
+      cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+      if (modelRafId !== null) {
+        window.cancelAnimationFrame(modelRafId);
+        modelRafId = null;
+      }
+      if (offVirtualScroll) offVirtualScroll();
+      if (offControllerSub) offControllerSub();
+      if (offLenisScroll) offLenisScroll();
+      if (offLockSub) offLockSub();
+      if (offSyncSub) offSyncSub();
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEndOrCancel);
+      window.removeEventListener('touchcancel', onTouchEndOrCancel);
+      window.removeEventListener('scroll', onNativeScroll);
+      window.removeEventListener('scrollend', onNativeScrollEnd);
+      window.removeEventListener('keydown', onKeyDown, true);
+      window.removeEventListener('pointerdown', onPointerDown, true);
+      window.removeEventListener('resize', scheduleRecompute);
+      window.visualViewport?.removeEventListener('resize', onVisualViewportChange);
+    }
+  };
+}

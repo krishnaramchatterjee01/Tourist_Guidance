@@ -6,6 +6,20 @@ import AttractionsSection from '../components/AttractionsSection';
 import TravelDiariesSection from '../components/TravelDiariesSection';
 import { getFeaturedDestinations, getDestinations } from '../services/api';
 import { normalizeAttractionSlides, selectAttractionsSource } from '../utils/attractionsCarousel';
+import {
+  isScrollLocked,
+  subscribeScrollLock,
+  registerSmoothScrollSync,
+  syncSmoothScrollPosition
+} from '../utils/scrollPolicy';
+import {
+  isHomeSectionScrollFlagEnabled,
+  evaluateHomeSectionScrollEligibility,
+  registerVirtualScrollInterceptor,
+  getActiveSmoothScrollController,
+  subscribeSmoothScrollController
+} from '../utils/smoothScroll';
+import { createHomeSectionScrollController } from '../utils/homeSectionScroll';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -25,7 +39,19 @@ export default function Home() {
   const pendingPlayIdRef = useRef(0);
 
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
+  const [matchesFinePointer, setMatchesFinePointer] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(pointer: fine)').matches;
+  });
+
+  const revealedSectionsRef = useRef(new Set());
+  const revealTimelinesRef = useRef(new Map());
+  const revealSectionRef = useRef(null);
+  const sectionScrollControllerRef = useRef(null);
 
   const [featured, setFeatured] = useState({
     explore: [],
@@ -165,75 +191,251 @@ export default function Home() {
     return () => mm.revert();
   }, []);
 
-  // Lightweight ScrollTrigger reveals for below-the-fold sections (desktop vs mobile, POP/fast-flick safe)
+  // Coordinated section reveals for below-the-fold sections (desktop vs mobile, A/B/focus/POP/reduced-motion safe)
   useEffect(() => {
-    if (loading || error) return;
-    if (!featured.explore.length && !featured.topPlaces.length) return;
+    if (loading || error) return undefined;
+    if (!featured.explore.length && !featured.topPlaces.length) return undefined;
 
-    const registerRevealTriggers = ({ yOffset, duration }) => {
-      const rootEl = mainRef.current;
-      if (!rootEl) return;
+    const rootEl = mainRef.current;
+    if (!rootEl) return undefined;
 
-      const revealSelectors = [
-        '#attractions .attractions-header',
-        '#attractions .attractions-container',
-        '#top-places .travel-diaries-header',
-        '#top-places .travel-diaries-container'
-      ];
+    const clearSectionNodesImmediate = (sectionId) => {
+      const activeTl = revealTimelinesRef.current.get(sectionId);
+      if (activeTl) {
+        activeTl.kill();
+        revealTimelinesRef.current.delete(sectionId);
+      }
+      const secEl = rootEl.querySelector(`#${sectionId}`);
+      if (!secEl) return;
+      const nodes =
+        sectionId === 'attractions'
+          ? [secEl.querySelector('.attractions-header'), secEl.querySelector('.attractions-container')].filter(Boolean)
+          : [secEl.querySelector('.travel-diaries-header'), secEl.querySelector('.travel-diaries-container')].filter(Boolean);
+      if (nodes.length > 0) {
+        gsap.set(nodes, { clearProps: 'transform,opacity' });
+      }
+    };
 
-      revealSelectors.forEach((sel) => {
-        const el = rootEl.querySelector(sel);
-        if (!el) return;
+    if (!isHomeSectionScrollFlagEnabled()) {
+      // Phase 3 fallback path when VITE_HOME_SECTION_SCROLL=false
+      const registerLegacyTriggers = ({ yOffset, duration }) => {
+        const revealSelectors = [
+          '#attractions .attractions-header',
+          '#attractions .attractions-container',
+          '#top-places .travel-diaries-header',
+          '#top-places .travel-diaries-container'
+        ];
+        revealSelectors.forEach((sel) => {
+          const el = rootEl.querySelector(sel);
+          if (!el) return;
+          ScrollTrigger.create({
+            trigger: el,
+            start: 'top 92%',
+            once: true,
+            onEnter: (self) => {
+              const rect = el.getBoundingClientRect();
+              const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
+              if (self.progress >= 0.99 || rect.bottom < vh * 0.15) {
+                gsap.set(el, { clearProps: 'transform,opacity' });
+                return;
+              }
+              gsap.fromTo(
+                el,
+                { y: yOffset, opacity: 0 },
+                {
+                  y: 0,
+                  opacity: 1,
+                  duration,
+                  ease: 'power2.out',
+                  clearProps: 'transform,opacity',
+                  overwrite: 'auto'
+                }
+              );
+            }
+          });
+        });
+        ScrollTrigger.refresh();
+      };
+
+      const mm = gsap.matchMedia(mainRef);
+      mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
+        registerLegacyTriggers({ yOffset: 20, duration: 0.42 });
+      });
+      mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        registerLegacyTriggers({ yOffset: 10, duration: 0.24 });
+      });
+      return () => mm.revert();
+    }
+
+    const revealSection = (sectionId, { immediate = false } = {}) => {
+      if (!sectionId) return;
+      const secEl = rootEl.querySelector(`#${sectionId}`);
+      if (!secEl) return;
+
+      if (immediate || prefersReducedMotionRef.current || secEl.contains(document.activeElement)) {
+        revealedSectionsRef.current.add(sectionId);
+        clearSectionNodesImmediate(sectionId);
+        return;
+      }
+
+      if (revealedSectionsRef.current.has(sectionId)) return;
+      revealedSectionsRef.current.add(sectionId);
+
+      const headerEl =
+        sectionId === 'attractions'
+          ? secEl.querySelector('.attractions-header')
+          : secEl.querySelector('.travel-diaries-header');
+      const bodyEl =
+        sectionId === 'attractions'
+          ? secEl.querySelector('.attractions-container')
+          : secEl.querySelector('.travel-diaries-container');
+
+      const targets = [headerEl, bodyEl].filter(Boolean);
+      if (targets.length === 0) return;
+
+      const isMobile =
+        typeof window !== 'undefined' &&
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(max-width: 768px)').matches;
+
+      const yOffset = isMobile ? 8 : 16;
+      const headerDur = isMobile ? 0.22 : 0.36;
+      const bodyDur = isMobile ? 0.24 : 0.4;
+      const bodyDelay = isMobile ? 0.03 : 0.06;
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.out' },
+        onComplete: () => {
+          revealTimelinesRef.current.delete(sectionId);
+        }
+      });
+
+      if (headerEl) {
+        tl.fromTo(
+          headerEl,
+          { y: yOffset, opacity: 0 },
+          { y: 0, opacity: 1, duration: headerDur, clearProps: 'transform,opacity', overwrite: 'auto' },
+          0
+        );
+      }
+      if (bodyEl) {
+        tl.fromTo(
+          bodyEl,
+          { y: yOffset + (isMobile ? 2 : 4), opacity: 0 },
+          { y: 0, opacity: 1, duration: bodyDur, clearProps: 'transform,opacity', overwrite: 'auto' },
+          headerEl ? bodyDelay : 0
+        );
+      }
+      revealTimelinesRef.current.set(sectionId, tl);
+    };
+
+    revealSectionRef.current = revealSection;
+
+    if (prefersReducedMotion) {
+      ['attractions', 'top-places'].forEach((id) => revealSection(id, { immediate: true }));
+      return () => {
+        revealSectionRef.current = null;
+      };
+    }
+
+    const handleFocusIn = (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const att = rootEl.querySelector('#attractions');
+      if (att && att.contains(target)) {
+        revealSection('attractions', { immediate: true });
+      }
+      const tp = rootEl.querySelector('#top-places');
+      if (tp && tp.contains(target)) {
+        revealSection('top-places', { immediate: true });
+      }
+    };
+
+    rootEl.addEventListener('focusin', handleFocusIn, true);
+
+    const mm = gsap.matchMedia(mainRef);
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      ['attractions', 'top-places'].forEach((id) => {
+        const secEl = rootEl.querySelector(`#${id}`);
+        if (!secEl) return;
 
         ScrollTrigger.create({
-          trigger: el,
+          trigger: secEl,
           start: 'top 92%',
           once: true,
           onEnter: (self) => {
-            const rect = el.getBoundingClientRect();
+            const rect = secEl.getBoundingClientRect();
             const vh = typeof window !== 'undefined' ? window.innerHeight : 900;
-            // On rapid flick or history POP below trigger, reveal cleanly without late opacity dip
-            if (self.progress >= 0.99 || rect.bottom < vh * 0.15) {
-              gsap.set(el, { clearProps: 'transform,opacity' });
-              return;
-            }
-            gsap.fromTo(
-              el,
-              { y: yOffset, opacity: 0 },
-              {
-                y: 0,
-                opacity: 1,
-                duration,
-                ease: 'power2.out',
-                clearProps: 'transform,opacity',
-                overwrite: 'auto'
-              }
-            );
+            const pastTrigger = self.progress >= 0.99 || rect.bottom < vh * 0.15;
+            revealSection(id, { immediate: pastTrigger });
           }
         });
       });
-
       ScrollTrigger.refresh();
+    });
+
+    return () => {
+      rootEl.removeEventListener('focusin', handleFocusIn, true);
+      revealSectionRef.current = null;
+      revealTimelinesRef.current.forEach((tl) => tl.kill());
+      revealTimelinesRef.current.clear();
+      mm.revert();
     };
+  }, [loading, error, featured.explore.length, featured.topPlaces.length, prefersReducedMotion]);
 
-    const mm = gsap.matchMedia(mainRef);
-    mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
-      registerRevealTriggers({ yOffset: 20, duration: 0.42 });
+  // Phase 4 section stepping (A) and idle boundary alignment (B) lifecycle on Home
+  useEffect(() => {
+    const hasReadySections =
+      !loading && !error && (featured.explore.length > 0 || featured.topPlaces.length > 0);
+    const eligibility = evaluateHomeSectionScrollEligibility({
+      pathname: '/',
+      matchesReducedMotion: prefersReducedMotion,
+      matchesFinePointer,
+      hasReadySections
     });
-    mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      registerRevealTriggers({ yOffset: 10, duration: 0.24 });
+
+    if (!eligibility.phase4Enabled || !mainRef.current) {
+      return undefined;
+    }
+
+    const controller = createHomeSectionScrollController({
+      rootEl: mainRef.current,
+      gsapInstance: gsap,
+      allowStepA: eligibility.allowStepA,
+      allowIdleAlignB: eligibility.allowIdleAlignB,
+      isLocked: isScrollLocked,
+      getController: getActiveSmoothScrollController,
+      registerVirtualScroll: registerVirtualScrollInterceptor,
+      subscribeController: subscribeSmoothScrollController,
+      subscribeLock: subscribeScrollLock,
+      registerSync: registerSmoothScrollSync,
+      onRevealSection: (sectionId) => {
+        if (revealSectionRef.current) {
+          revealSectionRef.current(sectionId);
+        }
+      }
     });
 
-    return () => mm.revert();
-  }, [loading, error, featured.explore.length, featured.topPlaces.length]);
+    sectionScrollControllerRef.current = controller;
 
-  // Reduced-motion detection synced with video playback coordinator
+    return () => {
+      if (sectionScrollControllerRef.current === controller) {
+        sectionScrollControllerRef.current = null;
+      }
+      controller.destroy();
+    };
+  }, [loading, error, featured.explore.length, featured.topPlaces.length, prefersReducedMotion, matchesFinePointer]);
+
+  // Reduced-motion & pointer-capability detection synced with video playback & Phase 4
   useEffect(() => {
     const mediaQuery =
       typeof window !== 'undefined' &&
       window.matchMedia &&
       window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!mediaQuery) return;
+    const pointerQuery =
+      typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(pointer: fine)');
 
     const applyMotionPreference = (matches) => {
       prefersReducedMotionRef.current = matches;
@@ -241,10 +443,22 @@ export default function Home() {
       syncVideoPlayback();
     };
 
-    applyMotionPreference(mediaQuery.matches);
-    const handler = (e) => applyMotionPreference(e.matches);
-    mediaQuery.addEventListener('change', handler);
-    return () => mediaQuery.removeEventListener('change', handler);
+    const motionHandler = (e) => applyMotionPreference(Boolean(e.matches));
+    const pointerHandler = (e) => setMatchesFinePointer(Boolean(e.matches));
+
+    if (mediaQuery) {
+      applyMotionPreference(Boolean(mediaQuery.matches));
+      mediaQuery.addEventListener('change', motionHandler);
+    }
+    if (pointerQuery) {
+      setMatchesFinePointer(Boolean(pointerQuery.matches));
+      pointerQuery.addEventListener('change', pointerHandler);
+    }
+
+    return () => {
+      if (mediaQuery) mediaQuery.removeEventListener('change', motionHandler);
+      if (pointerQuery) pointerQuery.removeEventListener('change', pointerHandler);
+    };
   }, [syncVideoPlayback]);
 
   // Viewport-aware video playback + document visibility + native media event sync
@@ -321,8 +535,16 @@ export default function Home() {
   };
 
   const handleCardMatch = (name) => {
-    if (exploreSliderRef.current && exploreSliderRef.current.revealCard(name)) return true;
-    if (placesSliderRef.current && placesSliderRef.current.revealCard(name)) return true;
+    syncSmoothScrollPosition();
+    sectionScrollControllerRef.current?.suppressProgrammatic(900);
+    if (exploreSliderRef.current && exploreSliderRef.current.revealCard(name)) {
+      revealSectionRef.current?.('attractions', { immediate: true });
+      return true;
+    }
+    if (placesSliderRef.current && placesSliderRef.current.revealCard(name)) {
+      revealSectionRef.current?.('top-places', { immediate: true });
+      return true;
+    }
     return false;
   };
 

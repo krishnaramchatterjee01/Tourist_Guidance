@@ -32,8 +32,29 @@ export const LENIS_PREVENT_CLASSES = Object.freeze([
  * Checks whether the Vite build/dev flag keeps smooth scrolling enabled.
  * Enabled by default unless VITE_SMOOTH_SCROLL is explicitly 'false', '0', or 'off'.
  */
-export function isSmoothScrollFlagEnabled(env = typeof import.meta !== 'undefined' ? import.meta.env : undefined) {
-  const raw = env?.VITE_SMOOTH_SCROLL;
+export function isSmoothScrollFlagEnabled(env) {
+  const raw =
+    env && typeof env === 'object'
+      ? env.VITE_SMOOTH_SCROLL
+      : typeof import.meta !== 'undefined'
+        ? import.meta.env?.VITE_SMOOTH_SCROLL
+        : undefined;
+  if (raw === undefined || raw === null || raw === '') return true;
+  const normalized = String(raw).trim().toLowerCase();
+  return normalized !== 'false' && normalized !== '0' && normalized !== 'off';
+}
+
+/**
+ * Checks whether Phase 4 Home section scrolling and coordinated transitions are enabled.
+ * Enabled by default unless VITE_HOME_SECTION_SCROLL is explicitly 'false', '0', or 'off'.
+ */
+export function isHomeSectionScrollFlagEnabled(env) {
+  const raw =
+    env && typeof env === 'object'
+      ? env.VITE_HOME_SECTION_SCROLL
+      : typeof import.meta !== 'undefined'
+        ? import.meta.env?.VITE_HOME_SECTION_SCROLL
+        : undefined;
   if (raw === undefined || raw === null || raw === '') return true;
   const normalized = String(raw).trim().toLowerCase();
   return normalized !== 'false' && normalized !== '0' && normalized !== 'off';
@@ -82,6 +103,78 @@ export function shouldPreventLenisScroll(node) {
 }
 
 /**
+ * Computes whether Phase 4 Home section scrolling (A) and idle boundary
+ * alignment (B) are permitted right now. Respects VITE_HOME_SECTION_SCROLL,
+ * VITE_SMOOTH_SCROLL=false native override, reduced motion, and route readiness.
+ */
+export function evaluateHomeSectionScrollEligibility({
+  pathname = '/',
+  env = typeof import.meta !== 'undefined' ? import.meta.env : undefined,
+  matchesReducedMotion = false,
+  matchesFinePointer = false,
+  hasReadySections = false
+} = {}) {
+  const normalizedPath = String(pathname || '/').trim().toLowerCase();
+  const isHomeRoute = normalizedPath === '/' || normalizedPath === '/index.html';
+  const phase4Enabled =
+    isHomeRoute &&
+    isHomeSectionScrollFlagEnabled(env) &&
+    isSmoothScrollFlagEnabled(env) &&
+    !matchesReducedMotion &&
+    Boolean(hasReadySections);
+
+  return {
+    isHomeRoute,
+    phase4Enabled,
+    allowStepA: phase4Enabled && Boolean(matchesFinePointer),
+    allowIdleAlignB: phase4Enabled,
+    allowCoordinatedRevealsC:
+      isHomeRoute &&
+      isHomeSectionScrollFlagEnabled(env) &&
+      !matchesReducedMotion &&
+      Boolean(hasReadySections)
+  };
+}
+
+let activeVirtualScrollInterceptor = null;
+let activeSmoothScrollController = null;
+const controllerListeners = new Set();
+
+/**
+ * Registers the single active Home virtualScroll interceptor invoked by Lenis
+ * before consuming wheel input. Returns an unsubscribe cleanup callback.
+ */
+export function registerVirtualScrollInterceptor(handler) {
+  if (typeof handler !== 'function') return () => {};
+  activeVirtualScrollInterceptor = handler;
+  return () => {
+    if (activeVirtualScrollInterceptor === handler) {
+      activeVirtualScrollInterceptor = null;
+    }
+  };
+}
+
+export function getActiveSmoothScrollController() {
+  return activeSmoothScrollController;
+}
+
+export function subscribeSmoothScrollController(listener) {
+  if (typeof listener !== 'function') return () => {};
+  controllerListeners.add(listener);
+  listener(activeSmoothScrollController);
+  return () => {
+    controllerListeners.delete(listener);
+  };
+}
+
+function setActiveSmoothScrollController(controller) {
+  activeSmoothScrollController = controller || null;
+  for (const listener of Array.from(controllerListeners)) {
+    listener(activeSmoothScrollController);
+  }
+}
+
+/**
  * Creates and coordinates a single Lenis instance driven by GSAP's ticker
  * and synchronized with ScrollTrigger, shared scroll locks, and router programmatic scrolls.
  */
@@ -91,6 +184,8 @@ export function createSmoothScrollController({
   ScrollTriggerPlugin,
   subscribeLock,
   registerSync,
+  virtualScrollHandler,
+  onControllerChange = setActiveSmoothScrollController,
   options = {}
 } = {}) {
   let lenis = null;
@@ -100,9 +195,24 @@ export function createSmoothScrollController({
   let tickHandler = null;
   let destroyed = false;
 
+  const controller = {
+    active: true,
+    getInstance: () => lenis,
+    reset: () => {
+      if (lenis && typeof lenis.reset === 'function') {
+        lenis.reset();
+      }
+    },
+    destroy: () => destroy()
+  };
+
   const destroy = () => {
     if (destroyed) return;
     destroyed = true;
+
+    if (typeof onControllerChange === 'function') {
+      onControllerChange(null, controller);
+    }
 
     if (offSync) {
       offSync();
@@ -131,9 +241,20 @@ export function createSmoothScrollController({
   };
 
   try {
+    const resolvedVirtualScroll =
+      typeof virtualScrollHandler === 'function'
+        ? virtualScrollHandler
+        : (data) => {
+            if (typeof activeVirtualScrollInterceptor === 'function') {
+              return activeVirtualScrollInterceptor(data);
+            }
+            return true;
+          };
+
     lenis = new LenisClass({
       ...LENIS_TRIAL_OPTIONS,
       prevent: shouldPreventLenisScroll,
+      virtualScroll: resolvedVirtualScroll,
       ...options
     });
 
@@ -170,16 +291,11 @@ export function createSmoothScrollController({
       });
     }
 
-    return {
-      active: true,
-      getInstance: () => lenis,
-      reset: () => {
-        if (lenis && typeof lenis.reset === 'function') {
-          lenis.reset();
-        }
-      },
-      destroy
-    };
+    if (typeof onControllerChange === 'function') {
+      onControllerChange(controller);
+    }
+
+    return controller;
   } catch (err) {
     if (typeof console !== 'undefined' && console.warn) {
       console.warn('Lenis smooth scrolling disabled (falling back to native scroll):', err);
