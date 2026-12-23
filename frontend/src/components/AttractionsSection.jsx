@@ -850,4 +850,4 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   );
 });
 
-export default AttractionsSection;
+export default React.memo(AttractionsSection);

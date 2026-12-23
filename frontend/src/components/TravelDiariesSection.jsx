@@ -826,4 +826,4 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
   );
 });
 
-export default TravelDiariesSection;
+export default React.memo(TravelDiariesSection);

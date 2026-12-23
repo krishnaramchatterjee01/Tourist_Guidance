@@ -20,7 +20,8 @@ import {
   getProximityRangePx,
   easeSmoothSectionTransition,
   ALIGNMENT_MIN_MOVEMENT_PX,
-  ALIGNMENT_DEADZONE_PX
+  ALIGNMENT_DEADZONE_PX,
+  shouldCancelAlignmentOnViewportResize
 } from '../src/utils/homeSectionScroll.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -320,6 +321,38 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
       model
     });
     assert.equal(rev?.y, 0);
+
+    // Dynamic mobile chrome bar / pinch viewport changes cancel alignment safely
+    assert.equal(
+      shouldCancelAlignmentOnViewportResize({
+        prevHeight: 760,
+        nextHeight: 820,
+        zoomed: false,
+        isTouching: false,
+        hasPendingTouchB: true,
+        hasActiveBTween: false
+      }),
+      true
+    );
+    assert.equal(
+      shouldCancelAlignmentOnViewportResize({
+        prevHeight: 800,
+        nextHeight: 800,
+        zoomed: true
+      }),
+      true
+    );
+    assert.equal(
+      shouldCancelAlignmentOnViewportResize({
+        prevHeight: 800,
+        nextHeight: 810,
+        zoomed: false,
+        isTouching: false,
+        hasPendingTouchB: true,
+        hasActiveBTween: false
+      }),
+      false
+    );
   });
 
   test('Lenis virtualScroll interceptor hook routes cleanly through createSmoothScrollController and cleans up', () => {
@@ -350,7 +383,7 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     ctrl.destroy();
   });
 
-  test('Home.jsx wires Phase 4 flags, focus safety, coordinated reveal sequences, and non-blocking cleanup invariants', () => {
+  test('Home.jsx wires Phase 4 flags, focus safety, coordinated reveal sequences, isolated video toggle, and memoized slides', () => {
     const homeCode = fs.readFileSync(path.join(frontendRoot, 'src/pages/Home.jsx'), 'utf8');
     assert.match(homeCode, /isHomeSectionScrollFlagEnabled/);
     assert.match(homeCode, /evaluateHomeSectionScrollEligibility/);
@@ -358,5 +391,8 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     assert.match(homeCode, /syncSmoothScrollPosition/);
     assert.match(homeCode, /focusin/);
     assert.match(homeCode, /contains\(document\.activeElement\)/);
+    assert.match(homeCode, /HeroVideoToggle/);
+    assert.match(homeCode, /useMemo\(\s*\(\) => normalizeAttractionSlides/);
+    assert.doesNotMatch(homeCode, /setIsVideoPlaying/);
   });
 });

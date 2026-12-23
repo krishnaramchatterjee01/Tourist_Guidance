@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useState, useCallback } from 'react';
+import React, { useRef, useEffect, useState, useCallback, useMemo, memo } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SearchAutocomplete from '../components/SearchAutocomplete';
@@ -24,12 +24,56 @@ import { createHomeSectionScrollController } from '../utils/homeSectionScroll';
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 
+const HeroVideoToggle = memo(function HeroVideoToggle({
+  initialPlaying = true,
+  syncRef,
+  onToggle
+}) {
+  const [isPlaying, setIsPlaying] = useState(initialPlaying);
+
+  useEffect(() => {
+    if (syncRef) {
+      syncRef.current = (nextPlaying) => {
+        setIsPlaying((prev) => (prev === nextPlaying ? prev : Boolean(nextPlaying)));
+      };
+    }
+    return () => {
+      if (syncRef && syncRef.current) {
+        syncRef.current = null;
+      }
+    };
+  }, [syncRef]);
+
+  return (
+    <button
+      type="button"
+      className="hero-video-toggle"
+      onClick={onToggle}
+      aria-label={isPlaying ? 'Pause cinematic background video' : 'Play cinematic background video'}
+      title={isPlaying ? 'Pause background video' : 'Play background video'}
+    >
+      {isPlaying ? (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="6" y="4" width="4" height="16" rx="1.5" />
+          <rect x="14" y="4" width="4" height="16" rx="1.5" />
+        </svg>
+      ) : (
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+          <polygon points="6,4 20,12 6,20" />
+        </svg>
+      )}
+      <span>{isPlaying ? 'Pause' : 'Play'}</span>
+    </button>
+  );
+});
+
 export default function Home() {
   const mainRef = useRef(null);
   const heroRef = useRef(null);
   const exploreSliderRef = useRef(null);
   const placesSliderRef = useRef(null);
   const videoRef = useRef(null);
+  const videoToggleSyncRef = useRef(null);
 
   // Unified playback condition refs
   const userPausedRef = useRef(false);
@@ -38,7 +82,6 @@ export default function Home() {
   const prefersReducedMotionRef = useRef(false);
   const pendingPlayIdRef = useRef(0);
 
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,7 +135,13 @@ export default function Home() {
     return () => controller.abort();
   }, [fetchFeatured]);
 
-  // Coordinated video playback state machine
+  // Coordinated video playback state machine (updates isolated toggle without re-rendering Home)
+  const syncVideoToggle = useCallback((playing) => {
+    if (videoToggleSyncRef.current) {
+      videoToggleSyncRef.current(Boolean(playing));
+    }
+  }, []);
+
   const syncVideoPlayback = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
@@ -119,27 +168,27 @@ export default function Home() {
               ) {
                 if (!video.paused) video.pause();
               } else {
-                setIsVideoPlaying(true);
+                syncVideoToggle(true);
               }
             })
             .catch((err) => {
               if (err && err.name !== 'AbortError') {
                 console.warn('Hero video playback prevented:', err);
               }
-              setIsVideoPlaying(false);
+              syncVideoToggle(false);
             });
         }
       } else {
-        setIsVideoPlaying(true);
+        syncVideoToggle(true);
       }
     } else {
       pendingPlayIdRef.current++;
       if (!video.paused) {
         video.pause();
       }
-      setIsVideoPlaying(false);
+      syncVideoToggle(false);
     }
-  }, []);
+  }, [syncVideoToggle]);
 
   // Above-the-fold Hero entrance animation (desktop vs mobile responsive, reduced-motion safe)
   useEffect(() => {
@@ -467,9 +516,9 @@ export default function Home() {
     const hero = heroRef.current;
     if (!video || !hero) return;
 
-    const onPlay = () => setIsVideoPlaying(true);
-    const onPause = () => setIsVideoPlaying(false);
-    const onError = () => setIsVideoPlaying(false);
+    const onPlay = () => syncVideoToggle(true);
+    const onPause = () => syncVideoToggle(false);
+    const onError = () => syncVideoToggle(false);
 
     video.addEventListener('play', onPlay);
     video.addEventListener('pause', onPause);
@@ -517,9 +566,9 @@ export default function Home() {
         video.pause();
       }
     };
-  }, [syncVideoPlayback]);
+  }, [syncVideoPlayback, syncVideoToggle]);
 
-  const toggleVideoPlay = () => {
+  const toggleVideoPlay = useCallback(() => {
     const video = videoRef.current;
     if (!video) return;
 
@@ -532,7 +581,7 @@ export default function Home() {
       userPausedRef.current = true;
       syncVideoPlayback();
     }
-  };
+  }, [syncVideoPlayback]);
 
   const handleCardMatch = (name) => {
     syncSmoothScrollPosition();
@@ -548,7 +597,14 @@ export default function Home() {
     return false;
   };
 
-  const formatSlides = (slides) => normalizeAttractionSlides(slides);
+  const exploreSlides = useMemo(
+    () => normalizeAttractionSlides(featured.explore),
+    [featured.explore]
+  );
+  const topPlacesSlides = useMemo(
+    () => normalizeAttractionSlides(featured.topPlaces),
+    [featured.topPlaces]
+  );
 
   return (
     <main ref={mainRef}>
@@ -585,25 +641,11 @@ export default function Home() {
         </div>
 
         {/* Accessible Video Control Button */}
-        <button
-          type="button"
-          className="hero-video-toggle"
-          onClick={toggleVideoPlay}
-          aria-label={isVideoPlaying ? 'Pause cinematic background video' : 'Play cinematic background video'}
-          title={isVideoPlaying ? 'Pause background video' : 'Play background video'}
-        >
-          {isVideoPlaying ? (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <rect x="6" y="4" width="4" height="16" rx="1.5" />
-              <rect x="14" y="4" width="4" height="16" rx="1.5" />
-            </svg>
-          ) : (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-              <polygon points="6,4 20,12 6,20" />
-            </svg>
-          )}
-          <span>{isVideoPlaying ? 'Pause' : 'Play'}</span>
-        </button>
+        <HeroVideoToggle
+          initialPlaying={!prefersReducedMotion}
+          syncRef={videoToggleSyncRef}
+          onToggle={toggleVideoPlay}
+        />
       </header>
 
       {/* Loading state for carousels */}
@@ -637,20 +679,20 @@ export default function Home() {
       )}
 
       {/* ===== 4. ATTRACTIONS CAROUSEL SECTION ===== */}
-      {!loading && !error && featured.explore.length > 0 && (
+      {!loading && !error && exploreSlides.length > 0 && (
         <AttractionsSection
           ref={exploreSliderRef}
-          destinations={formatSlides(featured.explore)}
+          destinations={exploreSlides}
           id="attractions"
           discoverMoreUrl="/explore"
         />
       )}
 
       {/* ===== 5. INDIA'S MOST LOVED DESTINATIONS (TRAVEL DIARIES) ===== */}
-      {!loading && !error && featured.topPlaces.length > 0 && (
+      {!loading && !error && topPlacesSlides.length > 0 && (
         <TravelDiariesSection
           ref={placesSliderRef}
-          destinations={formatSlides(featured.topPlaces)}
+          destinations={topPlacesSlides}
           id="top-places"
           discoverMoreUrl="/top-places.html"
         />

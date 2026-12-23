@@ -398,6 +398,27 @@ export function evaluateIdleAlignment({
   return best;
 }
 
+/**
+ * Determines whether a visualViewport resize (pinch zoom or dynamic mobile browser
+ * chrome bar expand/collapse during touch/alignment) should cancel pending or
+ * active idle alignment so layout changes never cause unsolicited scroll jumps.
+ */
+export function shouldCancelAlignmentOnViewportResize({
+  prevHeight = 0,
+  nextHeight = 0,
+  zoomed = false,
+  isTouching = false,
+  hasPendingTouchB = false,
+  hasActiveBTween = false
+} = {}) {
+  if (zoomed) return true;
+  const deltaH = Math.abs((Number(nextHeight) || 0) - (Number(prevHeight) || 0));
+  if (deltaH > 24 && (isTouching || hasPendingTouchB || hasActiveBTween)) {
+    return true;
+  }
+  return false;
+}
+
 function hasVerticalScrollableAncestor(target, deltaY) {
   let node = target;
   while (node && node !== document.body && node !== document.documentElement) {
@@ -487,6 +508,8 @@ export function createHomeSectionScrollController({
   let trackpadSettleTimerId = null;
   let activeBTween = null;
   let lenisBRunning = false;
+  let lastViewportHeight =
+    (typeof window !== 'undefined' && (window.visualViewport?.height || window.innerHeight)) || 0;
 
   let offControllerSub = null;
   let offLenisScroll = null;
@@ -682,7 +705,7 @@ export function createHomeSectionScrollController({
         duration: ALIGNMENT_DURATION_S,
         ease: 'power2.out',
         onUpdate: () => {
-          if (isTouching || isLocked()) {
+          if (isTouching || isLocked() || isZoomed() || !allowIdleAlignB) {
             stopBTween();
             return;
           }
@@ -983,8 +1006,27 @@ export function createHomeSectionScrollController({
   };
 
   const onVisualViewportChange = () => {
+    const nextHeight = window.visualViewport?.height || window.innerHeight || 0;
+    const cancelTouchB = shouldCancelAlignmentOnViewportResize({
+      prevHeight: lastViewportHeight,
+      nextHeight,
+      zoomed: isZoomed(),
+      isTouching,
+      hasPendingTouchB: pendingBSource === 'touch',
+      hasActiveBTween: Boolean(activeBTween)
+    });
+    lastViewportHeight = nextHeight;
+
     if (isZoomed()) {
       cancelAllMotion({ haltLenisAtCurrent: false, clearPendingB: true });
+    } else if (cancelTouchB) {
+      stopBTween();
+      if (nativeIdleTimerId !== null) {
+        window.clearTimeout(nativeIdleTimerId);
+        nativeIdleTimerId = null;
+      }
+      pendingBSource = null;
+      gestureStartY = window.scrollY;
     }
     scheduleRecompute();
   };
@@ -1017,7 +1059,6 @@ export function createHomeSectionScrollController({
       scheduleRecompute();
     });
     resizeObserver.observe(rootEl);
-    if (document.body) resizeObserver.observe(document.body);
   }
 
   measureModelNow();
