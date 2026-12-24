@@ -1,4 +1,28 @@
-import { shouldPreventLenisScroll } from './smoothScroll.js';
+import {
+  shouldPreventLenisScroll,
+  isWheelPreventedByNode,
+  clampScroll,
+  normalizeWheelDeltaY,
+  createWheelVelocityTracker,
+  MAX_WHEEL_SPEED_FACTOR,
+  VELOCITY_IDLE_RESET_MS,
+  VELOCITY_MIN_DT_MS,
+  DISTINCT_NOTCH_MIN_GAP_MS,
+  RETARGET_MIN_GAP_MS,
+  BURST_MAX_HOLD_MS
+} from './smoothScroll.js';
+
+export {
+  clampScroll,
+  normalizeWheelDeltaY,
+  createWheelVelocityTracker,
+  MAX_WHEEL_SPEED_FACTOR,
+  VELOCITY_IDLE_RESET_MS,
+  VELOCITY_MIN_DT_MS,
+  DISTINCT_NOTCH_MIN_GAP_MS,
+  RETARGET_MIN_GAP_MS,
+  BURST_MAX_HOLD_MS
+};
 
 export const HOME_SECTION_IDS = Object.freeze(['hero', 'attractions', 'top-places']);
 
@@ -22,12 +46,6 @@ export const MIN_FAST_TRANSITION_DURATION_S = 0.21;
 export const TRANSITION_DURATION_S = 0.42;
 export const ALIGNMENT_DURATION_S = 0.28;
 export const PROGRAMMATIC_SUPPRESS_WINDOW_MS = 380;
-export const MAX_WHEEL_SPEED_FACTOR = 1.95;
-export const VELOCITY_IDLE_RESET_MS = 260;
-export const VELOCITY_MIN_DT_MS = 16;
-export const DISTINCT_NOTCH_MIN_GAP_MS = 44;
-export const RETARGET_MIN_GAP_MS = 46;
-export const BURST_MAX_HOLD_MS = 115;
 
 const NAVIGATION_KEYS = new Set([
   'ArrowUp',
@@ -39,113 +57,6 @@ const NAVIGATION_KEYS = new Set([
   ' ',
   'Tab'
 ]);
-
-export function clampScroll(val, min, max) {
-  return Math.max(min, Math.min(max, val));
-}
-
-/**
- * Normalizes DOM wheel deltaY across pixel, line, and page modes and clamps extreme spikes.
- */
-export function normalizeWheelDeltaY({ deltaY = 0, deltaMode = 0, vh = 900 } = {}) {
-  const safeY = Number.isFinite(Number(deltaY)) ? Number(deltaY) : 0;
-  if (safeY === 0) return 0;
-  let px = safeY;
-  if (deltaMode === 1) {
-    px = safeY * 34;
-  } else if (deltaMode === 2) {
-    px = safeY * Math.max(480, Math.round((Number(vh) || 900) * 0.85));
-  }
-  return clampScroll(px, -600, 600);
-}
-
-/**
- * Tracks bounded directional wheel notch cadence and amplitude to scale Section A transitions
- * smoothly for intentional rapid/strong wheel input while preserving normal-speed curves.
- */
-export function createWheelVelocityTracker() {
-  let lastEventT = 0;
-  let lastAcceptedT = 0;
-  let lastDirection = 0;
-  let emaRatePxPerSec = 0;
-  let speedFactor = 1;
-
-  const reset = () => {
-    lastEventT = 0;
-    lastAcceptedT = 0;
-    lastDirection = 0;
-    emaRatePxPerSec = 0;
-    speedFactor = 1;
-  };
-
-  const evaluate = ({ deltaPx = 0, direction = 0, now = 0 } = {}) => {
-    const absDelta = Math.abs(Number(deltaPx) || 0);
-    const dir = direction > 0 ? 1 : direction < 0 ? -1 : 0;
-    const safeNow = Number.isFinite(Number(now)) ? Number(now) : 0;
-
-    if (absDelta < 0.5 || dir === 0 || safeNow <= 0) {
-      return { shouldAcceptStep: false, isSameBurstEcho: false, speedFactor: 1, emaRatePxPerSec: 0 };
-    }
-
-    if (lastDirection !== 0 && dir !== lastDirection) {
-      reset();
-    }
-
-    const dtEvent = lastEventT > 0 ? safeNow - lastEventT : Infinity;
-    const dtAccepted = lastAcceptedT > 0 ? safeNow - lastAcceptedT : Infinity;
-
-    if (dtEvent > VELOCITY_IDLE_RESET_MS) {
-      emaRatePxPerSec = 0;
-    } else if (dtEvent >= 0) {
-      const clampedDt = Math.max(VELOCITY_MIN_DT_MS, dtEvent);
-      const instantRate = clampScroll((absDelta / clampedDt) * 1000, 0, 6000);
-      emaRatePxPerSec =
-        emaRatePxPerSec > 0 ? 0.45 * emaRatePxPerSec + 0.55 * instantRate : instantRate;
-    }
-
-    const ampNorm = clampScroll((absDelta - 175) / 165, 0, 1);
-    const rateNorm = clampScroll((emaRatePxPerSec - 500) / 1900, 0, 1);
-    speedFactor = Number(
-      clampScroll(
-        Math.max(1 + 0.6 * ampNorm, 1 + 0.9 * rateNorm),
-        1,
-        MAX_WHEEL_SPEED_FACTOR
-      ).toFixed(3)
-    );
-
-    const isSameBurstEcho =
-      dtEvent < DISTINCT_NOTCH_MIN_GAP_MS && dtAccepted < BURST_MAX_HOLD_MS;
-    const shouldAcceptStep =
-      lastAcceptedT === 0 ||
-      dtAccepted >= BURST_MAX_HOLD_MS ||
-      (dtEvent >= DISTINCT_NOTCH_MIN_GAP_MS && dtAccepted >= RETARGET_MIN_GAP_MS);
-
-    lastDirection = dir;
-    lastEventT = safeNow;
-    if (shouldAcceptStep) {
-      lastAcceptedT = safeNow;
-    }
-
-    return {
-      shouldAcceptStep,
-      isSameBurstEcho,
-      speedFactor,
-      emaRatePxPerSec: Math.round(emaRatePxPerSec)
-    };
-  };
-
-  return {
-    evaluate,
-    reset,
-    getSnapshot: () => ({
-      lastEventT,
-      lastAcceptedT,
-      lastDirection,
-      emaRatePxPerSec: Math.round(emaRatePxPerSec),
-      speedFactor
-    })
-  };
-}
 
 /**
  * Scales Section A transition duration proportionally for short/mid-flight steps and
@@ -313,7 +224,10 @@ export function resolveDiscreteStepTarget({
   y = 0,
   direction = 1,
   model,
-  boundaryTol = BOUNDARY_TOLERANCE_PX
+  boundaryTol = BOUNDARY_TOLERANCE_PX,
+  isChaining = false,
+  allowInterior = false,
+  currentSectionId = null
 } = {}) {
   if (!model || !Array.isArray(model.stops) || model.stops.length === 0) {
     return null;
@@ -321,62 +235,68 @@ export function resolveDiscreteStepTarget({
   const safeY = Number(y) || 0;
   const dir = direction >= 0 ? 1 : -1;
 
-  // Preserve end-to-end reading inside tall sections unless at the exiting edge.
-  for (let i = 0; i < model.sections.length; i += 1) {
-    const sec = model.sections[i];
-    if (!sec.isTall) continue;
-    if (dir > 0 && safeY >= sec.entryY - boundaryTol && safeY < sec.trailingY - boundaryTol) {
+  if (!isChaining && !allowInterior) {
+    // Preserve end-to-end reading inside tall sections unless at the exiting edge.
+    for (let i = 0; i < model.sections.length; i += 1) {
+      const sec = model.sections[i];
+      if (!sec.isTall) continue;
+      if (dir > 0 && safeY >= sec.entryY - boundaryTol && safeY < sec.trailingY - boundaryTol) {
+        return null;
+      }
+      if (dir < 0 && safeY > sec.entryY + boundaryTol && safeY <= sec.trailingY + boundaryTol) {
+        return null;
+      }
+    }
+
+    // Must start near an aligned stop, exiting a tall section's trailing band, or in footer moving up.
+    const isNearStop = model.stops.some((stop) => Math.abs(stop.y - safeY) <= boundaryTol);
+    const inTallTrailingExitBand =
+      dir > 0 &&
+      model.sections.some(
+        (sec) => sec.isTall && safeY >= sec.trailingY - boundaryTol && safeY <= sec.rawBottom
+      );
+    const inFooterZone =
+      model.lastSectionTrailingY !== null && safeY > model.lastSectionTrailingY + boundaryTol;
+
+    if (!isNearStop && !inTallTrailingExitBand && !inFooterZone) {
       return null;
     }
-    if (dir < 0 && safeY > sec.entryY + boundaryTol && safeY <= sec.trailingY + boundaryTol) {
-      return null;
-    }
-  }
 
-  // Must start near an aligned stop, exiting a tall section's trailing band, or in footer moving up.
-  const isNearStop = model.stops.some((stop) => Math.abs(stop.y - safeY) <= boundaryTol);
-  const inTallTrailingExitBand =
-    dir > 0 &&
-    model.sections.some(
-      (sec) => sec.isTall && safeY >= sec.trailingY - boundaryTol && safeY <= sec.rawBottom
-    );
-  const inFooterZone =
-    model.lastSectionTrailingY !== null && safeY > model.lastSectionTrailingY + boundaryTol;
-
-  if (!isNearStop && !inTallTrailingExitBand && !inFooterZone) {
-    return null;
-  }
-
-  // Inside footer below last section: scroll naturally down into Footer without forced snapping;
-  // allow crisp UP return back to last section when reversing from inside a fitting footer or near its top.
-  if (inFooterZone) {
-    if (dir > 0) {
-      return null;
-    }
-    const footerScrollSpan =
-      model.lastSectionTrailingY !== null ? model.maxScrollY - model.lastSectionTrailingY : 0;
-    const isTallFooter = footerScrollSpan > model.vh * 0.75;
-    if (
-      isTallFooter &&
-      model.lastSectionTrailingY !== null &&
-      safeY > model.lastSectionTrailingY + model.vh * 0.35
-    ) {
-      return null;
+    // Inside footer below last section: scroll naturally down into Footer without forced snapping;
+    // allow crisp UP return back to last section when reversing from inside a fitting footer or near its top.
+    if (inFooterZone) {
+      if (dir > 0) {
+        return null;
+      }
+      const footerScrollSpan =
+        model.lastSectionTrailingY !== null ? model.maxScrollY - model.lastSectionTrailingY : 0;
+      const isTallFooter = footerScrollSpan > model.vh * 0.75;
+      if (
+        isTallFooter &&
+        model.lastSectionTrailingY !== null &&
+        safeY > model.lastSectionTrailingY + model.vh * 0.35
+      ) {
+        return null;
+      }
     }
   }
 
   if (dir > 0) {
     for (let i = 0; i < model.stops.length; i += 1) {
-      if (model.stops[i].y > safeY + boundaryTol) {
-        return model.stops[i];
+      const stop = model.stops[i];
+      if (isChaining && currentSectionId && stop.sectionId === currentSectionId) continue;
+      if (stop.y > safeY + boundaryTol) {
+        return stop;
       }
     }
     return null;
   }
 
   for (let i = model.stops.length - 1; i >= 0; i -= 1) {
-    if (model.stops[i].y < safeY - boundaryTol) {
-      return model.stops[i];
+    const stop = model.stops[i];
+    if (isChaining && currentSectionId && stop.sectionId === currentSectionId) continue;
+    if (stop.y < safeY - boundaryTol) {
+      return stop;
     }
   }
   return null;
@@ -579,43 +499,7 @@ export function shouldCancelAlignmentOnViewportResize({
   return false;
 }
 
-function hasVerticalScrollableAncestor(target, deltaY) {
-  let node = target;
-  while (node && node !== document.body && node !== document.documentElement) {
-    if (node.nodeType === 1) {
-      if (shouldPreventLenisScroll(node) || node.hasAttribute('data-lenis-prevent-wheel')) {
-        return true;
-      }
-      const style = window.getComputedStyle(node);
-      const oy = style?.overflowY;
-      if (oy === 'auto' || oy === 'scroll' || oy === 'overlay') {
-        if (node.scrollHeight > node.clientHeight + 1) {
-          const canDown = deltaY > 0 && Math.ceil(node.scrollTop + node.clientHeight) < node.scrollHeight;
-          const canUp = deltaY < 0 && node.scrollTop > 0;
-          if (canDown || canUp) return true;
-        }
-      }
-    }
-    node = node.parentNode;
-  }
-  return false;
-}
 
-function isWheelPreventedByNode(event) {
-  const path = typeof event.composedPath === 'function' ? event.composedPath() : [];
-  for (let i = 0; i < path.length; i += 1) {
-    const node = path[i];
-    if (!node || node === window || node === document || node === document.documentElement) continue;
-    if (shouldPreventLenisScroll(node)) return true;
-    if (typeof node.hasAttribute === 'function' && node.hasAttribute('data-lenis-prevent-wheel')) {
-      return true;
-    }
-    if (node.tagName === 'INPUT' && node.type === 'number' && document.activeElement === node) {
-      return true;
-    }
-  }
-  return hasVerticalScrollableAncestor(event.target, event.deltaY);
-}
 
 /**
  * Coordinates Home section stepping (A), gentle idle alignment (B), and
@@ -1111,7 +995,9 @@ export function createHomeSectionScrollController({
               : resolveDiscreteStepTarget({
                   y: activeA.targetY,
                   direction: cls.direction,
-                  model: currentModel
+                  model: currentModel,
+                  isChaining: true,
+                  currentSectionId: activeA.sectionId
                 });
             if (nextStop) {
               if (event.cancelable) event.preventDefault();
@@ -1124,14 +1010,16 @@ export function createHomeSectionScrollController({
               0,
               Math.min(lenis.limit ?? currentModel?.maxScrollY ?? 0, currentModel?.maxScrollY ?? 0)
             );
-            if (
-              cls.direction > 0 &&
-              (activeA.isFooter ||
-                activeA.targetY >= (currentModel?.lastSectionTrailingY ?? Infinity) - BOUNDARY_TOLERANCE_PX)
-            ) {
-              if (activeA.targetY < limitY - 2) {
+            const lastSec = currentModel?.sections?.[currentModel.sections.length - 1] || null;
+            const atOrPastLastSection =
+              activeA.isFooter ||
+              (lastSec && activeA.sectionId === lastSec.id) ||
+              activeA.targetY >= (currentModel?.lastSectionTrailingY ?? Infinity) - BOUNDARY_TOLERANCE_PX;
+            if (cls.direction > 0 && atOrPastLastSection) {
+              const anchorY = Math.max(activeA.targetY, currentModel?.lastSectionTrailingY ?? 0);
+              if (anchorY < limitY - 2) {
                 const stepPx = Math.max(Math.round(Math.abs(normalizedDeltaY) * 1.45), 180);
-                const nextFooterY = clampScroll(activeA.targetY + stepPx, 0, limitY);
+                const nextFooterY = clampScroll(anchorY + stepPx, 0, limitY);
                 if (event.cancelable) event.preventDefault();
                 cancelActiveA({ haltLenisAtCurrent: false });
                 startTransitionA(
@@ -1211,7 +1099,8 @@ export function createHomeSectionScrollController({
       const targetStop = resolveDiscreteStepTarget({
         y: curY,
         direction: cls.direction,
-        model: currentModel
+        model: currentModel,
+        allowInterior: vel.speedFactor > 1.05
       });
 
       if (targetStop) {

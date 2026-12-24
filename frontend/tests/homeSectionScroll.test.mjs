@@ -8,7 +8,8 @@ import {
   isHomeSectionScrollFlagEnabled,
   evaluateHomeSectionScrollEligibility,
   registerVirtualScrollInterceptor,
-  createSmoothScrollController
+  createSmoothScrollController,
+  evaluateContinuousWheelAdaptation
 } from '../src/utils/smoothScroll.js';
 
 import {
@@ -695,6 +696,296 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     } finally {
       homeCtrl?.destroy?.();
       smoothCtrl?.destroy?.();
+      globalThis.window = savedGlobals.window;
+      globalThis.document = savedGlobals.document;
+      globalThis.performance = savedGlobals.performance;
+    }
+  });
+
+  test('Bidirectional symmetry: mirrored positive/negative velocity tracking, rapid Home upward chaining from Footer (1440px & 720px tall-section laptop), interior start, and reverse recovery', () => {
+    // 1. Mirrored positive & negative wheel sequences produce identical speedFactor, acceptance, and EMA
+    const posTracker = createWheelVelocityTracker();
+    const negTracker = createWheelVelocityTracker();
+    for (const [dt, dy] of [
+      [1000, 120],
+      [1050, 120],
+      [1100, 120],
+      [1120, 120],
+      [1140, 120],
+      [1180, 120]
+    ]) {
+      const pRes = posTracker.evaluate({ deltaPx: dy, direction: 1, now: dt });
+      const nRes = negTracker.evaluate({ deltaPx: -dy, direction: -1, now: dt });
+      assert.equal(pRes.shouldAcceptStep, nRes.shouldAcceptStep);
+      assert.equal(pRes.isSameBurstEcho, nRes.isSameBurstEcho);
+      assert.equal(pRes.speedFactor, nRes.speedFactor);
+      assert.equal(pRes.emaRatePxPerSec, nRes.emaRatePxPerSec);
+    }
+
+    // 2. Sustained rapid physical-mouse spin at 20ms intervals unlocks cleanly past BURST_CHAIN_DELTA_THRESHOLD_PX (340px)
+    const rapidBurstTracker = createWheelVelocityTracker();
+    assert.equal(rapidBurstTracker.evaluate({ deltaPx: -120, direction: -1, now: 5000 }).shouldAcceptStep, true);
+    assert.equal(rapidBurstTracker.evaluate({ deltaPx: -120, direction: -1, now: 5020 }).shouldAcceptStep, false);
+    assert.equal(rapidBurstTracker.evaluate({ deltaPx: -120, direction: -1, now: 5040 }).shouldAcceptStep, false);
+    // 3rd rapid notch at +72ms & >= 340px accumulated unlocks next step so 6x-120@20ms never starves
+    assert.equal(rapidBurstTracker.evaluate({ deltaPx: -120, direction: -1, now: 5075 }).shouldAcceptStep, true);
+
+    // 3. Laptop 1280x720 tall-section chaining works in both directions (no dead wall at trailingY)
+    const laptopModel = computeHomeSectionModel({
+      vh: 720,
+      maxScrollY: 2089,
+      navBottom: 74,
+      sections: [
+        { id: 'hero', top: 0, bottom: 720, headingTop: 220, contentBottom: 520 },
+        { id: 'attractions', top: 720, bottom: 1604, headingTop: 806, contentBottom: 1520 },
+        { id: 'top-places', top: 1604, bottom: 2376, headingTop: 1690, contentBottom: 2300 }
+      ],
+      footer: { top: 2376, bottom: 2809 }
+    });
+    assert.equal(laptopModel.sections[1].isTall, true);
+    assert.equal(laptopModel.sections[2].isTall, true);
+    // At rest inside tall #top-places trailingY, normal isolated notch keeps natural reading (null)
+    assert.equal(
+      resolveDiscreteStepTarget({ y: laptopModel.sections[2].trailingY, direction: -1, model: laptopModel }),
+      null
+    );
+    // While chaining rapidly UPWARD from #top-places, jumps cleanly to #attractions (no tall-section stall)
+    const chainedUpFromTopPlaces = resolveDiscreteStepTarget({
+      y: laptopModel.sections[2].trailingY,
+      direction: -1,
+      model: laptopModel,
+      isChaining: true,
+      currentSectionId: 'top-places'
+    });
+    assert.equal(chainedUpFromTopPlaces?.sectionId, 'attractions');
+    const chainedUpFromAttractions = resolveDiscreteStepTarget({
+      y: chainedUpFromTopPlaces.y,
+      direction: -1,
+      model: laptopModel,
+      isChaining: true,
+      currentSectionId: 'attractions'
+    });
+    assert.equal(chainedUpFromAttractions?.sectionId, 'hero');
+    assert.equal(chainedUpFromAttractions?.y, 0);
+
+    // 4. Interior mid-section rapid notches step cleanly toward nearest boundary (both directions)
+    const desktopModel = computeHomeSectionModel({
+      vh: 900,
+      maxScrollY: 2105,
+      navBottom: 74,
+      sections: [
+        { id: 'hero', top: 0, bottom: 900, headingTop: 280, contentBottom: 620 },
+        { id: 'attractions', top: 900, bottom: 1784, headingTop: 986, contentBottom: 1700 },
+        { id: 'top-places', top: 1784, bottom: 2573, headingTop: 1870, contentBottom: 2490 }
+      ],
+      footer: { top: 2573, bottom: 3005 }
+    });
+    assert.equal(
+      resolveDiscreteStepTarget({ y: 1450, direction: -1, model: desktopModel, allowInterior: true })?.sectionId,
+      'attractions'
+    );
+    assert.equal(
+      resolveDiscreteStepTarget({ y: 1450, direction: 1, model: desktopModel, allowInterior: true })?.sectionId,
+      'top-places'
+    );
+
+    // 5. Realistic intermediate animatedScroll simulation on Controller: rapid upward spin & up->down reversal
+    const savedGlobals = {
+      window: globalThis.window,
+      document: globalThis.document,
+      performance: globalThis.performance
+    };
+    const winListeners = new Map();
+    const docListeners = new Map();
+    let mockNow = 10000;
+    let mockScrollY = 2105;
+
+    const sectionRects = {
+      '#hero': { top: 0, bottom: 900, height: 900 },
+      '#attractions': { top: 900, bottom: 1784, height: 884 },
+      '#top-places': { top: 1784, bottom: 2573, height: 789 },
+      'footer.footer': { top: 2573, bottom: 3005, height: 432 }
+    };
+    const makeEl = (sel) => ({
+      getBoundingClientRect: () => ({
+        top: (sectionRects[sel]?.top ?? 0) - mockScrollY,
+        bottom: (sectionRects[sel]?.bottom ?? 0) - mockScrollY,
+        height: sectionRects[sel]?.height ?? 0
+      }),
+      querySelector: () => null,
+      closest: () => null
+    });
+
+    globalThis.performance = { now: () => mockNow };
+    globalThis.document = {
+      documentElement: { scrollHeight: 3005, clientHeight: 900, clientWidth: 1440 },
+      querySelector: (sel) => (sel === 'footer.footer' ? makeEl(sel) : null),
+      addEventListener: (ev, fn) => docListeners.set(ev, fn),
+      removeEventListener: (ev, fn) => {
+        if (docListeners.get(ev) === fn) docListeners.delete(ev);
+      }
+    };
+    globalThis.window = {
+      get scrollY() {
+        return mockScrollY;
+      },
+      innerHeight: 900,
+      scrollTo: () => {},
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      setTimeout: globalThis.setTimeout.bind(globalThis),
+      clearTimeout: globalThis.clearTimeout.bind(globalThis),
+      getComputedStyle: () => ({ position: 'fixed', display: 'flex' }),
+      addEventListener: (ev, fn) => winListeners.set(ev, fn),
+      removeEventListener: (ev, fn) => {
+        if (winListeners.get(ev) === fn) winListeners.delete(ev);
+      }
+    };
+
+    const upCalls = [];
+    let vsCb = null;
+    class ProgressiveLenis {
+      constructor(opts) {
+        vsCb = opts.virtualScroll;
+        this.animatedScroll = mockScrollY;
+        this.targetScroll = mockScrollY;
+        this.limit = 2105;
+        this.isStopped = false;
+        this.isLocked = false;
+        this.isScrolling = false;
+        this.resizeCount = 0;
+      }
+      on() {
+        return () => {};
+      }
+      scrollTo(target, opts) {
+        upCalls.push({ target, duration: opts.duration, lerp: opts.lerp, programmatic: opts.programmatic, now: mockNow });
+        this.targetScroll = target;
+        this.isScrolling = 'smooth';
+        // Incremental realistic intermediate progress (30% toward target, NOT instant target jump)
+        if (opts.programmatic !== false) {
+          this.animatedScroll = Math.round(this.animatedScroll + (target - this.animatedScroll) * 0.32);
+          mockScrollY = this.animatedScroll;
+        }
+      }
+      resize() {
+        this.resizeCount += 1;
+      }
+      reset() {
+        this.isScrolling = false;
+      }
+      destroy() {}
+    }
+
+    let sCtrl = null;
+    let hCtrl = null;
+    try {
+      sCtrl = createSmoothScrollController({ LenisClass: ProgressiveLenis });
+      hCtrl = createHomeSectionScrollController({
+        rootEl: { querySelector: (sel) => (sectionRects[sel] ? makeEl(sel) : null) },
+        allowStepA: true,
+        allowIdleAlignB: true,
+        getController: () => sCtrl,
+        registerVirtualScroll: registerVirtualScrollInterceptor
+      });
+
+      const wheel = (deltaY, dtMs, deltaMode = 0) => {
+        mockNow += dtMs;
+        let prevented = false;
+        const allowed = vsCb({
+          deltaX: 0,
+          deltaY,
+          event: {
+            type: 'wheel',
+            deltaY,
+            deltaMode,
+            cancelable: true,
+            target: null,
+            preventDefault: () => {
+              prevented = true;
+            }
+          }
+        });
+        return { allowed, prevented };
+      };
+
+      // Upward 4x-120 @ 50ms from Footer (2105 -> 1784 -> 900 -> 0) with realistic incremental animatedScroll
+      wheel(-120, 0);
+      wheel(-120, 50);
+      wheel(-120, 50);
+      wheel(-120, 50);
+      assert.deepEqual(
+        upCalls.map((c) => c.target),
+        [1784, 900, 0]
+      );
+      assert.ok(upCalls[1].duration < upCalls[0].duration || upCalls[1].duration <= 0.3);
+
+      // Mid-flight UP->DOWN reversal resets velocity and returns toward downstream boundary (#attractions 900)
+      mockScrollY = 1200;
+      sCtrl.getInstance().animatedScroll = 1200;
+      upCalls.length = 0;
+      wheel(120, 50);
+      assert.equal(upCalls.length, 1);
+      assert.equal(upCalls[0].target, 1784);
+      assert.ok(upCalls[0].duration > MIN_FAST_TRANSITION_DURATION_S);
+
+      // Hero top saturation check: extra upward wheel when already targeting 0 stays clean and bounded
+      mockScrollY = 300;
+      sCtrl.getInstance().animatedScroll = 300;
+      upCalls.length = 0;
+      wheel(-120, 400);
+      assert.equal(upCalls[0].target, 0);
+      const extraUp = wheel(-120, 50);
+      assert.equal(extraUp.allowed, false);
+      assert.equal(upCalls.length, 1);
+
+      hCtrl.destroy();
+      hCtrl = null;
+
+      // 6. Non-Home Continuous Scroll (State / District / Explore) bidirectional adaptation & double-normalization prevention
+      const ctDown = createWheelVelocityTracker();
+      const ctUp = createWheelVelocityTracker();
+      // Normal single notch keeps passthrough (preserves Lenis defaults)
+      assert.equal(
+        evaluateContinuousWheelAdaptation({ deltaY: 120, rawDeltaY: 120, now: 1000, tracker: ctDown }).action,
+        'passthrough'
+      );
+      assert.equal(
+        evaluateContinuousWheelAdaptation({ deltaY: -120, rawDeltaY: -120, now: 1000, tracker: ctUp }).action,
+        'passthrough'
+      );
+      // Rapid second & third notches trigger mirrored boost in BOTH + and - directions
+      const boostDown = evaluateContinuousWheelAdaptation({ deltaY: 120, rawDeltaY: 120, now: 1050, tracker: ctDown });
+      const boostUp = evaluateContinuousWheelAdaptation({ deltaY: -120, rawDeltaY: -120, now: 1050, tracker: ctUp });
+      assert.equal(boostDown.action, 'boost');
+      assert.equal(boostUp.action, 'boost');
+      assert.equal(boostDown.adjustedDeltaY, -boostUp.adjustedDeltaY);
+      assert.equal(boostDown.adaptiveLerp, boostUp.adaptiveLerp);
+      assert.ok(boostDown.adaptiveLerp > 0.16 && boostDown.adaptiveLerp <= 0.29);
+
+      // Strong continuous trackpad stream (+/- 40px @ 14ms) passes through cleanly without boosting
+      const tpContDown = evaluateContinuousWheelAdaptation({ deltaY: 40, rawDeltaY: 40, now: 2000, tracker: ctDown });
+      const tpContUp = evaluateContinuousWheelAdaptation({ deltaY: -40, rawDeltaY: -40, now: 2014, tracker: ctUp });
+      assert.equal(tpContDown.action, 'passthrough');
+      assert.equal(tpContUp.action, 'passthrough');
+
+      // Controller downward hydration resize guard: if DOM scrollHeight expanded past stale lenis.limit, triggers resize()
+      const inst = sCtrl.getInstance();
+      inst.limit = 500;
+      inst.animatedScroll = 200;
+      inst.targetScroll = 200;
+      globalThis.document.documentElement.scrollHeight = 4000;
+      upCalls.length = 0;
+      vsCb({ deltaX: 0, deltaY: 120, event: { type: 'wheel', deltaY: 120, deltaMode: 0, cancelable: true, preventDefault() {} } });
+      mockNow += 50;
+      vsCb({ deltaX: 0, deltaY: 120, event: { type: 'wheel', deltaY: 120, deltaMode: 0, cancelable: true, preventDefault() {} } });
+      assert.ok(inst.resizeCount >= 1);
+      assert.equal(upCalls.length, 1);
+      assert.equal(upCalls[0].programmatic, false);
+      assert.ok(upCalls[0].lerp > 0.16);
+    } finally {
+      hCtrl?.destroy?.();
+      sCtrl?.destroy?.();
       globalThis.window = savedGlobals.window;
       globalThis.document = savedGlobals.document;
       globalThis.performance = savedGlobals.performance;

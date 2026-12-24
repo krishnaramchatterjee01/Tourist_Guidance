@@ -429,7 +429,7 @@ export default function DistrictPlaces() {
                     <SmartImage
                       src={spot.image}
                       alt={spot.name}
-                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      loading={idx < 6 ? 'eager' : 'lazy'}
                       decoding="async"
                       onlineImageId={spot.onlineImageId}
                       provider={spot.provider}

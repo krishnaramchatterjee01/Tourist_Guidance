@@ -208,7 +208,8 @@ export default function States() {
                   <SmartImage
                     src={region.image}
                     alt={region.alt || region.name}
-                    loading="lazy"
+                    loading={idx < 6 ? 'eager' : 'lazy'}
+                    decoding="async"
                     onlineImageId={region.onlineImageId}
                     provider={region.provider}
                     photographer={region.photographer}

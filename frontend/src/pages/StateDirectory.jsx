@@ -317,7 +317,7 @@ export default function StateDirectory() {
         {/* Districts Grid */}
         {!loading && !error && (
           <div className="districts-grid" id="districts-grid">
-            {filteredDistricts.map((d) => {
+            {filteredDistricts.map((d, idx) => {
               const countText = d.attractionsCount > 0 ? `${d.attractionsCount} Popular Spots` : 'Directory Profile';
               const targetUrl = `/district.html?name=${d.slug}&state=${stateSlug}`;
 
@@ -342,7 +342,8 @@ export default function StateDirectory() {
                     <SmartImage
                       src={d.thumbnailUrl || d.image}
                       alt={`${d.name} scenery`}
-                      loading="lazy"
+                      loading={idx < 6 ? 'eager' : 'lazy'}
+                      decoding="async"
                       onlineImageId={d.onlineImageId}
                       provider={d.provider}
                       photographer={d.photographer}
