@@ -2,19 +2,22 @@ import { shouldPreventLenisScroll } from './smoothScroll.js';
 
 export const HOME_SECTION_IDS = Object.freeze(['hero', 'attractions', 'top-places']);
 
-export const DISCRETE_WHEEL_MIN_PX = 48;
+export const DISCRETE_WHEEL_MIN_PX = 58;
 export const DISCRETE_HIRES_SUBTICK_MIN_PX = 28;
-export const DISCRETE_HIRES_BURST_PX = 64;
+export const DISCRETE_HIRES_BURST_PX = 84;
 export const DISCRETE_HIRES_WINDOW_MS = 45;
+export const HIRES_CONFIRM_WAIT_MS = 38;
+export const HIRES_MAX_STREAM_TICKS = 4;
 export const TRACKPAD_STREAM_WINDOW_MS = 140;
 export const SAME_GESTURE_SUPPRESS_QUIET_MS = 140;
-export const CHAIN_LOCKOUT_MS = 230;
+export const CHAIN_LOCKOUT_MS = 185;
 export const BOUNDARY_TOLERANCE_PX = 40;
 export const ALIGNMENT_MAX_PROXIMITY_DESKTOP_PX = 96;
 export const ALIGNMENT_MAX_PROXIMITY_MOBILE_PX = 84;
 export const ALIGNMENT_MIN_MOVEMENT_PX = 16;
 export const ALIGNMENT_DEADZONE_PX = 2;
 export const FOOTER_CLEAR_BOTTOM_MARGIN_PX = 120;
+export const MIN_TRANSITION_DURATION_S = 0.24;
 export const TRANSITION_DURATION_S = 0.42;
 export const ALIGNMENT_DURATION_S = 0.28;
 export const PROGRAMMATIC_SUPPRESS_WINDOW_MS = 380;
@@ -32,6 +35,23 @@ const NAVIGATION_KEYS = new Set([
 
 export function clampScroll(val, min, max) {
   return Math.max(min, Math.min(max, val));
+}
+
+/**
+ * Scales Section A transition duration down proportionally for short/mid-flight
+ * reversals while keeping full-section desktop steps at TRANSITION_DURATION_S.
+ */
+export function computeTransitionDurationS({ fromY = 0, toY = 0, vh = 900 } = {}) {
+  const dist = Math.abs((Number(toY) || 0) - (Number(fromY) || 0));
+  const fullSpan = Math.max(440, Math.round((Number(vh) || 900) * 0.62));
+  if (dist >= fullSpan) return TRANSITION_DURATION_S;
+  return Number(
+    clampScroll(
+      TRANSITION_DURATION_S * (dist / fullSpan),
+      MIN_TRANSITION_DURATION_S,
+      TRANSITION_DURATION_S
+    ).toFixed(3)
+  );
 }
 
 export function easeSmoothSectionTransition(t) {
@@ -278,6 +298,7 @@ export function classifyWheelGesture({
   if (absY < 0.5 || absX > absY) {
     return {
       kind: 'ignore',
+      isHiResBurst: false,
       nextSmallStreamUntil: recentSmallStreamUntil,
       nextHiResAcc: 0,
       nextHiResLastT: 0
@@ -290,6 +311,7 @@ export function classifyWheelGesture({
     return {
       kind: 'discrete',
       direction: dir,
+      isHiResBurst: false,
       nextSmallStreamUntil: 0,
       nextHiResAcc: 0,
       nextHiResLastT: 0
@@ -303,6 +325,7 @@ export function classifyWheelGesture({
     return {
       kind: 'discrete',
       direction: dir,
+      isHiResBurst: false,
       nextSmallStreamUntil: 0,
       nextHiResAcc: 0,
       nextHiResLastT: 0
@@ -323,6 +346,7 @@ export function classifyWheelGesture({
       return {
         kind: 'discrete',
         direction: dir,
+        isHiResBurst: true,
         nextSmallStreamUntil: 0,
         nextHiResAcc: 0,
         nextHiResLastT: 0
@@ -331,6 +355,7 @@ export function classifyWheelGesture({
     return {
       kind: 'continuous',
       direction: dir,
+      isHiResBurst: false,
       nextSmallStreamUntil: recentSmallStreamUntil,
       nextHiResAcc: nextAcc,
       nextHiResLastT: now
@@ -340,6 +365,7 @@ export function classifyWheelGesture({
   return {
     kind: 'continuous',
     direction: dir,
+    isHiResBurst: false,
     nextSmallStreamUntil: now + TRACKPAD_STREAM_WINDOW_MS,
     nextHiResAcc: 0,
     nextHiResLastT: 0
@@ -491,6 +517,10 @@ export function createHomeSectionScrollController({
   let recentSmallStreamUntil = 0;
   let hiResAcc = 0;
   let hiResLastT = 0;
+  let hiResOriginY = 0;
+  let hiResBurstTicks = 0;
+  let hiResConfirmTimerId = null;
+  let hiResCandidate = null;
   let lastSuppressedWheelT = -Infinity;
   let suppressUntilT = 0;
 
@@ -520,7 +550,25 @@ export function createHomeSectionScrollController({
 
   const isZoomed = () => Boolean(window.visualViewport && window.visualViewport.scale > 1.02);
 
+  const cancelHiResCandidate = ({ markTrackpadStreamAt = 0 } = {}) => {
+    if (hiResConfirmTimerId !== null) {
+      window.clearTimeout(hiResConfirmTimerId);
+      hiResConfirmTimerId = null;
+    }
+    hiResCandidate = null;
+    hiResBurstTicks = 0;
+    if (markTrackpadStreamAt > 0) {
+      recentSmallStreamUntil = Math.max(
+        recentSmallStreamUntil,
+        markTrackpadStreamAt + TRACKPAD_STREAM_WINDOW_MS
+      );
+      hiResAcc = 0;
+      hiResLastT = 0;
+    }
+  };
+
   const clearTimers = () => {
+    cancelHiResCandidate();
     if (aRevealTimeoutId !== null) {
       window.clearTimeout(aRevealTimeoutId);
       aRevealTimeoutId = null;
@@ -747,8 +795,14 @@ export function createHomeSectionScrollController({
     };
     activeA = token;
 
+    const transitionDurationS = computeTransitionDurationS({
+      fromY: lenis.animatedScroll,
+      toY: clampedTarget,
+      vh: currentModel?.vh
+    });
+
     lenis.scrollTo(clampedTarget, {
-      duration: TRANSITION_DURATION_S,
+      duration: transitionDurationS,
       easing: easeSmoothSectionTransition,
       programmatic: true,
       userData: { phase4Kind: 'A', sectionId: targetStop.sectionId },
@@ -760,6 +814,57 @@ export function createHomeSectionScrollController({
       }
     });
 
+    return true;
+  };
+
+  const armHiResBurstConfirmation = (direction, now, originY, initialTicks) => {
+    const schedule = () => {
+      if (hiResConfirmTimerId !== null) window.clearTimeout(hiResConfirmTimerId);
+      hiResConfirmTimerId = window.setTimeout(() => {
+        hiResConfirmTimerId = null;
+        const cand = hiResCandidate;
+        hiResCandidate = null;
+        if (
+          destroyed ||
+          !cand ||
+          !allowStepA ||
+          activeA ||
+          isLocked() ||
+          isTouching ||
+          isZoomed() ||
+          performance.now() < suppressUntilT
+        ) {
+          return;
+        }
+        const lenis = getController()?.getInstance?.();
+        if (!lenis || lenis.isStopped || lenis.isLocked) return;
+        const currentModel = model || measureModelNow();
+        const curY = lenis.animatedScroll;
+        const stop = resolveDiscreteStepTarget({
+          y: cand.originY,
+          direction: cand.direction,
+          model: currentModel
+        });
+        if (stop) {
+          startTransitionA(stop, cand.direction, curY, performance.now());
+        }
+      }, HIRES_CONFIRM_WAIT_MS);
+    };
+
+    if (!hiResCandidate) {
+      hiResCandidate = {
+        direction,
+        originY,
+        tickCount: Math.max(2, initialTicks || 2)
+      };
+    } else {
+      hiResCandidate.tickCount += 1;
+    }
+    if (hiResCandidate.tickCount > HIRES_MAX_STREAM_TICKS) {
+      cancelHiResCandidate({ markTrackpadStreamAt: now });
+      return false;
+    }
+    schedule();
     return true;
   };
 
@@ -780,6 +885,8 @@ export function createHomeSectionScrollController({
     const lenis = getController()?.getInstance?.();
     if (!lenis || lenis.isStopped || lenis.isLocked) return true;
 
+    const prevHiResLastT = hiResLastT;
+    const prevHiResAcc = hiResAcc;
     const cls = classifyWheelGesture({
       deltaX,
       deltaY,
@@ -793,7 +900,45 @@ export function createHomeSectionScrollController({
     hiResAcc = cls.nextHiResAcc;
     hiResLastT = cls.nextHiResLastT;
 
-    if (cls.kind === 'ignore') return true;
+    let burstTickCountForConfirm = hiResBurstTicks;
+    if (cls.isHiResBurst) {
+      burstTickCountForConfirm = (prevHiResLastT > 0 ? hiResBurstTicks : 0) + 1;
+      if (prevHiResAcc === 0) {
+        hiResOriginY = lenis.animatedScroll;
+      }
+      hiResBurstTicks = 0;
+    } else if (hiResLastT > 0) {
+      if (prevHiResAcc === 0 || prevHiResLastT === 0) {
+        hiResOriginY = lenis.animatedScroll;
+        hiResBurstTicks = 1;
+      } else {
+        hiResBurstTicks += 1;
+      }
+    } else if (!hiResCandidate) {
+      hiResBurstTicks = 0;
+    }
+
+    if (cls.kind === 'ignore') {
+      cancelHiResCandidate();
+      return true;
+    }
+
+    // If a high-res burst candidate is waiting to settle, promote 5+ continuous medium ticks into trackpad scroll
+    if (hiResCandidate) {
+      const absDeltaY = Math.abs(Number(deltaY) || 0);
+      if (
+        cls.direction !== hiResCandidate.direction ||
+        Math.abs(Number(deltaX) || 0) > 0 ||
+        absDeltaY < DISCRETE_HIRES_SUBTICK_MIN_PX
+      ) {
+        cancelHiResCandidate({ markTrackpadStreamAt: now });
+      } else if (absDeltaY < DISCRETE_WHEEL_MIN_PX) {
+        armHiResBurstConfirmation(cls.direction, now, hiResOriginY, burstTickCountForConfirm);
+        return true;
+      } else {
+        cancelHiResCandidate();
+      }
+    }
 
     // If an A transition is currently running:
     if (activeA) {
@@ -876,6 +1021,10 @@ export function createHomeSectionScrollController({
       });
 
       if (targetStop) {
+        if (cls.isHiResBurst) {
+          armHiResBurstConfirmation(cls.direction, now, hiResOriginY, burstTickCountForConfirm);
+          return true;
+        }
         if (event.cancelable) event.preventDefault();
         const started = startTransitionA(targetStop, cls.direction, curY, now);
         if (started) return false;

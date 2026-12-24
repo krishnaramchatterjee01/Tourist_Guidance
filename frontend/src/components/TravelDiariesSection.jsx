@@ -33,7 +33,6 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
 
   // Additional pause conditions
   const [isViewportFocused, setIsViewportFocused] = useState(false);
-  const [isTouchingCard, setIsTouchingCard] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [allFitStationary, setAllFitStationary] = useState(false);
@@ -235,7 +234,6 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     focusedFlatIdx !== null ||
     selectedFlatIdx !== null ||
     isViewportFocused ||
-    isTouchingCard ||
     isManualPaused ||
     prefersReducedMotion ||
     allFitStationary ||
@@ -306,7 +304,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
 
   // Autoplay step: moves row physically left-to-right (+step pixels, new card enters from left)
   const triggerAutoplaySlide = useCallback(() => {
-    if (isPausedRef.current || allFitStationary || prefersReducedMotion) return;
+    if (isPausedRef.current || isDraggingRef.current || allFitStationary || prefersReducedMotion) return;
     wrapPosition();
     const stepSize = getStep();
     const base = getBaseOffset();
@@ -314,7 +312,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     const targetX = base + (nearestCardIndex + 1) * stepSize;
 
     startSlideTo(targetX, 450, () => {
-      if (!isPausedRef.current) {
+      if (!isPausedRef.current && !isDraggingRef.current) {
         restTimerRef.current = setTimeout(() => {
           triggerAutoplaySlide();
         }, 3000);
@@ -410,13 +408,12 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     }, 'user');
   };
 
-  // Touch drag / swipe handlers (avoid React state churn during vertical page swipes)
+  // Touch drag / swipe handlers (avoid React state churn during vertical or horizontal swipes)
   const handleTouchStart = (e) => {
     if (allFitStationary) return;
     if (e.touches && e.touches.length > 1) {
       if (isDraggingRef.current) {
         isDraggingRef.current = false;
-        setIsTouchingCard(false);
         const stepSize = getStep();
         const base = getBaseOffset();
         const snappedOffset = Math.round((currentXRef.current - base) / stepSize) * stepSize + base;
@@ -451,7 +448,6 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     if (e.touches && e.touches.length > 1) {
       if (isDraggingRef.current) {
         isDraggingRef.current = false;
-        setIsTouchingCard(false);
         const stepSize = getStep();
         const base = getBaseOffset();
         const snappedOffset = Math.round((currentXRef.current - base) / stepSize) * stepSize + base;
@@ -474,7 +470,6 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
         gestureLockRef.current = 'horizontal';
         isDraggingRef.current = true;
         interruptedSlideRef.current = false;
-        setIsTouchingCard(true);
       }
     }
 
@@ -500,9 +495,6 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     const remainingTouches = e?.touches ? e.touches.length : 0;
     if (e?.type !== 'touchcancel' && remainingTouches > 0) return;
     const wasDragging = isDraggingRef.current;
-    if (wasDragging) {
-      setIsTouchingCard(false);
-    }
     gestureLockRef.current = null;
     if (allFitStationary) return;
     if (wasDragging) {
@@ -513,7 +505,7 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
       const snappedOffset = Math.round((currentXRef.current - base) / stepSize) * stepSize + base;
 
       startSlideTo(snappedOffset, 250, () => {
-        if (!isPausedRef.current) {
+        if (!isPausedRef.current && !isDraggingRef.current) {
           restTimerRef.current = setTimeout(() => {
             triggerAutoplaySlide();
           }, 3000);

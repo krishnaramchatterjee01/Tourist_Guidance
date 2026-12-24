@@ -56,7 +56,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   const [selectedFlatIdx, setSelectedFlatIdx] = useState(null);
   const [hoveredFlatIdx, setHoveredFlatIdx] = useState(null);
   const [focusedFlatIdx, setFocusedFlatIdx] = useState(null);
-  const [isInteracting, setIsInteracting] = useState(false);
   const [isSectionVisible, setIsSectionVisible] = useState(true);
   const [isDocHidden, setIsDocHidden] = useState(
     typeof document !== 'undefined' ? document.hidden : false
@@ -278,7 +277,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     hoveredFlatIdx !== null ||
     focusedFlatIdx !== null ||
     selectedFlatIdx !== null ||
-    isInteracting ||
     prefersReducedMotion ||
     allFitStationary ||
     !isSectionVisible ||
@@ -348,7 +346,13 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   // Strict forward 2000ms autoplay step
   const triggerAutoplaySlide = useCallback(() => {
     const activeLayout = layoutRef.current;
-    if (isAutoplayPausedRef.current || !n || !activeLayout.hasOverflow || prefersReducedMotion) {
+    if (
+      isAutoplayPausedRef.current ||
+      isDraggingRef.current ||
+      !n ||
+      !activeLayout.hasOverflow ||
+      prefersReducedMotion
+    ) {
       return;
     }
 
@@ -360,7 +364,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
 
     lastSlideStartRef.current = performance.now();
     startSlideTo(nextTargetX, SLIDE_DURATION_MS, () => {
-      if (!isAutoplayPausedRef.current) {
+      if (!isAutoplayPausedRef.current && !isDraggingRef.current) {
         const elapsed = performance.now() - lastSlideStartRef.current;
         const delay = Math.max(200, AUTOPLAY_INTERVAL_MS - elapsed);
         autoplayTimerRef.current = setTimeout(() => {
@@ -537,13 +541,12 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     }
   }));
 
-  // Touch swipe handlers (avoid React state churn during vertical page swipes)
+  // Touch swipe handlers (avoid React state churn during vertical or horizontal swipes)
   const handleTouchStart = (e) => {
     if (allFitStationary) return;
     if (e.touches && e.touches.length > 1) {
       if (isDraggingRef.current) {
         isDraggingRef.current = false;
-        setIsInteracting(false);
         const activeLayout = layoutRef.current;
         const stepSize = activeLayout.stepWidth;
         const base = -(MIDDLE_SET_INDEX * n * stepSize);
@@ -579,7 +582,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     if (e.touches && e.touches.length > 1) {
       if (isDraggingRef.current) {
         isDraggingRef.current = false;
-        setIsInteracting(false);
         const activeLayout = layoutRef.current;
         const stepSize = activeLayout.stepWidth;
         const base = -(MIDDLE_SET_INDEX * n * stepSize);
@@ -603,7 +605,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
         gestureLockRef.current = 'horizontal';
         isDraggingRef.current = true;
         interruptedSlideRef.current = false;
-        setIsInteracting(true);
       }
     }
 
@@ -622,9 +623,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     const remainingTouches = e?.touches ? e.touches.length : 0;
     if (e?.type !== 'touchcancel' && remainingTouches > 0) return;
     const wasDragging = isDraggingRef.current;
-    if (wasDragging) {
-      setIsInteracting(false);
-    }
     gestureLockRef.current = null;
     if (allFitStationary) return;
     if (wasDragging) {
@@ -645,7 +643,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
 
       const snappedX = base + snapIdx * stepSize;
       startSlideTo(snappedX, 250, () => {
-        if (!isAutoplayPausedRef.current) {
+        if (!isAutoplayPausedRef.current && !isDraggingRef.current) {
           autoplayTimerRef.current = setTimeout(() => {
             triggerAutoplaySlide();
           }, AUTOPLAY_INTERVAL_MS);

@@ -21,7 +21,10 @@ import {
   easeSmoothSectionTransition,
   ALIGNMENT_MIN_MOVEMENT_PX,
   ALIGNMENT_DEADZONE_PX,
-  shouldCancelAlignmentOnViewportResize
+  shouldCancelAlignmentOnViewportResize,
+  computeTransitionDurationS,
+  MIN_TRANSITION_DURATION_S,
+  TRANSITION_DURATION_S
 } from '../src/utils/homeSectionScroll.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -242,6 +245,18 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     const hr3 = classifyWheelGesture({ deltaX: 0, deltaY: 30, deltaMode: 0, now: 2020, recentSmallStreamUntil: hr2.nextSmallStreamUntil, hiResAcc: hr2.nextHiResAcc, hiResLastT: hr2.nextHiResLastT });
     assert.equal(hr3.kind, 'discrete');
     assert.equal(hr3.direction, 1);
+    assert.equal(hr3.isHiResBurst, true);
+
+    // Stronger single mouse click (>= 58px) classifies immediately without hi-res burst delay
+    const strongMouse = classifyWheelGesture({ deltaX: 0, deltaY: 120, deltaMode: 0, now: 2500, recentSmallStreamUntil: 0 });
+    assert.equal(strongMouse.kind, 'discrete');
+    assert.equal(strongMouse.isHiResBurst, false);
+
+    // Medium trackpad sub-ticks (50px < 58px) classify as hi-res candidate rather than uncancelable instant jump
+    const mediumTp1 = classifyWheelGesture({ deltaX: 0, deltaY: 50, deltaMode: 0, now: 2800, recentSmallStreamUntil: 0, hiResAcc: 0, hiResLastT: 0 });
+    const mediumTp2 = classifyWheelGesture({ deltaX: 0, deltaY: 50, deltaMode: 0, now: 2814, recentSmallStreamUntil: mediumTp1.nextSmallStreamUntil, hiResAcc: mediumTp1.nextHiResAcc, hiResLastT: mediumTp1.nextHiResLastT });
+    assert.equal(mediumTp1.kind, 'continuous');
+    assert.equal(mediumTp2.isHiResBurst, true);
 
     // Real 60-80Hz trackpad stream (24px every 14ms) stays continuous and never triggers A
     const tpFast1 = classifyWheelGesture({ deltaX: 0, deltaY: 24, deltaMode: 0, now: 3000, recentSmallStreamUntil: 0, hiResAcc: 0, hiResLastT: 0 });
@@ -250,6 +265,11 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     assert.equal(tpFast1.kind, 'continuous');
     assert.equal(tpFast2.kind, 'continuous');
     assert.equal(tpFast3.kind, 'continuous');
+
+    // Proportional transition duration keeps full desktop steps at 0.42s and speeds short partial reversals
+    assert.equal(computeTransitionDurationS({ fromY: 0, toY: 900, vh: 900 }), TRANSITION_DURATION_S);
+    const shortRevDur = computeTransitionDurationS({ fromY: 240, toY: 0, vh: 900 });
+    assert.ok(shortRevDur >= MIN_TRANSITION_DURATION_S && shortRevDur < TRANSITION_DURATION_S);
 
     // Symmetric smooth section easing avoids extreme early surge while delivering immediate initial motion
     assert.equal(easeSmoothSectionTransition(0), 0);
