@@ -19,8 +19,8 @@ describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
     for (const w of [1024, 820, 768]) {
       assert.equal(getAttractionsVisibleCount(w), 3, `Expected 3 cards at ${w}px`);
     }
-    for (const w of [767, 430, 390, 360]) {
-      assert.equal(getAttractionsVisibleCount(w), 1, `Expected 1 card at ${w}px`);
+    for (const w of [767, 430, 390, 360, 320]) {
+      assert.equal(getAttractionsVisibleCount(w), 2, `Expected 2 cards at ${w}px`);
     }
   });
 
@@ -35,9 +35,10 @@ describe('Attractions Carousel Responsive Layout & Alignment Math', () => {
       { viewportWidth: 820, containerInnerWidth: 770 },
       { viewportWidth: 768, containerInnerWidth: 718 },
       { viewportWidth: 767, containerInnerWidth: 725 },
-      { viewportWidth: 430, containerInnerWidth: 388 },
-      { viewportWidth: 390, containerInnerWidth: 348 },
-      { viewportWidth: 360, containerInnerWidth: 318 }
+      { viewportWidth: 430, containerInnerWidth: 406 },
+      { viewportWidth: 390, containerInnerWidth: 366 },
+      { viewportWidth: 360, containerInnerWidth: 336 },
+      { viewportWidth: 320, containerInnerWidth: 296 }
     ];
 
     for (const c of cases) {

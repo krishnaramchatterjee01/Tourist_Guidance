@@ -384,7 +384,7 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(noteComponentSrc.includes('sd-restriction-note'), true);
   });
 
-  test('Global responsive destination grid (5/4/3/2/2) and non-overlapping .dpl-media-badges contract are intact', async () => {
+  test('Global responsive destination grid (5/4/3/3/3) and non-overlapping .dpl-media-badges contract are intact', async () => {
     const fs = await import('node:fs');
     const path = await import('node:path');
     const { fileURLToPath } = await import('node:url');
@@ -404,21 +404,21 @@ describe('District Landing & Tourist Spot Listing Utilities Suite', () => {
     assert.equal(/chatakpur/i.test(districtPlacesSrc), false);
     assert.equal(/chatakpur/i.test(districtsCss), false);
 
-    // Media overlay badge container prevents absolute collision on narrow & 2-col cards
+    // Media overlay badge container prevents absolute collision on narrow & 3-col cards
     assert.match(districtsCss, /\.dpl-media-badges\s*\{[\s\S]*?display:\s*flex;[\s\S]*?flex-wrap:\s*wrap;/);
     assert.match(
       districtsCss,
       /\.dpl-media-badges\s+\.attraction-category-badge,\s*\.dpl-media-badges\s+\.dpl-offbeat-badge\s*\{[\s\S]*?position:\s*static;/
     );
 
-    // Mandatory breakpoints: 2 cols (<992px), 3 cols (992px), 4 cols (1200px), 5 cols (1440px+)
+    // Mandatory breakpoints: 3 cols (<992px mobile & tablet), 3 cols (992px), 4 cols (1200px), 5 cols (1440px+)
     assert.match(
       districtsCss,
-      /\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+      /\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/
     );
     assert.match(
       districtsCss,
-      /@media\s*\(min-width:\s*576px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+      /@media\s*\(min-width:\s*576px\)\s*\{[\s\S]*?\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/
     );
     assert.match(
       districtsCss,

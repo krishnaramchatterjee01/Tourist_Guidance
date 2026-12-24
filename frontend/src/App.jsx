@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Explore from './pages/Explore';
 import States from './pages/States';
+import StateRegions from './pages/StateRegions';
 import TopPlaces from './pages/TopPlaces';
 import StateDirectory from './pages/StateDirectory';
 import DistrictLanding from './pages/DistrictLanding';
@@ -222,9 +223,11 @@ export default function App() {
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore.html" element={<Explore />} />
 
-        {/* States & Union Territories */}
+        {/* States & Union Territories Directory (Landing + Dedicated Region Cards Listing) */}
         <Route path="/states" element={<States />} />
         <Route path="/states.html" element={<States />} />
+        <Route path="/states/regions" element={<StateRegions />} />
+        <Route path="/states/regions.html" element={<StateRegions />} />
 
         {/* Top Places */}
         <Route path="/top-places" element={<TopPlaces />} />

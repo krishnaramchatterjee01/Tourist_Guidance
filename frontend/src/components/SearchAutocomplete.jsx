@@ -87,7 +87,7 @@ export default function SearchAutocomplete({ onCardMatch }) {
       return;
     }
 
-    navigate(`/states.html?search=${encodeURIComponent(trimmed)}`);
+    navigate(`/states/regions?category=all&search=${encodeURIComponent(trimmed)}`);
   };
 
   const handleKeyDown = (e) => {

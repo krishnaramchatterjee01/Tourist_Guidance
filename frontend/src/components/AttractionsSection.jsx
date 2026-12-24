@@ -715,6 +715,18 @@ const AttractionsSection = forwardRef(function AttractionsSection(
       id={id}
       aria-label="Attractions"
     >
+      {/* Decorative Collage Background Layer + Adaptive Scrim */}
+      <div className="attractions-bg-layer" aria-hidden="true">
+        <img
+          src="/images/home-adventure-section-background.webp"
+          alt=""
+          className="attractions-bg-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div className="attractions-bg-overlay" />
+      </div>
+
       <div className="attractions-header">
         <h2 className="attractions-title">ATTRACTIONS</h2>
         <div className="attractions-tagline-wrapper">

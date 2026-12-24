@@ -91,13 +91,14 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     return Number.isFinite(parsedGap) ? parsedGap : 20;
   }, []);
 
-  // Compute step distance (card width + dynamic CSS gap)
+  // Compute step distance (card width + dynamic CSS gap; use bounding width to prevent subpixel drift)
   const getStep = useCallback(() => {
     const gap = getGap();
     if (!trackRef.current) return 272 + gap;
     const firstCard = trackRef.current.querySelector('.travel-diaries-card-wrapper');
     if (!firstCard) return 272 + gap;
-    return firstCard.offsetWidth + gap;
+    const rectWidth = firstCard.getBoundingClientRect().width;
+    return (rectWidth > 0 ? rectWidth : firstCard.offsetWidth) + gap;
   }, [getGap]);
 
   // Total width of one full set of destinations
@@ -197,8 +198,18 @@ const TravelDiariesSection = forwardRef(function TravelDiariesSection(
     };
 
     initOrRecalc();
+    let ro;
+    if (typeof ResizeObserver !== 'undefined' && containerRef.current) {
+      ro = new ResizeObserver(() => handleResize());
+      ro.observe(containerRef.current);
+    }
     window.addEventListener('resize', handleResize, { passive: true });
-    return () => window.removeEventListener('resize', handleResize);
+    window.addEventListener('orientationchange', handleResize, { passive: true });
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', handleResize);
+      window.removeEventListener('orientationchange', handleResize);
+    };
   }, [n, getStep, getBaseOffset, updateStationaryState, wrapPosition]);
 
   // Pause autoplay timers & RAF cleanly when section is offscreen or document tab is hidden

@@ -32,8 +32,8 @@ export default function Footer() {
           <ul>
             <li><Link to="/state/west-bengal">West Bengal (23 Districts)</Link></li>
             <li><Link to="/state/andhra-pradesh">Andhra Pradesh (28 Districts)</Link></li>
-            <li><Link to="/states">All 28 States</Link></li>
-            <li><Link to="/states">8 Union Territories</Link></li>
+            <li><Link to="/states/regions?category=states">All 28 States</Link></li>
+            <li><Link to="/states/regions?category=union-territories">8 Union Territories</Link></li>
           </ul>
         </div>
 

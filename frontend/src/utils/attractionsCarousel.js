@@ -1,6 +1,6 @@
 /**
  * Pure layout and scroll-alignment helpers for AttractionsSection.
- * Ensures exact visible card counts (5 desktop, 3 tablet, 1 mobile),
+ * Ensures exact visible card counts (5 desktop, 3 tablet, 2 mobile),
  * integer card widths derived from available track space, zero partial
  * edge clipping, and drift-free card-indexed scrolling.
  */
@@ -9,7 +9,7 @@ export function getAttractionsVisibleCount(viewportWidth) {
   const width = Number(viewportWidth) || 0;
   if (width >= 1025) return 5;
   if (width >= 768) return 3;
-  return 1;
+  return 2;
 }
 
 export function computeAttractionsLayout({
@@ -29,6 +29,9 @@ export function computeAttractionsLayout({
   if (visibleCount === 5 && safeViewport < 1140) {
     gap = 14;
     padX = 6;
+  } else if (visibleCount === 2) {
+    gap = safeViewport < 480 ? 12 : 14;
+    padX = safeViewport < 480 ? 6 : 7;
   }
 
   let cardWidth;
@@ -36,10 +39,14 @@ export function computeAttractionsLayout({
     cardWidth = Math.max(200, Math.min(340, Math.floor(safeContainerInner - 2 * padX)));
   } else {
     const availableForCards = safeContainerInner - 2 * padX - (visibleCount - 1) * gap;
-    cardWidth = Math.max(150, Math.floor(availableForCards / visibleCount));
+    const minCardWidth = visibleCount === 2 ? 120 : 150;
+    cardWidth = Math.max(minCardWidth, Math.floor(availableForCards / visibleCount));
   }
 
-  const cardHeight = Math.min(410, Math.max(285, Math.round(cardWidth * 1.5)));
+  const cardHeight =
+    visibleCount === 2
+      ? Math.min(410, Math.max(215, Math.round(cardWidth * 1.48)))
+      : Math.min(410, Math.max(285, Math.round(cardWidth * 1.5)));
   const renderedSlots = safeItemCount > 0 ? Math.min(visibleCount, safeItemCount) : visibleCount;
   const trackWidth = renderedSlots * cardWidth + Math.max(0, renderedSlots - 1) * gap + 2 * padX;
   const stepWidth = cardWidth + gap;

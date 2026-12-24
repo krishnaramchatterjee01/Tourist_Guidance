@@ -121,6 +121,10 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+html.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-primary);
