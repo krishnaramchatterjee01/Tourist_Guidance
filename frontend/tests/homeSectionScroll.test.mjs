@@ -24,7 +24,12 @@ import {
   shouldCancelAlignmentOnViewportResize,
   computeTransitionDurationS,
   MIN_TRANSITION_DURATION_S,
-  TRANSITION_DURATION_S
+  MIN_FAST_TRANSITION_DURATION_S,
+  TRANSITION_DURATION_S,
+  MAX_WHEEL_SPEED_FACTOR,
+  normalizeWheelDeltaY,
+  createWheelVelocityTracker,
+  createHomeSectionScrollController
 } from '../src/utils/homeSectionScroll.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -414,5 +419,285 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
     assert.match(homeCode, /HeroVideoToggle/);
     assert.match(homeCode, /useMemo\(\s*\(\) => normalizeAttractionSlides/);
     assert.doesNotMatch(homeCode, /setIsVideoPlaying/);
+  });
+
+  test('normalizeWheelDeltaY normalizes pixel, line, page modes and clamps extreme spikes cleanly', () => {
+    assert.equal(normalizeWheelDeltaY({ deltaY: 0, deltaMode: 0, vh: 900 }), 0);
+    assert.equal(normalizeWheelDeltaY({ deltaY: Number.NaN, deltaMode: 0, vh: 900 }), 0);
+    assert.equal(normalizeWheelDeltaY({ deltaY: 120, deltaMode: 0, vh: 900 }), 120);
+    assert.equal(normalizeWheelDeltaY({ deltaY: 3, deltaMode: 1, vh: 900 }), 102);
+    assert.equal(normalizeWheelDeltaY({ deltaY: 1, deltaMode: 2, vh: 900 }), 600);
+    assert.equal(normalizeWheelDeltaY({ deltaY: -4200, deltaMode: 0, vh: 900 }), -600);
+    assert.equal(normalizeWheelDeltaY({ deltaY: 4200, deltaMode: 0, vh: 900 }), 600);
+  });
+
+  test('createWheelVelocityTracker scales speedFactor for rapid/strong input, bounds burst echoes, and resets cleanly on slow cadence, reversal, and zero-dt', () => {
+    const tracker = createWheelVelocityTracker();
+
+    // 1. Slow/normal single notch keeps exact 1.0x
+    const n1 = tracker.evaluate({ deltaPx: 150, direction: 1, now: 1000 });
+    assert.equal(n1.shouldAcceptStep, true);
+    assert.equal(n1.speedFactor, 1);
+
+    // 2. Slow cadence (> 260ms) resets velocity back to 1.0x
+    const nSlow = tracker.evaluate({ deltaPx: 150, direction: 1, now: 1320 });
+    assert.equal(nSlow.shouldAcceptStep, true);
+    assert.equal(nSlow.speedFactor, 1);
+
+    // 3. Rapid human wheel notches (50ms intervals) accept cleanly and ramp bounded speedFactor
+    tracker.reset();
+    const r0 = tracker.evaluate({ deltaPx: 150, direction: 1, now: 2000 });
+    const r1 = tracker.evaluate({ deltaPx: 150, direction: 1, now: 2050 });
+    const r2 = tracker.evaluate({ deltaPx: 150, direction: 1, now: 2100 });
+    assert.equal(r0.shouldAcceptStep, true);
+    assert.equal(r1.shouldAcceptStep, true);
+    assert.equal(r2.shouldAcceptStep, true);
+    assert.ok(r1.speedFactor > 1.4 && r1.speedFactor <= MAX_WHEEL_SPEED_FACTOR);
+    assert.ok(r2.speedFactor >= r1.speedFactor && r2.speedFactor <= MAX_WHEEL_SPEED_FACTOR);
+
+    // 4. Division-by-zero / duplicate 0ms event stays finite and suppressed as same-burst echo
+    const zeroDt = tracker.evaluate({ deltaPx: 150, direction: 1, now: 2100 });
+    assert.equal(Number.isFinite(zeroDt.speedFactor), true);
+    assert.equal(zeroDt.shouldAcceptStep, false);
+    assert.equal(zeroDt.isSameBurstEcho, true);
+
+    // 5. Reversal immediately invalidates prior velocity
+    const rev = tracker.evaluate({ deltaPx: -150, direction: -1, now: 2140 });
+    assert.equal(rev.shouldAcceptStep, true);
+    assert.equal(rev.speedFactor, 1);
+    assert.equal(rev.emaRatePxPerSec, 0);
+
+    // 6. Tight <44ms switch-bounce burst suppresses extra steps inside 115ms window
+    tracker.reset();
+    assert.equal(tracker.evaluate({ deltaPx: 120, direction: 1, now: 3000 }).shouldAcceptStep, true);
+    assert.equal(tracker.evaluate({ deltaPx: 120, direction: 1, now: 3020 }).shouldAcceptStep, false);
+    assert.equal(tracker.evaluate({ deltaPx: 120, direction: 1, now: 3040 }).shouldAcceptStep, false);
+    assert.equal(tracker.evaluate({ deltaPx: 120, direction: 1, now: 3060 }).shouldAcceptStep, false);
+    // Once sustained past 115ms or next distinct click >=44ms later, unlocks again cleanly
+    assert.equal(tracker.evaluate({ deltaPx: 120, direction: 1, now: 3120 }).shouldAcceptStep, true);
+
+    // 7. Single strong high-amplitude notch speeds transition without waiting for multi-tick cadence
+    tracker.reset();
+    const strong = tracker.evaluate({ deltaPx: 300, direction: 1, now: 4000 });
+    assert.equal(strong.shouldAcceptStep, true);
+    assert.ok(strong.speedFactor > 1.3 && strong.speedFactor <= MAX_WHEEL_SPEED_FACTOR);
+
+    // 8. computeTransitionDurationS scales inversely with speedFactor within [MIN_FAST_TRANSITION_DURATION_S, TRANSITION_DURATION_S]
+    assert.equal(computeTransitionDurationS({ fromY: 0, toY: 900, vh: 900, speedFactor: 1 }), TRANSITION_DURATION_S);
+    const fastDur = computeTransitionDurationS({ fromY: 0, toY: 900, vh: 900, speedFactor: 1.9 });
+    assert.ok(fastDur >= MIN_FAST_TRANSITION_DURATION_S && fastDur < 0.25);
+
+    // 9. Mid-flight reversal resolves adjacent upstream stop after chained retargeting
+    const model = computeHomeSectionModel({
+      vh: 900,
+      maxScrollY: 2068,
+      navBottom: 74,
+      sections: [
+        { id: 'hero', top: 0, bottom: 900, headingTop: 280, contentBottom: 620 },
+        { id: 'attractions', top: 900, bottom: 1784, headingTop: 986, contentBottom: 1700 },
+        { id: 'top-places', top: 1784, bottom: 2584, headingTop: 1870, contentBottom: 2500 }
+      ],
+      footer: { top: 2584, bottom: 2968 }
+    });
+    const revFromMidSecondSection = resolveReverseInterruptionTarget({
+      y: 1250,
+      activeTransition: { fromY: 220, targetY: 1784, direction: 1 },
+      model
+    });
+    assert.equal(revFromMidSecondSection?.sectionId, 'attractions');
+    assert.equal(revFromMidSecondSection?.y, 900);
+  });
+
+  test('createHomeSectionScrollController retargets rapid spins through all stops, bounds burst flings, handles trackpad/reversal, and cleans up listeners', () => {
+    const savedGlobals = {
+      window: globalThis.window,
+      document: globalThis.document,
+      performance: globalThis.performance
+    };
+
+    const winListeners = new Map();
+    const docListeners = new Map();
+    let mockNow = 1000;
+    let mockScrollY = 0;
+
+    const sectionRects = {
+      '#hero': { top: 0, bottom: 900, height: 900 },
+      '#attractions': { top: 900, bottom: 1784, height: 884 },
+      '#top-places': { top: 1784, bottom: 2584, height: 800 },
+      'footer.footer': { top: 2584, bottom: 2968, height: 384 }
+    };
+
+    const makeEl = (sel) => ({
+      getBoundingClientRect: () => ({
+        top: (sectionRects[sel]?.top ?? 0) - mockScrollY,
+        bottom: (sectionRects[sel]?.bottom ?? 0) - mockScrollY,
+        height: sectionRects[sel]?.height ?? 0
+      }),
+      querySelector: () => null,
+      closest: () => null
+    });
+
+    const rootEl = {
+      querySelector: (sel) => (sectionRects[sel] ? makeEl(sel) : null)
+    };
+
+    globalThis.performance = { now: () => mockNow };
+    globalThis.document = {
+      documentElement: { scrollHeight: 2968, clientHeight: 900, clientWidth: 1440 },
+      querySelector: (sel) => (sel === 'footer.footer' ? makeEl(sel) : null),
+      addEventListener: (ev, fn) => docListeners.set(ev, fn),
+      removeEventListener: (ev, fn) => {
+        if (docListeners.get(ev) === fn) docListeners.delete(ev);
+      }
+    };
+    globalThis.window = {
+      get scrollY() {
+        return mockScrollY;
+      },
+      innerHeight: 900,
+      scrollTo: () => {},
+      requestAnimationFrame: () => 1,
+      cancelAnimationFrame: () => {},
+      setTimeout: globalThis.setTimeout.bind(globalThis),
+      clearTimeout: globalThis.clearTimeout.bind(globalThis),
+      getComputedStyle: () => ({ position: 'fixed', display: 'flex' }),
+      addEventListener: (ev, fn) => winListeners.set(ev, fn),
+      removeEventListener: (ev, fn) => {
+        if (winListeners.get(ev) === fn) winListeners.delete(ev);
+      }
+    };
+
+    const scrollCalls = [];
+    let lenisVirtualScrollCb = null;
+
+    class MockLenis {
+      constructor(opts) {
+        lenisVirtualScrollCb = opts.virtualScroll;
+        this.animatedScroll = 0;
+        this.limit = 2068;
+        this.isStopped = false;
+        this.isLocked = false;
+        this.isScrolling = false;
+      }
+      on() {
+        return () => {};
+      }
+      scrollTo(target, opts) {
+        scrollCalls.push({ target, duration: opts.duration, now: mockNow });
+        this.isScrolling = 'smooth';
+        this.animatedScroll = Math.min(this.limit, Math.max(0, target));
+        mockScrollY = this.animatedScroll;
+      }
+      reset() {
+        this.isScrolling = false;
+      }
+      destroy() {}
+    }
+
+    let smoothCtrl = null;
+    let homeCtrl = null;
+
+    try {
+      smoothCtrl = createSmoothScrollController({ LenisClass: MockLenis });
+      homeCtrl = createHomeSectionScrollController({
+        rootEl,
+        allowStepA: true,
+        allowIdleAlignB: true,
+        getController: () => smoothCtrl,
+        registerVirtualScroll: registerVirtualScrollInterceptor
+      });
+
+      const sendWheel = (deltaY, dtMs = 0) => {
+        mockNow += dtMs;
+        let prevented = false;
+        const allowed = lenisVirtualScrollCb({
+          deltaX: 0,
+          deltaY,
+          event: {
+            type: 'wheel',
+            deltaY,
+            deltaMode: 0,
+            cancelable: true,
+            target: null,
+            preventDefault: () => {
+              prevented = true;
+            }
+          }
+        });
+        return { allowed, prevented };
+      };
+
+      // A. Rapid 4x120 @ 50ms spins forward through Hero -> Attractions -> Top Places -> Footer
+      scrollCalls.length = 0;
+      sendWheel(120, 0);
+      mockScrollY = 180;
+      smoothCtrl.getInstance().animatedScroll = 180;
+      sendWheel(120, 50);
+      mockScrollY = 640;
+      smoothCtrl.getInstance().animatedScroll = 640;
+      sendWheel(120, 50);
+      sendWheel(120, 50);
+
+      assert.equal(scrollCalls.length, 4);
+      assert.deepEqual(
+        scrollCalls.map((c) => c.target),
+        [900, 1784, 1964, 2068]
+      );
+      assert.ok(scrollCalls[0].duration === TRANSITION_DURATION_S);
+      assert.ok(scrollCalls[1].duration < scrollCalls[0].duration);
+      assert.ok(scrollCalls[1].duration >= MIN_FAST_TRANSITION_DURATION_S);
+
+      // A2. Extra rapid notches while already heading to limitY (2068) from animatedScroll < limitY do NOT cancel transition
+      mockScrollY = 1200;
+      smoothCtrl.getInstance().animatedScroll = 1200;
+      const extraAtBottomTarget = sendWheel(120, 50);
+      assert.equal(extraAtBottomTarget.allowed, false);
+      assert.equal(scrollCalls.length, 4);
+
+      // B. Mid-flight reversal from 1250 steps back cleanly to #attractions (900) and resets acceleration
+      mockScrollY = 1250;
+      smoothCtrl.getInstance().animatedScroll = 1250;
+      scrollCalls.length = 0;
+      sendWheel(-120, 60);
+      assert.equal(scrollCalls.length, 1);
+      assert.equal(scrollCalls[0].target, 900);
+      assert.equal(
+        scrollCalls[0].duration,
+        computeTransitionDurationS({ fromY: 1250, toY: 900, vh: 900, speedFactor: 1 })
+      );
+
+      // C. Tight 4x120 @ 20ms burst fling stays bounded to 1 section (#attractions)
+      homeCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+      mockScrollY = 0;
+      smoothCtrl.getInstance().animatedScroll = 0;
+      scrollCalls.length = 0;
+      sendWheel(120, 300);
+      sendWheel(120, 20);
+      sendWheel(120, 20);
+      sendWheel(120, 20);
+      assert.equal(scrollCalls.length, 1);
+      assert.equal(scrollCalls[0].target, 900);
+
+      // D. Trackpad small-delta stream passes continuously through Lenis (allowed === true)
+      homeCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+      mockScrollY = 0;
+      smoothCtrl.getInstance().animatedScroll = 0;
+      const tp = sendWheel(24, 300);
+      assert.equal(tp.allowed, true);
+      assert.equal(tp.prevented, false);
+
+      // E. Lifecycle destroy removes blur/visibility listeners cleanly
+      assert.ok(winListeners.has('blur'));
+      assert.ok(docListeners.has('visibilitychange'));
+      homeCtrl.destroy();
+      assert.equal(winListeners.has('blur'), false);
+      assert.equal(docListeners.has('visibilitychange'), false);
+    } finally {
+      homeCtrl?.destroy?.();
+      smoothCtrl?.destroy?.();
+      globalThis.window = savedGlobals.window;
+      globalThis.document = savedGlobals.document;
+      globalThis.performance = savedGlobals.performance;
+    }
   });
 });
