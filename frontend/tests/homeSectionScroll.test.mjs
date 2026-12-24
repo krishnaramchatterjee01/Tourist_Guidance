@@ -30,7 +30,13 @@ import {
   MAX_WHEEL_SPEED_FACTOR,
   normalizeWheelDeltaY,
   createWheelVelocityTracker,
-  createHomeSectionScrollController
+  createHomeSectionScrollController,
+  evaluateActiveTransitionAdvance,
+  SECTION_ADVANCE_PROGRESS_THRESHOLD,
+  SECTION_ADVANCE_MIN_ELAPSED_MS,
+  SECTION_CHAIN_RAPID_FOLLOWUP_NOTCHES,
+  SECTION_CHAIN_RAPID_FOLLOWUP_DELTA_PX,
+  SECTION_CHAIN_RAPID_MIN_ELAPSED_MS
 } from '../src/utils/homeSectionScroll.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -628,16 +634,24 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
         return { allowed, prevented };
       };
 
-      // A. Rapid 4x120 @ 50ms spins forward through Hero -> Attractions -> Top Places -> Footer
+      // A. Guarded 2-notch quick flick lands on #attractions (900), while sustained 6x120 @ 50ms rapid spin traverses through Hero -> Attractions -> Top Places -> Footer
       scrollCalls.length = 0;
       sendWheel(120, 0);
       mockScrollY = 180;
       smoothCtrl.getInstance().animatedScroll = 180;
+      // 2nd notch at 50ms is protected from skipping #attractions early
       sendWheel(120, 50);
-      mockScrollY = 640;
-      smoothCtrl.getInstance().animatedScroll = 640;
+      assert.equal(scrollCalls.length, 1);
+      assert.equal(scrollCalls[0].target, 900);
+      // 3rd notch at 100ms holds #attractions until sustained rapid spin confirms at 4th notch (150ms)
       sendWheel(120, 50);
+      assert.equal(scrollCalls.length, 1);
+      sendWheel(120, 50); // chains -> 1784 (#top-places)
+      mockScrollY = 1100;
+      smoothCtrl.getInstance().animatedScroll = 1100;
       sendWheel(120, 50);
+      sendWheel(120, 50); // chains -> 1964 (Footer)
+      sendWheel(120, 50); // progresses Footer -> 2068
 
       assert.equal(scrollCalls.length, 4);
       assert.deepEqual(
@@ -909,8 +923,10 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
         return { allowed, prevented };
       };
 
-      // Upward 4x-120 @ 50ms from Footer (2105 -> 1784 -> 900 -> 0) with realistic incremental animatedScroll
+      // Sustained Upward 6x-120 @ 50ms from Footer (2105 -> 1784 -> 900 -> 0) with realistic incremental animatedScroll
       wheel(-120, 0);
+      wheel(-120, 50);
+      wheel(-120, 50);
       wheel(-120, 50);
       wheel(-120, 50);
       wheel(-120, 50);
@@ -989,6 +1005,257 @@ describe('Phase 4 Home Section Scrolling, Eligibility & Reveal Coordination', ()
       globalThis.window = savedGlobals.window;
       globalThis.document = savedGlobals.document;
       globalThis.performance = savedGlobals.performance;
+    }
+  });
+
+  test('Home section transition guard separates velocity adaptation from section skipping across normal, moderately fast, rapid, burst, reversal, and lifecycle cases', () => {
+    // 1. Direct evaluateActiveTransitionAdvance guard rules
+    const activeUnchained = { fromY: 0, targetY: 900, startedAt: 1000, isFooter: false, isChained: false };
+    assert.equal(
+      evaluateActiveTransitionAdvance({
+        activeTransition: activeUnchained,
+        currentY: 220,
+        now: 1120,
+        followUpNotches: 1,
+        followUpDeltaPx: 120,
+        speedFactor: 1.6,
+        vh: 900
+      }).allowAdvance,
+      false
+    );
+    // Arrival window unlocks only when both >=75% progress and >=260ms elapsed
+    assert.equal(
+      evaluateActiveTransitionAdvance({
+        activeTransition: activeUnchained,
+        currentY: Math.round(900 * SECTION_ADVANCE_PROGRESS_THRESHOLD),
+        now: 1000 + SECTION_ADVANCE_MIN_ELAPSED_MS,
+        followUpNotches: 1,
+        followUpDeltaPx: 120,
+        speedFactor: 1,
+        vh: 900
+      }).reason,
+      'section-arrived'
+    );
+    // Early rapid unlock requires >= 3 followUpNotches, >= 340px delta, >= 110ms elapsed, >= 14% progress
+    assert.equal(
+      evaluateActiveTransitionAdvance({
+        activeTransition: activeUnchained,
+        currentY: 200,
+        now: 1000 + SECTION_CHAIN_RAPID_MIN_ELAPSED_MS,
+        followUpNotches: SECTION_CHAIN_RAPID_FOLLOWUP_NOTCHES,
+        followUpDeltaPx: SECTION_CHAIN_RAPID_FOLLOWUP_DELTA_PX,
+        speedFactor: 1.7,
+        vh: 900
+      }).reason,
+      'sustained-rapid-spin'
+    );
+    // Footer transitions stay responsive for continuous footer progress
+    assert.equal(
+      evaluateActiveTransitionAdvance({
+        activeTransition: { fromY: 1784, targetY: 1964, startedAt: 1000, isFooter: true, isChained: false },
+        currentY: 1810,
+        now: 1050,
+        followUpNotches: 1,
+        followUpDeltaPx: 120
+      }).reason,
+      'footer-or-idle'
+    );
+
+    const savedGlobals = {
+      window: globalThis.window,
+      document: globalThis.document,
+      performance: globalThis.performance
+    };
+
+    for (const vpHeight of [900, 720]) {
+      const winListeners = new Map();
+      const docListeners = new Map();
+      let mockNow = 2000;
+      let mockScrollY = 0;
+      let locked = false;
+      const topPlacesY = vpHeight === 900 ? 1784 : 1604;
+      const maxScroll = vpHeight === 900 ? 2105 : 2089;
+
+      const sectionRects =
+        vpHeight === 900
+          ? {
+              '#hero': { top: 0, bottom: 900, height: 900 },
+              '#attractions': { top: 900, bottom: 1784, height: 884 },
+              '#top-places': { top: 1784, bottom: 2584, height: 800 },
+              'footer.footer': { top: 2584, bottom: 3005, height: 421 }
+            }
+          : {
+              '#hero': { top: 0, bottom: 720, height: 720 },
+              '#attractions': { top: 720, bottom: 1604, height: 884 },
+              '#top-places': { top: 1604, bottom: 2376, height: 772 },
+              'footer.footer': { top: 2376, bottom: 2809, height: 433 }
+            };
+
+      const makeEl = (sel) => ({
+        getBoundingClientRect: () => ({
+          top: (sectionRects[sel]?.top ?? 0) - mockScrollY,
+          bottom: (sectionRects[sel]?.bottom ?? 0) - mockScrollY,
+          height: sectionRects[sel]?.height ?? 0
+        }),
+        querySelector: () => null,
+        closest: () => null
+      });
+
+      globalThis.performance = { now: () => mockNow };
+      globalThis.document = {
+        documentElement: { scrollHeight: maxScroll + vpHeight, clientHeight: vpHeight, clientWidth: 1280 },
+        querySelector: (sel) => (sel === 'footer.footer' ? makeEl(sel) : null),
+        addEventListener: (ev, fn) => docListeners.set(ev, fn),
+        removeEventListener: (ev, fn) => {
+          if (docListeners.get(ev) === fn) docListeners.delete(ev);
+        }
+      };
+      globalThis.window = {
+        get scrollY() {
+          return mockScrollY;
+        },
+        innerHeight: vpHeight,
+        scrollTo: () => {},
+        requestAnimationFrame: () => 1,
+        cancelAnimationFrame: () => {},
+        setTimeout: globalThis.setTimeout.bind(globalThis),
+        clearTimeout: globalThis.clearTimeout.bind(globalThis),
+        getComputedStyle: () => ({ position: 'fixed', display: 'flex' }),
+        addEventListener: (ev, fn) => winListeners.set(ev, fn),
+        removeEventListener: (ev, fn) => {
+          if (winListeners.get(ev) === fn) winListeners.delete(ev);
+        }
+      };
+
+      const calls = [];
+      let vsCb = null;
+      let lenisScrollListeners = [];
+      let curTarget = 0;
+
+      class GuardMockLenis {
+        constructor(opts) {
+          vsCb = opts.virtualScroll;
+          this.animatedScroll = mockScrollY;
+          this.targetScroll = mockScrollY;
+          this.limit = maxScroll;
+          this.isStopped = false;
+          this.isLocked = false;
+          this.isScrolling = false;
+        }
+        on(ev, cb) {
+          if (ev === 'scroll') lenisScrollListeners.push(cb);
+          return () => {
+            lenisScrollListeners = lenisScrollListeners.filter((f) => f !== cb);
+          };
+        }
+        scrollTo(target, opts) {
+          curTarget = Math.min(this.limit, Math.max(0, target));
+          calls.push({ target: curTarget, duration: opts.duration, now: mockNow });
+          this.targetScroll = curTarget;
+          this.isScrolling = 'smooth';
+          // Simulate realistic partial transition progress (~30%)
+          this.animatedScroll = Math.round(this.animatedScroll + (curTarget - this.animatedScroll) * 0.3);
+          mockScrollY = this.animatedScroll;
+        }
+        reset() {
+          this.isScrolling = false;
+        }
+        destroy() {}
+      }
+
+      let sCtrl = null;
+      let hCtrl = null;
+      try {
+        sCtrl = createSmoothScrollController({ LenisClass: GuardMockLenis });
+        hCtrl = createHomeSectionScrollController({
+          rootEl: { querySelector: (sel) => (sectionRects[sel] ? makeEl(sel) : null) },
+          allowStepA: true,
+          allowIdleAlignB: true,
+          isLocked: () => locked,
+          getController: () => sCtrl,
+          registerVirtualScroll: registerVirtualScrollInterceptor
+        });
+
+        const wheel = (deltaY, dtMs = 0) => {
+          mockNow += dtMs;
+          let prevented = false;
+          const allowed = vsCb({
+            deltaX: 0,
+            deltaY,
+            event: {
+              type: 'wheel',
+              deltaY,
+              deltaMode: 0,
+              cancelable: true,
+              target: null,
+              preventDefault: () => {
+                prevented = true;
+              }
+            }
+          });
+          return { allowed, prevented };
+        };
+
+        // 2 & 3. Moderately fast 2-notch downward gesture (@ 80ms & @ 140ms) from Hero stays on #attractions
+        for (const gapMs of [80, 140]) {
+          hCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+          mockScrollY = 0;
+          sCtrl.getInstance().animatedScroll = 0;
+          calls.length = 0;
+          wheel(120, 300);
+          wheel(120, gapMs);
+          assert.equal(calls.length, 1, `vp=${vpHeight} gap=${gapMs} should target #attractions only once`);
+          assert.equal(calls[0].target, vpHeight);
+        }
+
+        // 4. High-amplitude 2-notch flick (180px @ 90ms) from Hero still lands on #attractions
+        hCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+        mockScrollY = 0;
+        sCtrl.getInstance().animatedScroll = 0;
+        calls.length = 0;
+        wheel(180, 300);
+        wheel(180, 90);
+        assert.equal(calls.length, 1);
+        assert.equal(calls[0].target, vpHeight);
+
+        // 5 & 6. Moderately fast 2-notch upward gesture from #top-places stops on #attractions (never skips to Hero)
+        const expectedUpAttrTarget =
+          vpHeight === 900 ? 900 : hCtrl.getModel().sections[1].trailingY;
+        for (const gapMs of [80, 140]) {
+          hCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+          mockScrollY = topPlacesY;
+          sCtrl.getInstance().animatedScroll = topPlacesY;
+          calls.length = 0;
+          wheel(-120, 300);
+          wheel(-120, gapMs);
+          assert.equal(calls.length, 1);
+          assert.equal(calls[0].target, expectedUpAttrTarget);
+        }
+
+        // 7. Deliberate follow-up notch after transition arrival (>=75% progress & >=260ms elapsed) advances cleanly
+        hCtrl.cancelMotion({ haltLenisAtCurrent: true, clearPendingB: true });
+        mockScrollY = 0;
+        sCtrl.getInstance().animatedScroll = 0;
+        calls.length = 0;
+        wheel(120, 300);
+        mockScrollY = Math.round(vpHeight * 0.8);
+        sCtrl.getInstance().animatedScroll = mockScrollY;
+        wheel(120, 280);
+        assert.equal(calls.length, 2);
+        assert.deepEqual(calls.map((c) => c.target), [vpHeight, topPlacesY]);
+
+        // 8. Lock / blur resets active velocity + follow-up state without errors
+        locked = true;
+        winListeners.get('blur')?.();
+        assert.equal(wheel(120, 50).allowed, true);
+        locked = false;
+      } finally {
+        hCtrl?.destroy?.();
+        sCtrl?.destroy?.();
+        globalThis.window = savedGlobals.window;
+        globalThis.document = savedGlobals.document;
+        globalThis.performance = savedGlobals.performance;
+      }
     }
   });
 });

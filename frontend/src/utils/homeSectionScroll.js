@@ -46,6 +46,16 @@ export const MIN_FAST_TRANSITION_DURATION_S = 0.21;
 export const TRANSITION_DURATION_S = 0.42;
 export const ALIGNMENT_DURATION_S = 0.28;
 export const PROGRAMMATIC_SUPPRESS_WINDOW_MS = 380;
+export const SECTION_ADVANCE_PROGRESS_THRESHOLD = 0.75;
+export const SECTION_ADVANCE_MIN_ELAPSED_MS = 260;
+export const SECTION_CHAIN_RAPID_FOLLOWUP_NOTCHES = 3;
+export const SECTION_CHAIN_RAPID_FOLLOWUP_DELTA_PX = 340;
+export const SECTION_CHAIN_RAPID_MIN_ELAPSED_MS = 110;
+export const SECTION_CHAIN_RAPID_MIN_PROGRESS = 0.14;
+export const SECTION_CHAIN_CONTINUATION_NOTCHES = 2;
+export const SECTION_CHAIN_CONTINUATION_DELTA_PX = 220;
+export const SECTION_CHAIN_CONTINUATION_SPEED_FACTOR = 1.25;
+export const SECTION_CHAIN_CONTINUATION_MIN_ELAPSED_MS = 80;
 
 const NAVIGATION_KEYS = new Set([
   'ArrowUp',
@@ -329,6 +339,67 @@ export function resolveReverseInterruptionTarget({ y = 0, activeTransition, mode
     if (matched) return matched;
   }
   return revDir < 0 ? model.stops[0] : model.stops[model.stops.length - 1];
+}
+
+/**
+ * Separates transition speed adaptation from Home section advancement authorization.
+ * Normal and moderately fast multi-tick wheel gestures reach the active destination
+ * section rather than skipping over #attractions (or upstream stops) mid-transition,
+ * while genuine sustained rapid spins or late arrival ticks still chain cleanly.
+ */
+export function evaluateActiveTransitionAdvance({
+  activeTransition,
+  currentY = 0,
+  now = 0,
+  followUpNotches = 0,
+  followUpDeltaPx = 0,
+  speedFactor = 1,
+  vh = 900
+} = {}) {
+  if (!activeTransition || activeTransition.isFooter) {
+    return { allowAdvance: true, reason: 'footer-or-idle', progress: 1, elapsedMs: 0 };
+  }
+
+  const span = Math.abs((Number(activeTransition.targetY) || 0) - (Number(activeTransition.fromY) || 0));
+  const traveled = Math.abs((Number(currentY) || 0) - (Number(activeTransition.fromY) || 0));
+  const progress = span > 1 ? clampScroll(traveled / span, 0, 1) : 1;
+  const remainingPx = Math.max(0, span - traveled);
+  const elapsedMs = Math.max(0, (Number(now) || 0) - (Number(activeTransition.startedAt) || 0));
+  const maxRemainingWindowPx = Math.max(220, Math.round((Number(vh) || 900) * 0.25));
+
+  if (
+    progress >= SECTION_ADVANCE_PROGRESS_THRESHOLD &&
+    remainingPx <= maxRemainingWindowPx &&
+    elapsedMs >= SECTION_ADVANCE_MIN_ELAPSED_MS
+  ) {
+    return { allowAdvance: true, reason: 'section-arrived', progress, elapsedMs };
+  }
+
+  if (activeTransition.isChained) {
+    const canContinueRapidChain =
+      followUpNotches >= SECTION_CHAIN_CONTINUATION_NOTCHES &&
+      followUpDeltaPx >= SECTION_CHAIN_CONTINUATION_DELTA_PX &&
+      Number(speedFactor) >= SECTION_CHAIN_CONTINUATION_SPEED_FACTOR &&
+      elapsedMs >= SECTION_CHAIN_CONTINUATION_MIN_ELAPSED_MS &&
+      progress >= SECTION_CHAIN_RAPID_MIN_PROGRESS;
+    const canContinueLateChain = progress >= 0.7 && elapsedMs >= 180;
+    if (canContinueRapidChain || canContinueLateChain) {
+      return { allowAdvance: true, reason: 'chained-rapid-continuation', progress, elapsedMs };
+    }
+    return { allowAdvance: false, reason: 'hold-chained-destination', progress, elapsedMs };
+  }
+
+  const isSustainedRapidSpin =
+    followUpNotches >= SECTION_CHAIN_RAPID_FOLLOWUP_NOTCHES &&
+    followUpDeltaPx >= SECTION_CHAIN_RAPID_FOLLOWUP_DELTA_PX &&
+    elapsedMs >= SECTION_CHAIN_RAPID_MIN_ELAPSED_MS &&
+    progress >= SECTION_CHAIN_RAPID_MIN_PROGRESS;
+
+  if (isSustainedRapidSpin) {
+    return { allowAdvance: true, reason: 'sustained-rapid-spin', progress, elapsedMs };
+  }
+
+  return { allowAdvance: false, reason: 'protect-current-section', progress, elapsedMs };
 }
 
 /**
@@ -785,7 +856,14 @@ export function createHomeSectionScrollController({
     }
   };
 
-  const startTransitionA = (targetStop, dir, fromY, now, speedFactor = 1) => {
+  const startTransitionA = (
+    targetStop,
+    dir,
+    fromY,
+    now,
+    speedFactor = 1,
+    { isChained = false } = {}
+  ) => {
     const lenis = getController()?.getInstance?.();
     if (!lenis || lenis.isStopped || lenis.isLocked) return false;
 
@@ -811,7 +889,10 @@ export function createHomeSectionScrollController({
       targetY: clampedTarget,
       sectionId: targetStop.sectionId,
       isFooter: Boolean(targetStop.isFooter),
-      startedAt: now
+      startedAt: now,
+      isChained: Boolean(isChained),
+      followUpNotches: 0,
+      followUpDeltaPx: 0
     };
     activeA = token;
 
@@ -988,8 +1069,25 @@ export function createHomeSectionScrollController({
             direction: cls.direction,
             now
           });
+          if (!vel.isSameBurstEcho) {
+            activeA.followUpNotches += 1;
+            activeA.followUpDeltaPx += Math.abs(normalizedDeltaY);
+          }
           if (vel.shouldAcceptStep) {
             const currentModel = currentModelForNorm || measureModelNow();
+            const advanceGate = evaluateActiveTransitionAdvance({
+              activeTransition: activeA,
+              currentY: lenis.animatedScroll,
+              now,
+              followUpNotches: activeA.followUpNotches,
+              followUpDeltaPx: activeA.followUpDeltaPx,
+              speedFactor: vel.speedFactor,
+              vh: currentModel?.vh
+            });
+            if (!advanceGate.allowAdvance) {
+              if (event.cancelable) event.preventDefault();
+              return false;
+            }
             const nextStop = activeA.isFooter
               ? null
               : resolveDiscreteStepTarget({
@@ -1002,7 +1100,9 @@ export function createHomeSectionScrollController({
             if (nextStop) {
               if (event.cancelable) event.preventDefault();
               cancelActiveA({ haltLenisAtCurrent: false });
-              startTransitionA(nextStop, cls.direction, lenis.animatedScroll, now, vel.speedFactor);
+              startTransitionA(nextStop, cls.direction, lenis.animatedScroll, now, vel.speedFactor, {
+                isChained: true
+              });
               return false;
             }
             // Progress swiftly through the Footer when rapidly spinning past the last section stop
@@ -1273,6 +1373,10 @@ export function createHomeSectionScrollController({
 
   const onWindowBlurOrVisibility = () => {
     velocityTracker.reset();
+    if (activeA) {
+      activeA.followUpNotches = 0;
+      activeA.followUpDeltaPx = 0;
+    }
     clearTimers();
   };
 
