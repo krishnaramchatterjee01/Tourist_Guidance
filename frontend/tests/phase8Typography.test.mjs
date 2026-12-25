@@ -92,3 +92,68 @@ describe('Phase 8B Global Multi-Font Travel Typography, Portals, Single-Line Reg
     assert.match(styleCss, /@media\s*\(max-width:\s*480px\)[\s\S]*?\.state-card\s+\.btn\.state-btn\s*\{[\s\S]*?width:\s*100%;[\s\S]*?white-space:\s*nowrap;[\s\S]*?font-size:\s*clamp\(/);
   });
 });
+
+describe('Phase 8C Card Typography, Division Badge Relocation & Mobile Grid Refinement', () => {
+  test('Inter OFL license asset is restored and card typography selectors map cleanly to Plus Jakarta Sans and DM Sans', () => {
+    const interLicense = path.join(frontendRoot, 'src', 'assets', 'fonts', 'LICENSE-INTER.txt');
+    const typographyCss = fs.readFileSync(path.join(frontendRoot, 'src', 'styles', 'typography.css'), 'utf8');
+
+    assert.equal(fs.existsSync(interLicense), true);
+    assert.ok(fs.statSync(interLicense).size > 2000);
+
+    for (const selector of [
+      '.district-tagline',
+      '.district-desc',
+      '.explore-card p',
+      '.place-card p',
+      '.filter-summary',
+      '.district-counter-badge',
+      '.dl-division-badge',
+      '.sd-nearby-copy > span'
+    ]) {
+      assert.equal(typographyCss.includes(selector), true, `Expected DM Sans rule coverage for ${selector}`);
+    }
+  });
+
+  test('District division badge is removed from StateDirectory cards and relocated between dl-title and dl-tagline in DistrictLanding', () => {
+    const stateDirectoryJsx = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'StateDirectory.jsx'), 'utf8');
+    const districtLandingJsx = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'DistrictLanding.jsx'), 'utf8');
+
+    assert.equal(stateDirectoryJsx.includes('district-badge'), false);
+    assert.match(
+      districtLandingJsx,
+      /<h1 className="dl-title"[^>]*>[\s\S]*?<\/h1>[\s\S]*?adminBadgeText && \([\s\S]*?className="dl-division-badge"[\s\S]*?<p className="dl-tagline"/
+    );
+    assert.match(districtLandingJsx, /rawDivision\.toLowerCase\(\) !== 'official district'/);
+  });
+
+  test('Mobile district grid uses 2-column repeat(2, minmax(0, 1fr)), stacks filter-summary cleanly, and preserves 3-column spot grid', () => {
+    const districtsCss = fs.readFileSync(path.join(frontendRoot, 'districts.css'), 'utf8');
+    const styleCss = fs.readFileSync(path.join(frontendRoot, 'style.css'), 'utf8');
+
+    assert.match(
+      districtsCss,
+      /@media\s*\(max-width:\s*767px\)\s*\{[\s\S]*?\.districts-grid\s*\{\s*grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /\.district-counter-badge\s*\{[\s\S]*?white-space:\s*nowrap;/
+    );
+    assert.match(
+      districtsCss,
+      /@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*?\.filter-summary\s*\{[\s\S]*?flex-direction:\s*column;/
+    );
+    assert.match(
+      districtsCss,
+      /\.dpl-results-section\s+\.attractions-grid\.dpl-spots-grid\s*\{\s*display:\s*grid;\s*grid-template-columns:\s*repeat\(3,\s*minmax\(0,\s*1fr\)\);/
+    );
+    assert.match(
+      districtsCss,
+      /\.dpl-spots-grid\s+\.dpl-spot-body\s+\.attraction-desc\s*\{\s*font-size:\s*clamp\(0\.69rem,/
+    );
+    assert.match(
+      styleCss,
+      /\.directory-hero\s+\.search-container\s*\{[\s\S]*?width:\s*100%;/
+    );
+  });
+});

@@ -2708,6 +2708,20 @@ input {
     margin: 55px auto 0;
   }
 
+  .directory-hero .search-container {
+    width: 100%;
+    max-width: 560px;
+    min-height: 44px;
+    padding: 4px 6px 4px 12px;
+    margin: 0 auto;
+  }
+
+  .explore-card .explore-btn,
+  .place-card .btn-detail,
+  .place-card .btn-maps {
+    white-space: nowrap;
+  }
+
   .search-icon {
     margin-right: 8px;
   }

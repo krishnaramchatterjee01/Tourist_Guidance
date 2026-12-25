@@ -353,7 +353,6 @@ export default function StateDirectory() {
                       backupImage={d.backupThumbnailUrl || d.backupImage}
                       backupImageMeta={d.backupImageMeta}
                     />
-                    <span className="district-badge">{d.division || 'Official District'}</span>
                   </div>
                   <div className="district-card-body">
                     <h3 className="district-card-title">{d.name}</h3>

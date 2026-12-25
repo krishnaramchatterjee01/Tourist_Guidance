@@ -205,6 +205,13 @@ export default function DistrictLanding() {
     district.tagline ||
     district.shortDescription ||
     `Discover the timeless heritage and natural beauty of ${district.name}.`;
+  const rawDivision = typeof district?.division === 'string' ? district.division.trim() : '';
+  const adminBadgeText =
+    rawDivision &&
+    rawDivision.toLowerCase() !== 'official district' &&
+    rawDivision.toLowerCase() !== subtitle.trim().toLowerCase()
+      ? rawDivision
+      : '';
   const aboutText = resolveDistrictAboutText(district);
 
   return (
@@ -246,11 +253,16 @@ export default function DistrictLanding() {
             </span>
           </nav>
 
-          {/* Centered District Heading & Dynamic Tagline */}
+          {/* Centered District Heading, Administrative Division Badge & Dynamic Tagline */}
           <header className="dl-heading-block">
             <h1 className="dl-title" id="district-name">
               {district.name}
             </h1>
+            {adminBadgeText && (
+              <span className="dl-division-badge" id="district-division">
+                {adminBadgeText}
+              </span>
+            )}
             <p className="dl-tagline" id="district-tagline">
               {subtitle}
             </p>
