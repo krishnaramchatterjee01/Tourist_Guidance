@@ -2827,7 +2827,11 @@
   font-weight: 600;
   letter-spacing: -0.005em;
   line-height: 1.35;
-  color: var(--text-tertiary);
+  color: #595960;
+}
+
+[data-theme="dark"] .sd-visitor-label {
+  color: #a1a1aa;
 }
 
 .sd-visitor-value {

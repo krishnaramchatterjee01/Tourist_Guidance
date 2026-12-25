@@ -377,7 +377,10 @@ body:has(.district-hero) {
 .hero-video-toggle,
 .states-landing-retry-btn,
 .sd-acc-btn,
-.district-card-btn {
+.district-card-btn,
+.autocomplete-item .item-name,
+.autocomplete-item .item-desc,
+.autocomplete-item .item-type-badge {
   font-family: var(--font-ui);
 }
 

@@ -198,8 +198,13 @@ describe('Global Premium Card & Tourist Spot Information Reading Typography', ()
     assert.match(districtsCss, /\.sd-safety-notes-text\s*\{[\s\S]*?font-size:\s*var\(--type-info-instruction/);
     assert.match(districtsCss, /\.sd-safety-seasonal\s*\{[\s\S]*?font-size:\s*var\(--type-info-instruction/);
     assert.match(districtsCss, /\.sd-visitor-label\s*\{[\s\S]*?font-size:\s*var\(--type-info-label/);
+    assert.match(districtsCss, /\.sd-visitor-label\s*\{[\s\S]*?color:\s*#595960/);
+    assert.match(districtsCss, /\[data-theme="dark"\]\s+\.sd-visitor-label\s*\{[\s\S]*?color:\s*#a1a1aa/);
     assert.doesNotMatch(districtsCss, /\.sd-visitor-label\s*\{[^}]*text-transform:\s*uppercase/);
     assert.doesNotMatch(districtsCss, /\.sd-dl dt\s*\{[^}]*text-transform:\s*uppercase/);
+    assert.equal(typographyCss.includes('.autocomplete-item .item-name'), true);
+    assert.equal(typographyCss.includes('.autocomplete-item .item-desc'), true);
+    assert.equal(typographyCss.includes('.autocomplete-item .item-type-badge'), true);
   });
 
   test('RegionCard mobile layout supports zoom reflow and refined legibility', () => {
