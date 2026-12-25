@@ -190,7 +190,7 @@ export default function DistrictPlaces() {
   if (loading && !hasLoadedSameDistrict) {
     return (
       <main className="dpl-page" id="main-content">
-        <div className="dpl-state-box" id="dpl-loading" role="status" aria-live="polite">
+        <div className="dpl-state-box" id="dpl-loading" data-route-loading="true" role="status" aria-live="polite">
           <div className="dl-spinner" aria-hidden="true" />
           <p>Loading tourist places in {districtName}...</p>
         </div>
@@ -332,7 +332,7 @@ export default function DistrictPlaces() {
         style={minResultsHeight ? { minHeight: `${minResultsHeight}px` } : undefined}
       >
         {loading && (
-          <div className="dpl-state-box" id="dpl-loading" role="status" aria-live="polite">
+          <div className="dpl-state-box" id="dpl-loading" data-route-loading="true" role="status" aria-live="polite">
             <div className="dl-spinner" aria-hidden="true" />
             <p>Updating tourist places in {district.name}...</p>
           </div>

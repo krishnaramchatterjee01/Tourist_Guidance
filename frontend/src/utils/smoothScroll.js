@@ -624,8 +624,13 @@ export function createSmoothScrollController({
       offSync = registerSync(() => {
         continuousVelocityTracker.reset();
         recentSmallStreamUntil = 0;
-        if (lenis && typeof lenis.reset === 'function') {
-          lenis.reset();
+        if (lenis) {
+          if (typeof lenis.resize === 'function') {
+            lenis.resize();
+          }
+          if (typeof lenis.reset === 'function') {
+            lenis.reset();
+          }
         }
       });
     }

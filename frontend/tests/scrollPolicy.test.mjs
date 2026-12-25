@@ -320,6 +320,89 @@ describe('Phase 1 Route Scroll Policy, History Restoration & Lock Coordination',
       mockScrollHeight = 2500;
       if (roCallback) roCallback();
       assert.equal(scrollCalls.length, 1);
+
+      // 3. Route loading readiness gate: while [data-route-loading="true"] is active,
+      // restoration does not jump prematurely (preventing loading->content scroll-anchor drift)
+      // and waits past short maxWaitMs until async loading completes within maxLoadingWaitMs.
+      const prevMutationObserver = globalThis.MutationObserver;
+      const prevNode = globalThis.Node;
+      class FakeNode {}
+      class FakeBody extends FakeNode {}
+      let moCallback = null;
+      let moDisconnected = false;
+      let routeLoading = true;
+      mockScrollHeight = 1400; // maxScrollY = 800 >= targetY = 500 during spinner!
+      scrollCalls.length = 0;
+
+      globalThis.Node = FakeNode;
+      globalThis.document = {
+        documentElement: {
+          get scrollHeight() {
+            return mockScrollHeight;
+          }
+        },
+        body: new FakeBody(),
+        querySelector: (sel) => (sel === '[data-route-loading="true"]' && routeLoading ? {} : null)
+      };
+      globalThis.MutationObserver = class {
+        constructor(cb) {
+          moCallback = cb;
+        }
+        observe() {}
+        disconnect() {
+          moDisconnected = true;
+        }
+      };
+
+      try {
+        let settledLoading = null;
+        scheduleScrollRestoration(
+          { x: 0, y: 500 },
+          {
+            maxWaitMs: 30,
+            maxLoadingWaitMs: 250,
+            onSettled: (restored) => {
+              settledLoading = restored;
+            }
+          }
+        );
+
+        // Wait past maxWaitMs (30ms) while route is still loading -> must NOT jump or settle prematurely
+        await new Promise((r) => setTimeout(r, 60));
+        assert.equal(scrollCalls.length, 0);
+        assert.equal(settledLoading, null);
+
+        // Simulate API completing and final grid expanding
+        routeLoading = false;
+        mockScrollHeight = 4200;
+        if (moCallback) moCallback();
+
+        assert.equal(settledLoading, true);
+        assert.equal(moDisconnected, true);
+        assert.deepEqual(scrollCalls, [{ left: 0, top: 500, behavior: 'instant' }]);
+
+        // 4. Hard cap maxLoadingWaitMs prevents infinite wait if network stalls indefinitely
+        routeLoading = true;
+        mockScrollHeight = 900; // maxScrollY = 300
+        scrollCalls.length = 0;
+        let capSettled = null;
+        scheduleScrollRestoration(
+          { x: 0, y: 1200 },
+          {
+            maxWaitMs: 20,
+            maxLoadingWaitMs: 50,
+            onSettled: (restored) => {
+              capSettled = restored;
+            }
+          }
+        );
+        await new Promise((r) => setTimeout(r, 90));
+        assert.equal(capSettled, false);
+        assert.deepEqual(scrollCalls, [{ left: 0, top: 300, behavior: 'instant' }]);
+      } finally {
+        globalThis.MutationObserver = prevMutationObserver;
+        globalThis.Node = prevNode;
+      }
     } finally {
       globalThis.window = prevWindow;
       globalThis.document = prevDocument;

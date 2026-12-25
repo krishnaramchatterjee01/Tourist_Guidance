@@ -650,7 +650,7 @@ export default function Home() {
 
       {/* Loading state for carousels */}
       {loading && (
-        <div style={{ textAlign: 'center', padding: '60px 20px' }}>
+        <div data-route-loading="true" style={{ textAlign: 'center', padding: '60px 20px' }}>
           <div style={{
             width: '40px',
             height: '40px',

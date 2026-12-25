@@ -163,7 +163,7 @@ export default function DistrictLanding() {
   if (loading) {
     return (
       <main className="dl-page dl-state-screen" id="main-content">
-        <div className="dl-state-card" role="status" aria-live="polite">
+        <div className="dl-state-card" data-route-loading="true" role="status" aria-live="polite">
           <div className="dl-spinner" aria-hidden="true" />
           <p>Loading district experience...</p>
         </div>

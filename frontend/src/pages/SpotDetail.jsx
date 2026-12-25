@@ -173,7 +173,7 @@ export default function SpotDetail() {
   if (loading) {
     return (
       <main className="sd-page" id="main-content">
-        <div className="dpl-state-box" id="sd-loading" role="status" aria-live="polite">
+        <div className="dpl-state-box" id="sd-loading" data-route-loading="true" role="status" aria-live="polite">
           <div className="dl-spinner" aria-hidden="true" />
           <p>Loading destination guide...</p>
         </div>

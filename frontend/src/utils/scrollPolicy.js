@@ -473,15 +473,20 @@ export function scheduleSearchFocus({ maxAttempts = 20, onComplete } = {}) {
   return cancel;
 }
 
+export function isRouteLoadingInDom(doc = typeof document !== 'undefined' ? document : null) {
+  if (!doc || typeof doc.querySelector !== 'function') return false;
+  return Boolean(doc.querySelector('[data-route-loading="true"]'));
+}
+
 /**
  * Restores a saved scroll position for a POP history entry, waiting via
- * ResizeObserver + bounded timeout until asynchronous page content grows
- * tall enough to reach target.y. Stops immediately on user input, new
- * navigation, or unmount.
+ * ResizeObserver + active route loading readiness until asynchronous page
+ * content grows tall enough to reach target.y. Stops immediately on user
+ * input, new navigation, or unmount.
  */
 export function scheduleScrollRestoration(
   target,
-  { maxWaitMs = 2500, onSettled } = {}
+  { maxWaitMs = 2500, maxLoadingWaitMs = 10000, onSettled } = {}
 ) {
   if (typeof window === 'undefined' || typeof document === 'undefined' || !target) {
     return () => {};
@@ -499,19 +504,29 @@ export function scheduleScrollRestoration(
   }
 
   let finished = false;
-  let timerId = null;
+  let postLoadTimerId = null;
+  let loadingCapTimerId = null;
   let ro = null;
+  let mo = null;
 
   const stop = (restored = false, notify = true) => {
     if (finished) return;
     finished = true;
-    if (timerId !== null) {
-      window.clearTimeout(timerId);
-      timerId = null;
+    if (postLoadTimerId !== null) {
+      window.clearTimeout(postLoadTimerId);
+      postLoadTimerId = null;
+    }
+    if (loadingCapTimerId !== null) {
+      window.clearTimeout(loadingCapTimerId);
+      loadingCapTimerId = null;
     }
     if (ro) {
       ro.disconnect();
       ro = null;
+    }
+    if (mo) {
+      mo.disconnect();
+      mo = null;
     }
     window.removeEventListener('wheel', onUserInterrupt, true);
     window.removeEventListener('touchstart', onUserInterrupt, true);
@@ -535,8 +550,23 @@ export function scheduleScrollRestoration(
     }
   };
 
+  const ensurePostLoadDeadline = () => {
+    if (finished || postLoadTimerId !== null) return;
+    postLoadTimerId = window.setTimeout(() => {
+      tryRestore(true);
+    }, Math.max(0, Number(maxWaitMs) || 0));
+  };
+
   const tryRestore = (allowPartial = false) => {
     if (finished) return;
+    const routeLoading = isRouteLoadingInDom(document);
+    if (!routeLoading) {
+      ensurePostLoadDeadline();
+    }
+    if (routeLoading && !allowPartial) {
+      return;
+    }
+
     const root = document.documentElement;
     const maxScrollY = Math.max(0, root.scrollHeight - window.innerHeight);
 
@@ -563,7 +593,7 @@ export function scheduleScrollRestoration(
   window.addEventListener('pointerdown', onUserInterrupt, { passive: true, capture: true });
   window.addEventListener('keydown', onKeyInterrupt, { passive: true, capture: true });
 
-  // Attempt immediately, then observe async DOM expansion
+  // Attempt immediately, then observe async DOM expansion & loading completion
   tryRestore(false);
 
   if (!finished) {
@@ -575,9 +605,26 @@ export function scheduleScrollRestoration(
       if (document.body) ro.observe(document.body);
     }
 
-    timerId = window.setTimeout(() => {
-      tryRestore(true);
-    }, maxWaitMs);
+    if (typeof MutationObserver !== 'undefined' && document.body && typeof Node !== 'undefined' && document.body instanceof Node) {
+      mo = new MutationObserver(() => {
+        tryRestore(false);
+      });
+      mo.observe(document.body, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ['data-route-loading']
+      });
+    }
+
+    if (isRouteLoadingInDom(document)) {
+      const capMs = Math.max(Math.max(0, Number(maxWaitMs) || 0), Number(maxLoadingWaitMs) || 10000);
+      loadingCapTimerId = window.setTimeout(() => {
+        tryRestore(true);
+      }, capMs);
+    } else {
+      ensurePostLoadDeadline();
+    }
   }
 
   return () => stop(false, false);
