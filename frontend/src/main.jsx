@@ -9,6 +9,9 @@ import 'lenis/dist/lenis.css';
 import '../style.css';
 import '../districts.css';
 import './styles/buttons.css';
+import { initTouchFeedback } from './utils/touchFeedback';
+
+initTouchFeedback();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

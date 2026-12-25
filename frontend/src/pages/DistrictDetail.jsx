@@ -275,7 +275,6 @@ export default function DistrictDetail() {
                       backupImage={spot.backupImage}
                       backupImageMeta={spot.backupImageMeta}
                     />
-                    <span className="attraction-category">{spot.category}</span>
                   </div>
                   <div className="attraction-body">
                     <h3 className="attraction-name">{spot.name}</h3>

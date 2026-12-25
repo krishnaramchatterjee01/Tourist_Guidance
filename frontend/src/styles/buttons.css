@@ -43,6 +43,16 @@
   --btn-copper-shadow-hover: 0 12px 28px -4px rgba(154, 52, 18, 0.48);
   --btn-copper-ring: rgba(194, 65, 12, 0.55);
 
+  /* Sunshine Yellow & Golden Gradient (Destination Card Explore CTA) */
+  --btn-sunshine-grad: linear-gradient(135deg, #fff4cc 0%, #fce9a7 100%);
+  --btn-sunshine-grad-hover: linear-gradient(135deg, #ffd54f 0%, #ddaa38 100%);
+  --btn-sunshine-text: #59400d;
+  --btn-sunshine-border: #ebd58c;
+  --btn-sunshine-border-hover: #d3a02c;
+  --btn-sunshine-shadow: 0 4px 14px -2px rgba(211, 160, 44, 0.24);
+  --btn-sunshine-shadow-hover: 0 8px 22px -2px rgba(211, 160, 44, 0.42);
+  --btn-sunshine-ring: rgba(211, 160, 44, 0.65);
+
   /* Approved Secondary Color Families (Light) */
   --btn-sage-bg: #e4efe5;
   --btn-sage-bg-hover: #d5e7d7;
@@ -156,6 +166,16 @@
   --btn-neutral-text: #f1f5f9;
   --btn-neutral-border: rgba(255, 255, 255, 0.18);
   --btn-neutral-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+
+  /* Dark-Mode Coordinated Sunshine Yellow & Golden Tokens */
+  --btn-sunshine-grad: linear-gradient(135deg, #f6dc87 0%, #e5bc50 100%);
+  --btn-sunshine-grad-hover: linear-gradient(135deg, #ffe169 0%, #f0b429 100%);
+  --btn-sunshine-text: #3b2804;
+  --btn-sunshine-border: rgba(250, 204, 21, 0.52);
+  --btn-sunshine-border-hover: #fbbf24;
+  --btn-sunshine-shadow: 0 4px 16px -2px rgba(245, 158, 11, 0.28);
+  --btn-sunshine-shadow-hover: 0 10px 26px -2px rgba(250, 204, 21, 0.42);
+  --btn-sunshine-ring: rgba(253, 224, 71, 0.78);
 }
 
 /* ------------------------------------------------------------
@@ -184,8 +204,8 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.ui-btn:active:not(:disabled):not([aria-disabled="true"]) {
-  transform: scale(0.97);
+.ui-btn:is(:active, .is-touch-active):not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
   transition-timing-function: var(--btn-ease-press);
 }
@@ -210,7 +230,8 @@
 .sd-gmaps-btn,
 .cs-hero .btn:not(.btn-outline),
 .detail-modal-actions .btn-primary,
-.attraction-modal .btn-maps {
+.attraction-modal .btn-maps,
+.attraction-actions .btn-detail {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -222,7 +243,8 @@
 .sd-gmaps-btn::after,
 .cs-hero .btn:not(.btn-outline)::after,
 .detail-modal-actions .btn-primary::after,
-.attraction-modal .btn-maps::after {
+.attraction-modal .btn-maps::after,
+.attraction-actions .btn-detail::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -261,8 +283,8 @@
 }
 
 /* Press compression without delaying route change */
-.navbar .nav-links a:active,
-.mobile-nav-link:active {
+.navbar .nav-links a:is(:active, .is-touch-active),
+.mobile-nav-link:is(:active, .is-touch-active) {
   transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
@@ -359,11 +381,12 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.search-toggle:active,
-.theme-toggle:active,
-.hamburger:active,
-.mobile-menu-close:active {
-  transform: scale(0.93);
+.search-toggle:is(:active, .is-touch-active),
+.theme-toggle:is(:active, .is-touch-active),
+.hamburger:is(:active, .is-touch-active),
+.mobile-menu-close:is(:active, .is-touch-active) {
+  transform: scale(0.92);
+  box-shadow: var(--shadow-sm);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -431,8 +454,10 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.btn:active:not(:disabled) {
-  transform: scale(0.97);
+.btn:is(:active, .is-touch-active):not(:disabled) {
+  background: var(--btn-emerald-grad-hover);
+  box-shadow: var(--btn-emerald-shadow-hover);
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -466,7 +491,9 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.search-btn:active {
+.search-btn:is(:active, .is-touch-active) {
+  background: var(--btn-emerald-grad-hover);
+  box-shadow: var(--btn-emerald-shadow-hover);
   transform: scale(0.95);
   transition-duration: var(--btn-dur-press);
 }
@@ -504,8 +531,10 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-#attractions .attractions-discover-more-btn:active {
-  transform: scale(0.97);
+#attractions .attractions-discover-more-btn:is(:active, .is-touch-active) {
+  background: var(--btn-emerald-grad-hover);
+  box-shadow: var(--btn-emerald-shadow-hover);
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -533,8 +562,10 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-#top-places .travel-diaries-discover-more-btn:active {
-  transform: scale(0.97);
+#top-places .travel-diaries-discover-more-btn:is(:active, .is-touch-active) {
+  background: var(--btn-gold-grad-hover);
+  box-shadow: var(--btn-gold-shadow-hover);
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -562,8 +593,10 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.directory-submit-btn:active {
-  transform: scale(0.97);
+.directory-submit-btn:is(:active, .is-touch-active) {
+  background: var(--btn-teal-grad-hover);
+  box-shadow: var(--btn-teal-shadow-hover);
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -598,8 +631,16 @@
     transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.dl-submit-btn:active,
-.dpl-search-btn:active {
+.dl-submit-btn:is(:active, .is-touch-active) {
+  background: var(--btn-emerald-grad-hover);
+  box-shadow: var(--btn-emerald-shadow-hover);
+  transform: scale(0.96);
+  transition-duration: var(--btn-dur-press);
+}
+
+.dpl-search-btn:is(:active, .is-touch-active) {
+  background: var(--btn-teal-grad-hover);
+  box-shadow: var(--btn-teal-shadow-hover);
   transform: scale(0.96);
   transition-duration: var(--btn-dur-press);
 }
@@ -637,8 +678,10 @@
   transition: transform var(--btn-dur-hover) var(--btn-ease-out);
 }
 
-.sd-gmaps-btn:active {
-  transform: scale(0.97);
+.sd-gmaps-btn:is(:active, .is-touch-active) {
+  background: var(--btn-teal-grad-hover);
+  box-shadow: var(--btn-teal-shadow-hover);
+  transform: scale(0.965);
   transition-duration: var(--btn-dur-press);
 }
 
@@ -647,25 +690,36 @@
   outline-offset: 3px;
 }
 
-/* Spot Card Primary Action (.btn-detail — Royal Emerald) */
+/* Spot Card Primary Action (.btn-detail — Sunshine Yellow & Golden Gradient) */
+.attraction-actions .btn-detail,
 .btn-detail {
-  background: var(--btn-emerald-grad);
-  color: var(--btn-emerald-text);
-  border: 1px solid var(--btn-emerald-border);
-  box-shadow: 0 4px 14px -2px rgba(6, 95, 70, 0.34);
+  background: var(--btn-sunshine-grad);
+  color: var(--btn-sunshine-text);
+  border: 1px solid var(--btn-sunshine-border);
+  box-shadow: var(--btn-sunshine-shadow);
   transition:
-    background var(--btn-dur-hover) var(--btn-ease-out),
-    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
-    transform var(--btn-dur-hover) var(--btn-ease-out);
+    background 250ms var(--btn-ease-out),
+    color 250ms var(--btn-ease-out),
+    border-color 250ms var(--btn-ease-out),
+    box-shadow 250ms var(--btn-ease-out),
+    transform 250ms var(--btn-ease-out);
 }
 
-.btn-detail:active {
-  transform: scale(0.97);
-  transition-duration: var(--btn-dur-press);
+.attraction-actions .btn-detail:is(:active, .is-touch-active),
+.dpl-spots-grid .dpl-spot-body .btn-detail:is(:active, .is-touch-active),
+.btn-detail:is(:active, .is-touch-active) {
+  background: var(--btn-sunshine-grad-hover);
+  color: var(--btn-sunshine-text);
+  border-color: var(--btn-sunshine-border-hover);
+  box-shadow: var(--btn-sunshine-shadow-hover);
+  transform: scale(0.965);
+  transition-duration: 75ms;
+  transition-timing-function: var(--btn-ease-press);
 }
 
+.attraction-actions .btn-detail:focus-visible,
 .btn-detail:focus-visible {
-  outline: 2.5px solid var(--btn-emerald-ring);
+  outline: 2.5px solid var(--btn-sunshine-ring);
   outline-offset: 2px;
 }
 
@@ -872,12 +926,39 @@
 }
 
 /* Category & Tab Tap Feedback */
-.states-category-btn:active,
-.dl-category-btn:active,
-.dpl-pill-btn:active,
-.filter-tab:active {
-  transform: scale(0.97);
-  transition-duration: var(--btn-dur-press);
+.states-category-btn:is(:active, .is-touch-active),
+.dl-category-btn:is(:active, .is-touch-active),
+.dpl-pill-btn:is(:active, .is-touch-active),
+.filter-tab:is(:active, .is-touch-active) {
+  transform: scale(0.965);
+  transition-duration: 75ms;
+}
+
+.states-category-btn[data-category="all"]:is(:active, .is-touch-active),
+.dl-category-btn[data-category="all"]:is(:active, .is-touch-active),
+.dpl-pill-btn[data-category="all"]:is(:active, .is-touch-active) {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+}
+
+.states-category-btn[data-category="states"]:is(:active, .is-touch-active),
+.dl-category-btn[data-category="offbeat"]:is(:active, .is-touch-active),
+.dpl-pill-btn[data-category="offbeat"]:is(:active, .is-touch-active) {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+.states-category-btn[data-category="union-territories"]:is(:active, .is-touch-active),
+.dl-category-btn[data-category="top-rated"]:is(:active, .is-touch-active),
+.dpl-pill-btn[data-category="top-rated"]:is(:active, .is-touch-active) {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border-color: var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
 }
 
 .states-category-btn[data-category="all"]:focus-visible,
@@ -1087,20 +1168,54 @@
   border: 1px solid var(--btn-slate-border);
 }
 
-/* Secondary Press Feedback */
-.dpl-back-btn:active,
-.back-to-wb-btn:active,
-.states-listing-back-btn:active,
-.btn-maps:active,
-.sd-acc-btn:active,
-.detail-modal-actions .btn-secondary:active,
-.hero-video-toggle:active,
-#attractions .attractions-nav-arrow:active:not(:disabled),
-#top-places .travel-diaries-nav-arrow:active:not(:disabled),
-#top-places .travel-diaries-play-pause-btn:active,
-.social-link:active,
-.modal-close-btn:active,
-.detail-modal-close:active {
+/* Secondary Press Feedback (includes immediate touch press on Soft Teal Maps CTA) */
+.attraction-actions .btn-maps:is(:active, .is-touch-active),
+.dpl-spots-grid .dpl-spot-body .btn-maps:is(:active, .is-touch-active),
+.btn-maps:is(:active, .is-touch-active) {
+  background: var(--btn-mist-bg-hover);
+  color: var(--btn-mist-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+  transform: scale(0.965);
+  transition-duration: 75ms;
+  transition-timing-function: var(--btn-ease-press);
+}
+
+.dpl-back-btn:is(:active, .is-touch-active),
+.back-to-wb-btn:is(:active, .is-touch-active) {
+  background: var(--btn-sage-bg-hover);
+  color: var(--btn-sage-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: var(--shadow);
+  transform: scale(0.96);
+  transition-duration: 75ms;
+}
+
+.states-listing-back-btn:is(:active, .is-touch-active) {
+  background: var(--btn-mist-bg-hover);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--shadow);
+  transform: scale(0.96);
+  transition-duration: 75ms;
+}
+
+.district-card-btn:is(:active, .is-touch-active) {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  transform: scale(0.96);
+  transition-duration: 75ms;
+}
+
+.sd-acc-btn:is(:active, .is-touch-active),
+.detail-modal-actions .btn-secondary:is(:active, .is-touch-active),
+.hero-video-toggle:is(:active, .is-touch-active),
+#attractions .attractions-nav-arrow:is(:active, .is-touch-active):not(:disabled),
+#top-places .travel-diaries-nav-arrow:is(:active, .is-touch-active):not(:disabled),
+#top-places .travel-diaries-play-pause-btn:is(:active, .is-touch-active),
+.social-link:is(:active, .is-touch-active),
+.modal-close-btn:is(:active, .is-touch-active),
+.detail-modal-close:is(:active, .is-touch-active) {
   transform: scale(0.96);
   transition-duration: var(--btn-dur-press);
 }
@@ -1173,11 +1288,21 @@
   .btn:hover:not(:disabled),
   .search-btn:hover:not(:disabled),
   #attractions .attractions-discover-more-btn:hover,
-  .dl-submit-btn:hover,
-  .btn-detail:hover {
+  .dl-submit-btn:hover {
     background: var(--btn-emerald-grad-hover);
     box-shadow: var(--btn-emerald-shadow-hover);
     transform: translateY(-3px) scale(1.015);
+  }
+
+  /* Destination Card Explore Button — Golden Gradient Hover (isolated from generic green) */
+  .attraction-actions .btn-detail:hover,
+  .dpl-spots-grid .dpl-spot-body .btn-detail:hover,
+  .btn-detail:hover {
+    background: var(--btn-sunshine-grad-hover);
+    color: var(--btn-sunshine-text);
+    border-color: var(--btn-sunshine-border-hover);
+    box-shadow: var(--btn-sunshine-shadow-hover);
+    transform: translateY(-2px);
   }
 
   #explore-search-clear:hover,
@@ -1246,7 +1371,8 @@
   .sd-gmaps-btn:hover::after,
   .cs-hero .btn:not(.btn-outline):hover::after,
   .detail-modal-actions .btn-primary:hover::after,
-  .attraction-modal .btn-maps:hover::after {
+  .attraction-modal .btn-maps:hover::after,
+  .attraction-actions .btn-detail:hover::after {
     transform: translateX(260%) skewX(-18deg);
     transition: transform var(--btn-dur-shine) var(--btn-ease-out);
   }
@@ -1433,18 +1559,29 @@
   }
 
   .ui-btn:hover,
-  .ui-btn:active,
+  .ui-btn:is(:active, .is-touch-active),
   .navbar .nav-links a:hover,
-  .navbar .nav-links a:active,
+  .navbar .nav-links a:is(:active, .is-touch-active),
   .mobile-nav-link:hover,
-  .mobile-nav-link:active,
+  .mobile-nav-link:is(:active, .is-touch-active),
   .states-category-btn:hover,
+  .states-category-btn:is(:active, .is-touch-active),
   .dl-category-btn:hover,
+  .dl-category-btn:is(:active, .is-touch-active),
+  .dpl-pill-btn:is(:active, .is-touch-active),
+  .filter-tab:is(:active, .is-touch-active),
   .btn:hover,
+  .btn:is(:active, .is-touch-active),
   .sd-gmaps-btn:hover,
+  .sd-gmaps-btn:is(:active, .is-touch-active),
   .btn-maps:hover,
+  .btn-maps:is(:active, .is-touch-active),
   .btn-detail:hover,
-  .sd-acc-btn:hover {
+  .btn-detail:is(:active, .is-touch-active),
+  .sd-acc-btn:hover,
+  .sd-acc-btn:is(:active, .is-touch-active),
+  .dpl-back-btn:is(:active, .is-touch-active),
+  .states-listing-back-btn:is(:active, .is-touch-active) {
     transform: none !important;
   }
 
@@ -1454,7 +1591,8 @@
   .sd-gmaps-btn::after,
   .cs-hero .btn:not(.btn-outline)::after,
   .detail-modal-actions .btn-primary::after,
-  .attraction-modal .btn-maps::after {
+  .attraction-modal .btn-maps::after,
+  .attraction-actions .btn-detail::after {
     display: none !important;
   }
 }

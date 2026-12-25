@@ -442,12 +442,11 @@ export default function DistrictPlaces() {
                       backupOnlineImageId={spot.backupOnlineImageId}
                       backupImageMeta={spot.backupImageMeta}
                     />
-                    <div className="dpl-media-badges">
-                      <span className="attraction-category-badge">{spot.category || spot.badge || 'Attraction'}</span>
-                      {spot.isOffbeat && (
+                    {spot.isOffbeat && (
+                      <div className="dpl-media-badges">
                         <span className="dpl-offbeat-badge">Offbeat</span>
-                      )}
-                    </div>
+                      </div>
+                    )}
                   </div>
 
                   <div className="attraction-card-body attraction-body dpl-spot-body">
