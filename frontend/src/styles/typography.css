@@ -1,0 +1,143 @@
+/* ============================================================
+   EXPLORE INDIA — CENTRALIZED TYPOGRAPHY SYSTEM
+   Headings: Manrope (self-hosted Latin Variable WOFF2, OFL-1.1)
+   Body & UI: Inter (self-hosted Latin Variable WOFF2, OFL-1.1)
+   Scope: Public website frontend (excludes /admin dashboard)
+   ============================================================ */
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Font Families */
+  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-navbar: var(--font-heading);
+
+  /* Font Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+
+  /* Responsive Typography Scale (Mobile -> Desktop) */
+  --type-hero-size: clamp(1.85rem, 1.35rem + 2.35vw, 3.6rem);
+  --type-section-size: clamp(1.45rem, 1.15rem + 1.35vw, 2.55rem);
+  --type-subheading-size: clamp(1.08rem, 0.98rem + 0.5vw, 1.52rem);
+  --type-body-size: clamp(0.92rem, 0.88rem + 0.18vw, 1.06rem);
+  --type-card-title-size: clamp(0.86rem, 0.78rem + 0.42vw, 1.26rem);
+  --type-btn-size: clamp(0.75rem, 0.7rem + 0.18vw, 0.95rem);
+  --type-breadcrumb-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.875rem);
+
+  /* Line Heights & Letter Spacing */
+  --lh-hero: 1.12;
+  --lh-section: 1.18;
+  --lh-subheading: 1.32;
+  --lh-body: 1.6;
+  --lh-compact: 1.35;
+
+  --ls-hero: -0.028em;
+  --ls-heading: -0.022em;
+  --ls-subheading: -0.014em;
+  --ls-ui: -0.01em;
+}
+
+/* Public Body & Interface Typography (excludes /admin dashboard) */
+body:has(#main-content),
+body:has(.hero),
+body:has(.wb-hero),
+body:has(.states-landing-page),
+body:has(.states-listing-page),
+body:has(.dpl-page),
+body:has(.sd-page),
+body:has(.dl-page) {
+  font-family: var(--font-body);
+}
+
+/* Unified Manrope Heading Hierarchy across Public Pages */
+.hero-title,
+.section-title,
+.directory-title,
+.states-listing-title,
+.wb-title,
+.dl-title,
+.dpl-title,
+.sd-title,
+.sd-section-title,
+#attractions .attractions-title,
+#top-places .travel-diaries-title,
+.attraction-card .attraction-name,
+.dpl-spot-card .attraction-name,
+.place-card h3,
+.explore-card h3,
+.state-card h3,
+.district-card-title,
+.other-district-overlay h4,
+.card-title,
+.modal-title,
+.detail-modal-title,
+.navbar .logo,
+.footer-brand,
+.footer-column h4 {
+  font-family: var(--font-heading);
+}
+
+.section-title,
+.directory-title,
+.states-listing-title,
+.dpl-title,
+.sd-section-title {
+  line-height: var(--lh-section);
+  letter-spacing: var(--ls-heading);
+}
+
+.section-subtitle,
+.directory-subtitle,
+.states-listing-subtitle,
+.wb-subtitle,
+.dpl-subtitle,
+.sd-short-summary,
+.sd-paragraph {
+  font-family: var(--font-body);
+  line-height: var(--lh-body);
+}
+
+.ui-btn,
+.btn,
+.btn-maps,
+.btn-detail,
+.states-category-btn,
+.dl-category-btn,
+.dpl-pill-btn,
+.filter-tab,
+.dpl-back-btn,
+.states-listing-back-btn,
+.back-to-wb-btn,
+.directory-submit-btn,
+.dpl-search-btn,
+.dl-submit-btn,
+.sd-gmaps-btn,
+.sd-acc-btn,
+.district-card-btn {
+  font-family: var(--font-body);
+}

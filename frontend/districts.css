@@ -10,23 +10,41 @@
 .breadcrumbs {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
-  border-radius: var(--radius-full);
-  background: var(--bg-glass);
-  backdrop-filter: blur(var(--glass-blur));
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  border: 1px solid var(--border-glass);
-  font-size: 0.85rem;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  column-gap: 7px;
+  max-width: 100%;
+  padding: 7px 16px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #dde3ea;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: var(--type-breadcrumb-size, 0.84rem);
   font-weight: 500;
-  color: var(--text-tertiary);
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
+  line-height: 1.35;
+  color: #64748b;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="dark"] .breadcrumbs {
+  background: rgba(20, 26, 38, 0.86);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #94a3b8;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
 }
 
 .breadcrumbs a {
-  color: var(--text-secondary);
+  color: #475569;
+  min-width: 0;
+  overflow-wrap: anywhere;
   transition: color var(--transition-fast);
+}
+
+[data-theme="dark"] .breadcrumbs a {
+  color: #cbd5e1;
 }
 
 .breadcrumbs a:hover {
@@ -34,26 +52,28 @@
 }
 
 .breadcrumbs .separator {
-  color: var(--text-tertiary);
-  font-size: 0.75rem;
-  opacity: 0.6;
+  color: #94a3b8;
+  font-size: 0.75em;
+  opacity: 0.72;
 }
 
 .breadcrumbs .current {
   color: var(--accent);
   font-weight: 600;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 /* ------------------------------------------------------------
-   2. WEST BENGAL HERO SECTION
+   2. STATE TOURISM PORTAL HERO SECTION
    ------------------------------------------------------------ */
 .wb-hero {
-  min-height: 55vh;
+  min-height: 52vh;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
-  padding: 140px 24px 60px;
+  padding: 128px 24px 58px;
   text-align: center;
   overflow: hidden;
   background: radial-gradient(circle at 50% 30%, rgba(0, 113, 227, 0.08) 0%, transparent 70%),
@@ -66,56 +86,87 @@
   background-repeat: no-repeat;
 }
 
+.wb-hero.has-state-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 75% 65% at 50% 45%, rgba(10, 15, 28, 0.28) 0%, rgba(10, 15, 28, 0.56) 100%);
+}
+
 .wb-hero.has-state-bg .wb-title {
   color: #ffffff;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+  text-shadow: 0 3px 20px rgba(0, 0, 0, 0.65);
 }
 
 .wb-hero.has-state-bg .wb-subtitle {
-  color: rgba(255, 255, 255, 0.92);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  color: rgba(248, 250, 252, 0.94);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
 }
 
 .wb-hero.has-state-bg .hero-badge {
-  background: rgba(0, 113, 227, 0.35);
+  background: rgba(0, 113, 227, 0.42);
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(8px);
+  border-color: rgba(255, 255, 255, 0.34);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: clamp(0.68rem, 0.64rem + 0.18vw, 0.8rem);
+  padding: 6px 16px;
+}
+
+.wb-hero.has-state-bg .state-stats-bar {
+  background: rgba(15, 23, 42, 0.62);
+  border-color: rgba(255, 255, 255, 0.24);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.26);
 }
 
 .wb-hero.has-state-bg .stat-item {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(241, 245, 249, 0.9);
 }
 
 .wb-hero.has-state-bg .stat-item strong {
   color: #ffffff;
 }
 
+.wb-hero.has-state-bg .stat-divider {
+  background: rgba(255, 255, 255, 0.55);
+}
+
 .wb-hero-content {
   position: relative;
   z-index: 2;
-  max-width: 860px;
+  width: 100%;
+  max-width: 820px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
 }
 
 .wb-title {
-  font-size: 3.8rem;
+  font-family: var(--font-heading, 'Manrope', sans-serif);
+  font-size: var(--type-hero-size, clamp(1.85rem, 1.35rem + 2.35vw, 3.6rem));
   font-weight: 800;
-  line-height: 1.1;
+  line-height: var(--lh-hero, 1.12);
   color: var(--text-primary);
-  letter-spacing: -0.035em;
+  letter-spacing: var(--ls-hero, -0.028em);
+  max-width: min(19ch, 100%);
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin: 0;
 }
 
 .wb-subtitle {
-  font-size: 1.25rem;
+  font-family: var(--font-body, 'Inter', sans-serif);
+  font-size: var(--type-body-size, clamp(0.94rem, 0.88rem + 0.22vw, 1.12rem));
+  font-weight: 400;
   color: var(--text-secondary);
-  max-width: 650px;
-  line-height: 1.55;
-  letter-spacing: -0.01em;
+  max-width: min(58ch, 100%);
+  line-height: var(--lh-body, 1.6);
+  letter-spacing: -0.005em;
+  margin: 0 auto;
 }
 
 /* State Quick Stats Bar */
@@ -124,9 +175,10 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 10px;
-  padding: 10px 24px;
+  gap: 10px 20px;
+  margin-top: 8px;
+  padding: 9px 22px;
+  max-width: 100%;
   border-radius: var(--radius-full);
   background: var(--bg-glass);
   backdrop-filter: blur(var(--glass-blur));
@@ -136,10 +188,10 @@
 }
 
 .stat-item {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
+  gap: 6px;
+  font-size: 0.86rem;
   color: var(--text-secondary);
   font-weight: 500;
 }
@@ -1001,7 +1053,6 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .wb-title,
   .district-hero-title {
     font-size: 3rem;
   }
@@ -1009,16 +1060,18 @@
 
 @media (max-width: 768px) {
   .wb-hero {
-    padding: 108px 16px 42px;
+    padding: 96px 16px 42px;
     min-height: auto;
   }
 
-  .wb-title,
+  .wb-hero-content {
+    gap: 11px;
+  }
+
   .district-hero-title {
     font-size: 2.3rem;
   }
 
-  .wb-subtitle,
   .district-hero-tagline {
     font-size: 1.05rem;
   }
@@ -1097,6 +1150,32 @@
   }
 }
 
+@media (max-width: 640px) {
+  .wb-hero .state-stats-bar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 10px;
+    width: 100%;
+    max-width: 360px;
+    border-radius: 16px;
+    padding: 10px 12px;
+  }
+
+  .wb-hero .stat-divider {
+    display: none;
+  }
+
+  .wb-hero .stat-item {
+    justify-content: center;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
 @media (hover: none), (pointer: coarse) {
   .district-card:hover,
   .attraction-card:hover,
@@ -1112,15 +1191,18 @@
 }
 
 @media (max-width: 480px) {
-  .wb-title,
-  .district-hero-title {
-    font-size: 1.9rem;
+  .breadcrumbs {
+    padding: 6px 12px;
+    column-gap: 6px;
+    margin-bottom: 12px;
   }
 
-  .state-stats-bar {
-    gap: 12px;
-    padding: 8px 16px;
-    font-size: 0.8rem;
+  .wb-hero {
+    padding: 92px 14px 36px;
+  }
+
+  .district-hero-title {
+    font-size: 1.9rem;
   }
 
   .district-search-bar {

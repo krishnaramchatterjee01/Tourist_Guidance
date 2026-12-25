@@ -8,6 +8,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import 'lenis/dist/lenis.css';
 import '../style.css';
 import '../districts.css';
+import './styles/typography.css';
 import './styles/buttons.css';
 import { initTouchFeedback } from './utils/touchFeedback';
 
