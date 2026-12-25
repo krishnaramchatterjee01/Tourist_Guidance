@@ -157,3 +157,60 @@ describe('Phase 8C Card Typography, Division Badge Relocation & Mobile Grid Refi
     );
   });
 });
+
+describe('Global Premium Card & Tourist Spot Information Reading Typography', () => {
+  test('Semantic tourist information reading tokens and comfort measures exist without admin leakage', () => {
+    const typographyCss = fs.readFileSync(path.join(frontendRoot, 'src', 'styles', 'typography.css'), 'utf8');
+    const styleCss = fs.readFileSync(path.join(frontendRoot, 'style.css'), 'utf8');
+
+    for (const token of [
+      '--type-info-heading:',
+      '--type-info-subheading:',
+      '--type-info-body:',
+      '--type-info-instruction:',
+      '--type-info-label:',
+      '--type-info-value:',
+      '--measure-reading:',
+      '--lh-info-heading:',
+      '--lh-info-body:',
+      '--lh-info-instruction:'
+    ]) {
+      assert.equal(typographyCss.includes(token), true, `Expected semantic info token ${token}`);
+    }
+
+    assert.equal(styleCss.includes("var(--font-navbar, 'Plus Jakarta Sans'"), false);
+    assert.equal(/\.admin-|#admin/i.test(typographyCss), false);
+  });
+
+  test('SpotDetail enforces 8-level typography hierarchy: Plus Jakarta Sans sections, DM Sans subheadings/labels/safety, and 68ch measure', () => {
+    const typographyCss = fs.readFileSync(path.join(frontendRoot, 'src', 'styles', 'typography.css'), 'utf8');
+    const districtsCss = fs.readFileSync(path.join(frontendRoot, 'districts.css'), 'utf8');
+
+    assert.match(
+      typographyCss,
+      /\.sd-subblock h3\s*\{[\s\S]*?font-family:\s*var\(--font-body\);[\s\S]*?font-size:\s*var\(--type-info-subheading\);[\s\S]*?font-weight:\s*var\(--fw-semibold\);/
+    );
+    assert.equal(typographyCss.includes('.sd-card h3.sd-acc-title'), true);
+    assert.match(typographyCss, /\.sd-bengali-name,[\s\S]*?Noto Sans Bengali/);
+
+    assert.match(districtsCss, /\.sd-card h2\s*\{[\s\S]*?font-family:\s*var\(--font-display[\s\S]*?font-size:\s*var\(--type-info-heading/);
+    assert.match(districtsCss, /\.sd-card p\s*\{[\s\S]*?max-inline-size:\s*var\(--measure-reading/);
+    assert.match(districtsCss, /\.sd-safety-notes-text\s*\{[\s\S]*?font-size:\s*var\(--type-info-instruction/);
+    assert.match(districtsCss, /\.sd-safety-seasonal\s*\{[\s\S]*?font-size:\s*var\(--type-info-instruction/);
+    assert.match(districtsCss, /\.sd-visitor-label\s*\{[\s\S]*?font-size:\s*var\(--type-info-label/);
+    assert.doesNotMatch(districtsCss, /\.sd-visitor-label\s*\{[^}]*text-transform:\s*uppercase/);
+    assert.doesNotMatch(districtsCss, /\.sd-dl dt\s*\{[^}]*text-transform:\s*uppercase/);
+  });
+
+  test('RegionCard mobile layout supports zoom reflow and refined legibility', () => {
+    const styleCss = fs.readFileSync(path.join(frontendRoot, 'style.css'), 'utf8');
+    assert.match(
+      styleCss,
+      /@media\s*\(max-width:\s*480px\)[\s\S]*?\.state-card\s*\{\s*min-height:\s*204px;\s*height:\s*auto;\s*\}/
+    );
+    assert.match(
+      styleCss,
+      /@media\s*\(max-width:\s*480px\)[\s\S]*?\.state-card-desc\s*\{\s*font-size:\s*clamp\(0\.75rem,/
+    );
+  });
+});

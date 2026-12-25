@@ -82,26 +82,41 @@
   --type-hero-main: clamp(1.95rem, 1.45rem + 2.1vw, 3.75rem);
   --type-hero-size: clamp(1.85rem, 1.35rem + 2.05vw, 3.45rem);
   --type-district-size: clamp(1.65rem, 1.35rem + 1.35vw, 2.75rem);
-  --type-spot-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.45rem);
+  --type-spot-size: clamp(1.75rem, 1.45rem + 1.65vw, 3rem);
   --type-section-size: clamp(1.42rem, 1.15rem + 1.2vw, 2.45rem);
   --type-subheading-size: clamp(1.06rem, 0.96rem + 0.42vw, 1.45rem);
   --type-state-card-title: clamp(0.92rem, 0.84rem + 0.36vw, 1.25rem);
   --type-card-title-size: clamp(0.84rem, 0.76rem + 0.4vw, 1.22rem);
+  --type-card-title-compact: clamp(0.88rem, 0.78rem + 0.45vw, 1.12rem);
+  --type-card-body-size: clamp(0.86rem, 0.83rem + 0.16vw, 0.98rem);
+  --type-card-meta-size: clamp(0.74rem, 0.71rem + 0.14vw, 0.85rem);
   --type-body-size: clamp(0.92rem, 0.88rem + 0.16vw, 1.04rem);
   --type-subtitle-size: clamp(0.92rem, 0.88rem + 0.2vw, 1.125rem);
-  --type-note-size: clamp(0.82rem, 0.8rem + 0.12vw, 0.9375rem);
+  --type-note-size: clamp(0.875rem, 0.85rem + 0.12vw, 0.96rem);
   --type-nav-size: clamp(0.875rem, 0.85rem + 0.08vw, 0.95rem);
   --type-btn-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.9375rem);
   --type-breadcrumb-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.875rem);
   --type-meta-size: clamp(0.72rem, 0.69rem + 0.12vw, 0.85rem);
   --type-editorial-size: clamp(1.22rem, 1.04rem + 0.78vw, 1.88rem);
 
+  /* Tourist Destination Information Hierarchy Tokens */
+  --type-info-heading: clamp(1.25rem, 1.12rem + 0.55vw, 1.75rem);
+  --type-info-subheading: clamp(1rem, 0.96rem + 0.22vw, 1.2rem);
+  --type-info-body: clamp(1rem, 0.97rem + 0.14vw, 1.1rem);
+  --type-info-instruction: clamp(0.95rem, 0.93rem + 0.12vw, 1.05rem);
+  --type-info-label: clamp(0.8125rem, 0.79rem + 0.1vw, 0.92rem);
+  --type-info-value: clamp(0.95rem, 0.93rem + 0.1vw, 1.04rem);
+  --measure-reading: 68ch;
+
   /* Line Height & Tracking Tokens */
   --lh-hero: 1.12;
   --lh-section: 1.18;
   --lh-card-title: 1.28;
+  --lh-info-heading: 1.25;
   --lh-body: 1.6;
-  --lh-note: 1.45;
+  --lh-info-body: 1.68;
+  --lh-info-instruction: 1.6;
+  --lh-note: 1.5;
   --lh-editorial: 1.28;
 
   --ls-hero: -0.026em;
@@ -164,7 +179,7 @@ body:has(.district-hero) {
 #attractions .attractions-title,
 #top-places .travel-diaries-title,
 .sd-card h2,
-.sd-card h3,
+.sd-card h3.sd-acc-title,
 .facts-card h3,
 .cs-highlight-box h4,
 .footer-column h4,
@@ -178,6 +193,7 @@ body:has(.district-hero) {
 .place-card h3,
 .explore-card h3,
 .state-card h3,
+.carousel-overlay h3,
 .district-card-title,
 .sd-acc-title,
 .sd-nearby-copy strong,
@@ -207,8 +223,21 @@ body:has(.district-hero) {
 .sd-title {
   font-size: var(--type-spot-size);
   font-weight: var(--fw-bold);
-  line-height: var(--lh-hero);
+  line-height: 1.16;
   letter-spacing: var(--ls-heading);
+}
+
+.sd-subblock h3 {
+  font-family: var(--font-body);
+  font-size: var(--type-info-subheading);
+  font-weight: var(--fw-semibold);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.sd-bengali-name,
+.sd-page [lang="bn"] {
+  font-family: var(--font-body), 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
 }
 
 /* ============================================================
@@ -245,20 +274,41 @@ body:has(.district-hero) {
 .place-card p,
 .sd-card p,
 .sd-dl,
+.sd-dl dt,
+.sd-dl dd,
 .sd-list,
+.sd-list li,
 .sd-food-note,
 .sd-highlights-line,
 .sd-safety-notes-text,
 .sd-safety-seasonal,
 .sd-restriction-note,
+.sd-gallery-item figcaption,
 .dpl-informational-subtitle,
 .dpl-informational-item,
+.dpl-state-box,
+.dpl-state-box p,
+.dl-state-card,
+.dl-state-card p,
+.carousel-overlay p,
 .modal-desc,
 .detail-modal-desc,
 .modal-highlights,
 .modal-accommodation,
 .cs-highlight-box p,
 .no-results-card p,
+.states-landing-error,
+.search-suggestions,
+.autocomplete-dropdown,
+.suggestion-item,
+.suggestion-title,
+.suggestion-meta,
+.suggestion-name,
+.suggestion-type,
+.suggestion-state,
+.dl-autocomplete,
+.directory-count,
+.directory-hint-text,
 .footer-brand p,
 .footer-column a,
 .footer-column span,
@@ -324,6 +374,8 @@ body:has(.district-hero) {
 .dl-submit-btn,
 .dl-clear-btn,
 .sd-gmaps-btn,
+.hero-video-toggle,
+.states-landing-retry-btn,
 .sd-acc-btn,
 .district-card-btn {
   font-family: var(--font-ui);
