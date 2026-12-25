@@ -1,21 +1,56 @@
 /* ============================================================
-   EXPLORE INDIA — CENTRALIZED TYPOGRAPHY SYSTEM
-   Headings: Manrope (self-hosted Latin Variable WOFF2, OFL-1.1)
-   Body & UI: Inter (self-hosted Latin Variable WOFF2, OFL-1.1)
-   Scope: Public website frontend (excludes /admin dashboard)
+   EXPLORE INDIA — PHASE 8B GLOBAL PREMIUM TRAVEL TYPOGRAPHY
+   - Display: Plus Jakarta Sans (self-hosted variable WOFF2, OFL-1.1)
+   - Body & UI: DM Sans (self-hosted variable WOFF2, OFL-1.1)
+   - Editorial Accent: Playfair Display (selective taglines/subtitles, OFL-1.1)
+   - Admin Isolation: Scoped exclusively to public selectors (excludes /admin)
    ============================================================ */
 
 @font-face {
-  font-family: 'Manrope';
+  font-family: 'Plus Jakarta Sans';
   font-style: normal;
   font-weight: 200 800;
   font-display: swap;
-  src: url('../assets/fonts/manrope-latin-wght-normal.woff2') format('woff2');
+  src: url('../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
     U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
     U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url('../assets/fonts/dm-sans-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/playfair-display-latin-wght-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('../assets/fonts/playfair-display-latin-wght-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+    U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191,
+    U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Preserved solely for isolated /admin dashboard compatibility; unused on public pages */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -28,12 +63,15 @@
 }
 
 :root {
-  /* Font Families */
-  --font-heading: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-navbar: var(--font-heading);
+  /* Semantic Font Family Tokens */
+  --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: 'DM Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-ui: 'DM Sans', -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-editorial: 'Playfair Display', Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-display);
+  --font-navbar: var(--font-ui);
 
-  /* Font Weights */
+  /* Font Weight Scale */
   --fw-regular: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
@@ -41,87 +79,220 @@
   --fw-extrabold: 800;
 
   /* Responsive Typography Scale (Mobile -> Desktop) */
-  --type-hero-size: clamp(1.85rem, 1.35rem + 2.35vw, 3.6rem);
-  --type-section-size: clamp(1.45rem, 1.15rem + 1.35vw, 2.55rem);
-  --type-subheading-size: clamp(1.08rem, 0.98rem + 0.5vw, 1.52rem);
-  --type-body-size: clamp(0.92rem, 0.88rem + 0.18vw, 1.06rem);
-  --type-card-title-size: clamp(0.86rem, 0.78rem + 0.42vw, 1.26rem);
-  --type-btn-size: clamp(0.75rem, 0.7rem + 0.18vw, 0.95rem);
-  --type-breadcrumb-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.875rem);
+  --type-hero-main: clamp(1.95rem, 1.45rem + 2.1vw, 3.75rem);
+  --type-hero-size: clamp(1.85rem, 1.35rem + 2.05vw, 3.45rem);
+  --type-district-size: clamp(1.65rem, 1.35rem + 1.35vw, 2.75rem);
+  --type-spot-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.45rem);
+  --type-section-size: clamp(1.42rem, 1.15rem + 1.2vw, 2.45rem);
+  --type-subheading-size: clamp(1.06rem, 0.96rem + 0.42vw, 1.45rem);
+  --type-state-card-title: clamp(0.92rem, 0.84rem + 0.36vw, 1.25rem);
+  --type-card-title-size: clamp(0.84rem, 0.76rem + 0.4vw, 1.22rem);
+  --type-body-size: clamp(0.92rem, 0.88rem + 0.16vw, 1.04rem);
+  --type-subtitle-size: clamp(0.92rem, 0.88rem + 0.2vw, 1.125rem);
+  --type-note-size: clamp(0.82rem, 0.8rem + 0.12vw, 0.9375rem);
+  --type-nav-size: clamp(0.875rem, 0.85rem + 0.08vw, 0.95rem);
+  --type-btn-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.9375rem);
+  --type-breadcrumb-size: clamp(0.75rem, 0.72rem + 0.1vw, 0.875rem);
+  --type-meta-size: clamp(0.72rem, 0.69rem + 0.12vw, 0.85rem);
+  --type-editorial-size: clamp(1.22rem, 1.04rem + 0.78vw, 1.88rem);
 
-  /* Line Heights & Letter Spacing */
+  /* Line Height & Tracking Tokens */
   --lh-hero: 1.12;
   --lh-section: 1.18;
-  --lh-subheading: 1.32;
+  --lh-card-title: 1.28;
   --lh-body: 1.6;
-  --lh-compact: 1.35;
+  --lh-note: 1.45;
+  --lh-editorial: 1.28;
 
-  --ls-hero: -0.028em;
-  --ls-heading: -0.022em;
-  --ls-subheading: -0.014em;
+  --ls-hero: -0.026em;
+  --ls-heading: -0.02em;
   --ls-ui: -0.01em;
 }
 
-/* Public Body & Interface Typography (excludes /admin dashboard) */
+/* Public Root Body & Form Controls (Strictly Excludes /admin Dashboard) */
 body:has(#main-content),
 body:has(.hero),
+body:has(.explore-page),
+body:has(.top-places-page),
 body:has(.wb-hero),
 body:has(.states-landing-page),
 body:has(.states-listing-page),
 body:has(.dpl-page),
 body:has(.sd-page),
-body:has(.dl-page) {
+body:has(.dl-page),
+body:has(.cs-hero),
+body:has(.district-hero) {
   font-family: var(--font-body);
 }
 
-/* Unified Manrope Heading Hierarchy across Public Pages */
+:where(
+  #hero,
+  #attractions,
+  #top-places,
+  #main-content,
+  .explore-page,
+  .top-places-page,
+  .wb-hero,
+  .district-search-section,
+  .districts-container,
+  .dl-page,
+  .dpl-page,
+  .sd-page,
+  .cs-hero,
+  .detail-modal-overlay,
+  .attraction-modal-overlay,
+  .footer
+) :is(input, textarea, select, button) {
+  font-family: var(--font-ui);
+}
+
+/* ============================================================
+   ROLE A — DISPLAY TYPOGRAPHY (Plus Jakarta Sans: 600, 700, 800)
+   ============================================================ */
+.navbar .logo,
+.footer-brand .logo,
 .hero-title,
 .section-title,
 .directory-title,
 .states-listing-title,
 .wb-title,
 .dl-title,
+.district-hero-title,
 .dpl-title,
 .sd-title,
-.sd-section-title,
+.cs-title,
 #attractions .attractions-title,
 #top-places .travel-diaries-title,
-.attraction-card .attraction-name,
+.sd-card h2,
+.sd-card h3,
+.facts-card h3,
+.cs-highlight-box h4,
+.footer-column h4,
+.modal-title,
+.detail-modal-title,
+#attractions .attraction-card-name,
+.attraction-card-name,
+.travel-diaries-card-title,
 .dpl-spot-card .attraction-name,
+.attraction-card .attraction-name,
 .place-card h3,
 .explore-card h3,
 .state-card h3,
 .district-card-title,
+.sd-acc-title,
+.sd-nearby-copy strong,
 .other-district-overlay h4,
 .card-title,
-.modal-title,
-.detail-modal-title,
+.no-results-card h2,
+.no-results-card h3,
+.dpl-informational-heading {
+  font-family: var(--font-display);
+}
+
 .navbar .logo,
-.footer-brand,
+.footer-brand .logo {
+  font-weight: var(--fw-extrabold);
+}
+
 .footer-column h4 {
-  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
 }
 
 .section-title,
-.directory-title,
-.states-listing-title,
-.dpl-title,
-.sd-section-title {
+.dpl-title {
   line-height: var(--lh-section);
   letter-spacing: var(--ls-heading);
 }
 
-.section-subtitle,
+.sd-title {
+  font-size: var(--type-spot-size);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-hero);
+  letter-spacing: var(--ls-heading);
+}
+
+/* ============================================================
+   ROLE B — BODY, SUBTITLE & INTERFACE TYPOGRAPHY (DM Sans)
+   ============================================================ */
+.navbar .nav-links a,
+.mobile-nav-link {
+  font-family: var(--font-ui);
+  font-weight: var(--fw-semibold);
+}
+
+.hero-subtitle,
 .directory-subtitle,
 .states-listing-subtitle,
 .wb-subtitle,
+.section-subtitle,
 .dpl-subtitle,
-.sd-short-summary,
-.sd-paragraph {
+.cs-subtitle,
+.sd-short-summary {
   font-family: var(--font-body);
+  font-size: var(--type-subtitle-size);
+  font-weight: var(--fw-regular);
   line-height: var(--lh-body);
 }
 
+.dl-about-text,
+.district-full-desc,
+.dpl-spot-body .attraction-desc,
+.attraction-desc,
+.state-card-desc,
+.sd-card p,
+.sd-dl,
+.sd-list,
+.sd-food-note,
+.sd-highlights-line,
+.sd-safety-notes-text,
+.sd-safety-seasonal,
+.sd-restriction-note,
+.dpl-informational-subtitle,
+.dpl-informational-item,
+.modal-desc,
+.detail-modal-desc,
+.modal-highlights,
+.modal-accommodation,
+.cs-highlight-box p,
+.no-results-card p,
+.footer-brand p,
+.footer-column a,
+.footer-column span,
+.copyright {
+  font-family: var(--font-body);
+}
+
+.sd-restriction-note,
+.sd-safety-notes-text,
+.sd-safety-seasonal,
+.dpl-informational-note,
+.sd-placeholder-note {
+  font-size: var(--type-note-size);
+  line-height: var(--lh-note);
+}
+
+.breadcrumbs,
+.hero-badge,
+.directory-badge,
+.sd-badge,
+.dpl-count-badge,
+.dpl-offbeat-badge,
+.detail-modal-badge,
+.detail-modal-tag,
+.detail-modal-meta-label,
+.detail-modal-meta-value,
+.state-stats-bar,
+.stat-item,
+.meta-chip,
+.facts-list,
+.dpl-card-location,
+.dpl-card-rating,
+.sd-acc-location,
+.sd-acc-meta-row,
+.sd-acc-zone,
+.sd-visitor-label,
+.sd-visitor-value,
+.travel-diaries-card-meta,
 .ui-btn,
 .btn,
 .btn-maps,
@@ -134,10 +305,33 @@ body:has(.dl-page) {
 .states-listing-back-btn,
 .back-to-wb-btn,
 .directory-submit-btn,
+.directory-clear-btn,
 .dpl-search-btn,
+.dpl-search-clear,
 .dl-submit-btn,
+.dl-clear-btn,
 .sd-gmaps-btn,
 .sd-acc-btn,
 .district-card-btn {
-  font-family: var(--font-body);
+  font-family: var(--font-ui);
+}
+
+/* ============================================================
+   ROLE C — SELECTIVE EDITORIAL ACCENT (Playfair Display Italic)
+   Strictly scoped to existing poetic/inspirational travel taglines
+   ============================================================ */
+#attractions .attractions-tagline,
+#top-places .travel-diaries-subtitle,
+.dl-tagline,
+.district-hero-tagline {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: var(--fw-medium);
+  font-size: var(--type-editorial-size);
+  line-height: var(--lh-editorial);
+  letter-spacing: 0.005em;
+}
+
+#top-places .travel-diaries-subtitle {
+  font-weight: var(--fw-semibold);
 }

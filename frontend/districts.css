@@ -20,7 +20,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid #dde3ea;
-  font-family: var(--font-body, 'Inter', sans-serif);
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
   font-size: var(--type-breadcrumb-size, 0.84rem);
   font-weight: 500;
   line-height: 1.35;
@@ -146,12 +146,12 @@
 }
 
 .wb-title {
-  font-family: var(--font-heading, 'Manrope', sans-serif);
-  font-size: var(--type-hero-size, clamp(1.85rem, 1.35rem + 2.35vw, 3.6rem));
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: var(--type-hero-size, clamp(1.85rem, 1.35rem + 2.05vw, 3.45rem));
   font-weight: 800;
   line-height: var(--lh-hero, 1.12);
   color: var(--text-primary);
-  letter-spacing: var(--ls-hero, -0.028em);
+  letter-spacing: var(--ls-hero, -0.026em);
   max-width: min(19ch, 100%);
   text-wrap: balance;
   overflow-wrap: break-word;
@@ -159,8 +159,8 @@
 }
 
 .wb-subtitle {
-  font-family: var(--font-body, 'Inter', sans-serif);
-  font-size: var(--type-body-size, clamp(0.94rem, 0.88rem + 0.22vw, 1.12rem));
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: var(--type-subtitle-size, clamp(0.92rem, 0.88rem + 0.2vw, 1.125rem));
   font-weight: 400;
   color: var(--text-secondary);
   max-width: min(58ch, 100%);
@@ -1361,22 +1361,24 @@
 }
 
 .dl-title {
-  font-family: var(--font-navbar, 'Plus Jakarta Sans', sans-serif);
-  font-size: clamp(2.5rem, 6vw, 4.65rem);
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: var(--type-district-size, clamp(1.75rem, 1.35rem + 1.8vw, 3.1rem));
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  line-height: 1.08;
+  line-height: 1.1;
   color: #ffffff;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
   margin: 0;
 }
 
 .dl-tagline {
-  font-size: clamp(1rem, 2.2vw, 1.3rem);
+  font-family: var(--font-editorial, 'Playfair Display', Georgia, serif);
+  font-style: italic;
+  font-size: var(--type-editorial-size, clamp(1.22rem, 1.04rem + 0.78vw, 1.88rem));
   font-weight: 500;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.32;
+  color: rgba(255, 255, 255, 0.94);
   max-width: 620px;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
   margin: 0;
@@ -1713,8 +1715,9 @@
 }
 
 .dpl-title {
-  font-size: clamp(1.55rem, 3.4vw, 2.55rem);
-  font-weight: 800;
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: var(--type-district-size, clamp(1.65rem, 1.35rem + 1.35vw, 2.75rem));
+  font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.15;
   color: var(--text-primary);
