@@ -113,9 +113,9 @@ describe('Phase 7B Dedicated State Directory Landing & Region Listing Suite', ()
     assert.equal(fs.existsSync(path.join(frontendRoot, 'public', 'images', 'state-directory-india-background.webp')), true);
     assert.equal(fs.existsSync(path.join(frontendRoot, 'public', 'images', 'home-adventure-section-background.webp')), true);
 
-    // Mobile 2-column state grid + full-bleed cover map fitting + zero parallax/attachment-fixed
+    // Mobile 2-column state grid + exact contain map fitting + zero parallax/attachment-fixed
     assert.match(styleCss, /@media\s*\(max-width:\s*768px\)[\s\S]*?\.states-grid\s*\{[\s\S]*?grid-template-columns:\s*repeat\(2,\s*minmax\(0,\s*1fr\)\);/);
-    assert.match(styleCss, /\.states-landing-bg-img\s*\{[\s\S]*?object-fit:\s*cover;/);
+    assert.match(styleCss, /\.states-landing-bg-img\s*\{[\s\S]*?object-fit:\s*contain;/);
     assert.equal(/background-attachment:\s*fixed/i.test(styleCss), false);
   });
 });

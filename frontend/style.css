@@ -3120,14 +3120,21 @@ input {
 }
 
 .states-landing-page {
+  --states-nav-offset: 74px;
   width: 100%;
+  padding-top: var(--states-nav-offset);
   overflow-x: clip;
+  background: #f7f9fc;
+}
+
+[data-theme="dark"] .states-landing-page {
+  background: #09111e;
 }
 
 .states-landing-stage {
   position: relative;
-  min-height: 100svh;
-  padding: 112px 24px 64px;
+  min-height: calc(100svh - var(--states-nav-offset));
+  padding: 28px 24px 32px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3156,18 +3163,17 @@ input {
   width: 100%;
   height: 100%;
   max-width: none;
-  max-height: none;
-  object-fit: cover;
-  object-position: 50% 42%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
   display: block;
   opacity: 1;
-  filter: saturate(1.06) contrast(1.03);
   user-select: none;
 }
 
 [data-theme="dark"] .states-landing-bg-img {
-  opacity: 0.94;
-  filter: brightness(0.9) saturate(1.08) contrast(1.05);
+  opacity: 0.96;
+  filter: brightness(0.94);
 }
 
 .states-landing-overlay {
@@ -3177,19 +3183,19 @@ input {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0) 18%,
-    rgba(255, 255, 255, 0) 84%,
-    rgba(247, 249, 252, 0.16) 100%
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0) 80%,
+    rgba(247, 249, 252, 0.06) 100%
   );
 }
 
 [data-theme="dark"] .states-landing-overlay {
   background: linear-gradient(
     180deg,
-    rgba(6, 11, 22, 0.34) 0%,
-    rgba(6, 11, 22, 0.14) 45%,
-    rgba(6, 11, 22, 0.38) 100%
+    rgba(6, 11, 22, 0.16) 0%,
+    rgba(6, 11, 22, 0.04) 45%,
+    rgba(6, 11, 22, 0.2) 100%
   );
 }
 
@@ -3440,9 +3446,13 @@ input {
 }
 
 @media (max-width: 768px) {
+  .states-landing-page {
+    --states-nav-offset: 66px;
+  }
+
   .states-landing-stage {
-    min-height: 100svh;
-    padding: 96px 12px 48px;
+    min-height: 122.46vw;
+    padding: 16px 12px 20px;
   }
 
   .states-landing-bg {
@@ -3450,7 +3460,7 @@ input {
   }
 
   .states-landing-content {
-    padding: 20px 14px 24px;
+    padding: 12px 10px 14px;
   }
 
   .states-landing-stage .search-container.directory-search-form,
@@ -3513,6 +3523,12 @@ input {
   }
 }
 
+@media (max-width: 480px) {
+  .states-landing-page {
+    --states-nav-offset: 60px;
+  }
+}
+
 @media (max-width: 400px) {
   .states-category-btn {
     min-height: 44px;
@@ -3524,7 +3540,7 @@ input {
 @media (max-height: 520px) {
   .states-landing-stage {
     min-height: auto;
-    padding: 92px 16px 40px;
+    padding: 20px 16px 24px;
   }
 }
 
