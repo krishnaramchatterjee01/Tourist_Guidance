@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { getStateBySlug } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import useBackgroundImage from '../hooks/useBackgroundImage';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 export default function StateDirectory() {
   const { stateSlug: paramSlug } = useParams();
@@ -26,6 +27,7 @@ export default function StateDirectory() {
   const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
   const searchInputRef = useRef(null);
+  const districtsContainerRef = useRef(null);
 
   const fetchStateData = useCallback((signal) => {
     setLoading(true);
@@ -73,6 +75,13 @@ export default function StateDirectory() {
       );
     });
   }, [allDistricts, query]);
+
+  useCardReveal(districtsContainerRef, {
+    family: 'district-card',
+    selector: '.district-card',
+    enabled: !loading && !error && filteredDistricts.length > 0,
+    deps: [filteredDistricts.length, stateSlug, query]
+  });
 
   const handleQueryChange = (e) => {
     const val = e.target.value;
@@ -283,7 +292,7 @@ export default function StateDirectory() {
       </section>
 
       {/* ===== DISTRICTS GRID ===== */}
-      <main className="districts-container">
+      <main className="districts-container" ref={districtsContainerRef}>
         {/* Loading State */}
         {loading && (
           <div data-route-loading="true" style={{ textAlign: 'center', padding: '60px 20px' }}>

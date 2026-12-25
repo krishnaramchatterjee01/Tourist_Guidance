@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { getTopPlaces } from '../services/api';
 import DestinationModal from '../components/DestinationModal';
 import SmartImage from '../components/common/SmartImage';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Places' },
@@ -19,6 +20,7 @@ export default function TopPlaces() {
   const [places, setPlaces] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const containerRef = useRef(null);
 
   const fetchPlaces = useCallback((signal) => {
     setLoading(true);
@@ -58,13 +60,20 @@ export default function TopPlaces() {
     return matchCategory && matchQuery;
   });
 
+  useCardReveal(containerRef, {
+    family: 'top-places-card',
+    selector: '.place-card',
+    enabled: !loading && !error && filteredPlaces.length > 0,
+    deps: [filteredPlaces.length, selectedCategory, searchQuery]
+  });
+
   const handleReset = () => {
     setSearchQuery('');
     setSelectedCategory('all');
   };
 
   return (
-    <div className="top-places-page">
+    <div className="top-places-page" ref={containerRef}>
       {/* ===== DIRECTORY HERO ===== */}
       <header className="directory-hero">
         <div className="ambient-glow">

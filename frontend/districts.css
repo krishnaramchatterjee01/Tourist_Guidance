@@ -1098,7 +1098,7 @@
     background: var(--bg-glass-heavy);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    contain: layout style paint;
+    contain: layout style;
   }
 
   .district-search-section {

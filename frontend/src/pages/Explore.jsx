@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { getDestinations } from '../services/api';
 import DestinationModal from '../components/DestinationModal';
 import SmartImage from '../components/common/SmartImage';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Destinations' },
@@ -19,6 +20,7 @@ export default function Explore() {
   const [destinations, setDestinations] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const containerRef = useRef(null);
 
   const fetchDestinations = useCallback((signal) => {
     setLoading(true);
@@ -59,13 +61,20 @@ export default function Explore() {
     return matchCategory && matchQuery;
   });
 
+  useCardReveal(containerRef, {
+    family: 'explore-card',
+    selector: '.explore-card',
+    enabled: !loading && !error && filteredDestinations.length > 0,
+    deps: [filteredDestinations.length, selectedCategory, searchQuery]
+  });
+
   const handleReset = () => {
     setSearchQuery('');
     setSelectedCategory('all');
   };
 
   return (
-    <div className="explore-page">
+    <div className="explore-page" ref={containerRef}>
       {/* ===== DIRECTORY HERO ===== */}
       <header className="directory-hero">
         <div className="ambient-glow">

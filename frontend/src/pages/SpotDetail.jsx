@@ -20,6 +20,7 @@ import {
 } from '../utils/spotDetailViewModel';
 import { applyPhase1ReferencePreview } from '../data/puruliaReferencePreview';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
+import { useCardReveal } from '../hooks/useCardReveal';
 
 function VisitorFieldIcon({ kind }) {
   switch (kind) {
@@ -97,6 +98,7 @@ export default function SpotDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const requestTrackerRef = useRef(createLatestRequestTracker());
+  const pageRef = useRef(null);
 
   const fetchDetail = useCallback(
     (signal) => {
@@ -169,6 +171,27 @@ export default function SpotDetail() {
       document.title = 'Destination Not Found — Explore India';
     }
   }, [spot, resolvedDistrictName, resolvedStateName, loading]);
+
+  useCardReveal(pageRef, {
+    family: 'accommodation-card',
+    selector: '.sd-acc-card',
+    enabled: !loading && !error && Boolean(spot) && rawAccommodations.length > 0,
+    deps: [resolvedDistrictSlug, spotSlug, rawAccommodations.length]
+  });
+
+  useCardReveal(pageRef, {
+    family: 'nearby-card',
+    selector: '.sd-nearby-item',
+    enabled: !loading && !error && Boolean(spot) && rawNearby.length > 0,
+    deps: [resolvedDistrictSlug, spotSlug, rawNearby.length]
+  });
+
+  useCardReveal(pageRef, {
+    family: 'info-section',
+    selector: '.sd-card:not(.sd-hero)',
+    enabled: !loading && !error && Boolean(spot),
+    deps: [resolvedDistrictSlug, spotSlug, rawAccommodations.length, rawNearby.length]
+  });
 
   if (loading) {
     return (
@@ -247,7 +270,7 @@ export default function SpotDetail() {
   }
 
   return (
-    <main className="sd-page" id="main-content">
+    <main className="sd-page" id="main-content" ref={pageRef}>
       <div className="sd-top-shell">
         <div className="sd-nav-bar">
           <Link

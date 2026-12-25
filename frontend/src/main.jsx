@@ -10,6 +10,7 @@ import '../style.css';
 import '../districts.css';
 import './styles/typography.css';
 import './styles/buttons.css';
+import './styles/motion.css';
 import { initTouchFeedback } from './utils/touchFeedback';
 
 initTouchFeedback();

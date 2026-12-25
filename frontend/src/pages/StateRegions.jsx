@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { getStates } from '../services/api';
 import RegionCard from '../components/RegionCard';
+import { useCardReveal } from '../hooks/useCardReveal';
 import {
   STATE_DIRECTORY_LANDING_PATH,
   STATE_CATEGORY_TABS,
@@ -22,6 +23,7 @@ export default function StateRegions() {
   const [regions, setRegions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     setSearchInput(urlSearch);
@@ -109,8 +111,15 @@ export default function StateRegions() {
   const activeTab = categoryState.tab;
   const searchPlaceholder = activeTab?.searchPlaceholder || 'Search regions, states, or capitals...';
 
+  useCardReveal(containerRef, {
+    family: 'state-card',
+    selector: '.state-card',
+    enabled: !loading && !error && categoryState.valid && filteredRegions.length > 0,
+    deps: [filteredRegions.length, categoryState.key, trimmedQuery]
+  });
+
   return (
-    <main className="states-listing-page" id="main-content">
+    <main className="states-listing-page" id="main-content" ref={containerRef}>
       {/* Dedicated Listing Page Header (structurally independent from Landing Hero) */}
       <header className="states-listing-header">
         <div className="states-listing-top-bar">

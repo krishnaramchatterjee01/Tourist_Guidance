@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { getDistrictPlaces } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import AttractionModal from '../components/AttractionModal';
+import { useCardReveal } from '../hooks/useCardReveal';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
 import {
   DISTRICT_CATEGORY_OPTIONS,
@@ -147,6 +148,20 @@ export default function DistrictPlaces() {
   );
   const classificationAvailable = payload?.classificationAvailable !== false;
   const unavailableReason = payload?.unavailableReason || '';
+
+  useCardReveal(resultsSectionRef, {
+    family: 'destination-card',
+    selector: '.dpl-spot-card',
+    enabled: !loading && categoryState.valid && !invalidCategoryError && places.length > 0,
+    deps: [resolvedDistrictSlug, categoryState.category, trimmedSearch, places.length]
+  });
+
+  useCardReveal(resultsSectionRef, {
+    family: 'info-section',
+    selector: '.dpl-informational-section',
+    enabled: !loading && categoryState.valid && !invalidCategoryError && informationalPlaces.length > 0,
+    deps: [resolvedDistrictSlug, categoryState.category, trimmedSearch, informationalPlaces.length]
+  });
 
   const handleCategorySwitch = (categoryKey) => {
     navigate(
