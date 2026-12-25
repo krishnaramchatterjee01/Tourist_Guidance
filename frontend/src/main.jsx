@@ -8,6 +8,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import 'lenis/dist/lenis.css';
 import '../style.css';
 import '../districts.css';
+import './styles/buttons.css';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

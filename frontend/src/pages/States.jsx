@@ -260,7 +260,7 @@ export default function States() {
               <Link
                 key={tab.key}
                 to={buildStateRegionsUrl({ category: tab.key, search: trimmedQuery })}
-                className={`states-category-btn ${tab.key === 'all' ? 'states-category-btn--primary' : ''}`}
+                className="states-category-btn"
                 data-category={tab.key}
               >
                 {tab.label}

@@ -286,6 +286,7 @@ export default function DistrictPlaces() {
                     key={cat.key}
                     type="button"
                     className={`dpl-pill-btn ${isActive ? 'active' : ''}`}
+                    data-category={cat.key}
                     aria-pressed={isActive}
                     onClick={() => handleCategorySwitch(cat.key)}
                   >

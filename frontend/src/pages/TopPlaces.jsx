@@ -64,7 +64,7 @@ export default function TopPlaces() {
   };
 
   return (
-    <>
+    <div className="top-places-page">
       {/* ===== DIRECTORY HERO ===== */}
       <header className="directory-hero">
         <div className="ambient-glow">
@@ -264,6 +264,6 @@ export default function TopPlaces() {
         onClose={() => setActiveModalItem(null)}
         type="top-places"
       />
-    </>
+    </div>
   );
 }

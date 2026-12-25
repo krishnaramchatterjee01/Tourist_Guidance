@@ -45,8 +45,7 @@ export default function RegionCard({ region, eager = false }) {
         </p>
         <Link
           to={targetUrl}
-          className="btn state-btn"
-          style={{ background: 'var(--accent)', color: '#fff' }}
+          className={`btn state-btn ${region.category === 'ut' ? 'state-btn--ut' : ''}`}
           onClick={(e) => e.stopPropagation()}
         >
           {region.buttonText || (region.category === 'state' ? 'Explore Districts' : 'Explore Territory')}

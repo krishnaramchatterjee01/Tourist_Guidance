@@ -65,7 +65,7 @@ export default function Explore() {
   };
 
   return (
-    <>
+    <div className="explore-page">
       {/* ===== DIRECTORY HERO ===== */}
       <header className="directory-hero">
         <div className="ambient-glow">
@@ -247,6 +247,6 @@ export default function Explore() {
         onClose={() => setActiveModalItem(null)}
         type="explore"
       />
-    </>
+    </div>
   );
 }

@@ -1,0 +1,1460 @@
+/* ============================================================
+   EXPLORE INDIA — PHASE 8 PREMIUM BUTTON DESIGN SYSTEM
+   Philosophy: Luxury Travel x Modern UI x Indian Identity
+   Covers: Navbar (Option D), Primary CTAs, Category/Filter Pills,
+           Secondary (Soft Filled, Outline, Mini Utility), Icon Controls.
+   Mobile-first, hover-capability scoped, WCAG 2.2 AA & reduced-motion safe.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. DESIGN TOKENS (LIGHT DEFAULT & DARK OVERRIDES)
+   ------------------------------------------------------------ */
+:root {
+  /* Primary Color Families */
+  --btn-emerald-grad: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  --btn-emerald-grad-hover: linear-gradient(135deg, #05523c 0%, #066a4d 100%);
+  --btn-emerald-text: #ffffff;
+  --btn-emerald-border: rgba(4, 120, 87, 0.32);
+  --btn-emerald-shadow: 0 8px 22px -4px rgba(6, 95, 70, 0.36);
+  --btn-emerald-shadow-hover: 0 12px 28px -4px rgba(6, 95, 70, 0.46);
+  --btn-emerald-ring: rgba(4, 120, 87, 0.55);
+
+  --btn-teal-grad: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+  --btn-teal-grad-hover: linear-gradient(135deg, #0e4e4a 0%, #0d665f 100%);
+  --btn-teal-text: #ffffff;
+  --btn-teal-border: rgba(15, 118, 110, 0.32);
+  --btn-teal-shadow: 0 8px 22px -4px rgba(17, 94, 89, 0.36);
+  --btn-teal-shadow-hover: 0 12px 28px -4px rgba(17, 94, 89, 0.46);
+  --btn-teal-ring: rgba(15, 118, 110, 0.55);
+
+  --btn-gold-grad: linear-gradient(135deg, #b38d4e 0%, #e8d5ae 100%);
+  --btn-gold-grad-hover: linear-gradient(135deg, #a67f41 0%, #e3cc9d 100%);
+  --btn-gold-text: #39290e;
+  --btn-gold-border: rgba(179, 141, 78, 0.55);
+  --btn-gold-shadow: 0 8px 22px -4px rgba(179, 141, 78, 0.38);
+  --btn-gold-shadow-hover: 0 12px 28px -4px rgba(179, 141, 78, 0.48);
+  --btn-gold-ring: rgba(179, 141, 78, 0.65);
+
+  --btn-copper-grad: linear-gradient(135deg, #9a3412 0%, #c2410c 100%);
+  --btn-copper-grad-hover: linear-gradient(135deg, #872c0e 0%, #af3909 100%);
+  --btn-copper-text: #ffffff;
+  --btn-copper-border: rgba(194, 65, 12, 0.34);
+  --btn-copper-shadow: 0 8px 22px -4px rgba(154, 52, 18, 0.36);
+  --btn-copper-shadow-hover: 0 12px 28px -4px rgba(154, 52, 18, 0.48);
+  --btn-copper-ring: rgba(194, 65, 12, 0.55);
+
+  /* Approved Secondary Color Families (Light) */
+  --btn-sage-bg: #e4efe5;
+  --btn-sage-bg-hover: #d5e7d7;
+  --btn-sage-text: #315c43;
+  --btn-sage-border: #a8c8ad;
+
+  --btn-cream-bg: #f5e9d1;
+  --btn-cream-bg-hover: #eedcb8;
+  --btn-cream-text: #785522;
+  --btn-cream-border: #d8bd89;
+
+  --btn-mist-bg: #ddf0ec;
+  --btn-mist-bg-hover: #cbe6e0;
+  --btn-mist-text: #115e59;
+  --btn-mist-border: #9acbc2;
+
+  --btn-terracotta-bg: #f8e5da;
+  --btn-terracotta-bg-hover: #f3d5c3;
+  --btn-terracotta-text: #9a3412;
+  --btn-terracotta-border: #e2b49b;
+
+  --btn-rose-bg: #f5e1e7;
+  --btn-rose-bg-hover: #eed0d9;
+  --btn-rose-text: #831843;
+  --btn-rose-border: #d9a9ba;
+
+  --btn-lavender-bg: #ede7f6;
+  --btn-lavender-bg-hover: #e2d8f0;
+  --btn-lavender-text: #5b407e;
+  --btn-lavender-border: #c6b5de;
+
+  --btn-slate-bg: #e9edf2;
+  --btn-slate-bg-hover: #dce2ea;
+  --btn-slate-text: #334155;
+  --btn-slate-border: #bac5d2;
+
+  /* Neutral Inactive Control Surface (Categories & Nav) */
+  --btn-neutral-surface: rgba(255, 255, 255, 0.92);
+  --btn-neutral-text: #1d1d1f;
+  --btn-neutral-border: rgba(15, 23, 42, 0.14);
+  --btn-neutral-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+
+  /* Motion, Elevation & Radii */
+  --btn-radius-pill: 9999px;
+  --btn-radius-md: 14px;
+  --btn-dur-hover: 210ms;
+  --btn-dur-press: 100ms;
+  --btn-dur-shine: 620ms;
+  --btn-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --btn-ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+  --btn-focus-offset: 2px;
+}
+
+[data-theme="dark"] {
+  --btn-emerald-shadow: 0 8px 24px -2px rgba(4, 120, 87, 0.45);
+  --btn-emerald-shadow-hover: 0 12px 30px -2px rgba(16, 185, 129, 0.4);
+  --btn-emerald-ring: rgba(52, 211, 153, 0.72);
+
+  --btn-teal-shadow: 0 8px 24px -2px rgba(15, 118, 110, 0.45);
+  --btn-teal-shadow-hover: 0 12px 30px -2px rgba(45, 212, 191, 0.36);
+  --btn-teal-ring: rgba(94, 234, 212, 0.72);
+
+  --btn-gold-grad: linear-gradient(135deg, #c69f5d 0%, #efdcb5 100%);
+  --btn-gold-grad-hover: linear-gradient(135deg, #d3ab67 0%, #f5e5c4 100%);
+  --btn-gold-text: #2a1d06;
+  --btn-gold-shadow: 0 8px 24px -2px rgba(212, 175, 106, 0.34);
+  --btn-gold-shadow-hover: 0 12px 30px -2px rgba(232, 213, 174, 0.42);
+  --btn-gold-ring: rgba(232, 213, 174, 0.78);
+
+  --btn-copper-shadow: 0 8px 24px -2px rgba(194, 65, 12, 0.45);
+  --btn-copper-shadow-hover: 0 12px 30px -2px rgba(251, 146, 60, 0.38);
+  --btn-copper-ring: rgba(253, 186, 116, 0.75);
+
+  /* Dark-Mode Accessible Soft Secondary Surfaces */
+  --btn-sage-bg: rgba(16, 56, 40, 0.68);
+  --btn-sage-bg-hover: rgba(20, 74, 53, 0.85);
+  --btn-sage-text: #a7f3d0;
+  --btn-sage-border: rgba(110, 231, 183, 0.32);
+
+  --btn-cream-bg: rgba(84, 61, 23, 0.62);
+  --btn-cream-bg-hover: rgba(108, 78, 28, 0.82);
+  --btn-cream-text: #f3dfb8;
+  --btn-cream-border: rgba(232, 213, 174, 0.35);
+
+  --btn-mist-bg: rgba(17, 72, 68, 0.68);
+  --btn-mist-bg-hover: rgba(20, 92, 86, 0.85);
+  --btn-mist-text: #99f6e4;
+  --btn-mist-border: rgba(94, 234, 212, 0.32);
+
+  --btn-terracotta-bg: rgba(94, 34, 14, 0.65);
+  --btn-terracotta-bg-hover: rgba(124, 45, 18, 0.82);
+  --btn-terracotta-text: #fed7aa;
+  --btn-terracotta-border: rgba(251, 146, 60, 0.34);
+
+  --btn-rose-bg: rgba(92, 20, 49, 0.64);
+  --btn-rose-bg-hover: rgba(119, 26, 63, 0.82);
+  --btn-rose-text: #fbcfe8;
+  --btn-rose-border: rgba(244, 114, 182, 0.32);
+
+  --btn-lavender-bg: rgba(63, 44, 98, 0.64);
+  --btn-lavender-bg-hover: rgba(82, 57, 126, 0.82);
+  --btn-lavender-text: #ddd6fe;
+  --btn-lavender-border: rgba(167, 139, 250, 0.34);
+
+  --btn-slate-bg: rgba(30, 41, 59, 0.8);
+  --btn-slate-bg-hover: rgba(45, 59, 82, 0.92);
+  --btn-slate-text: #e2e8f0;
+  --btn-slate-border: rgba(148, 163, 184, 0.3);
+
+  --btn-neutral-surface: rgba(18, 24, 38, 0.86);
+  --btn-neutral-text: #f1f5f9;
+  --btn-neutral-border: rgba(255, 255, 255, 0.18);
+  --btn-neutral-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+}
+
+/* ------------------------------------------------------------
+   2. REUSABLE PRIMITIVE CLASSES (.ui-btn)
+   ------------------------------------------------------------ */
+.ui-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-navbar, inherit);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  border-radius: var(--btn-radius-pill);
+  border: 1px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.ui-btn:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+  transition-timing-function: var(--btn-ease-press);
+}
+
+.ui-btn:disabled,
+.ui-btn[aria-disabled="true"] {
+  opacity: 0.46;
+  cursor: not-allowed;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.ui-btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: var(--btn-focus-offset);
+}
+
+/* Selective Premium Shine Sweep for Major CTAs */
+.ui-btn--shine,
+#attractions .attractions-discover-more-btn,
+#top-places .travel-diaries-discover-more-btn,
+.sd-gmaps-btn,
+.cs-hero .btn:not(.btn-outline),
+.detail-modal-actions .btn-primary,
+.attraction-modal .btn-maps {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.ui-btn--shine::after,
+#attractions .attractions-discover-more-btn::after,
+#top-places .travel-diaries-discover-more-btn::after,
+.sd-gmaps-btn::after,
+.cs-hero .btn:not(.btn-outline)::after,
+.detail-modal-actions .btn-primary::after,
+.attraction-modal .btn-maps::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ------------------------------------------------------------
+   3. PART A — MAIN NAVBAR (OPTION D: SIGNATURE EXPLORE INDIA)
+      Neutral inactive; Option D gradient on fine hover & active route.
+   ------------------------------------------------------------ */
+.navbar .nav-links a {
+  background: transparent;
+  color: #111111;
+  border: 1px solid transparent;
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+[data-theme="dark"] .navbar .nav-links a {
+  color: #f5f5f7;
+}
+
+/* Press compression without delaying route change */
+.navbar .nav-links a:active,
+.mobile-nav-link:active {
+  transform: scale(0.965);
+  transition-duration: var(--btn-dur-press);
+}
+
+/* Active route persistent styles (Desktop & Mobile) */
+.navbar .nav-links a[data-nav-theme="home"].active,
+.navbar .nav-links a[data-nav-theme="home"].active:visited,
+.mobile-nav-link[data-nav-theme="home"].active {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+  font-weight: 700;
+}
+
+.navbar .nav-links a[data-nav-theme="states"].active,
+.navbar .nav-links a[data-nav-theme="states"].active:visited,
+.mobile-nav-link[data-nav-theme="states"].active {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+  font-weight: 700;
+}
+
+.navbar .nav-links a[data-nav-theme="top-places"].active,
+.navbar .nav-links a[data-nav-theme="top-places"].active:visited,
+.mobile-nav-link[data-nav-theme="top-places"].active {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border-color: var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+  font-weight: 700;
+}
+
+.navbar .nav-links a[data-nav-theme="explore"].active,
+.navbar .nav-links a[data-nav-theme="explore"].active:visited,
+.mobile-nav-link[data-nav-theme="explore"].active {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border-color: var(--btn-copper-border);
+  box-shadow: var(--btn-copper-shadow);
+  font-weight: 700;
+}
+
+/* Keyboard Focus Rings per Nav Route Theme */
+.navbar .nav-links a[data-nav-theme="home"]:focus-visible,
+.mobile-nav-link[data-nav-theme="home"]:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+.navbar .nav-links a[data-nav-theme="states"]:focus-visible,
+.mobile-nav-link[data-nav-theme="states"]:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 2px;
+}
+
+.navbar .nav-links a[data-nav-theme="top-places"]:focus-visible,
+.mobile-nav-link[data-nav-theme="top-places"]:focus-visible {
+  outline: 2.5px solid var(--btn-gold-ring);
+  outline-offset: 2px;
+}
+
+.navbar .nav-links a[data-nav-theme="explore"]:focus-visible,
+.mobile-nav-link[data-nav-theme="explore"]:focus-visible {
+  outline: 2.5px solid var(--btn-copper-ring);
+  outline-offset: 2px;
+}
+
+/* Mobile Nav Links: clean neutral inactive baseline */
+.mobile-nav-link {
+  border: 1px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-press) var(--btn-ease-out);
+}
+
+/* Navbar Utility Icon Controls: Search, Theme Toggle, Hamburger, Close */
+.search-toggle,
+.theme-toggle,
+.hamburger,
+.mobile-menu-close {
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.search-toggle:active,
+.theme-toggle:active,
+.hamburger:active,
+.mobile-menu-close:active {
+  transform: scale(0.93);
+  transition-duration: var(--btn-dur-press);
+}
+
+.search-toggle:focus-visible,
+.theme-toggle:focus-visible,
+.hamburger:focus-visible,
+.mobile-menu-close:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+/* Smooth Sun / Moon Theme Icon Transition */
+.theme-toggle .sun,
+.theme-toggle .moon {
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  display: block;
+  transition:
+    transform 0.36s var(--btn-ease-out),
+    opacity 0.28s ease;
+}
+
+[data-theme="light"] .theme-toggle .sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  color: #111111;
+}
+
+[data-theme="light"] .theme-toggle .moon {
+  opacity: 0;
+  transform: rotate(-75deg) scale(0.55);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .theme-toggle .sun {
+  opacity: 0;
+  transform: rotate(75deg) scale(0.55);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .theme-toggle .moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+  color: #f5e5c4;
+}
+
+/* ------------------------------------------------------------
+   4. PART B — MAIN CTA BUTTONS (PAGE & ACTION-HIERARCHY MAPPED)
+   ------------------------------------------------------------ */
+/* Shared .btn Base (Royal Emerald Primary CTA) */
+.btn {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border: 1px solid var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+.btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+/* Shared .btn-outline (Premium Outline Ocean Teal by default) */
+.btn-outline {
+  background: var(--bg-glass-heavy);
+  color: #0f766e;
+  border: 1.5px solid var(--btn-teal-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .btn-outline {
+  color: #5eead4;
+  border-color: rgba(94, 234, 212, 0.36);
+}
+
+/* Homepage Hero Search CTA (Royal Emerald) */
+.search-btn {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border: 1px solid var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.search-btn:active {
+  transform: scale(0.95);
+  transition-duration: var(--btn-dur-press);
+}
+
+.search-btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+/* Explore & Top Places Clear Pill (replaces squished 38px circle when showing text "Clear") */
+#explore-search-clear,
+#top-places-search-clear {
+  width: auto;
+  min-width: 64px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--btn-radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--btn-slate-bg);
+  color: var(--btn-slate-text);
+  border: 1px solid var(--btn-slate-border);
+  box-shadow: none;
+}
+
+/* Homepage Section 2 (#attractions) */
+#attractions .attractions-discover-more-btn {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border: 1px solid var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+#attractions .attractions-discover-more-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+#attractions .attractions-discover-more-btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 3px;
+}
+
+#attractions .attraction-explore-btn {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: var(--btn-copper-shadow);
+}
+
+/* Homepage Section 3 (#top-places — Signature Champagne Gold) */
+#top-places .travel-diaries-discover-more-btn {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border: 1px solid var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+#top-places .travel-diaries-discover-more-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+#top-places .travel-diaries-discover-more-btn:focus-visible {
+  outline: 2.5px solid #39290e;
+  outline-offset: 3px;
+}
+
+#top-places .travel-diaries-explore-btn {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border: 1px solid rgba(57, 41, 14, 0.22);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+/* State Directory & Region Cards (.directory-submit-btn, .state-btn) */
+.directory-submit-btn {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.directory-submit-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+.directory-submit-btn:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 2px;
+}
+
+.state-card .btn.state-btn {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+.state-card .btn.state-btn.state-btn--ut {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border: 1px solid var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+/* District Landing Search Submit (.dl-submit-btn) & Listing (.dpl-search-btn) */
+.dl-submit-btn {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border: 1px solid var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.dl-submit-btn:active,
+.dpl-search-btn:active {
+  transform: scale(0.96);
+  transition-duration: var(--btn-dur-press);
+}
+
+.dpl-search-btn {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.dpl-search-btn:focus-visible,
+.dl-submit-btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+/* Spot Detail Hero Google Maps CTA (.sd-gmaps-btn — Ocean Teal) */
+.sd-gmaps-btn {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.sd-gmaps-btn svg {
+  transition: transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.sd-gmaps-btn:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+.sd-gmaps-btn:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 3px;
+}
+
+/* Spot Card Primary Action (.btn-detail — Royal Emerald) */
+.btn-detail {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border: 1px solid var(--btn-emerald-border);
+  box-shadow: 0 4px 14px -2px rgba(6, 95, 70, 0.34);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.btn-detail:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+.btn-detail:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+/* Explore & Top Places Page Card CTAs */
+.explore-page .explore-card .explore-btn {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border: 1px solid var(--btn-copper-border);
+  box-shadow: var(--btn-copper-shadow);
+}
+
+.explore-page .explore-card .explore-btn:focus-visible {
+  outline-color: var(--btn-copper-ring);
+}
+
+.top-places-page .place-card .open-place-modal {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border: 1px solid var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+.top-places-page .place-card .open-place-modal:focus-visible {
+  outline-color: var(--btn-gold-ring);
+}
+
+.top-places-page .place-card .btn-outline {
+  background: var(--btn-mist-bg);
+  color: var(--btn-mist-text);
+  border-color: var(--btn-mist-border);
+}
+
+/* Modals Primary Actions */
+.attraction-modal .btn-maps {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+.detail-modal-actions #modal-explore-link {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border: 1px solid var(--btn-copper-border);
+  box-shadow: var(--btn-copper-shadow);
+}
+
+.detail-modal-actions #modal-maps-link {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border: 1px solid var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+/* ------------------------------------------------------------
+   5. PART C — CATEGORY, FILTER & SELECTION BUTTONS
+      Neutral inactive state; reveals assigned gradient on hover/selected.
+   ------------------------------------------------------------ */
+/* State Directory Landing (.states-category-btn) & District Landing (.dl-category-btn) */
+.states-category-btn {
+  background: var(--btn-neutral-surface);
+  color: var(--btn-neutral-text);
+  border: 1.5px solid var(--btn-neutral-border);
+  box-shadow: var(--btn-neutral-shadow);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+[data-theme="dark"] .states-category-btn {
+  background: var(--btn-neutral-surface);
+  color: var(--btn-neutral-text);
+  border-color: var(--btn-neutral-border);
+}
+
+.dl-category-btn {
+  background: rgba(255, 255, 255, 0.88);
+  color: #111827;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+[data-theme="dark"] .dl-category-btn {
+  background: rgba(15, 23, 42, 0.82);
+  color: #f8fafc;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* District Places Filter Pills (.dpl-pill-btn) */
+.dpl-pill-btn {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+  box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.dpl-pill-btn[data-category="all"].active {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+}
+
+.dpl-pill-btn[data-category="top-rated"].active {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border-color: var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+.dpl-pill-btn[data-category="offbeat"].active {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+/* Explore & Top Places Filter Tabs (.filter-tab) */
+.filter-tab {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid transparent;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+/* Default All Tab -> Royal Emerald */
+.filter-tab[data-category="all"].active {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: var(--btn-emerald-shadow);
+}
+
+/* Explore Page Filter Tabs */
+.explore-page .filter-tab:not([data-category="all"]).active {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border-color: var(--btn-copper-border);
+  box-shadow: var(--btn-copper-shadow);
+}
+
+.explore-page .filter-tab[data-category="heritage"].active {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border-color: var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+.explore-page .filter-tab[data-category="nature"].active,
+.explore-page .filter-tab[data-category="beaches"].active {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+/* Top Places Page Filter Tabs (Champagne Gold signature + Teal water) */
+.top-places-page .filter-tab:not([data-category="all"]).active {
+  background: var(--btn-gold-grad);
+  color: var(--btn-gold-text);
+  border-color: var(--btn-gold-border);
+  box-shadow: var(--btn-gold-shadow);
+}
+
+.top-places-page .filter-tab[data-category="beach"].active,
+.top-places-page .filter-tab[data-category="beaches"].active,
+.top-places-page .filter-tab[data-category="nature"].active {
+  background: var(--btn-teal-grad);
+  color: var(--btn-teal-text);
+  border-color: var(--btn-teal-border);
+  box-shadow: var(--btn-teal-shadow);
+}
+
+.top-places-page .filter-tab[data-category="spiritual"].active,
+.top-places-page .filter-tab[data-category="palaces"].active {
+  background: var(--btn-copper-grad);
+  color: var(--btn-copper-text);
+  border-color: var(--btn-copper-border);
+  box-shadow: var(--btn-copper-shadow);
+}
+
+/* Category & Tab Tap Feedback */
+.states-category-btn:active,
+.dl-category-btn:active,
+.dpl-pill-btn:active,
+.filter-tab:active {
+  transform: scale(0.97);
+  transition-duration: var(--btn-dur-press);
+}
+
+.states-category-btn[data-category="all"]:focus-visible,
+.dl-category-btn[data-category="all"]:focus-visible,
+.dpl-pill-btn[data-category="all"]:focus-visible,
+.filter-tab[data-category="all"]:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+.states-category-btn[data-category="states"]:focus-visible,
+.dl-category-btn[data-category="offbeat"]:focus-visible,
+.dpl-pill-btn[data-category="offbeat"]:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 2px;
+}
+
+.states-category-btn[data-category="union-territories"]:focus-visible,
+.dl-category-btn[data-category="top-rated"]:focus-visible,
+.dpl-pill-btn[data-category="top-rated"]:focus-visible {
+  outline: 2.5px solid var(--btn-gold-ring);
+  outline-offset: 2px;
+}
+
+.filter-tab:focus-visible {
+  outline: 2.5px solid var(--btn-copper-ring);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------
+   6. PART D — SECONDARY BUTTONS & SMALL CONTROLS
+      (1) Soft Filled, (2) Premium Outline, (3) Solid Mini Utility
+   ------------------------------------------------------------ */
+/* 6A. Soft Filled Supporting Buttons */
+.dpl-back-btn,
+.back-to-wb-btn {
+  background: var(--btn-sage-bg);
+  color: var(--btn-sage-text);
+  border: 1px solid var(--btn-sage-border);
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.dpl-back-btn:focus-visible,
+.back-to-wb-btn:focus-visible {
+  outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+.states-listing-back-btn {
+  background: var(--btn-mist-bg);
+  color: var(--btn-mist-text);
+  border: 1px solid var(--btn-mist-border);
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.states-listing-back-btn:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 2px;
+}
+
+/* Map Direction Secondary Action (.btn-maps — Soft Mist Teal) */
+.btn-maps {
+  background: var(--btn-mist-bg);
+  color: var(--btn-mist-text);
+  border: 1px solid var(--btn-mist-border);
+  box-shadow: var(--shadow-sm);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.btn-maps:focus-visible {
+  outline: 2.5px solid var(--btn-teal-ring);
+  outline-offset: 2px;
+}
+
+/* State Directory Card CTA (.district-card-btn — Soft Mist Teal) */
+.district-card-btn {
+  background: var(--btn-mist-bg);
+  color: var(--btn-mist-text);
+  border: 1px solid var(--btn-mist-border);
+  border-radius: var(--btn-radius-pill);
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+/* Spot Detail Accommodation Actions */
+.sd-acc-btn {
+  background: transparent;
+  color: var(--btn-cream-text);
+  border: 1px solid var(--btn-cream-border);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    box-shadow var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+.sd-acc-btn.sd-acc-btn-primary {
+  background: var(--btn-emerald-grad);
+  color: var(--btn-emerald-text);
+  border-color: var(--btn-emerald-border);
+  box-shadow: 0 4px 12px -2px rgba(6, 95, 70, 0.28);
+}
+
+.sd-acc-btn svg {
+  transition: transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+/* Modal Secondary Dismiss Button & Clear Utility Controls */
+.detail-modal-actions .btn-secondary {
+  background: var(--btn-slate-bg);
+  color: var(--btn-slate-text);
+  border: 1px solid var(--btn-slate-border);
+  box-shadow: none;
+}
+
+.directory-clear-btn,
+.dl-clear-btn,
+.dpl-search-clear,
+.search-clear-btn {
+  background: var(--btn-slate-bg);
+  color: var(--btn-slate-text);
+  border: 1px solid var(--btn-slate-border);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    color var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-press) var(--btn-ease-out);
+}
+
+/* 6B. Solid Mini Utility Controls (Video Toggle, Carousel Arrows, Play/Pause, Socials, Modal Close) */
+.hero-video-toggle {
+  background: rgba(15, 23, 42, 0.72);
+  color: #f8fafc;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background var(--btn-dur-hover) var(--btn-ease-out),
+    border-color var(--btn-dur-hover) var(--btn-ease-out),
+    transform var(--btn-dur-hover) var(--btn-ease-out);
+}
+
+#attractions .attractions-nav-arrow {
+  background: var(--btn-neutral-surface);
+  color: var(--btn-emerald-text);
+  color: #065f46;
+  border: 1px solid var(--btn-sage-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] #attractions .attractions-nav-arrow {
+  background: rgba(15, 23, 42, 0.88);
+  color: #a7f3d0;
+  border-color: rgba(110, 231, 183, 0.3);
+}
+
+#top-places .travel-diaries-nav-arrow {
+  background: rgba(255, 252, 242, 0.68);
+  border: 1px solid rgba(120, 85, 34, 0.32);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  color: #39290e;
+}
+
+#top-places .travel-diaries-play-pause-btn {
+  background: var(--btn-cream-bg);
+  border: 1px solid var(--btn-cream-border);
+  color: var(--btn-cream-text);
+}
+
+.states-landing-retry-btn {
+  background: var(--btn-terracotta-bg);
+  color: var(--btn-terracotta-text);
+  border: 1px solid var(--btn-terracotta-border);
+}
+
+.social-link {
+  background: var(--btn-slate-bg);
+  color: var(--btn-slate-text);
+  border: 1px solid var(--btn-slate-border);
+}
+
+/* Secondary Press Feedback */
+.dpl-back-btn:active,
+.back-to-wb-btn:active,
+.states-listing-back-btn:active,
+.btn-maps:active,
+.sd-acc-btn:active,
+.detail-modal-actions .btn-secondary:active,
+.hero-video-toggle:active,
+#attractions .attractions-nav-arrow:active:not(:disabled),
+#top-places .travel-diaries-nav-arrow:active:not(:disabled),
+#top-places .travel-diaries-play-pause-btn:active,
+.social-link:active,
+.modal-close-btn:active,
+.detail-modal-close:active {
+  transform: scale(0.96);
+  transition-duration: var(--btn-dur-press);
+}
+
+/* ------------------------------------------------------------
+   7. FINE-POINTER HOVER EFFECTS ONLY (@media (hover: hover) and (pointer: fine))
+      Prevents sticky hover artifacts on mobile / touch devices!
+   ------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  /* Navbar Option D Hover Reveals */
+  .navbar .nav-links a[data-nav-theme="home"]:hover,
+  .mobile-nav-link[data-nav-theme="home"]:hover {
+    background: var(--btn-emerald-grad);
+    color: var(--btn-emerald-text);
+    border-color: var(--btn-emerald-border);
+    box-shadow: var(--btn-emerald-shadow-hover);
+    transform: translateY(-1.5px);
+  }
+
+  .navbar .nav-links a[data-nav-theme="states"]:hover,
+  .mobile-nav-link[data-nav-theme="states"]:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--btn-teal-shadow-hover);
+    transform: translateY(-1.5px);
+  }
+
+  .navbar .nav-links a[data-nav-theme="top-places"]:hover,
+  .mobile-nav-link[data-nav-theme="top-places"]:hover {
+    background: var(--btn-gold-grad);
+    color: var(--btn-gold-text);
+    border-color: var(--btn-gold-border);
+    box-shadow: var(--btn-gold-shadow-hover);
+    transform: translateY(-1.5px);
+  }
+
+  .navbar .nav-links a[data-nav-theme="explore"]:hover,
+  .mobile-nav-link[data-nav-theme="explore"]:hover {
+    background: var(--btn-copper-grad);
+    color: var(--btn-copper-text);
+    border-color: var(--btn-copper-border);
+    box-shadow: var(--btn-copper-shadow-hover);
+    transform: translateY(-1.5px);
+  }
+
+  .search-toggle:hover {
+    background: var(--btn-mist-bg);
+    color: var(--btn-mist-text);
+    border-color: var(--btn-mist-border);
+    box-shadow: var(--shadow-sm);
+    transform: scale(1.06);
+  }
+
+  .theme-toggle:hover {
+    background: var(--btn-cream-bg);
+    color: var(--btn-cream-text);
+    border-color: var(--btn-cream-border);
+    box-shadow: var(--shadow-sm);
+    transform: scale(1.06);
+  }
+
+  .hamburger:hover,
+  .mobile-menu-close:hover {
+    transform: scale(1.06);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Primary CTAs Hover Lift + Dynamic Shadow + Selective Shine Sweep */
+  .btn:hover:not(:disabled),
+  .search-btn:hover:not(:disabled),
+  #attractions .attractions-discover-more-btn:hover,
+  .dl-submit-btn:hover,
+  .btn-detail:hover {
+    background: var(--btn-emerald-grad-hover);
+    box-shadow: var(--btn-emerald-shadow-hover);
+    transform: translateY(-3px) scale(1.015);
+  }
+
+  #explore-search-clear:hover,
+  #top-places-search-clear:hover {
+    background: var(--btn-slate-bg-hover);
+    color: var(--btn-slate-text);
+    box-shadow: var(--shadow-sm);
+    transform: translateY(-1px);
+  }
+
+  .directory-submit-btn:hover,
+  .dpl-search-btn:hover,
+  .sd-gmaps-btn:hover,
+  .state-card:hover .btn.state-btn,
+  .state-card .btn.state-btn:hover,
+  .attraction-modal .btn-maps:hover,
+  .detail-modal-actions #modal-maps-link:hover {
+    background: var(--btn-teal-grad-hover);
+    color: var(--btn-teal-text);
+    box-shadow: var(--btn-teal-shadow-hover);
+    transform: translateY(-3px) scale(1.015);
+  }
+
+  .sd-gmaps-btn:hover svg {
+    transform: translateY(-1px) scale(1.08);
+  }
+
+  #top-places .travel-diaries-discover-more-btn:hover,
+  .top-places-page .place-card .open-place-modal:hover,
+  .state-card:hover .btn.state-btn.state-btn--ut,
+  .state-card .btn.state-btn.state-btn--ut:hover {
+    background: var(--btn-gold-grad-hover);
+    color: var(--btn-gold-text);
+    box-shadow: var(--btn-gold-shadow-hover);
+    transform: translateY(-3px) scale(1.015);
+  }
+
+  #attractions .attraction-explore-btn:hover,
+  .explore-page .explore-card .explore-btn:hover,
+  .detail-modal-actions #modal-explore-link:hover {
+    background: var(--btn-copper-grad-hover);
+    color: var(--btn-copper-text);
+    box-shadow: var(--btn-copper-shadow-hover);
+    transform: translateY(-2.5px) scale(1.02);
+  }
+
+  .btn-outline:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--btn-teal-shadow);
+    transform: translateY(-2px);
+  }
+
+  .top-places-page .place-card .btn-outline:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--btn-teal-shadow);
+  }
+
+  /* Shine sweep trigger */
+  .ui-btn--shine:hover::after,
+  #attractions .attractions-discover-more-btn:hover::after,
+  #top-places .travel-diaries-discover-more-btn:hover::after,
+  .sd-gmaps-btn:hover::after,
+  .cs-hero .btn:not(.btn-outline):hover::after,
+  .detail-modal-actions .btn-primary:hover::after,
+  .attraction-modal .btn-maps:hover::after {
+    transform: translateX(260%) skewX(-18deg);
+    transition: transform var(--btn-dur-shine) var(--btn-ease-out);
+  }
+
+  /* Category / Filter Pill Hover Reveals (Navbar-consistent color mapping) */
+  .states-category-btn[data-category="all"]:hover,
+  .dl-category-btn[data-category="all"]:hover,
+  .dpl-pill-btn[data-category="all"]:hover,
+  .filter-tab[data-category="all"]:hover {
+    background: var(--btn-emerald-grad);
+    color: var(--btn-emerald-text);
+    border-color: var(--btn-emerald-border);
+    box-shadow: var(--btn-emerald-shadow);
+    transform: translateY(-2px);
+  }
+
+  .states-category-btn[data-category="states"]:hover,
+  .dl-category-btn[data-category="offbeat"]:hover,
+  .dpl-pill-btn[data-category="offbeat"]:hover,
+  .explore-page .filter-tab[data-category="nature"]:hover,
+  .explore-page .filter-tab[data-category="beaches"]:hover,
+  .top-places-page .filter-tab[data-category="beach"]:hover,
+  .top-places-page .filter-tab[data-category="beaches"]:hover,
+  .top-places-page .filter-tab[data-category="nature"]:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--btn-teal-shadow);
+    transform: translateY(-2px);
+  }
+
+  .states-category-btn[data-category="union-territories"]:hover,
+  .dl-category-btn[data-category="top-rated"]:hover,
+  .dpl-pill-btn[data-category="top-rated"]:hover,
+  .explore-page .filter-tab[data-category="heritage"]:hover,
+  .top-places-page .filter-tab:not([data-category="all"]):hover {
+    background: var(--btn-gold-grad);
+    color: var(--btn-gold-text);
+    border-color: var(--btn-gold-border);
+    box-shadow: var(--btn-gold-shadow);
+    transform: translateY(-2px);
+  }
+
+  .explore-page .filter-tab:not([data-category="all"]):hover,
+  .top-places-page .filter-tab[data-category="spiritual"]:hover,
+  .top-places-page .filter-tab[data-category="palaces"]:hover {
+    background: var(--btn-copper-grad);
+    color: var(--btn-copper-text);
+    border-color: var(--btn-copper-border);
+    box-shadow: var(--btn-copper-shadow);
+    transform: translateY(-2px);
+  }
+
+  /* Secondary Hover Micro-interactions (1-2px restrained lift, zero shine) */
+  .dpl-back-btn:hover,
+  .back-to-wb-btn:hover {
+    background: var(--btn-sage-bg-hover);
+    color: var(--btn-sage-text);
+    border-color: var(--btn-emerald-border);
+    box-shadow: var(--shadow);
+    transform: translateX(-2px);
+  }
+
+  .states-listing-back-btn:hover {
+    background: var(--btn-mist-bg-hover);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--shadow);
+    transform: translateX(-2px);
+  }
+
+  .btn-maps:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: var(--btn-teal-shadow);
+    transform: translateY(-1.5px);
+  }
+
+  .district-card:hover .district-card-btn,
+  .district-card-btn:hover {
+    background: var(--btn-teal-grad);
+    color: var(--btn-teal-text);
+    border-color: var(--btn-teal-border);
+    box-shadow: 0 4px 14px -2px rgba(17, 94, 89, 0.35);
+    transform: translateX(2px);
+  }
+
+  .sd-acc-btn:hover {
+    background: var(--btn-cream-bg);
+    color: var(--btn-cream-text);
+    border-color: var(--btn-gold-border);
+    transform: translateY(-1.5px);
+  }
+
+  .sd-acc-btn.sd-acc-btn-primary:hover {
+    background: var(--btn-emerald-grad-hover);
+    color: var(--btn-emerald-text);
+    box-shadow: var(--btn-emerald-shadow);
+  }
+
+  .sd-acc-btn:hover svg {
+    transform: translate(1.5px, -1.5px);
+  }
+
+  .detail-modal-actions .btn-secondary:hover {
+    background: var(--btn-slate-bg-hover);
+    color: var(--btn-slate-text);
+    transform: translateY(-1px);
+  }
+
+  .hero-video-toggle:hover {
+    background: rgba(6, 95, 70, 0.88);
+    border-color: rgba(167, 243, 208, 0.55);
+    transform: translateY(-1.5px);
+  }
+
+  #attractions .attractions-nav-arrow:not(:disabled):hover {
+    background: var(--btn-emerald-grad);
+    color: #ffffff;
+    border-color: var(--btn-emerald-border);
+    box-shadow: var(--btn-emerald-shadow);
+    transform: scale(1.06);
+  }
+
+  #top-places .travel-diaries-nav-arrow:not(:disabled):hover {
+    background: var(--btn-gold-grad);
+    color: var(--btn-gold-text);
+    border-color: var(--btn-gold-border);
+    box-shadow: var(--btn-gold-shadow);
+    transform: scale(1.06);
+  }
+
+  #top-places .travel-diaries-play-pause-btn:hover {
+    background: var(--btn-gold-grad);
+    color: var(--btn-gold-text);
+    border-color: var(--btn-gold-border);
+    transform: scale(1.05);
+  }
+
+  .social-link:hover {
+    background: var(--btn-emerald-grad);
+    color: #ffffff;
+    border-color: var(--btn-emerald-border);
+    box-shadow: var(--btn-emerald-shadow);
+    transform: translateY(-2px);
+  }
+}
+
+/* ------------------------------------------------------------
+   8. TOUCH & REDUCED MOTION SAFEGUARDS
+   ------------------------------------------------------------ */
+@media (hover: none), (pointer: coarse) {
+  .navbar .nav-links a:hover:not(.active),
+  .states-category-btn:hover,
+  .dl-category-btn:hover,
+  .btn:hover,
+  .btn-maps:hover,
+  .btn-detail:hover,
+  .sd-gmaps-btn:hover,
+  .social-link:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-btn,
+  .navbar .nav-links a,
+  .mobile-nav-link,
+  .theme-toggle .sun,
+  .theme-toggle .moon,
+  .btn,
+  .states-category-btn,
+  .dl-category-btn,
+  .dpl-pill-btn,
+  .filter-tab,
+  .dpl-back-btn,
+  .states-listing-back-btn,
+  .btn-maps,
+  .btn-detail,
+  .sd-gmaps-btn,
+  .sd-acc-btn,
+  .district-card-btn {
+    transition-duration: 0.001ms !important;
+  }
+
+  .ui-btn:hover,
+  .ui-btn:active,
+  .navbar .nav-links a:hover,
+  .navbar .nav-links a:active,
+  .mobile-nav-link:hover,
+  .mobile-nav-link:active,
+  .states-category-btn:hover,
+  .dl-category-btn:hover,
+  .btn:hover,
+  .sd-gmaps-btn:hover,
+  .btn-maps:hover,
+  .btn-detail:hover,
+  .sd-acc-btn:hover {
+    transform: none !important;
+  }
+
+  .ui-btn--shine::after,
+  #attractions .attractions-discover-more-btn::after,
+  #top-places .travel-diaries-discover-more-btn::after,
+  .sd-gmaps-btn::after,
+  .cs-hero .btn:not(.btn-outline)::after,
+  .detail-modal-actions .btn-primary::after,
+  .attraction-modal .btn-maps::after {
+    display: none !important;
+  }
+}

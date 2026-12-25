@@ -131,7 +131,12 @@ export default function Navbar() {
 
   const isHomeActive = location.pathname === '/' || location.pathname === '/index.html';
   const isExploreActive = location.pathname.startsWith('/explore');
-  const isStatesActive = location.pathname.startsWith('/states') || location.pathname.startsWith('/state') || location.pathname.includes('west-bengal');
+  const isStatesActive =
+    location.pathname.startsWith('/states') ||
+    location.pathname.startsWith('/state') ||
+    location.pathname.includes('west-bengal') ||
+    location.pathname.startsWith('/district') ||
+    location.pathname.startsWith('/places/');
   const isTopPlacesActive = location.pathname.startsWith('/top-places');
 
   return (
@@ -146,22 +151,39 @@ export default function Navbar() {
 
           <ul className="nav-links">
             <li>
-              <NavLink to="/" end className={({ isActive }) => (isActive ? 'active' : '')}>
+              <NavLink
+                to="/"
+                end
+                data-nav-theme="home"
+                className={({ isActive }) => (isActive || isHomeActive ? 'active' : '')}
+              >
                 Home
               </NavLink>
             </li>
             <li>
-              <NavLink to="/states" className={({ isActive }) => (isActive || isStatesActive ? 'active' : '')}>
+              <NavLink
+                to="/states"
+                data-nav-theme="states"
+                className={({ isActive }) => (isActive || isStatesActive ? 'active' : '')}
+              >
                 States
               </NavLink>
             </li>
             <li>
-              <NavLink to="/top-places" className={({ isActive }) => (isActive ? 'active' : '')}>
+              <NavLink
+                to="/top-places"
+                data-nav-theme="top-places"
+                className={({ isActive }) => (isActive || isTopPlacesActive ? 'active' : '')}
+              >
                 Top Places
               </NavLink>
             </li>
             <li>
-              <NavLink to="/explore" className={({ isActive }) => (isActive ? 'active' : '')}>
+              <NavLink
+                to="/explore"
+                data-nav-theme="explore"
+                className={({ isActive }) => (isActive || isExploreActive ? 'active' : '')}
+              >
                 Explore
               </NavLink>
             </li>
@@ -240,16 +262,37 @@ export default function Navbar() {
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
         </button>
-        <NavLink to="/" end onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink
+          to="/"
+          end
+          data-nav-theme="home"
+          onClick={closeMobileMenuForNav}
+          className={({ isActive }) => `mobile-nav-link ${isActive || isHomeActive ? 'active' : ''}`}
+        >
           Home
         </NavLink>
-        <NavLink to="/states" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive || isStatesActive ? 'active' : ''}`}>
+        <NavLink
+          to="/states"
+          data-nav-theme="states"
+          onClick={closeMobileMenuForNav}
+          className={({ isActive }) => `mobile-nav-link ${isActive || isStatesActive ? 'active' : ''}`}
+        >
           States
         </NavLink>
-        <NavLink to="/top-places" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink
+          to="/top-places"
+          data-nav-theme="top-places"
+          onClick={closeMobileMenuForNav}
+          className={({ isActive }) => `mobile-nav-link ${isActive || isTopPlacesActive ? 'active' : ''}`}
+        >
           Top Places
         </NavLink>
-        <NavLink to="/explore" onClick={closeMobileMenuForNav} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`}>
+        <NavLink
+          to="/explore"
+          data-nav-theme="explore"
+          onClick={closeMobileMenuForNav}
+          className={({ isActive }) => `mobile-nav-link ${isActive || isExploreActive ? 'active' : ''}`}
+        >
           Explore
         </NavLink>
       </div>
