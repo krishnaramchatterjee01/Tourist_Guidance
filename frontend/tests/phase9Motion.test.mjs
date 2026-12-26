@@ -70,16 +70,23 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
   test('Centralized motion.css & main.jsx define depth tokens, dark overrides, reduced motion, admin isolation, and shadow-only homepage carousel rules', () => {
     const mainJsx = fs.readFileSync(path.join(frontendRoot, 'src', 'main.jsx'), 'utf8');
     const motionCss = fs.readFileSync(path.join(frontendRoot, 'src', 'styles', 'motion.css'), 'utf8');
+    const styleCss = fs.readFileSync(path.join(frontendRoot, 'style.css'), 'utf8');
     const districtsCss = fs.readFileSync(path.join(frontendRoot, 'districts.css'), 'utf8');
     const touchJs = fs.readFileSync(path.join(frontendRoot, 'src', 'utils', 'touchFeedback.js'), 'utf8');
 
     assert.equal(mainJsx.includes("./styles/motion.css"), true);
+    assert.match(motionCss, /--elev-level1-rest/);
+    assert.match(motionCss, /--elev-level2-rest/);
+    assert.match(motionCss, /--elev-level3-rest/);
+    assert.match(motionCss, /--elev-dark-surface-2:\s*#101722/);
+    assert.match(motionCss, /--elev-dark-surface-3:\s*#131c29/);
     assert.match(motionCss, /--depth-rest-subtle/);
     assert.match(motionCss, /--depth-hover-moderate/);
     assert.match(motionCss, /--depth-hover-premium/);
     assert.match(motionCss, /--hp-sec2-shadow-rest/);
     assert.match(motionCss, /--hp-sec3-shadow-hover/);
     assert.match(motionCss, /\[data-theme="dark"\]/);
+    assert.match(motionCss, /@media\s*\(max-width:\s*768px\)/);
     assert.match(motionCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/);
     assert.match(motionCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 
@@ -96,9 +103,11 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     assert.equal(sec3Rule.includes('box-shadow: var(--hp-sec3-shadow-rest)'), true);
     assert.equal(sec3Rule.includes('transform'), false);
 
-    // Mobile containment must not clip layered card shadows
+    // Mobile containment must not clip layered card shadows on <=900px or <=768px cards
     assert.equal(districtsCss.includes('contain: layout style;'), true);
     assert.equal(districtsCss.includes('contain: layout style paint;'), false);
+    assert.equal(styleCss.includes('contain: layout style;'), true);
+    assert.equal(styleCss.includes('contain: layout style paint;'), false);
 
     // Non-protected card touch press selectors wired in touchFeedback
     for (const sel of ['.state-card', '.district-card', '.sd-nearby-item']) {

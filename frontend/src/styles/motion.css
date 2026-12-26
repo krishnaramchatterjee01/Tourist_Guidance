@@ -32,107 +32,166 @@
   --motion-perspective: 960px;
   --motion-tilt-deg: 1.2deg;
 
-  /* Light Mode Layered 3D Depth Shadows (Contact + Ambient + Surface Separation) */
-  --depth-rest-subtle:
-    0 1px 2px rgba(15, 23, 42, 0.06),
-    0 6px 16px -4px rgba(15, 23, 42, 0.08),
-    0 0 0 1px rgba(15, 23, 42, 0.04);
-  --depth-hover-subtle:
-    0 4px 10px -2px rgba(15, 23, 42, 0.08),
-    0 14px 28px -6px rgba(15, 23, 42, 0.14),
-    0 0 0 1px rgba(15, 23, 42, 0.06);
+  /* ============================================================
+     LIGHT MODE — FOUR-LEVEL PHYSICAL 3D ELEVATION TOKENS
+     Layers: (1) Contact grounding shadow, (2) Ambient depth halo,
+     (3) Deep spread falloff, (4) Neutral slate surface edge.
+     ============================================================ */
+  --elev-light-edge-subtle: rgba(15, 23, 42, 0.08);
+  --elev-light-edge-standard: rgba(15, 23, 42, 0.10);
+  --elev-light-edge-strong: rgba(15, 23, 42, 0.13);
 
-  --depth-rest-moderate:
-    0 2px 4px rgba(15, 23, 42, 0.06),
-    0 10px 24px -6px rgba(15, 23, 42, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.45);
-  --depth-hover-moderate:
-    0 6px 12px -2px rgba(15, 23, 42, 0.1),
-    0 20px 38px -8px rgba(15, 23, 42, 0.18),
-    0 0 0 1px rgba(255, 255, 255, 0.55);
+  /* LEVEL 1 — SUBTLE DEPTH (Accommodations, Nearby Cards, Info Panels) */
+  --elev-level1-rest:
+    0 1px 3px rgba(15, 23, 42, 0.09),
+    0 6px 16px rgba(15, 23, 42, 0.10),
+    0 12px 24px -10px rgba(15, 23, 42, 0.14),
+    0 0 0 1px var(--elev-light-edge-subtle);
+  --elev-level1-hover:
+    0 4px 8px rgba(15, 23, 42, 0.11),
+    0 12px 24px rgba(15, 23, 42, 0.15),
+    0 20px 36px -12px rgba(15, 23, 42, 0.20),
+    0 0 0 1px var(--elev-light-edge-standard);
 
-  --depth-rest-premium:
-    0 2px 6px rgba(15, 23, 42, 0.06),
-    0 12px 30px -6px rgba(15, 23, 42, 0.12),
-    0 0 0 1px rgba(255, 255, 255, 0.5);
-  --depth-hover-premium:
-    0 8px 16px -4px rgba(15, 23, 42, 0.12),
-    0 26px 46px -10px rgba(15, 23, 42, 0.2),
-    0 0 0 1px rgba(255, 255, 255, 0.65);
+  /* LEVEL 2 — STANDARD PREMIUM DEPTH (Destination, District, State/UT Cards) */
+  --elev-level2-rest:
+    0 2px 5px rgba(15, 23, 42, 0.11),
+    0 9px 22px rgba(15, 23, 42, 0.13),
+    0 18px 36px -14px rgba(15, 23, 42, 0.19),
+    0 0 0 1px var(--elev-light-edge-standard);
+  --elev-level2-hover:
+    0 5px 10px rgba(15, 23, 42, 0.13),
+    0 15px 30px rgba(15, 23, 42, 0.17),
+    0 28px 50px -14px rgba(15, 23, 42, 0.24),
+    0 0 0 1px var(--elev-light-edge-strong);
 
+  /* LEVEL 3 — FEATURED PREMIUM DEPTH (Homepage Carousels, Explore, Top Places) */
+  --elev-level3-rest:
+    0 3px 6px rgba(15, 23, 42, 0.12),
+    0 11px 26px rgba(15, 23, 42, 0.14),
+    0 22px 42px -14px rgba(15, 23, 42, 0.22),
+    0 0 0 1px var(--elev-light-edge-standard);
+  --elev-level3-hover:
+    0 7px 14px rgba(15, 23, 42, 0.15),
+    0 18px 36px rgba(15, 23, 42, 0.20),
+    0 32px 58px -14px rgba(15, 23, 42, 0.28),
+    0 0 0 1px var(--elev-light-edge-strong);
+
+  /* LEVEL 4 — INTERACTIVE / PRESS SHADOWS */
   --depth-press:
-    0 1px 3px rgba(15, 23, 42, 0.08),
-    0 4px 10px -2px rgba(15, 23, 42, 0.11);
+    0 2px 4px rgba(15, 23, 42, 0.12),
+    0 6px 14px -2px rgba(15, 23, 42, 0.16),
+    0 0 0 1px var(--elev-light-edge-strong);
+
+  /* Backwards-compatible Semantic Depth Aliases */
+  --depth-rest-subtle: var(--elev-level1-rest);
+  --depth-hover-subtle: var(--elev-level1-hover);
+  --depth-rest-moderate: var(--elev-level2-rest);
+  --depth-hover-moderate: var(--elev-level2-hover);
+  --depth-rest-premium: var(--elev-level3-rest);
+  --depth-hover-premium: var(--elev-level3-hover);
 
   /* Protected Homepage Carousel Section 3D Layered Depth Shadows */
   --hp-sec2-shadow-rest:
-    0 2px 5px rgba(15, 23, 42, 0.14),
-    0 10px 24px -6px rgba(15, 23, 42, 0.18),
-    0 20px 38px -14px rgba(15, 23, 42, 0.12);
+    0 3px 6px rgba(15, 23, 42, 0.18),
+    0 12px 26px rgba(15, 23, 42, 0.20),
+    0 24px 44px -14px rgba(15, 23, 42, 0.22),
+    0 0 0 1px rgba(15, 23, 42, 0.10);
   --hp-sec2-shadow-hover:
-    0 6px 12px rgba(15, 23, 42, 0.18),
-    0 22px 36px -10px rgba(15, 23, 42, 0.28),
-    0 34px 52px -16px rgba(15, 23, 42, 0.18);
+    0 8px 14px rgba(15, 23, 42, 0.24),
+    0 20px 38px rgba(15, 23, 42, 0.28),
+    0 36px 60px -14px rgba(15, 23, 42, 0.30),
+    0 0 0 1px rgba(15, 23, 42, 0.14);
 
   --hp-sec3-shadow-rest:
-    0 3px 6px rgba(0, 0, 0, 0.22),
-    0 12px 26px -6px rgba(0, 0, 0, 0.28),
-    0 22px 40px -14px rgba(15, 23, 42, 0.16);
+    0 3px 7px rgba(15, 23, 42, 0.22),
+    0 12px 28px rgba(15, 23, 42, 0.24),
+    0 24px 46px -14px rgba(0, 0, 0, 0.26),
+    0 0 0 1px rgba(15, 23, 42, 0.12);
   --hp-sec3-shadow-hover:
-    0 8px 14px rgba(0, 0, 0, 0.28),
-    0 24px 38px -10px rgba(0, 0, 0, 0.42),
-    0 36px 56px -18px rgba(15, 23, 42, 0.24);
+    0 9px 16px rgba(0, 0, 0, 0.30),
+    0 22px 40px rgba(0, 0, 0, 0.38),
+    0 38px 62px -16px rgba(15, 23, 42, 0.32),
+    0 0 0 1px rgba(15, 23, 42, 0.16);
 }
 
 [data-theme="dark"] {
-  --depth-rest-subtle:
-    0 2px 5px rgba(0, 0, 0, 0.36),
-    0 10px 24px -6px rgba(0, 0, 0, 0.46),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --depth-hover-subtle:
-    0 6px 12px rgba(0, 0, 0, 0.44),
-    0 18px 34px -8px rgba(0, 0, 0, 0.62),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  /* Dark Mode Elevated Navy Surface Tokens (calibrated separation over #050507 OLED canvas) */
+  --elev-dark-surface-1: #0e141f;
+  --elev-dark-surface-2: #101722;
+  --elev-dark-surface-3: #131c29;
+  --elev-dark-surface-hover: #162131;
+  --elev-dark-edge-subtle: rgba(148, 163, 184, 0.15);
+  --elev-dark-edge-standard: rgba(148, 163, 184, 0.19);
+  --elev-dark-edge-hover: rgba(148, 163, 184, 0.27);
 
-  --depth-rest-moderate:
-    0 3px 6px rgba(0, 0, 0, 0.4),
-    0 12px 28px -6px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --depth-hover-moderate:
-    0 8px 16px rgba(0, 0, 0, 0.48),
-    0 24px 44px -10px rgba(0, 0, 0, 0.68),
-    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  /* LEVEL 1 DARK — Subtle Luminous Depth */
+  --elev-level1-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px var(--elev-dark-edge-subtle),
+    0 4px 14px rgba(15, 23, 42, 0.56),
+    0 12px 28px -6px rgba(0, 0, 0, 0.72);
+  --elev-level1-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 0 0 1px var(--elev-dark-edge-hover),
+    0 8px 20px rgba(15, 23, 42, 0.66),
+    0 20px 38px -8px rgba(0, 0, 0, 0.84);
 
-  --depth-rest-premium:
-    0 3px 8px rgba(0, 0, 0, 0.42),
-    0 14px 32px -6px rgba(0, 0, 0, 0.56),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  --depth-hover-premium:
-    0 10px 20px rgba(0, 0, 0, 0.52),
-    0 28px 50px -10px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  /* LEVEL 2 DARK — Standard Premium Depth */
+  --elev-level2-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.17),
+    0 0 0 1px var(--elev-dark-edge-standard),
+    0 5px 18px rgba(15, 23, 42, 0.62),
+    0 16px 36px -8px rgba(0, 0, 0, 0.78);
+  --elev-level2-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px var(--elev-dark-edge-hover),
+    0 10px 24px rgba(15, 23, 42, 0.72),
+    0 24px 48px -10px rgba(0, 0, 0, 0.88),
+    0 0 22px -6px rgba(148, 163, 184, 0.12);
 
+  /* LEVEL 3 DARK — Featured Premium Depth */
+  --elev-level3-rest:
+    inset 0 1px 0 rgba(255, 255, 255, 0.19),
+    0 0 0 1px rgba(148, 163, 184, 0.21),
+    0 6px 20px rgba(15, 23, 42, 0.68),
+    0 18px 40px -8px rgba(0, 0, 0, 0.82);
+  --elev-level3-hover:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(148, 163, 184, 0.30),
+    0 12px 28px rgba(15, 23, 42, 0.76),
+    0 28px 56px -10px rgba(0, 0, 0, 0.92),
+    0 0 28px -6px rgba(148, 163, 184, 0.16);
+
+  /* LEVEL 4 DARK — Interactive Press */
   --depth-press:
-    0 1px 4px rgba(0, 0, 0, 0.45),
-    0 6px 14px -4px rgba(0, 0, 0, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 0 1px var(--elev-dark-edge-hover),
+    0 4px 12px rgba(0, 0, 0, 0.68);
 
   --hp-sec2-shadow-rest:
-    0 3px 8px rgba(0, 0, 0, 0.36),
-    0 14px 28px -6px rgba(0, 0, 0, 0.48),
-    0 0 0 1px rgba(255, 255, 255, 0.08);
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 0 0 1px rgba(148, 163, 184, 0.20),
+    0 6px 18px rgba(15, 23, 42, 0.64),
+    0 18px 38px -8px rgba(0, 0, 0, 0.82);
   --hp-sec2-shadow-hover:
-    0 8px 16px rgba(0, 0, 0, 0.44),
-    0 24px 42px -10px rgba(0, 0, 0, 0.62),
-    0 0 0 1px rgba(255, 255, 255, 0.15);
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(148, 163, 184, 0.28),
+    0 12px 26px rgba(15, 23, 42, 0.75),
+    0 28px 52px -10px rgba(0, 0, 0, 0.90),
+    0 0 24px -6px rgba(148, 163, 184, 0.15);
 
   --hp-sec3-shadow-rest:
-    0 3px 8px rgba(0, 0, 0, 0.38),
-    0 14px 28px -6px rgba(0, 0, 0, 0.46),
-    0 0 0 1px rgba(255, 255, 255, 0.07);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(148, 163, 184, 0.18),
+    0 6px 18px rgba(15, 23, 42, 0.62),
+    0 18px 38px -8px rgba(0, 0, 0, 0.80);
   --hp-sec3-shadow-hover:
-    0 10px 18px rgba(0, 0, 0, 0.46),
-    0 26px 44px -10px rgba(0, 0, 0, 0.64),
-    0 0 0 1px rgba(255, 255, 255, 0.14);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 0 1px rgba(148, 163, 184, 0.28),
+    0 12px 26px rgba(15, 23, 42, 0.74),
+    0 28px 52px -10px rgba(0, 0, 0, 0.90),
+    0 0 24px -6px rgba(148, 163, 184, 0.15);
 }
 
 /* ============================================================
@@ -160,22 +219,97 @@
 /* ============================================================
    2. ANIMATION 14 — NON-HOMEPAGE 3D ELEVATION & RESTING DEPTH
    ============================================================ */
+/* Level 3 — Featured Cards */
 .explore-page .explore-card,
 .top-places-page .place-card {
-  box-shadow: var(--depth-rest-premium);
+  box-shadow: var(--elev-level3-rest);
+  border-color: var(--elev-light-edge-standard);
 }
 
+/* Level 2 — Standard Premium Cards */
 .states-listing-page .state-card,
-.districts-container .district-card {
-  box-shadow: var(--depth-rest-moderate);
+.districts-container .district-card,
+.dpl-spots-grid .dpl-spot-card {
+  box-shadow: var(--elev-level2-rest);
 }
 
-.dpl-spots-grid .dpl-spot-card,
-.sd-card,
+.districts-container .district-card,
+.dpl-spots-grid .dpl-spot-card {
+  border-color: var(--elev-light-edge-standard);
+}
+
+/* Level 1 — Subtle Depth (Hotels, Nearby, Supporting Info Panels) */
+.sd-card:not(.sd-hero),
 .sd-acc-card,
 .sd-nearby-item,
 .dpl-informational-section {
-  box-shadow: var(--depth-rest-subtle);
+  box-shadow: var(--elev-level1-rest);
+}
+
+.sd-card:not(.sd-hero),
+.sd-nearby-item,
+.dpl-informational-section {
+  border-color: var(--elev-light-edge-subtle);
+}
+
+/* Dark Theme Surface Separation (Preserving photo overlay contrast on state & acc cards) */
+[data-theme="dark"] .explore-page .explore-card,
+[data-theme="dark"] .top-places-page .place-card {
+  background: var(--elev-dark-surface-3);
+  border-color: var(--elev-dark-edge-standard);
+}
+
+[data-theme="dark"] .districts-container .district-card,
+[data-theme="dark"] .dpl-spots-grid .dpl-spot-card {
+  background: var(--elev-dark-surface-2);
+  border-color: var(--elev-dark-edge-standard);
+}
+
+[data-theme="dark"] .sd-card:not(.sd-hero),
+[data-theme="dark"] .sd-nearby-item,
+[data-theme="dark"] .dpl-informational-section {
+  background: var(--elev-dark-surface-1);
+  border-color: var(--elev-dark-edge-subtle);
+}
+
+[data-theme="dark"] .states-listing-page .state-card,
+[data-theme="dark"] .sd-acc-card {
+  border-color: var(--elev-dark-edge-standard);
+}
+
+/* Level 4 — Keyboard Focus Elevation Ring (Accessibility without clipping) */
+.districts-container .district-card:focus-visible,
+.sd-nearby-item:focus-visible,
+.states-listing-page .state-card:has(:focus-visible),
+.explore-page .explore-card:has(:focus-visible),
+.top-places-page .place-card:has(:focus-visible),
+.dpl-spots-grid .dpl-spot-card:has(:focus-visible) {
+  box-shadow: var(--elev-level2-hover);
+}
+
+/* Mobile Compact Grid Shadow Calibration (320px-768px: crisp lift without neighbor smudge) */
+@media (max-width: 768px) {
+  :root {
+    --elev-level2-rest:
+      0 2px 4px rgba(15, 23, 42, 0.12),
+      0 7px 14px -3px rgba(15, 23, 42, 0.16),
+      0 0 0 1px rgba(15, 23, 42, 0.11);
+    --elev-level3-rest:
+      0 3px 6px rgba(15, 23, 42, 0.13),
+      0 9px 20px -4px rgba(15, 23, 42, 0.18),
+      0 0 0 1px rgba(15, 23, 42, 0.11);
+  }
+
+  [data-theme="dark"] {
+    --elev-level2-rest:
+      inset 0 1px 0 rgba(255, 255, 255, 0.19),
+      0 0 0 1px rgba(148, 163, 184, 0.22),
+      0 4px 12px -2px rgba(0, 0, 0, 0.78);
+    --elev-level3-rest:
+      inset 0 1px 0 rgba(255, 255, 255, 0.21),
+      0 0 0 1px rgba(148, 163, 184, 0.24),
+      0 6px 16px -3px rgba(0, 0, 0, 0.84);
+  }
 }
 
 /* Add missing subtle image micro-zoom on Nearby cards */
@@ -194,41 +328,66 @@
     transition:
       transform var(--motion-dur-hover) var(--motion-ease-out),
       box-shadow var(--motion-dur-hover) var(--motion-ease-out),
-      border-color var(--motion-dur-hover) var(--motion-ease-out);
+      border-color var(--motion-dur-hover) var(--motion-ease-out),
+      background-color var(--motion-dur-hover) var(--motion-ease-out);
   }
 
   /* Animation 14 Premium + restrained perspective (Explore & Top Places) */
   .explore-page .explore-card:hover,
   .top-places-page .place-card:hover {
     transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(var(--motion-lift-featured));
-    box-shadow: var(--depth-hover-premium);
+    box-shadow: var(--elev-level3-hover);
+    border-color: var(--elev-light-edge-strong);
+  }
+
+  [data-theme="dark"] .explore-page .explore-card:hover,
+  [data-theme="dark"] .top-places-page .place-card:hover {
+    background: var(--elev-dark-surface-hover);
+    border-color: var(--elev-dark-edge-hover);
   }
 
   /* Animation 14 Moderate + restrained perspective (States, UTs, Districts) */
   .states-listing-page .state-card:hover {
     transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(var(--motion-lift-standard));
-    box-shadow: var(--depth-hover-moderate);
+    box-shadow: var(--elev-level2-hover);
   }
 
   .districts-container .district-card:hover {
     transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(-6px);
-    box-shadow: var(--depth-hover-moderate);
+    box-shadow: var(--elev-level2-hover);
+    border-color: var(--elev-light-edge-strong);
   }
 
-  /* Animation 14 Subtle (Compact Spots, Accommodations, Nearby — NO tilt overlap) */
+  [data-theme="dark"] .districts-container .district-card:hover {
+    background: var(--elev-dark-surface-hover);
+    border-color: var(--elev-dark-edge-hover);
+  }
+
+  /* Animation 14 Subtle / Standard Compact Spots, Accommodations, Nearby */
   .dpl-spots-grid .dpl-spot-card:hover {
     transform: translateY(var(--motion-lift-compact));
-    box-shadow: var(--depth-hover-subtle);
+    box-shadow: var(--elev-level2-hover);
+    border-color: var(--elev-light-edge-strong);
+  }
+
+  [data-theme="dark"] .dpl-spots-grid .dpl-spot-card:hover {
+    background: var(--elev-dark-surface-hover);
+    border-color: var(--elev-dark-edge-hover);
   }
 
   .sd-acc-card:hover {
     transform: translateY(var(--motion-lift-compact));
-    box-shadow: var(--depth-hover-subtle);
+    box-shadow: var(--elev-level1-hover);
   }
 
   .sd-nearby-item:hover {
     transform: translateY(var(--motion-lift-subtle));
-    box-shadow: var(--depth-hover-subtle);
+    box-shadow: var(--elev-level1-hover);
+  }
+
+  [data-theme="dark"] .sd-nearby-item:hover {
+    background: var(--elev-dark-surface-2);
+    border-color: var(--elev-dark-edge-hover);
   }
 
   .sd-nearby-item:hover .sd-nearby-thumb img {
