@@ -90,6 +90,11 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     assert.match(motionCss, /--heading-dur:\s*700ms/);
     assert.match(motionCss, /--subheading-enter-y:\s*18px/);
     assert.match(motionCss, /--subheading-dur:\s*620ms/);
+    assert.match(motionCss, /--motion-dur-stagger:\s*500ms/);
+    assert.match(motionCss, /--motion-dur-scale:\s*520ms/);
+    assert.match(motionCss, /--motion-enter-scale:\s*0\.92/);
+    assert.match(motionCss, /--motion-enter-scale-grid:\s*0\.94/);
+    assert.match(motionCss, /--motion-stagger-step:\s*85ms/);
     assert.match(motionCss, /translateY\(var\(--motion-lift-restored\)\)/);
     assert.match(motionCss, /--elev-level1-rest/);
     assert.match(motionCss, /--elev-level2-rest/);
@@ -123,6 +128,16 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     // Legacy dlFadeUp standalone competing animation removed
     assert.equal(districtsCss.includes('animation: dlFadeUp'), false);
 
+    // Base outer shell must NOT block Section 3 entrance transform/transition with !important
+    const outerBaseRule = motionCss.match(/\.explore-page\s+\.explore-card,[\s\S]*?\.sd-nearby-item\s*\{[\s\S]*?\}/)?.[0] || '';
+    assert.equal(outerBaseRule.includes('transform: none !important'), false);
+    assert.equal(outerBaseRule.includes('transition: none !important'), false);
+
+    // useCardReveal uses pre-paint useLayoutEffect + History POP check
+    const cardHookSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'hooks', 'useCardReveal.js'), 'utf8');
+    assert.equal(cardHookSrc.includes('useLayoutEffect'), true);
+    assert.equal(cardHookSrc.includes('resolveIsTrueHistoryPop'), true);
+
     // Strictly no admin selectors in motion.css (excluding header comments)
     const strippedMotionCss = motionCss.replace(/\/\*[\s\S]*?\*\//g, '');
     assert.equal(strippedMotionCss.includes('.admin'), false);
@@ -155,19 +170,23 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     assert.equal(classifyCardMotionVariant('homepage-top-places')?.depth, 'animation-14-shadow-only');
 
     assert.equal(CARD_MOTION_MATRIX['state-card'].entrance, 'animation-12');
+    assert.equal(CARD_MOTION_MATRIX['state-card'].staggerStepMs, 85);
     assert.equal(CARD_MOTION_MATRIX['ut-card'].entrance, 'animation-12');
     assert.equal(CARD_MOTION_MATRIX['district-card'].entrance, 'animation-12');
-    assert.equal(CARD_MOTION_MATRIX['destination-card'].entrance, 'animation-11');
+    assert.equal(CARD_MOTION_MATRIX['destination-card'].entrance, 'animation-12');
+    assert.equal(CARD_MOTION_MATRIX['destination-card'].revealType, 'stagger-up');
+    assert.equal(CARD_MOTION_MATRIX['destination-card'].maxStaggerDelayMs, 280);
     assert.equal(CARD_MOTION_MATRIX['explore-card'].entrance, 'animation-13');
+    assert.equal(CARD_MOTION_MATRIX['explore-card'].staggerStepMs, 90);
     assert.equal(CARD_MOTION_MATRIX['top-places-card'].entrance, 'animation-13');
     assert.equal(CARD_MOTION_MATRIX['accommodation-card'].entrance, 'animation-11');
     assert.equal(CARD_MOTION_MATRIX['nearby-card'].entrance, 'animation-11');
     assert.equal(CARD_MOTION_MATRIX['info-section'].interaction, 'none');
 
-    // Bounded stagger never exceeds configured cap regardless of card count
-    assert.equal(computeBoundedStaggerDelayMs(0, { stepMs: 60, maxDelayMs: 180 }), 0);
-    assert.equal(computeBoundedStaggerDelayMs(2, { stepMs: 60, maxDelayMs: 180 }), 120);
-    assert.equal(computeBoundedStaggerDelayMs(25, { stepMs: 60, maxDelayMs: 180 }), 180);
+    // Bounded stagger never exceeds configured cap regardless of 49-card grid size
+    assert.equal(computeBoundedStaggerDelayMs(0, { stepMs: 70, maxDelayMs: 280 }), 0);
+    assert.equal(computeBoundedStaggerDelayMs(2, { stepMs: 70, maxDelayMs: 280 }), 140);
+    assert.equal(computeBoundedStaggerDelayMs(48, { stepMs: 70, maxDelayMs: 280 }), 280);
   });
 
   test('Protected homepage containers are completely rejected by attachViewportRevealObserver', () => {
@@ -200,35 +219,48 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     cleanup();
   });
 
-  test('Viewport reveal keeps in/above-viewport cards visible, reveals below-fold batches smoothly, and cleans up timers/observers', () => {
-    const inViewCard = createMockElement({ top: 240 });
-    const passedCard = createMockElement({ top: -180 }); // History POP restored scroll position
+  test('Phase 9E initial-viewport reveal, calibrated rootMargin, fast-scroll reconciliation, POP restoration, and cleanup work reliably', () => {
+    const inViewCardA = createMockElement({ top: 240 });
+    const inViewCardB = createMockElement({ top: 240 });
+    const passedCard = createMockElement({ top: -400 }); // Strictly above viewport (bottom = -120)
     const belowFoldA = createMockElement({ top: 1400 });
     const belowFoldB = createMockElement({ top: 1750 });
+    const skippedFastScrollCard = createMockElement({ top: 2100 });
 
     const observed = [];
+    const scrollListeners = new Map();
     let ioCallback = null;
+    let ioOptions = null;
     let disconnected = false;
     let clearedTimers = 0;
+    const rafQueue = [];
 
     const container = {
+      offsetHeight: 900,
       closest: () => null,
-      querySelectorAll: () => [inViewCard, passedCard, belowFoldA, belowFoldB]
+      querySelectorAll: () => [inViewCardA, inViewCardB, passedCard, belowFoldA, belowFoldB, skippedFastScrollCard]
     };
 
     const fakeWin = {
       innerHeight: 800,
+      scrollY: 0,
+      document: { documentElement: { scrollHeight: 4000 } },
       matchMedia: () => ({ matches: false }),
-      setTimeout: (fn) => {
-        const id = { fn };
-        return id;
+      requestAnimationFrame: (fn) => {
+        rafQueue.push(fn);
+        return rafQueue.length;
       },
+      cancelAnimationFrame: () => {},
+      addEventListener: (evt, fn) => scrollListeners.set(evt, fn),
+      removeEventListener: (evt) => scrollListeners.delete(evt),
+      setTimeout: (fn) => ({ fn }),
       clearTimeout: () => {
         clearedTimers += 1;
       },
       IntersectionObserver: class {
-        constructor(cb) {
+        constructor(cb, opts) {
           ioCallback = cb;
+          ioOptions = opts;
         }
         observe(el) {
           observed.push(el);
@@ -243,36 +275,109 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     const cleanup = attachViewportRevealObserver(container, {
       selector: '.district-card',
       variant: 'stagger-up',
-      staggerStepMs: 60,
-      maxStaggerDelayMs: 180,
+      staggerStepMs: 85,
+      maxStaggerDelayMs: 340,
       win: fakeWin
     });
 
-    // Above/in-viewport cards must stay immediately visible without pending flicker
-    assert.equal(inViewCard.getAttribute('data-motion-state'), 'entered');
+    // DEFECT 02: Desktop IO uses negative bottom rootMargin (-36px) & 0.08 threshold
+    assert.equal(ioOptions.rootMargin, '0px 0px -36px 0px');
+    assert.equal(ioOptions.threshold, 0.08);
+
+    // DEFECT 01 fixed: initial visible cards start pre-paint 'pending', NOT bypassed as 'entered';
+    // already-scrolled-above card stays immediately 'entered'
+    assert.equal(inViewCardA.getAttribute('data-motion-state'), 'pending');
+    assert.equal(inViewCardB.getAttribute('data-motion-state'), 'pending');
     assert.equal(passedCard.getAttribute('data-motion-state'), 'entered');
     assert.equal(belowFoldA.getAttribute('data-motion-state'), 'pending');
-    assert.equal(belowFoldB.getAttribute('data-motion-state'), 'pending');
-    assert.deepEqual(observed, [belowFoldA, belowFoldB]);
+    assert.deepEqual(observed, [belowFoldA, belowFoldB, skippedFastScrollCard]);
 
-    // Trigger IO batch intersection
+    // First RAF launches staggered initial-viewport entrance
+    assert.equal(rafQueue.length, 1);
+    rafQueue.shift()(16);
+    assert.equal(inViewCardA.getAttribute('data-motion-state'), 'entering');
+    assert.equal(inViewCardB.getAttribute('data-motion-state'), 'entering');
+    assert.equal(inViewCardB.style.getPropertyValue('--motion-delay'), '85ms');
+
+    inViewCardA.dispatchEvent({ type: 'transitionend', target: inViewCardA, propertyName: 'box-shadow', elapsedTime: 0.2 });
+    assert.equal(inViewCardA.getAttribute('data-motion-state'), 'entering');
+    inViewCardA.dispatchEvent({ type: 'transitionend', target: inViewCardA, propertyName: 'opacity', elapsedTime: 0 });
+    assert.equal(inViewCardA.getAttribute('data-motion-state'), 'entering');
+    inViewCardA.dispatchEvent({ type: 'transitionend', target: inViewCardA, propertyName: 'opacity', elapsedTime: 0.5 });
+    assert.equal(inViewCardA.getAttribute('data-motion-state'), 'entered');
+    assert.equal(inViewCardA.style.getPropertyValue('--motion-delay'), '');
+
+    // DEFECT 05 fixed: non-intersecting scrolled-past IO entry becomes immediately entered, not stuck pending
     ioCallback([
-      { isIntersecting: true, intersectionRatio: 0.4, target: belowFoldA },
-      { isIntersecting: true, intersectionRatio: 0.2, target: belowFoldB }
+      { isIntersecting: true, intersectionRatio: 0.4, target: belowFoldB, boundingClientRect: { top: 600, bottom: 880, left: 300 } },
+      { isIntersecting: true, intersectionRatio: 0.2, target: belowFoldA, boundingClientRect: { top: 500, bottom: 780, left: 0 } },
+      { isIntersecting: false, intersectionRatio: 0, target: skippedFastScrollCard, boundingClientRect: { top: -350, bottom: -70, left: 0 } }
     ]);
 
     assert.equal(belowFoldA.getAttribute('data-motion-state'), 'entering');
     assert.equal(belowFoldB.getAttribute('data-motion-state'), 'entering');
-    assert.equal(belowFoldB.style.getPropertyValue('--motion-delay'), '60ms');
-
-    // Cleanly settles on transitionend so hover transform is unblocked
-    belowFoldA.dispatchEvent({ type: 'transitionend', target: belowFoldA });
-    assert.equal(belowFoldA.getAttribute('data-motion-state'), 'entered');
+    // Sorted visually (belowFoldA top 500 before belowFoldB top 600)
     assert.equal(belowFoldA.style.getPropertyValue('--motion-delay'), '');
+    assert.equal(belowFoldB.style.getPropertyValue('--motion-delay'), '85ms');
+    assert.equal(skippedFastScrollCard.getAttribute('data-motion-state'), 'entered');
+
+    // Scroll listener automatically detaches once pendingSet empties
+    assert.equal(scrollListeners.has('scroll'), false);
 
     cleanup();
     assert.equal(disconnected, true);
-    assert.ok(clearedTimers >= 2);
+    assert.ok(clearedTimers >= 3);
+
+    // True History POP immediately marks cards entered without initial entrance animation
+    const popCard = createMockElement({ top: 200 });
+    attachViewportRevealObserver(
+      { closest: () => null, querySelectorAll: () => [popCard] },
+      { selector: '.district-card', variant: 'stagger-up', isHistoryPop: true, win: fakeWin }
+    );
+    assert.equal(popCard.getAttribute('data-motion-state'), 'entered');
+  });
+
+  test('Scroll reconciler rescues rapidly skipped pending cards even if IntersectionObserver missed them', () => {
+    let topVal = 2000;
+    const fastCard = createMockElement({ top: 2000 });
+    fastCard.getBoundingClientRect = () => ({ top: topVal, bottom: topVal + 280, left: 0, right: 300, width: 300, height: 280 });
+    const rafQueue = [];
+    const scrollListeners = new Map();
+
+    const cleanup = attachViewportRevealObserver(
+      { offsetHeight: 800, closest: () => null, querySelectorAll: () => [fastCard] },
+      {
+        selector: '.dpl-spot-card',
+        variant: 'stagger-up',
+        win: {
+          innerHeight: 800,
+          scrollY: 0,
+          document: { documentElement: { scrollHeight: 5000 } },
+          matchMedia: () => ({ matches: false }),
+          requestAnimationFrame: (fn) => { rafQueue.push(fn); return rafQueue.length; },
+          cancelAnimationFrame: () => {},
+          addEventListener: (evt, fn) => scrollListeners.set(evt, fn),
+          removeEventListener: (evt) => scrollListeners.delete(evt),
+          setTimeout: () => 1,
+          clearTimeout: () => {},
+          IntersectionObserver: class {
+            observe() {}
+            unobserve() {}
+            disconnect() {}
+          }
+        }
+      }
+    );
+
+    assert.equal(fastCard.getAttribute('data-motion-state'), 'pending');
+    // Simulate instant scrollbar jump past fastCard above viewport without IO firing
+    topVal = -420;
+    scrollListeners.get('scroll')();
+    assert.equal(rafQueue.length, 1);
+    rafQueue.shift()(32);
+    assert.equal(fastCard.getAttribute('data-motion-state'), 'entered');
+    assert.equal(scrollListeners.has('scroll'), false);
+    cleanup();
   });
 
   test('Fail-safe visibility engages under prefers-reduced-motion or missing IntersectionObserver', () => {

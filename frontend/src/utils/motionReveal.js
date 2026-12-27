@@ -28,8 +28,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-12',
     depth: 'animation-14-moderate',
     revealType: 'stagger-up',
-    staggerStepMs: 60,
-    maxStaggerDelayMs: 180
+    staggerStepMs: 85,
+    maxStaggerDelayMs: 340
   }),
   'ut-card': Object.freeze({
     id: 'ut-card',
@@ -37,8 +37,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-12',
     depth: 'animation-14-moderate',
     revealType: 'stagger-up',
-    staggerStepMs: 60,
-    maxStaggerDelayMs: 180
+    staggerStepMs: 85,
+    maxStaggerDelayMs: 340
   }),
   'district-card': Object.freeze({
     id: 'district-card',
@@ -46,17 +46,17 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-12',
     depth: 'animation-14-moderate',
     revealType: 'stagger-up',
-    staggerStepMs: 60,
-    maxStaggerDelayMs: 180
+    staggerStepMs: 85,
+    maxStaggerDelayMs: 340
   }),
   'destination-card': Object.freeze({
     id: 'destination-card',
     interaction: 'animation-10',
-    entrance: 'animation-11',
+    entrance: 'animation-12',
     depth: 'animation-14-subtle',
-    revealType: 'fade-up',
-    staggerStepMs: 0,
-    maxStaggerDelayMs: 0
+    revealType: 'stagger-up',
+    staggerStepMs: 70,
+    maxStaggerDelayMs: 280
   }),
   'explore-card': Object.freeze({
     id: 'explore-card',
@@ -64,8 +64,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-13',
     depth: 'animation-14-premium',
     revealType: 'scale-reveal',
-    staggerStepMs: 45,
-    maxStaggerDelayMs: 135
+    staggerStepMs: 90,
+    maxStaggerDelayMs: 360
   }),
   'top-places-card': Object.freeze({
     id: 'top-places-card',
@@ -73,8 +73,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-13',
     depth: 'animation-14-premium',
     revealType: 'scale-reveal',
-    staggerStepMs: 45,
-    maxStaggerDelayMs: 135
+    staggerStepMs: 90,
+    maxStaggerDelayMs: 360
   }),
   'accommodation-card': Object.freeze({
     id: 'accommodation-card',
@@ -82,8 +82,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-11',
     depth: 'animation-14-subtle',
     revealType: 'fade-up',
-    staggerStepMs: 0,
-    maxStaggerDelayMs: 0
+    staggerStepMs: 75,
+    maxStaggerDelayMs: 225
   }),
   'nearby-card': Object.freeze({
     id: 'nearby-card',
@@ -91,8 +91,8 @@ export const CARD_MOTION_MATRIX = Object.freeze({
     entrance: 'animation-11',
     depth: 'animation-14-subtle',
     revealType: 'fade-up',
-    staggerStepMs: 0,
-    maxStaggerDelayMs: 0
+    staggerStepMs: 75,
+    maxStaggerDelayMs: 225
   }),
   'info-section': Object.freeze({
     id: 'info-section',
@@ -132,22 +132,45 @@ export function isProtectedHomepageElement(el) {
   );
 }
 
+function sortElementsVisualOrder(list) {
+  if (!Array.isArray(list) || list.length <= 1) return list;
+  return list
+    .map((el, index) => {
+      const r = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+      return {
+        el,
+        index,
+        row: r ? Math.round(r.top / 24) : 0,
+        left: r ? r.left : index
+      };
+    })
+    .sort((a, b) => (a.row !== b.row ? a.row - b.row : a.left !== b.left ? a.left - b.left : a.index - b.index))
+    .map((item) => item.el);
+}
+
 /**
- * Attaches a single shared IntersectionObserver to a non-homepage card container.
+ * Attaches a single shared IntersectionObserver + lightweight fast-scroll reconciler
+ * to a non-homepage card container.
  * - Never attaches to protected homepage carousels (#attractions, #top-places).
- * - Immediately reveals cards already in or above the viewport (including History POP
- *   restored scroll positions) without hiding previously visible content.
- * - Transitions entered cards to data-motion-state="entered" cleanly so hover/press
- *   transforms never conflict with entrance transforms.
+ * - Executes pre-paint initial-viewport entrance animation on fresh page entries without
+ *   flash-then-hide (fixing DEFECT 01).
+ * - Uses negative bottom rootMargin + 0.08 threshold on desktop to prevent premature offscreen
+ *   triggering (fixing DEFECT 02).
+ * - Keeps POP history restorations, reduced-motion users, and already-scrolled-above cards
+ *   immediately visible ('entered').
+ * - Guarantees zero permanently stuck 'pending' cards during rapid scrolling (DEFECT 05).
  */
 export function attachViewportRevealObserver(
   containerEl,
   {
     selector = '',
-    variant = 'fade-up',
-    staggerStepMs = 60,
-    maxStaggerDelayMs = 180,
-    settleTimeoutMs = 750,
+    variant = 'stagger-up',
+    staggerStepMs = 85,
+    maxStaggerDelayMs = 340,
+    settleTimeoutMs = 850,
+    isHistoryPop = false,
+    rootMargin = null,
+    threshold = null,
     win = typeof window !== 'undefined' ? window : null
   } = {}
 ) {
@@ -168,47 +191,56 @@ export function attachViewportRevealObserver(
     return () => {};
   }
 
-  const timers = new Set();
-  const cleanupListeners = [];
-
   const markEnteredImmediately = (el) => {
+    if (!el) return;
     el.setAttribute('data-motion-reveal', variant);
     el.style.removeProperty('--motion-delay');
     el.setAttribute('data-motion-state', 'entered');
   };
 
-  if (reduced || typeof win.IntersectionObserver !== 'function') {
+  if (reduced || isHistoryPop || typeof win.IntersectionObserver !== 'function') {
     for (const el of elements) {
       markEnteredImmediately(el);
     }
     return () => {};
   }
 
-  const vh = win.innerHeight || 800;
-  const pending = [];
+  const isMobile =
+    typeof win.matchMedia === 'function' && Boolean(win.matchMedia('(max-width: 768px)').matches);
+  const activeStepMs = isMobile ? Math.round(staggerStepMs * 0.72) : staggerStepMs;
+  const activeMaxDelayMs = isMobile ? Math.round(maxStaggerDelayMs * 0.72) : maxStaggerDelayMs;
+  const activeRootMargin = rootMargin || (isMobile ? '0px 0px -20px 0px' : '0px 0px -36px 0px');
+  const activeThreshold = typeof threshold === 'number' ? threshold : (isMobile ? 0.06 : 0.08);
+  const bottomInsetPx = isMobile ? 20 : 36;
 
-  for (const el of elements) {
-    if (el.getAttribute('data-motion-state') === 'entered') {
-      continue;
-    }
-
-    const rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
-    // Elements above or within the initial/restored viewport remain immediately visible
-    if (!rect || rect.top <= vh + 24) {
-      markEnteredImmediately(el);
-    } else {
-      el.setAttribute('data-motion-reveal', variant);
-      el.setAttribute('data-motion-state', 'pending');
-      pending.push(el);
-    }
-  }
-
-  if (!pending.length) {
-    return () => {};
-  }
-
+  const vh = win.innerHeight || 900;
+  const timers = new Set();
+  const rafIds = new Set();
+  const cleanupListeners = [];
+  const initialVisible = [];
+  const belowFold = [];
+  const pendingSet = new Set();
   let io = null;
+  let scrollSyncRaf = null;
+  let scrollListenersAttached = false;
   let disposed = false;
+
+  const scheduleRaf = (fn) => {
+    if (typeof win.requestAnimationFrame === 'function') {
+      const id = win.requestAnimationFrame((ts) => {
+        rafIds.delete(id);
+        fn(ts);
+      });
+      rafIds.add(id);
+      return id;
+    }
+    const tid = win.setTimeout(() => {
+      timers.delete(tid);
+      fn(Date.now());
+    }, 16);
+    timers.add(tid);
+    return tid;
+  };
 
   const finalizeElement = (el) => {
     if (disposed || !el) return;
@@ -218,14 +250,39 @@ export function attachViewportRevealObserver(
     }
   };
 
+  const detachScrollReconciler = () => {
+    if (!scrollListenersAttached) return;
+    scrollListenersAttached = false;
+    if (typeof win.removeEventListener === 'function') {
+      win.removeEventListener('scroll', onScrollOrResize);
+      win.removeEventListener('resize', onScrollOrResize);
+    }
+    if (scrollSyncRaf !== null && typeof win.cancelAnimationFrame === 'function') {
+      win.cancelAnimationFrame(scrollSyncRaf);
+      scrollSyncRaf = null;
+    }
+  };
+
+  const markSettledOut = (el) => {
+    pendingSet.delete(el);
+    if (io && typeof io.unobserve === 'function') {
+      io.unobserve(el);
+    }
+    if (pendingSet.size === 0) {
+      detachScrollReconciler();
+    }
+  };
+
   const triggerElementEntrance = (el, batchIndex) => {
     if (disposed || !el) return;
+    markSettledOut(el);
+
     const state = el.getAttribute('data-motion-state');
     if (state === 'entering' || state === 'entered') return;
 
     const delayMs = computeBoundedStaggerDelayMs(batchIndex, {
-      stepMs: staggerStepMs,
-      maxDelayMs: maxStaggerDelayMs
+      stepMs: activeStepMs,
+      maxDelayMs: activeMaxDelayMs
     });
 
     if (delayMs > 0) {
@@ -234,10 +291,17 @@ export function attachViewportRevealObserver(
       el.style.removeProperty('--motion-delay');
     }
 
+    el.setAttribute('data-motion-reveal', variant);
     el.setAttribute('data-motion-state', 'entering');
 
     const onEnd = (e) => {
       if (e && e.target !== el) return;
+      if (e && e.propertyName && e.propertyName !== 'opacity' && e.propertyName !== 'transform') {
+        return;
+      }
+      if (e && typeof e.elapsedTime === 'number' && e.elapsedTime <= 0) {
+        return;
+      }
       el.removeEventListener('transitionend', onEnd);
       finalizeElement(el);
     };
@@ -253,31 +317,149 @@ export function attachViewportRevealObserver(
     timers.add(fallbackId);
   };
 
-  io = new win.IntersectionObserver(
-    (entries) => {
-      if (disposed) return;
-      let batchIndex = 0;
-      for (const entry of entries) {
-        if (!entry.isIntersecting && entry.intersectionRatio <= 0) continue;
-        const target = entry.target;
-        if (io) io.unobserve(target);
-        triggerElementEntrance(target, batchIndex);
-        batchIndex += 1;
-      }
-    },
-    { threshold: 0.04, rootMargin: '0px 0px 36px 0px' }
-  );
+  const reconcilePending = () => {
+    scrollSyncRaf = null;
+    if (disposed || pendingSet.size === 0) {
+      detachScrollReconciler();
+      return;
+    }
 
-  for (const el of pending) {
-    io.observe(el);
+    const currentVh = win.innerHeight || vh;
+    const doc = win.document;
+    const docHeight = doc?.documentElement?.scrollHeight || 0;
+    const currentScrollY = Number(win.scrollY || 0);
+    const atPageBottom = docHeight > 0 && currentScrollY + currentVh >= docHeight - 24;
+
+    const scrolledPast = [];
+    const nowVisible = [];
+
+    for (const el of Array.from(pendingSet)) {
+      if (el.isConnected === false) {
+        pendingSet.delete(el);
+        continue;
+      }
+      const r = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+      if (!r) continue;
+
+      if (r.bottom <= 12) {
+        scrolledPast.push(el);
+      } else if (r.top < (atPageBottom ? currentVh : currentVh - bottomInsetPx) && r.bottom > 0) {
+        nowVisible.push(el);
+      }
+    }
+
+    for (const el of scrolledPast) {
+      markSettledOut(el);
+      markEnteredImmediately(el);
+    }
+
+    if (nowVisible.length > 0) {
+      const ordered = sortElementsVisualOrder(nowVisible);
+      ordered.forEach((el, idx) => triggerElementEntrance(el, idx));
+    }
+
+    if (pendingSet.size === 0) {
+      detachScrollReconciler();
+    }
+  };
+
+  function onScrollOrResize() {
+    if (disposed || pendingSet.size === 0 || scrollSyncRaf !== null) return;
+    if (typeof win.requestAnimationFrame === 'function') {
+      scrollSyncRaf = win.requestAnimationFrame(reconcilePending);
+    } else {
+      reconcilePending();
+    }
+  }
+
+  for (const el of elements) {
+    const existingState = el.getAttribute('data-motion-state');
+    if (existingState === 'entered' || existingState === 'entering') {
+      continue;
+    }
+
+    const rect = typeof el.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+    if (rect && rect.bottom <= -8) {
+      markEnteredImmediately(el);
+      continue;
+    }
+
+    el.setAttribute('data-motion-reveal', variant);
+    el.setAttribute('data-motion-state', 'pending');
+
+    if (!rect || (rect.top < vh * 0.98 && rect.bottom > -8)) {
+      initialVisible.push(el);
+    } else {
+      belowFold.push(el);
+      pendingSet.add(el);
+    }
+  }
+
+  if (initialVisible.length > 0) {
+    // Force initial pending opacity/scale to compute pre-paint before triggering entrance wave
+    void containerEl.offsetHeight;
+    const orderedInitial = sortElementsVisualOrder(initialVisible);
+    scheduleRaf(() => {
+      if (disposed) return;
+      orderedInitial.forEach((el, idx) => triggerElementEntrance(el, idx));
+    });
+  }
+
+  if (belowFold.length > 0) {
+    io = new win.IntersectionObserver(
+      (entries) => {
+        if (disposed) return;
+        const scrolledPastBatch = [];
+        const enteringBatch = [];
+
+        for (const entry of entries) {
+          const target = entry.target;
+          if (!entry.isIntersecting && entry.intersectionRatio <= 0) {
+            if (entry.boundingClientRect && entry.boundingClientRect.bottom <= 12) {
+              scrolledPastBatch.push(target);
+            }
+            continue;
+          }
+          enteringBatch.push(target);
+        }
+
+        for (const el of scrolledPastBatch) {
+          markSettledOut(el);
+          markEnteredImmediately(el);
+        }
+
+        if (enteringBatch.length > 0) {
+          const ordered = sortElementsVisualOrder(enteringBatch);
+          ordered.forEach((el, idx) => triggerElementEntrance(el, idx));
+        }
+      },
+      { threshold: activeThreshold, rootMargin: activeRootMargin }
+    );
+
+    for (const el of belowFold) {
+      io.observe(el);
+    }
+
+    if (typeof win.addEventListener === 'function') {
+      scrollListenersAttached = true;
+      win.addEventListener('scroll', onScrollOrResize, { passive: true });
+      win.addEventListener('resize', onScrollOrResize, { passive: true });
+    }
   }
 
   return () => {
     disposed = true;
+    detachScrollReconciler();
     if (io) {
       io.disconnect();
       io = null;
     }
+    for (const rid of rafIds) {
+      if (typeof win.cancelAnimationFrame === 'function') {
+        win.cancelAnimationFrame(rid);
+      }
+    }
+    rafIds.clear();
     for (const id of timers) {
       win.clearTimeout(id);
     }
@@ -286,6 +468,19 @@ export function attachViewportRevealObserver(
       off();
     }
     cleanupListeners.length = 0;
+    pendingSet.clear();
+
+    for (const el of elements) {
+      const st = el.getAttribute('data-motion-state');
+      if (st === 'pending' || st === 'entering') {
+        el.style.removeProperty('--motion-delay');
+        if (typeof el.removeAttribute === 'function') {
+          el.removeAttribute('data-motion-state');
+        } else {
+          el.setAttribute('data-motion-state', 'entered');
+        }
+      }
+    }
   };
 }
 

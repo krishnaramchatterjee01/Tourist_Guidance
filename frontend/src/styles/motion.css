@@ -12,9 +12,9 @@
   --motion-dur-hover-enter: 370ms;
   --motion-dur-hover-return: 310ms;
   --motion-dur-hover: var(--motion-dur-hover-return);
-  --motion-dur-entrance: 390ms;
-  --motion-dur-stagger: 440ms;
-  --motion-dur-scale: 420ms;
+  --motion-dur-entrance: 460ms;
+  --motion-dur-stagger: 500ms;
+  --motion-dur-scale: 520ms;
   --motion-dur-image: 520ms;
   --motion-dur-press: 135ms;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -34,10 +34,12 @@
   --motion-lift-subtle: -4px;
   --motion-img-zoom: 1.05;
   --motion-press-scale: 0.982;
-  --motion-enter-y: 14px;
-  --motion-enter-y-stagger: 16px;
-  --motion-enter-scale: 0.955;
-  --motion-stagger-step: 60ms;
+  --motion-enter-y: 16px;
+  --motion-enter-y-stagger: 20px;
+  --motion-enter-scale: 0.92;
+  --motion-enter-scale-grid: 0.94;
+  --motion-enter-scale-subtle: 0.96;
+  --motion-stagger-step: 85ms;
   --motion-perspective: 900px;
   --motion-perspective-compact: 940px;
   --motion-tilt-featured-deg: 3.6deg;
@@ -254,8 +256,8 @@
   -webkit-backdrop-filter: none !important;
   overflow: visible !important;
   padding: 0 !important;
-  transition: none !important;
-  transform: none !important;
+  transition: none;
+  transform: none;
 }
 
 .card-3d-surface {
@@ -362,6 +364,15 @@
 /* Mobile Compact Grid & Heading Calibration (<= 768px) */
 @media (max-width: 768px) {
   :root {
+    --motion-dur-entrance: 390ms;
+    --motion-dur-stagger: 430ms;
+    --motion-dur-scale: 440ms;
+    --motion-enter-y: 12px;
+    --motion-enter-y-stagger: 14px;
+    --motion-enter-scale: 0.945;
+    --motion-enter-scale-grid: 0.955;
+    --motion-enter-scale-subtle: 0.97;
+
     --heading-enter-y: 16px;
     --heading-dur: 540ms;
     --subheading-enter-y: 11px;
@@ -539,41 +550,41 @@
    ============================================================ */
 [data-motion-reveal="fade-up"][data-motion-state="pending"] {
   opacity: 0;
-  transform: translate3d(0, var(--motion-enter-y), 0);
+  transform: translate3d(0, var(--motion-enter-y), 0) scale(var(--motion-enter-scale-subtle));
 }
 
 [data-motion-reveal="fade-up"][data-motion-state="entering"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity var(--motion-dur-entrance) var(--motion-ease-out),
-    transform var(--motion-dur-entrance) var(--motion-ease-out);
+    opacity var(--motion-dur-entrance) var(--motion-ease-smooth) var(--motion-delay, 0ms),
+    transform var(--motion-dur-entrance) var(--motion-ease-smooth) var(--motion-delay, 0ms);
 }
 
 [data-motion-reveal="stagger-up"][data-motion-state="pending"] {
   opacity: 0;
-  transform: translate3d(0, var(--motion-enter-y-stagger), 0);
+  transform: translate3d(0, var(--motion-enter-y-stagger), 0) scale(var(--motion-enter-scale-grid));
 }
 
 [data-motion-reveal="stagger-up"][data-motion-state="entering"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity var(--motion-dur-stagger) var(--motion-ease-out) var(--motion-delay, 0ms),
-    transform var(--motion-dur-stagger) var(--motion-ease-out) var(--motion-delay, 0ms);
+    opacity var(--motion-dur-stagger) var(--motion-ease-smooth) var(--motion-delay, 0ms),
+    transform var(--motion-dur-stagger) var(--motion-ease-smooth) var(--motion-delay, 0ms);
 }
 
 [data-motion-reveal="scale-reveal"][data-motion-state="pending"] {
   opacity: 0;
-  transform: scale(var(--motion-enter-scale));
+  transform: translate3d(0, var(--motion-enter-y), 0) scale(var(--motion-enter-scale));
 }
 
 [data-motion-reveal="scale-reveal"][data-motion-state="entering"] {
   opacity: 1;
-  transform: scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
   transition:
-    opacity var(--motion-dur-scale) var(--motion-ease-out) var(--motion-delay, 0ms),
-    transform var(--motion-dur-scale) var(--motion-ease-out) var(--motion-delay, 0ms);
+    opacity var(--motion-dur-scale) var(--motion-ease-smooth) var(--motion-delay, 0ms),
+    transform var(--motion-dur-scale) var(--motion-ease-smooth) var(--motion-delay, 0ms);
 }
 
 /* ============================================================
