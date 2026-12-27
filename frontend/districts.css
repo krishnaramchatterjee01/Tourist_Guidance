@@ -1525,18 +1525,6 @@
   -webkit-backdrop-filter: none;
   text-align: center;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
-  animation: dlFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes dlFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 
 /* District Landing Search Bar */

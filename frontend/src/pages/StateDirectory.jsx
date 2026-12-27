@@ -4,6 +4,7 @@ import { getStateBySlug } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import useBackgroundImage from '../hooks/useBackgroundImage';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 
 export default function StateDirectory() {
   const { stateSlug: paramSlug } = useParams();
@@ -27,6 +28,7 @@ export default function StateDirectory() {
   const [isAutocompleteOpen, setIsAutocompleteOpen] = useState(false);
   const [activeSuggestionIndex, setActiveSuggestionIndex] = useState(-1);
   const searchInputRef = useRef(null);
+  const heroRef = useRef(null);
   const districtsContainerRef = useRef(null);
 
   const fetchStateData = useCallback((signal) => {
@@ -75,6 +77,16 @@ export default function StateDirectory() {
       );
     });
   }, [allDistricts, query]);
+
+  useHeadingReveal(heroRef, {
+    groups: [
+      {
+        headingSelector: '#wb-title',
+        subheadingSelector: '#wb-subtitle'
+      }
+    ],
+    deps: [activeSlug]
+  });
 
   useCardReveal(districtsContainerRef, {
     family: 'district-card',
@@ -158,6 +170,7 @@ export default function StateDirectory() {
     <>
       {/* ===== WEST BENGAL / STATE HERO ===== */}
       <header
+        ref={heroRef}
         className="wb-hero has-state-bg"
         style={{
           backgroundImage: `linear-gradient(180deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.82) 100%), url('${heroBgUrl}')`
@@ -347,42 +360,44 @@ export default function StateDirectory() {
                     }
                   }}
                 >
-                  <div className="district-card-media">
-                    <SmartImage
-                      src={d.thumbnailUrl || d.image}
-                      alt={`${d.name} scenery`}
-                      loading={idx < 6 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      onlineImageId={d.onlineImageId}
-                      provider={d.provider}
-                      photographer={d.photographer}
-                      license={d.license}
-                      attribution={d.attribution}
-                      sourcePageUrl={d.sourcePageUrl}
-                      backupImage={d.backupThumbnailUrl || d.backupImage}
-                      backupImageMeta={d.backupImageMeta}
-                    />
-                  </div>
-                  <div className="district-card-body">
-                    <h3 className="district-card-title">{d.name}</h3>
-                    <span className="district-tagline">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                      </svg>
-                      {d.tagline}
-                    </span>
-                    <p className="district-desc">{d.shortDescription}</p>
-                    <div className="district-card-footer">
-                      <span className="attractions-count">{countText}</span>
-                      <Link
-                        to={targetUrl}
-                        className="district-card-btn"
-                        tabIndex={-1}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Explore District &rarr;
-                      </Link>
+                  <div className="card-3d-surface">
+                    <div className="district-card-media">
+                      <SmartImage
+                        src={d.thumbnailUrl || d.image}
+                        alt={`${d.name} scenery`}
+                        loading={idx < 6 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        onlineImageId={d.onlineImageId}
+                        provider={d.provider}
+                        photographer={d.photographer}
+                        license={d.license}
+                        attribution={d.attribution}
+                        sourcePageUrl={d.sourcePageUrl}
+                        backupImage={d.backupThumbnailUrl || d.backupImage}
+                        backupImageMeta={d.backupImageMeta}
+                      />
+                    </div>
+                    <div className="district-card-body">
+                      <h3 className="district-card-title">{d.name}</h3>
+                      <span className="district-tagline">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                          <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        {d.tagline}
+                      </span>
+                      <p className="district-desc">{d.shortDescription}</p>
+                      <div className="district-card-footer">
+                        <span className="attractions-count">{countText}</span>
+                        <Link
+                          to={targetUrl}
+                          className="district-card-btn"
+                          tabIndex={-1}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          Explore District &rarr;
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 </article>

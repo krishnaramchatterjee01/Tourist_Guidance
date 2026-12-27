@@ -4,6 +4,7 @@ import { getDistrictPlaces } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import AttractionModal from '../components/AttractionModal';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
 import {
   DISTRICT_CATEGORY_OPTIONS,
@@ -42,6 +43,7 @@ export default function DistrictPlaces() {
   const [minResultsHeight, setMinResultsHeight] = useState(null);
 
   const requestTrackerRef = useRef(createLatestRequestTracker());
+  const pageRef = useRef(null);
   const resultsSectionRef = useRef(null);
   const loadedDistrictKeyRef = useRef(null);
   const requestDistrictKey = `${stateHint}:${districtSlug}`;
@@ -163,6 +165,23 @@ export default function DistrictPlaces() {
     deps: [resolvedDistrictSlug, categoryState.category, trimmedSearch, informationalPlaces.length]
   });
 
+  useHeadingReveal(pageRef, {
+    groups: [
+      {
+        scopeSelector: '.dpl-title-row',
+        headingSelector: '#dpl-heading',
+        subheadingSelector: '.dpl-subtitle'
+      },
+      {
+        scopeSelector: '.dpl-informational-section',
+        headingSelector: '.dpl-informational-heading',
+        subheadingSelector: '.dpl-informational-subtitle'
+      }
+    ],
+    enabled: Boolean(district) && !error,
+    deps: [resolvedStateSlug, resolvedDistrictSlug, Boolean(district), informationalPlaces.length]
+  });
+
   const handleCategorySwitch = (categoryKey) => {
     navigate(
       buildDistrictPlacesUrl(resolvedStateSlug, resolvedDistrictSlug, {
@@ -251,7 +270,7 @@ export default function DistrictPlaces() {
     (categoryState.category === 'top-rated' || categoryState.category === 'offbeat');
 
   return (
-    <main className="dpl-page" id="main-content">
+    <main className="dpl-page" id="main-content" ref={pageRef}>
       {/* Compact Header & Controls */}
       <header className="dpl-header">
         <div className="dpl-header-inner">
@@ -441,67 +460,69 @@ export default function DistrictPlaces() {
 
               return (
                 <article key={spot.id || `${spot.slug || spot.name}-${idx}`} className="attraction-card dpl-spot-card">
-                  <div className="attraction-media dpl-spot-media">
-                    <SmartImage
-                      src={spot.image}
-                      alt={spot.name}
-                      loading={idx < 6 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      onlineImageId={spot.onlineImageId}
-                      provider={spot.provider}
-                      photographer={spot.photographer}
-                      license={spot.license}
-                      attribution={spot.attribution}
-                      sourcePageUrl={spot.sourcePageUrl}
-                      backupImage={spot.backupImage}
-                      backupOnlineImageId={spot.backupOnlineImageId}
-                      backupImageMeta={spot.backupImageMeta}
-                    />
-                    {spot.isOffbeat && (
-                      <div className="dpl-media-badges">
-                        <span className="dpl-offbeat-badge">Offbeat</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="attraction-card-body attraction-body dpl-spot-body">
-                    <h2 className="attraction-name">{spot.name}</h2>
-                    {spot.location && <p className="dpl-card-location">{spot.location}</p>}
-                    {spot.ratingValue != null && spot.ratingReviewCount != null && (
-                      <p className="dpl-card-rating">
-                        ★ {spot.ratingValue} / {spot.ratingScale || 5} ({spot.ratingReviewCount} reviews)
-                      </p>
-                    )}
-                    <p className="attraction-desc">{spot.description}</p>
-                    <div className="attraction-actions">
-                      <a
-                        href={googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn-maps"
-                        data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
-                        aria-label={isSearchOnlyMap ? `Search ${spot.name} on Google Maps` : `View ${spot.name} on Google Maps`}
-                      >
-                        Google Maps
-                      </a>
-                      {spotDetailUrl ? (
-                        <Link
-                          to={spotDetailUrl}
-                          className="btn-detail open-modal-btn"
-                          aria-label={`Explore ${spot.name}`}
-                        >
-                          Explore
-                        </Link>
-                      ) : (
-                        <button
-                          type="button"
-                          className="btn-detail open-modal-btn"
-                          onClick={() => setActiveSpot(spot)}
-                          aria-label={`Explore ${spot.name}`}
-                        >
-                          Explore
-                        </button>
+                  <div className="card-3d-surface">
+                    <div className="attraction-media dpl-spot-media">
+                      <SmartImage
+                        src={spot.image}
+                        alt={spot.name}
+                        loading={idx < 6 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        onlineImageId={spot.onlineImageId}
+                        provider={spot.provider}
+                        photographer={spot.photographer}
+                        license={spot.license}
+                        attribution={spot.attribution}
+                        sourcePageUrl={spot.sourcePageUrl}
+                        backupImage={spot.backupImage}
+                        backupOnlineImageId={spot.backupOnlineImageId}
+                        backupImageMeta={spot.backupImageMeta}
+                      />
+                      {spot.isOffbeat && (
+                        <div className="dpl-media-badges">
+                          <span className="dpl-offbeat-badge">Offbeat</span>
+                        </div>
                       )}
+                    </div>
+
+                    <div className="attraction-card-body attraction-body dpl-spot-body">
+                      <h2 className="attraction-name">{spot.name}</h2>
+                      {spot.location && <p className="dpl-card-location">{spot.location}</p>}
+                      {spot.ratingValue != null && spot.ratingReviewCount != null && (
+                        <p className="dpl-card-rating">
+                          ★ {spot.ratingValue} / {spot.ratingScale || 5} ({spot.ratingReviewCount} reviews)
+                        </p>
+                      )}
+                      <p className="attraction-desc">{spot.description}</p>
+                      <div className="attraction-actions">
+                        <a
+                          href={googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-maps"
+                          data-map-mode={isSearchOnlyMap ? 'search-only' : 'verified'}
+                          aria-label={isSearchOnlyMap ? `Search ${spot.name} on Google Maps` : `View ${spot.name} on Google Maps`}
+                        >
+                          Google Maps
+                        </a>
+                        {spotDetailUrl ? (
+                          <Link
+                            to={spotDetailUrl}
+                            className="btn-detail open-modal-btn"
+                            aria-label={`Explore ${spot.name}`}
+                          >
+                            Explore
+                          </Link>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn-detail open-modal-btn"
+                            onClick={() => setActiveSpot(spot)}
+                            aria-label={`Explore ${spot.name}`}
+                          >
+                            Explore
+                          </button>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>

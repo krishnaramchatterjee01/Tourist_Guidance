@@ -3,6 +3,7 @@ import { getDestinations } from '../services/api';
 import DestinationModal from '../components/DestinationModal';
 import SmartImage from '../components/common/SmartImage';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Destinations' },
@@ -21,6 +22,16 @@ export default function Explore() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const containerRef = useRef(null);
+  const heroRef = useRef(null);
+
+  useHeadingReveal(heroRef, {
+    groups: [
+      {
+        headingSelector: '.directory-title',
+        subheadingSelector: '.directory-subtitle'
+      }
+    ]
+  });
 
   const fetchDestinations = useCallback((signal) => {
     setLoading(true);
@@ -76,7 +87,7 @@ export default function Explore() {
   return (
     <div className="explore-page" ref={containerRef}>
       {/* ===== DIRECTORY HERO ===== */}
-      <header className="directory-hero">
+      <header className="directory-hero" ref={heroRef}>
         <div className="ambient-glow">
           <div className="glow-1"></div>
           <div className="glow-2"></div>
@@ -196,40 +207,42 @@ export default function Explore() {
                 data-best={item.best}
                 data-highlights={item.highlights}
               >
-                <div className="card-image">
-                  <SmartImage
-                    src={item.img || item.image}
-                    alt={item.name}
-                    loading={idx < 3 ? 'eager' : 'lazy'}
-                    decoding="async"
-                    onlineImageId={item.onlineImageId}
-                    provider={item.provider}
-                    photographer={item.photographer}
-                    license={item.license}
-                    attribution={item.attribution}
-                    sourcePageUrl={item.sourcePageUrl}
-                    backupImage={item.backupImage}
-                    backupImageMeta={item.backupImageMeta}
-                  />
-                </div>
-                <div className="card-body">
-                  <span className="type-badge">{item.badge}</span>
-                  <h3>{item.name}</h3>
-                  <span className="card-location">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                      <circle cx="12" cy="10" r="3"></circle>
-                    </svg>
-                    {item.state}
-                  </span>
-                  <p>{item.desc}</p>
-                  <button
-                    type="button"
-                    className="btn explore-btn open-modal-btn"
-                    onClick={() => setActiveModalItem(item)}
-                  >
-                    View Details
-                  </button>
+                <div className="card-3d-surface">
+                  <div className="card-image">
+                    <SmartImage
+                      src={item.img || item.image}
+                      alt={item.name}
+                      loading={idx < 3 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      onlineImageId={item.onlineImageId}
+                      provider={item.provider}
+                      photographer={item.photographer}
+                      license={item.license}
+                      attribution={item.attribution}
+                      sourcePageUrl={item.sourcePageUrl}
+                      backupImage={item.backupImage}
+                      backupImageMeta={item.backupImageMeta}
+                    />
+                  </div>
+                  <div className="card-body">
+                    <span className="type-badge">{item.badge}</span>
+                    <h3>{item.name}</h3>
+                    <span className="card-location">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                      </svg>
+                      {item.state}
+                    </span>
+                    <p>{item.desc}</p>
+                    <button
+                      type="button"
+                      className="btn explore-btn open-modal-btn"
+                      onClick={() => setActiveModalItem(item)}
+                    >
+                      View Details
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import { getDistrictDetails } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 import {
   DISTRICT_CATEGORY_OPTIONS,
   normalizeSlug,
@@ -33,6 +34,7 @@ export default function DistrictLanding() {
 
   const inputRef = useRef(null);
   const blurTimerRef = useRef(null);
+  const pageRef = useRef(null);
 
   const fetchDistrict = useCallback(
     (signal) => {
@@ -90,6 +92,19 @@ export default function DistrictLanding() {
   }, [districtAttractions, query]);
 
   const heroImageProps = useMemo(() => resolveDistrictHeroProps(district), [district]);
+
+  useHeadingReveal(pageRef, {
+    groups: [
+      {
+        scopeSelector: '.dl-heading-block',
+        headingSelector: '#district-name',
+        subheadingSelector: '#district-tagline',
+        secondarySelector: '#district-about'
+      }
+    ],
+    enabled: !loading && !error && Boolean(district),
+    deps: [resolvedStateSlug, resolvedDistrictSlug]
+  });
 
   const handleSearchNavigate = (term) => {
     const trimmed = typeof term === 'string' ? term.trim() : '';
@@ -215,7 +230,7 @@ export default function DistrictLanding() {
   const aboutText = resolveDistrictAboutText(district);
 
   return (
-    <main className="dl-page" id="main-content">
+    <main className="dl-page" id="main-content" ref={pageRef}>
       <section className="dl-hero" id="district-hero" aria-label={`${district.name} district landing`}>
         {/* Full-screen CIMS-integrated background */}
         <div className="dl-bg-media" aria-hidden="true">

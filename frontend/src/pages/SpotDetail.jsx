@@ -21,6 +21,7 @@ import {
 import { applyPhase1ReferencePreview } from '../data/puruliaReferencePreview';
 import { createLatestRequestTracker } from '../utils/adminDashboardState';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 
 function VisitorFieldIcon({ kind }) {
   switch (kind) {
@@ -191,6 +192,22 @@ export default function SpotDetail() {
     selector: '.sd-card:not(.sd-hero)',
     enabled: !loading && !error && Boolean(spot),
     deps: [resolvedDistrictSlug, spotSlug, rawAccommodations.length, rawNearby.length]
+  });
+
+  useHeadingReveal(pageRef, {
+    groups: [
+      {
+        scopeSelector: '#sd-hero',
+        headingSelector: '#sd-spot-title',
+        subheadingSelector: '.sd-short-summary'
+      },
+      {
+        scopeSelector: '.sd-card:not(.sd-hero)',
+        headingSelector: 'h2'
+      }
+    ],
+    enabled: !loading && !error && Boolean(spot),
+    deps: [resolvedStateSlug, resolvedDistrictSlug, spotSlug]
   });
 
   if (loading) {
@@ -526,54 +543,56 @@ export default function SpotDetail() {
                   key={hotel.id}
                   className={`sd-acc-card${hotel.imageUrl ? ' has-bg-image' : ''}`}
                 >
-                  {hotel.imageUrl && (
-                    <img
-                      className="sd-acc-bg-img"
-                      src={hotel.imageUrl}
-                      alt={hotel.imageAlt}
-                      loading="lazy"
-                      onError={(e) => {
-                        e.currentTarget.style.display = 'none';
-                      }}
-                    />
-                  )}
-                  <div className="sd-acc-overlay" aria-hidden="true" />
-                  <div className="sd-acc-content">
-                    {hotel.category && (
-                      <span className="sd-acc-zone">{hotel.category}</span>
+                  <div className="card-3d-surface">
+                    {hotel.imageUrl && (
+                      <img
+                        className="sd-acc-bg-img"
+                        src={hotel.imageUrl}
+                        alt={hotel.imageAlt}
+                        loading="lazy"
+                        onError={(e) => {
+                          e.currentTarget.style.display = 'none';
+                        }}
+                      />
                     )}
-                    <h3 className="sd-acc-title">{hotel.name}</h3>
-                    <p className="sd-acc-location">{hotel.location}</p>
-                    {(hotel.distanceText || hotel.ratingText) && (
-                      <p className="sd-acc-meta-row">
-                        {hotel.ratingText && <span className="sd-acc-rating">{hotel.ratingText}</span>}
-                        {hotel.ratingText && hotel.distanceText && <span aria-hidden="true"> · </span>}
-                        {hotel.distanceText && <span className="sd-acc-distance">{hotel.distanceText}</span>}
-                      </p>
-                    )}
-                    <div className="sd-acc-links">
-                      {hotel.googleMapsUrl && (
-                        <a
-                          href={hotel.googleMapsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="sd-acc-btn sd-acc-btn-primary"
-                        >
-                          <MapPinIcon />
-                          <span>Google Maps</span>
-                        </a>
+                    <div className="sd-acc-overlay" aria-hidden="true" />
+                    <div className="sd-acc-content">
+                      {hotel.category && (
+                        <span className="sd-acc-zone">{hotel.category}</span>
                       )}
-                      {hotel.officialWebsiteUrl && (
-                        <a
-                          href={hotel.officialWebsiteUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="sd-acc-btn"
-                        >
-                          <span>Website</span>
-                          <ExternalArrowIcon />
-                        </a>
+                      <h3 className="sd-acc-title">{hotel.name}</h3>
+                      <p className="sd-acc-location">{hotel.location}</p>
+                      {(hotel.distanceText || hotel.ratingText) && (
+                        <p className="sd-acc-meta-row">
+                          {hotel.ratingText && <span className="sd-acc-rating">{hotel.ratingText}</span>}
+                          {hotel.ratingText && hotel.distanceText && <span aria-hidden="true"> · </span>}
+                          {hotel.distanceText && <span className="sd-acc-distance">{hotel.distanceText}</span>}
+                        </p>
                       )}
+                      <div className="sd-acc-links">
+                        {hotel.googleMapsUrl && (
+                          <a
+                            href={hotel.googleMapsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="sd-acc-btn sd-acc-btn-primary"
+                          >
+                            <MapPinIcon />
+                            <span>Google Maps</span>
+                          </a>
+                        )}
+                        {hotel.officialWebsiteUrl && (
+                          <a
+                            href={hotel.officialWebsiteUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="sd-acc-btn"
+                          >
+                            <span>Website</span>
+                            <ExternalArrowIcon />
+                          </a>
+                        )}
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -593,25 +612,27 @@ export default function SpotDetail() {
                   to={buildDistrictSpotDetailUrl(resolvedStateSlug, resolvedDistrictSlug, nb.slug)}
                   className="sd-nearby-item"
                 >
-                  <div className="sd-nearby-thumb">
-                    <SmartImage
-                      src={nb.image}
-                      alt={nb.name}
-                      loading="lazy"
-                      onlineImageId={nb.onlineImageId}
-                      provider={nb.provider}
-                      photographer={nb.photographer}
-                      license={nb.license}
-                      attribution={nb.attribution}
-                      sourcePageUrl={nb.sourcePageUrl}
-                      backupImage={nb.backupImage}
-                      backupOnlineImageId={nb.backupOnlineImageId}
-                      backupImageMeta={nb.backupImageMeta}
-                    />
-                  </div>
-                  <div className="sd-nearby-copy">
-                    <strong>{nb.name}</strong>
-                    {nb.category && <span>{nb.category}</span>}
+                  <div className="card-3d-surface">
+                    <div className="sd-nearby-thumb">
+                      <SmartImage
+                        src={nb.image}
+                        alt={nb.name}
+                        loading="lazy"
+                        onlineImageId={nb.onlineImageId}
+                        provider={nb.provider}
+                        photographer={nb.photographer}
+                        license={nb.license}
+                        attribution={nb.attribution}
+                        sourcePageUrl={nb.sourcePageUrl}
+                        backupImage={nb.backupImage}
+                        backupOnlineImageId={nb.backupOnlineImageId}
+                        backupImageMeta={nb.backupImageMeta}
+                      />
+                    </div>
+                    <div className="sd-nearby-copy">
+                      <strong>{nb.name}</strong>
+                      {nb.category && <span>{nb.category}</span>}
+                    </div>
                   </div>
                 </Link>
               ))}

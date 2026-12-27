@@ -3,6 +3,7 @@ import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { getStates } from '../services/api';
 import RegionCard from '../components/RegionCard';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 import {
   STATE_DIRECTORY_LANDING_PATH,
   STATE_CATEGORY_TABS,
@@ -110,6 +111,17 @@ export default function StateRegions() {
   const trimmedQuery = searchInput.trim();
   const activeTab = categoryState.tab;
   const searchPlaceholder = activeTab?.searchPlaceholder || 'Search regions, states, or capitals...';
+
+  useHeadingReveal(containerRef, {
+    groups: [
+      {
+        scopeSelector: '.states-listing-heading-block',
+        headingSelector: '#states-listing-heading',
+        subheadingSelector: '.states-listing-subtitle'
+      }
+    ],
+    deps: [categoryState.valid, categoryState.key]
+  });
 
   useCardReveal(containerRef, {
     family: 'state-card',

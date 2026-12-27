@@ -194,28 +194,28 @@ export default function Home() {
   useEffect(() => {
     document.title = 'Explore India — Discover Breathtaking Destinations';
 
-    const playHeroEntrance = ({ yBadge, yTitle, ySearch, durScale, offsetScale }) => {
-      const heroTl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+    const playHeroEntrance = ({ yBadge, yTitle, ySearch, durTitle, durSub, badgeDelay, titleDelay, searchDelay }) => {
+      const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
 
       const heroBadge = mainRef.current?.querySelector('.hero-badge-wrapper');
       const heroTitle = mainRef.current?.querySelector('.hero-title');
       const searchContainer = mainRef.current?.querySelector('.search-container');
 
-      if (heroBadge) {
-        heroTl.fromTo(
-          heroBadge,
-          { y: yBadge, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.45 * durScale, clearProps: 'transform,opacity' },
-          0.05 * offsetScale
-        );
-      }
-
       if (heroTitle) {
         heroTl.fromTo(
           heroTitle,
           { y: yTitle, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.55 * durScale, clearProps: 'transform,opacity' },
-          0.14 * offsetScale
+          { y: 0, opacity: 1, duration: durTitle, clearProps: 'transform,opacity' },
+          titleDelay
+        );
+      }
+
+      if (heroBadge) {
+        heroTl.fromTo(
+          heroBadge,
+          { y: yBadge, opacity: 0 },
+          { y: 0, opacity: 1, duration: durSub, clearProps: 'transform,opacity' },
+          badgeDelay
         );
       }
 
@@ -223,18 +223,36 @@ export default function Home() {
         heroTl.fromTo(
           searchContainer,
           { y: ySearch, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.5 * durScale, clearProps: 'transform,opacity' },
-          0.25 * offsetScale
+          { y: 0, opacity: 1, duration: durSub, clearProps: 'transform,opacity' },
+          searchDelay
         );
       }
     };
 
     const mm = gsap.matchMedia(mainRef);
     mm.add('(min-width: 769px) and (prefers-reduced-motion: no-preference)', () => {
-      playHeroEntrance({ yBadge: 18, yTitle: 24, ySearch: 20, durScale: 1, offsetScale: 1 });
+      playHeroEntrance({
+        yTitle: 28,
+        yBadge: 18,
+        ySearch: 20,
+        durTitle: 0.68,
+        durSub: 0.58,
+        titleDelay: 0.04,
+        badgeDelay: 0.16,
+        searchDelay: 0.24
+      });
     });
     mm.add('(max-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
-      playHeroEntrance({ yBadge: 8, yTitle: 10, ySearch: 8, durScale: 0.5, offsetScale: 0.4 });
+      playHeroEntrance({
+        yTitle: 16,
+        yBadge: 10,
+        ySearch: 12,
+        durTitle: 0.48,
+        durSub: 0.42,
+        titleDelay: 0.02,
+        badgeDelay: 0.10,
+        searchDelay: 0.14
+      });
     });
 
     return () => mm.revert();
@@ -258,8 +276,16 @@ export default function Home() {
       if (!secEl) return;
       const nodes =
         sectionId === 'attractions'
-          ? [secEl.querySelector('.attractions-header'), secEl.querySelector('.attractions-container')].filter(Boolean)
-          : [secEl.querySelector('.travel-diaries-header'), secEl.querySelector('.travel-diaries-container')].filter(Boolean);
+          ? [
+              secEl.querySelector('.attractions-title'),
+              secEl.querySelector('.attractions-tagline-wrapper'),
+              secEl.querySelector('.attractions-container')
+            ].filter(Boolean)
+          : [
+              secEl.querySelector('.travel-diaries-title'),
+              secEl.querySelector('.travel-diaries-subtitle'),
+              secEl.querySelector('.travel-diaries-container')
+            ].filter(Boolean);
       if (nodes.length > 0) {
         gsap.set(nodes, { clearProps: 'transform,opacity' });
       }
@@ -330,16 +356,20 @@ export default function Home() {
       if (revealedSectionsRef.current.has(sectionId)) return;
       revealedSectionsRef.current.add(sectionId);
 
-      const headerEl =
+      const titleEl =
         sectionId === 'attractions'
-          ? secEl.querySelector('.attractions-header')
-          : secEl.querySelector('.travel-diaries-header');
+          ? secEl.querySelector('.attractions-title')
+          : secEl.querySelector('.travel-diaries-title');
+      const subtitleEl =
+        sectionId === 'attractions'
+          ? secEl.querySelector('.attractions-tagline-wrapper')
+          : secEl.querySelector('.travel-diaries-subtitle');
       const bodyEl =
         sectionId === 'attractions'
           ? secEl.querySelector('.attractions-container')
           : secEl.querySelector('.travel-diaries-container');
 
-      const targets = [headerEl, bodyEl].filter(Boolean);
+      const targets = [titleEl, subtitleEl, bodyEl].filter(Boolean);
       if (targets.length === 0) return;
 
       const isMobile =
@@ -347,32 +377,44 @@ export default function Home() {
         typeof window.matchMedia === 'function' &&
         window.matchMedia('(max-width: 768px)').matches;
 
-      const yOffset = isMobile ? 5 : 10;
-      const headerDur = isMobile ? 0.16 : 0.26;
-      const bodyDur = isMobile ? 0.18 : 0.28;
-      const bodyDelay = isMobile ? 0.02 : 0.03;
+      const yTitle = isMobile ? 16 : 26;
+      const ySub = isMobile ? 11 : 18;
+      const yBody = isMobile ? 6 : 10;
+      const titleDur = isMobile ? 0.52 : 0.68;
+      const subDur = isMobile ? 0.46 : 0.60;
+      const subDelay = isMobile ? 0.095 : 0.12;
+      const bodyDur = isMobile ? 0.20 : 0.26;
+      const bodyDelay = isMobile ? 0.04 : 0.06;
 
       const tl = gsap.timeline({
-        defaults: { ease: 'power2.out' },
+        defaults: { ease: 'power3.out' },
         onComplete: () => {
           revealTimelinesRef.current.delete(sectionId);
         }
       });
 
-      if (headerEl) {
+      if (titleEl) {
         tl.fromTo(
-          headerEl,
-          { y: yOffset, opacity: 0 },
-          { y: 0, opacity: 1, duration: headerDur, clearProps: 'transform,opacity', overwrite: 'auto' },
+          titleEl,
+          { y: yTitle, opacity: 0 },
+          { y: 0, opacity: 1, duration: titleDur, clearProps: 'transform,opacity', overwrite: 'auto' },
           0
+        );
+      }
+      if (subtitleEl) {
+        tl.fromTo(
+          subtitleEl,
+          { y: ySub, opacity: 0 },
+          { y: 0, opacity: 1, duration: subDur, clearProps: 'transform,opacity', overwrite: 'auto' },
+          titleEl ? subDelay : 0
         );
       }
       if (bodyEl) {
         tl.fromTo(
           bodyEl,
-          { y: yOffset + (isMobile ? 2 : 3), opacity: 0 },
+          { y: yBody, opacity: 0 },
           { y: 0, opacity: 1, duration: bodyDur, clearProps: 'transform,opacity', overwrite: 'auto' },
-          headerEl ? bodyDelay : 0
+          titleEl ? bodyDelay : 0
         );
       }
       revealTimelinesRef.current.set(sectionId, tl);

@@ -24,32 +24,34 @@ export default function RegionCard({ region, eager = false }) {
       }}
       style={{ cursor: 'pointer' }}
     >
-      <SmartImage
-        src={region.image}
-        alt={region.alt || region.name}
-        loading={eager ? 'eager' : 'lazy'}
-        decoding="async"
-        onlineImageId={region.onlineImageId}
-        provider={region.provider}
-        photographer={region.photographer}
-        license={region.license}
-        attribution={region.attribution}
-        sourcePageUrl={region.sourcePageUrl}
-        backupImage={region.backupImage}
-        backupImageMeta={region.backupImageMeta}
-      />
-      <div className="state-overlay">
-        <h3>{region.name}</h3>
-        <p className="state-card-desc">
-          {region.desc}
-        </p>
-        <Link
-          to={targetUrl}
-          className={`btn state-btn ${region.category === 'ut' ? 'state-btn--ut' : ''}`}
-          onClick={(e) => e.stopPropagation()}
-        >
-          {region.buttonText || (region.category === 'state' ? 'Explore Districts' : 'Explore Territory')}
-        </Link>
+      <div className="card-3d-surface">
+        <SmartImage
+          src={region.image}
+          alt={region.alt || region.name}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          onlineImageId={region.onlineImageId}
+          provider={region.provider}
+          photographer={region.photographer}
+          license={region.license}
+          attribution={region.attribution}
+          sourcePageUrl={region.sourcePageUrl}
+          backupImage={region.backupImage}
+          backupImageMeta={region.backupImageMeta}
+        />
+        <div className="state-overlay">
+          <h3>{region.name}</h3>
+          <p className="state-card-desc">
+            {region.desc}
+          </p>
+          <Link
+            to={targetUrl}
+            className={`btn state-btn ${region.category === 'ut' ? 'state-btn--ut' : ''}`}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {region.buttonText || (region.category === 'state' ? 'Explore Districts' : 'Explore Territory')}
+          </Link>
+        </div>
       </div>
     </div>
   );

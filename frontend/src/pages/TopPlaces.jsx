@@ -3,6 +3,7 @@ import { getTopPlaces } from '../services/api';
 import DestinationModal from '../components/DestinationModal';
 import SmartImage from '../components/common/SmartImage';
 import { useCardReveal } from '../hooks/useCardReveal';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 
 const CATEGORIES = [
   { key: 'all', label: 'All Places' },
@@ -21,6 +22,16 @@ export default function TopPlaces() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const containerRef = useRef(null);
+  const heroRef = useRef(null);
+
+  useHeadingReveal(heroRef, {
+    groups: [
+      {
+        headingSelector: '.directory-title',
+        subheadingSelector: '.directory-subtitle'
+      }
+    ]
+  });
 
   const fetchPlaces = useCallback((signal) => {
     setLoading(true);
@@ -75,7 +86,7 @@ export default function TopPlaces() {
   return (
     <div className="top-places-page" ref={containerRef}>
       {/* ===== DIRECTORY HERO ===== */}
-      <header className="directory-hero">
+      <header className="directory-hero" ref={heroRef}>
         <div className="ambient-glow">
           <div className="glow-1"></div>
           <div className="glow-2"></div>
@@ -199,52 +210,54 @@ export default function TopPlaces() {
                   data-img={item.img}
                   data-map={item.mapQuery}
                 >
-                  <div className="card-image">
-                    <SmartImage
-                      src={item.img || item.image}
-                      alt={item.name}
-                      loading={idx < 3 ? 'eager' : 'lazy'}
-                      decoding="async"
-                      onlineImageId={item.onlineImageId}
-                      provider={item.provider}
-                      photographer={item.photographer}
-                      license={item.license}
-                      attribution={item.attribution}
-                      sourcePageUrl={item.sourcePageUrl}
-                      backupImage={item.backupImage}
-                      backupImageMeta={item.backupImageMeta}
-                    />
-                  </div>
-                  <div className="card-body">
-                    <span className="type-badge">{item.badge}</span>
-                    <h3>{item.name}</h3>
-                    <span className="card-location">
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                        <circle cx="12" cy="10" r="3"></circle>
-                      </svg>
-                      {item.location}
-                    </span>
-                    <p>{item.desc}</p>
-                    <div style={{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>
-                      <button
-                        type="button"
-                        className="btn explore-btn open-place-modal"
-                        style={{ flex: 1 }}
-                        onClick={() => setActiveModalItem(item)}
-                      >
-                        Details
-                      </button>
-                      <a
-                        href={googleMapsUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="btn btn-outline"
-                        style={{ padding: '10px 16px' }}
-                        title="View on Google Maps"
-                      >
-                        Maps ↗
-                      </a>
+                  <div className="card-3d-surface">
+                    <div className="card-image">
+                      <SmartImage
+                        src={item.img || item.image}
+                        alt={item.name}
+                        loading={idx < 3 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        onlineImageId={item.onlineImageId}
+                        provider={item.provider}
+                        photographer={item.photographer}
+                        license={item.license}
+                        attribution={item.attribution}
+                        sourcePageUrl={item.sourcePageUrl}
+                        backupImage={item.backupImage}
+                        backupImageMeta={item.backupImageMeta}
+                      />
+                    </div>
+                    <div className="card-body">
+                      <span className="type-badge">{item.badge}</span>
+                      <h3>{item.name}</h3>
+                      <span className="card-location">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                          <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        {item.location}
+                      </span>
+                      <p>{item.desc}</p>
+                      <div style={{ display: 'flex', gap: '8px', marginTop: '16px', flexWrap: 'wrap' }}>
+                        <button
+                          type="button"
+                          className="btn explore-btn open-place-modal"
+                          style={{ flex: 1 }}
+                          onClick={() => setActiveModalItem(item)}
+                        >
+                          Details
+                        </button>
+                        <a
+                          href={googleMapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn btn-outline"
+                          style={{ padding: '10px 16px' }}
+                          title="View on Google Maps"
+                        >
+                          Maps ↗
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>

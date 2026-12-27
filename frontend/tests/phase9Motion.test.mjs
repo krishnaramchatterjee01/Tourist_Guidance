@@ -9,7 +9,9 @@ import {
   computeBoundedStaggerDelayMs,
   classifyCardMotionVariant,
   isProtectedHomepageElement,
-  attachViewportRevealObserver
+  attachViewportRevealObserver,
+  attachHeadingRevealObserver,
+  resolveIsTrueHistoryPop
 } from '../src/utils/motionReveal.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -27,6 +29,9 @@ function createMockElement({ top = 0, protectedAncestors = false, tag = 'article
     },
     getAttribute(name) {
       return attrs.has(name) ? attrs.get(name) : null;
+    },
+    removeAttribute(name) {
+      attrs.delete(name);
     },
     closest(selector) {
       if (!protectedAncestors) return null;
@@ -75,10 +80,16 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     const touchJs = fs.readFileSync(path.join(frontendRoot, 'src', 'utils', 'touchFeedback.js'), 'utf8');
 
     assert.equal(mainJsx.includes("./styles/motion.css"), true);
-    assert.match(motionCss, /--motion-dur-hover-enter:\s*340ms/);
-    assert.match(motionCss, /--motion-dur-hover-return:\s*290ms/);
-    assert.match(motionCss, /--motion-lift-restored:\s*-8px/);
-    assert.match(motionCss, /--motion-perspective:\s*1100px/);
+    assert.match(motionCss, /--motion-dur-hover-enter:\s*370ms/);
+    assert.match(motionCss, /--motion-dur-hover-return:\s*310ms/);
+    assert.match(motionCss, /--motion-lift-restored:\s*-10px/);
+    assert.match(motionCss, /--motion-lift-standard:\s*-11px/);
+    assert.match(motionCss, /--motion-lift-featured:\s*-12px/);
+    assert.match(motionCss, /--motion-perspective:\s*900px/);
+    assert.match(motionCss, /--heading-enter-y:\s*28px/);
+    assert.match(motionCss, /--heading-dur:\s*700ms/);
+    assert.match(motionCss, /--subheading-enter-y:\s*18px/);
+    assert.match(motionCss, /--subheading-dur:\s*620ms/);
     assert.match(motionCss, /translateY\(var\(--motion-lift-restored\)\)/);
     assert.match(motionCss, /--elev-level1-rest/);
     assert.match(motionCss, /--elev-level2-rest/);
@@ -95,16 +106,22 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     assert.match(motionCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/);
     assert.match(motionCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
 
-    // Phase 9C regression guard: restored -8px lift + perspective/scale on all five regressed card families
+    // Phase 9D hover-boundary stability guard: outer wrapper stays stationary, inner .card-3d-surface transforms
+    assert.match(motionCss, /\.districts-container\s+\.district-card:hover[\s\S]*?transform:\s*none\s*!important/);
     for (const sel of [
-      /\.explore-page\s+\.explore-card:hover/,
-      /\.top-places-page\s+\.place-card:hover/,
-      /\.states-listing-page\s+\.state-card:hover/,
-      /\.districts-container\s+\.district-card:hover/,
-      /\.dpl-spots-grid\s+\.dpl-spot-card:hover/
+      /\.explore-page\s+\.explore-card:hover\s*>\s*\.card-3d-surface/,
+      /\.top-places-page\s+\.place-card:hover\s*>\s*\.card-3d-surface/,
+      /\.states-listing-page\s+\.state-card:hover\s*>\s*\.card-3d-surface/,
+      /\.districts-container\s+\.district-card:hover\s*>\s*\.card-3d-surface/,
+      /\.dpl-spots-grid\s+\.dpl-spot-card:hover\s*>\s*\.card-3d-surface/,
+      /\.sd-acc-card:hover\s*>\s*\.card-3d-surface/,
+      /\.sd-nearby-item:hover\s*>\s*\.card-3d-surface/
     ]) {
       assert.match(motionCss, sel);
     }
+
+    // Legacy dlFadeUp standalone competing animation removed
+    assert.equal(districtsCss.includes('animation: dlFadeUp'), false);
 
     // Strictly no admin selectors in motion.css (excluding header comments)
     const strippedMotionCss = motionCss.replace(/\/\*[\s\S]*?\*\//g, '');
@@ -309,5 +326,164 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
 
     const homeSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'Home.jsx'), 'utf8');
     assert.equal(homeSrc.includes('useCardReveal'), false);
+
+    // Verify all 7 non-homepage card families wrap inner visual layer in card-3d-surface
+    for (const relPath of [
+      path.join('components', 'RegionCard.jsx'),
+      path.join('pages', 'StateDirectory.jsx'),
+      path.join('pages', 'DistrictPlaces.jsx'),
+      path.join('pages', 'Explore.jsx'),
+      path.join('pages', 'TopPlaces.jsx'),
+      path.join('pages', 'SpotDetail.jsx')
+    ]) {
+      const src = fs.readFileSync(path.join(frontendRoot, 'src', relPath), 'utf8');
+      assert.equal(src.includes('card-3d-surface'), true, `Expected ${relPath} to wrap inner surface in card-3d-surface`);
+    }
+
+    // Verify all non-homepage public pages wire useHeadingReveal
+    for (const file of [
+      'States.jsx',
+      'StateRegions.jsx',
+      'StateDirectory.jsx',
+      'DistrictLanding.jsx',
+      'DistrictPlaces.jsx',
+      'Explore.jsx',
+      'TopPlaces.jsx',
+      'SpotDetail.jsx'
+    ]) {
+      const src = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', file), 'utf8');
+      assert.equal(src.includes('useHeadingReveal'), true, `Expected ${file} to wire useHeadingReveal`);
+    }
+  });
+
+  test('attachHeadingRevealObserver executes above-fold Fade-Up, sequences subheadings, prevents duplicate runs, and handles POP & cleanup safely', () => {
+    const heroTitle = createMockElement({ top: 120, tag: 'h1' });
+    const heroSub = createMockElement({ top: 180, tag: 'p' });
+    const belowTitle = createMockElement({ top: 1400, tag: 'h2' });
+    const belowSub = createMockElement({ top: 1450, tag: 'p' });
+
+    const observed = [];
+    let disconnected = false;
+    let rafCallback = null;
+
+    class MockIO {
+      constructor(cb) {
+        this.cb = cb;
+      }
+      observe(el) {
+        observed.push(el);
+      }
+      unobserve() {}
+      disconnect() {
+        disconnected = true;
+      }
+      trigger(el) {
+        this.cb([{ target: el, isIntersecting: true, intersectionRatio: 0.5, boundingClientRect: el.getBoundingClientRect() }]);
+      }
+    }
+
+    let ioInstance = null;
+    const container = {
+      offsetHeight: 900,
+      closest: () => null,
+      querySelectorAll(sel) {
+        if (sel === '#title') return [heroTitle];
+        if (sel === '#below-title') return [belowTitle];
+        return [];
+      },
+      querySelector(sel) {
+        if (sel === '#sub') return heroSub;
+        if (sel === '#below-sub') return belowSub;
+        return null;
+      }
+    };
+
+    const cleanup = attachHeadingRevealObserver(container, {
+      groups: [
+        { headingSelector: '#title', subheadingSelector: '#sub' },
+        { headingSelector: '#below-title', subheadingSelector: '#below-sub' }
+      ],
+      subheadingDelayMs: 120,
+      navigationType: 'PUSH',
+      win: {
+        innerHeight: 900,
+        matchMedia: () => ({ matches: false }),
+        requestAnimationFrame(fn) {
+          rafCallback = fn;
+          return 101;
+        },
+        cancelAnimationFrame() {},
+        setTimeout: () => 201,
+        clearTimeout() {},
+        IntersectionObserver: class extends MockIO {
+          constructor(cb) {
+            super(cb);
+            ioInstance = this;
+          }
+        }
+      }
+    });
+
+    // Above-fold starts pending (fixes bypass) and below-fold waits in IO
+    assert.equal(heroTitle.getAttribute('data-heading-state'), 'pending');
+    assert.equal(heroSub.getAttribute('data-heading-state'), 'pending');
+    assert.equal(belowTitle.getAttribute('data-heading-state'), 'pending');
+    assert.deepEqual(observed, [belowTitle]);
+
+    // First frame triggers coordinated heading + +120ms subheading entrance
+    assert.equal(typeof rafCallback, 'function');
+    rafCallback(16);
+    assert.equal(heroTitle.getAttribute('data-heading-state'), 'entering');
+    assert.equal(heroTitle.style.getPropertyValue('--heading-delay'), '');
+    assert.equal(heroSub.getAttribute('data-heading-state'), 'entering');
+    assert.equal(heroSub.style.getPropertyValue('--heading-delay'), '120ms');
+
+    // Settles on transitionend
+    heroTitle.dispatchEvent({ type: 'transitionend', target: heroTitle });
+    assert.equal(heroTitle.getAttribute('data-heading-state'), 'entered');
+
+    // Re-running on entered heading does not re-hide it
+    attachHeadingRevealObserver(container, {
+      groups: [{ headingSelector: '#title', subheadingSelector: '#sub' }],
+      navigationType: 'PUSH',
+      win: {
+        innerHeight: 900,
+        matchMedia: () => ({ matches: false }),
+        IntersectionObserver: MockIO
+      }
+    });
+    assert.equal(heroTitle.getAttribute('data-heading-state'), 'entered');
+
+    // Below-fold intersection triggers smooth entrance
+    ioInstance.trigger(belowTitle);
+    assert.equal(belowTitle.getAttribute('data-heading-state'), 'entering');
+    assert.equal(belowSub.style.getPropertyValue('--heading-delay'), '120ms');
+
+    // Cleanup disconnects observer and prevents unentered nodes from remaining hidden
+    cleanup();
+    assert.equal(disconnected, true);
+    assert.equal(belowTitle.getAttribute('data-heading-state'), null);
+
+    // POP navigation & reduced-motion immediately reveal headings without pending delay
+    const popTitle = createMockElement({ top: 100, tag: 'h1' });
+    attachHeadingRevealObserver(
+      {
+        closest: () => null,
+        querySelectorAll: () => [popTitle],
+        querySelector: () => null
+      },
+      {
+        groups: [{ headingSelector: 'h1' }],
+        navigationType: 'POP',
+        win: { innerHeight: 900, matchMedia: () => ({ matches: false }), IntersectionObserver: MockIO }
+      }
+    );
+    assert.equal(popTitle.getAttribute('data-heading-state'), 'entered');
+
+    // React Router initial hard load returns navigationType='POP' -> treated as fresh entry, NOT history back
+    assert.equal(resolveIsTrueHistoryPop('POP', { performance: { getEntriesByType: () => [{ type: 'navigate' }] } }), false);
+    assert.equal(resolveIsTrueHistoryPop('POP', { performance: { getEntriesByType: () => [{ type: 'back_forward' }] } }), true);
+    assert.equal(resolveIsTrueHistoryPop('PUSH', {}), false);
+    assert.equal(resolveIsTrueHistoryPop('POP', {}), true);
   });
 });

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { Link, useSearchParams, useNavigate } from 'react-router-dom';
 import { getStates } from '../services/api';
 import { regionsData } from '../data/regionsData';
+import { useHeadingReveal } from '../hooks/useHeadingReveal';
 import {
   STATE_CATEGORY_TABS,
   buildStateRegionsUrl,
@@ -22,6 +23,16 @@ export default function States() {
   const [regions, setRegions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const headingContainerRef = useRef(null);
+
+  useHeadingReveal(headingContainerRef, {
+    groups: [
+      {
+        headingSelector: '.directory-title',
+        subheadingSelector: '.directory-subtitle'
+      }
+    ]
+  });
 
   const fetchRegions = useCallback((signal) => {
     setLoading(true);
@@ -132,7 +143,7 @@ export default function States() {
         <div className="states-landing-overlay" aria-hidden="true" />
 
         {/* Layer 3: Foreground Interactive Content */}
-        <div className="states-landing-content">
+        <div className="states-landing-content" ref={headingContainerRef}>
           <span className="directory-badge">Complete Pan-India Directory</span>
           <h1 className="directory-title">Explore India by State</h1>
           <p className="directory-subtitle">
