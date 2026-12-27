@@ -1,18 +1,18 @@
 const POSITIVE_INT_RE = /^\d+$/;
 
-export function parseFieldsMode(query = {}) {
+export function parseFieldsMode(query = {}, { allowedModes = ['summary', 'full'] } = {}) {
   const raw = query?.fields;
   if (raw === undefined || raw === null || String(raw).trim() === '') {
     return { valid: true, fields: 'summary' };
   }
   const clean = String(raw).trim().toLowerCase();
-  if (clean === 'summary' || clean === 'full') {
+  if (allowedModes.includes(clean)) {
     return { valid: true, fields: clean };
   }
   return {
     valid: false,
     status: 400,
-    message: `Unsupported 'fields' value '${raw}'. Valid values are: summary, full.`
+    message: `Unsupported 'fields' value '${raw}'. Valid values are: ${allowedModes.join(', ')}.`
   };
 }
 

@@ -29,6 +29,24 @@ async function detectSchemaCapabilities(pool) {
          AND TABLE_NAME = 'tourist_places'
          AND COLUMN_NAME = 'publication_status'
      UNION ALL
+     SELECT 'col_map_verification_status' AS cap_key, COUNT(*) AS present
+       FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'tourist_places'
+         AND COLUMN_NAME = 'map_verification_status'
+     UNION ALL
+     SELECT 'col_latitude' AS cap_key, COUNT(*) AS present
+       FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'tourist_places'
+         AND COLUMN_NAME = 'latitude'
+     UNION ALL
+     SELECT 'col_longitude' AS cap_key, COUNT(*) AS present
+       FROM information_schema.COLUMNS
+       WHERE TABLE_SCHEMA = DATABASE()
+         AND TABLE_NAME = 'tourist_places'
+         AND COLUMN_NAME = 'longitude'
+     UNION ALL
      SELECT 'col_public_access_status' AS cap_key, COUNT(*) AS present
        FROM information_schema.COLUMNS
        WHERE TABLE_SCHEMA = DATABASE()
@@ -47,8 +65,16 @@ async function detectSchemaCapabilities(pool) {
   );
 
   const map = new Map((rows || []).map((r) => [r.cap_key, Number(r.present) > 0]));
+  const hasPublicationStatus = Boolean(map.get('col_publication_status'));
+  const hasGeoColumns = Boolean(
+    hasPublicationStatus &&
+    map.get('col_map_verification_status') &&
+    map.get('col_latitude') &&
+    map.get('col_longitude')
+  );
   return {
-    enrichedColumns: Boolean(map.get('col_publication_status')),
+    enrichedColumns: hasPublicationStatus,
+    hasGeoColumns,
     hasPublicAccessStatus: Boolean(map.get('col_public_access_status')),
     hasAccommodations: Boolean(map.get('tbl_accommodations')),
     hasSources: Boolean(map.get('tbl_sources')),

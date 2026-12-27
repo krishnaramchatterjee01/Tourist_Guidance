@@ -184,6 +184,28 @@ export const PLACE_DETAIL_ONLY_FIELDS = [
   'verificationMetadata'
 ];
 
+export function serializePlaceGeo(row) {
+  if (!row) return null;
+  const id = row.id != null ? Number(row.id) : null;
+  const lat = row.latitude != null ? Number(row.latitude) : null;
+  const lon = row.longitude != null ? Number(row.longitude) : null;
+  const validId = Number.isSafeInteger(id) && id > 0;
+  const validCoords =
+    Number.isFinite(lat) &&
+    Number.isFinite(lon) &&
+    Math.abs(lat) <= 90 &&
+    Math.abs(lon) <= 180 &&
+    !(lat === 0 && lon === 0);
+
+  return {
+    id: validId ? id : null,
+    latitude: validCoords ? lat : null,
+    longitude: validCoords ? lon : null,
+    publicationStatus: row.publication_status || null,
+    mapVerificationStatus: row.map_verification_status || null
+  };
+}
+
 export function serializePlaceSummary(row) {
   if (!row) return null;
   const imgContract = resolveEntityImageContract(row);
@@ -416,6 +438,7 @@ export default {
   serializeDistrict,
   serializePlaceSummary,
   serializePlace,
+  serializePlaceGeo,
   serializeAccommodation,
   serializePlaceSource,
   serializeExploreItem,

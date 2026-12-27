@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useTheme } from '../context/ThemeContext';
+import NearestSpotButton from './NearestSpotButton';
 import logoImg from '../assets/images/logo.png';
 import {
   acquireScrollLock,
   releaseScrollLock,
   registerOverlayEscape,
   unregisterOverlayEscape,
-  getTopmostOverlayId,
-  scheduleSearchFocus
+  getTopmostOverlayId
 } from '../utils/scrollPolicy';
 
 const NAVBAR_LOCK_OWNER = 'navbar-mobile-menu';
@@ -19,8 +19,6 @@ export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-  const cancelFocusRef = useRef(null);
   const mobileCloseBtnRef = useRef(null);
   const openerFocusRef = useRef(null);
   const restoreFocusOnCloseRef = useRef(false);
@@ -36,16 +34,12 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu and cancel pending search focus when route changes
+  // Close mobile menu when route changes
   useEffect(() => {
     restoreFocusOnCloseRef.current = false;
     setIsMobileMenuOpen(false);
     releaseScrollLock(NAVBAR_LOCK_OWNER);
     unregisterOverlayEscape(NAVBAR_LOCK_OWNER);
-    if (cancelFocusRef.current) {
-      cancelFocusRef.current();
-      cancelFocusRef.current = null;
-    }
   }, [location.pathname, location.search]);
 
   // Coordinate scroll lock, topmost-only Escape handling, and focus restoration
@@ -88,15 +82,6 @@ export default function Navbar() {
     };
   }, [isMobileMenuOpen]);
 
-  useEffect(() => {
-    return () => {
-      if (cancelFocusRef.current) {
-        cancelFocusRef.current();
-        cancelFocusRef.current = null;
-      }
-    };
-  }, []);
-
   const toggleMobileMenu = () => {
     restoreFocusOnCloseRef.current = isMobileMenuOpen;
     setIsMobileMenuOpen((prev) => !prev);
@@ -110,23 +95,6 @@ export default function Navbar() {
   const closeMobileMenuForNav = () => {
     restoreFocusOnCloseRef.current = false;
     setIsMobileMenuOpen(false);
-  };
-
-  const handleSearchShortcut = (e) => {
-    e.preventDefault();
-    if (isMobileMenuOpen) {
-      restoreFocusOnCloseRef.current = false;
-      setIsMobileMenuOpen(false);
-    }
-    if (cancelFocusRef.current) {
-      cancelFocusRef.current();
-      cancelFocusRef.current = null;
-    }
-    if (location.pathname === '/' || location.pathname === '/index.html') {
-      cancelFocusRef.current = scheduleSearchFocus();
-    } else {
-      navigate('/#search');
-    }
   };
 
   const isHomeActive = location.pathname === '/' || location.pathname === '/index.html';
@@ -190,20 +158,7 @@ export default function Navbar() {
           </ul>
 
           <div className="nav-actions">
-            {/* Search icon toggle (focuses homepage search bar) */}
-            <button
-              className="search-toggle"
-              id="search-toggle-btn"
-              onClick={handleSearchShortcut}
-              aria-label="Open search bar"
-              title="Search destinations"
-              type="button"
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </button>
+            <NearestSpotButton onStart={closeMobileMenuForNav} />
 
             {/* Theme toggle (Dark / Light) */}
             <button

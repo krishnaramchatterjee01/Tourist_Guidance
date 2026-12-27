@@ -2,6 +2,7 @@ import PlaceModel from '../models/Place.js';
 import {
   serializePlaceSummary,
   serializePlace,
+  serializePlaceGeo,
   serializeAccommodation,
   serializePlaceSource
 } from '../utils/serializer.js';
@@ -10,12 +11,12 @@ import {
   parsePaginationParams
 } from '../utils/pagination.js';
 import { CACHE_KEYS } from '../cache/readCache.js';
-import { sendCachedJson } from '../middleware/cacheHeaders.js';
+import { applyBypassCacheHeaders, sendCachedJson } from '../middleware/cacheHeaders.js';
 
 export async function getPlaces(req, res, next) {
   try {
     const { category } = req.query;
-    const fieldsParsed = parseFieldsMode(req.query);
+    const fieldsParsed = parseFieldsMode(req.query, { allowedModes: ['summary', 'full', 'geo'] });
     if (!fieldsParsed.valid) {
       return res.status(400).json({ success: false, message: fieldsParsed.message });
     }
@@ -29,6 +30,7 @@ export async function getPlaces(req, res, next) {
     const safePage = paginationParsed.page || 1;
     const offset = safeLimit ? (safePage - 1) * safeLimit : 0;
     const cleanCat = typeof category === 'string' && category.trim() ? category.trim() : null;
+    const isGeoMode = fieldsParsed.fields === 'geo';
 
     await sendCachedJson(req, res, {
       cacheKey: CACHE_KEYS.placesList({
@@ -41,18 +43,35 @@ export async function getPlaces(req, res, next) {
       ttlMs: 30000,
       cacheControl: 'public, max-age=30, stale-while-revalidate=120',
       loader: async () => {
-        const [rows, totalCount] = await Promise.all([
+        const skipCountQuery = isGeoMode && !safeLimit && safePage === 1;
+        const [rows, queriedCount] = await Promise.all([
           PlaceModel.getAll({
             category: cleanCat,
             limit: safeLimit,
             offset,
             fields: fieldsParsed.fields
           }),
-          PlaceModel.countAll({ category: cleanCat })
+          skipCountQuery
+            ? Promise.resolve(null)
+            : PlaceModel.countAll({ category: cleanCat, fields: fieldsParsed.fields })
         ]);
 
-        const serializer = fieldsParsed.fields === 'full' ? serializePlace : serializePlaceSummary;
-        const serialized = rows.map((r) => serializer(r));
+        const serializer = isGeoMode
+          ? serializePlaceGeo
+          : (fieldsParsed.fields === 'full' ? serializePlace : serializePlaceSummary);
+        const serialized = isGeoMode
+          ? rows
+              .map((r) => serializer(r))
+              .filter(
+                (item) =>
+                  item &&
+                  Number.isSafeInteger(item.id) &&
+                  item.id > 0 &&
+                  item.latitude !== null &&
+                  item.longitude !== null
+              )
+          : rows.map((r) => serializer(r));
+        const totalCount = skipCountQuery ? serialized.length : queriedCount;
         const totalPages = safeLimit ? Math.ceil(totalCount / safeLimit) : (totalCount > 0 ? 1 : 0);
 
         return {
@@ -70,6 +89,14 @@ export async function getPlaces(req, res, next) {
       }
     });
   } catch (error) {
+    if (error?.code === 'GEO_DATA_UNAVAILABLE') {
+      applyBypassCacheHeaders(res, { req });
+      return res.status(503).json({
+        success: false,
+        code: 'GEO_DATA_UNAVAILABLE',
+        message: error.message
+      });
+    }
     next(error);
   }
 }

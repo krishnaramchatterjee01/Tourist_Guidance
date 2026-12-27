@@ -3,7 +3,7 @@
  * Communicates with the Node.js Express REST API using native Fetch & AbortController.
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api';
+const API_BASE = import.meta.env?.VITE_API_BASE_URL || '/api';
 
 // Held strictly in JS memory (never persisted to storage) for CSRF defense on cookie-authenticated admin POSTs
 let inMemoryAdminCsrfToken = null;
@@ -122,11 +122,12 @@ export async function getDistrictPlaceDetail(stateSlug, districtSlug, spotSlug, 
 // ==========================================
 // 4. Tourist Places
 // ==========================================
-export async function getTouristPlaces({ category, limit, page, signal } = {}) {
+export async function getTouristPlaces({ category, limit, page, fields, signal } = {}) {
   const params = new URLSearchParams();
   if (category && category !== 'all') params.append('category', category);
   if (limit) params.append('limit', limit);
   if (page) params.append('page', page);
+  if (fields) params.append('fields', fields);
 
   const queryStr = params.toString() ? `?${params.toString()}` : '';
   const res = await request(`/places${queryStr}`, { signal });

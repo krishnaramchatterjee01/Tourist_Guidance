@@ -27,6 +27,7 @@ const INTERACTIVE_SELECTOR = [
   '.sd-nearby-item',
   '.mobile-nav-link',
   '.search-toggle',
+  '.nearest-spot-toggle',
   '.theme-toggle',
   '.hamburger',
   '.mobile-menu-close',

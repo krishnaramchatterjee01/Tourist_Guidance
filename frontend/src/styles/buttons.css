@@ -367,8 +367,9 @@
     transform var(--btn-dur-press) var(--btn-ease-out);
 }
 
-/* Navbar Utility Icon Controls: Search, Theme Toggle, Hamburger, Close */
+/* Navbar Utility Icon Controls: Search, Nearest Spot, Theme Toggle, Hamburger, Close */
 .search-toggle,
+.nearest-spot-toggle,
 .theme-toggle,
 .hamburger,
 .mobile-menu-close {
@@ -382,6 +383,7 @@
 }
 
 .search-toggle:is(:active, .is-touch-active),
+.nearest-spot-toggle:is(:active, .is-touch-active),
 .theme-toggle:is(:active, .is-touch-active),
 .hamburger:is(:active, .is-touch-active),
 .mobile-menu-close:is(:active, .is-touch-active) {
@@ -391,6 +393,7 @@
 }
 
 .search-toggle:focus-visible,
+.nearest-spot-toggle:focus-visible,
 .theme-toggle:focus-visible,
 .hamburger:focus-visible,
 .mobile-menu-close:focus-visible {
@@ -1262,7 +1265,8 @@
     transform: translateY(-1.5px);
   }
 
-  .search-toggle:hover {
+  .search-toggle:hover,
+  .nearest-spot-toggle:hover {
     background: var(--btn-mist-bg);
     color: var(--btn-mist-text);
     border-color: var(--btn-mist-border);
@@ -1581,7 +1585,9 @@
   .sd-acc-btn:hover,
   .sd-acc-btn:is(:active, .is-touch-active),
   .dpl-back-btn:is(:active, .is-touch-active),
-  .states-listing-back-btn:is(:active, .is-touch-active) {
+  .states-listing-back-btn:is(:active, .is-touch-active),
+  .nearest-spot-toggle:hover,
+  .nearest-spot-toggle:is(:active, .is-touch-active) {
     transform: none !important;
   }
 

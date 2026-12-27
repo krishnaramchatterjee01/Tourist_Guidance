@@ -23,6 +23,17 @@ const PLACE_SUMMARY_ENRICHED_COLS = `
   p.display_order
 `;
 
+function buildPlaceGeoSelectSql() {
+  return `
+    SELECT p.id,
+           p.latitude,
+           p.longitude,
+           p.publication_status,
+           p.map_verification_status
+    FROM tourist_places p
+  `;
+}
+
 function buildPlaceSelectSql({ fields = 'full', enriched = true } = {}) {
   const selectColumns = fields === 'full'
     ? 'p.*'
@@ -73,11 +84,61 @@ const PLACE_IMAGE_JOINS = `
   LEFT JOIN images ib ON (eib.image_id = ib.id AND ib.status NOT IN ('broken', 'rejected'))
 `;
 
+function buildGeoUnavailableError() {
+  const err = new Error('Geographic verification metadata is unavailable for the active schema.');
+  err.statusCode = 503;
+  err.code = 'GEO_DATA_UNAVAILABLE';
+  return err;
+}
+
+function buildGeoWhereClauses({ category = null } = {}) {
+  const clauses = [
+    "p.publication_status IN ('publishable', 'publishable_with_advisory')",
+    "p.map_verification_status IN ('verified_pin', 'verified_entrance')",
+    'p.latitude IS NOT NULL',
+    'p.longitude IS NOT NULL',
+    'p.latitude BETWEEN -90 AND 90',
+    'p.longitude BETWEEN -180 AND 180',
+    'NOT (p.latitude = 0 AND p.longitude = 0)'
+  ];
+  const params = [];
+  if (category) {
+    clauses.push('p.category = ?');
+    params.push(category);
+  }
+  return {
+    whereSql: ` WHERE ${clauses.join(' AND ')}`,
+    params
+  };
+}
+
 export class PlaceModel {
-  static async getAll({ category = null, limit = 100, offset = 0, fields = 'summary', includeInformational = false } = {}) {
-    const pool = getPool();
+  static async getAll({ category = null, limit = 100, offset = 0, fields = 'summary', includeInformational = false, poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
     return withSchemaRetry(async () => {
-      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      const { enrichedColumns, hasGeoColumns } = capabilities;
+
+      if (fields === 'geo') {
+        if (!hasGeoColumns) {
+          throw buildGeoUnavailableError();
+        }
+        const selectSql = buildPlaceGeoSelectSql();
+        const { whereSql, params } = buildGeoWhereClauses({ category });
+        const hasLimit = limit !== null && limit !== undefined;
+        const limitSql = hasLimit ? ' LIMIT ? OFFSET ?' : '';
+        if (hasLimit) {
+          params.push(parseInt(limit, 10) || 100, parseInt(offset, 10) || 0);
+        }
+        const sql = `
+          ${selectSql}
+          ${whereSql}
+          ORDER BY p.display_order ASC, p.id ASC${limitSql}
+        `;
+        const [rows] = await queryWithTimeout(sql, params);
+        return rows;
+      }
+
       const selectSql = buildPlaceSelectSql({ fields, enriched: enrichedColumns });
       const clauses = [];
       const params = [];
@@ -112,10 +173,21 @@ export class PlaceModel {
     });
   }
 
-  static async countAll({ category = null, includeInformational = false } = {}) {
-    const pool = getPool();
+  static async countAll({ category = null, fields = 'summary', includeInformational = false, poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
     return withSchemaRetry(async () => {
-      const { enrichedColumns } = await this.hasEnrichmentSchema(pool);
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      const { enrichedColumns, hasGeoColumns } = capabilities;
+
+      if (fields === 'geo') {
+        if (!hasGeoColumns) {
+          throw buildGeoUnavailableError();
+        }
+        const { whereSql, params } = buildGeoWhereClauses({ category });
+        const [rows] = await queryWithTimeout(`SELECT COUNT(*) AS cnt FROM tourist_places p${whereSql}`, params);
+        return Number(rows?.[0]?.cnt || 0);
+      }
+
       const clauses = [];
       const params = [];
       if (enrichedColumns) {
