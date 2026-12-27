@@ -9,28 +9,39 @@
 
 :root {
   /* Motion Durations & Easing */
-  --motion-dur-hover: 280ms;
+  --motion-dur-hover-enter: 340ms;
+  --motion-dur-hover-return: 290ms;
+  --motion-dur-hover: var(--motion-dur-hover-return);
   --motion-dur-entrance: 390ms;
   --motion-dur-stagger: 440ms;
   --motion-dur-scale: 420ms;
-  --motion-dur-image: 520ms;
+  --motion-dur-image: 500ms;
   --motion-dur-press: 135ms;
   --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Elevation, Zoom, Perspective & Entrance Tokens */
-  --motion-lift-featured: -7px;
-  --motion-lift-standard: -5px;
+  --motion-lift-restored: -8px;
+  --motion-lift-featured: -8px;
+  --motion-lift-standard: -8px;
   --motion-lift-compact: -4px;
   --motion-lift-subtle: -3px;
   --motion-img-zoom: 1.05;
-  --motion-press-scale: 0.985;
+  --motion-press-scale: 0.982;
   --motion-enter-y: 14px;
   --motion-enter-y-stagger: 16px;
   --motion-enter-scale: 0.955;
   --motion-stagger-step: 60ms;
-  --motion-perspective: 960px;
-  --motion-tilt-deg: 1.2deg;
+  --motion-perspective: 1100px;
+  --motion-perspective-compact: 1200px;
+  --motion-tilt-featured-deg: 2.4deg;
+  --motion-tilt-standard-deg: 2.2deg;
+  --motion-tilt-compact-deg: 1.8deg;
+  --motion-tilt-subtle-deg: 1.2deg;
+  --motion-scale-featured: 1.02;
+  --motion-scale-standard: 1.018;
+  --motion-scale-compact: 1.015;
+  --motion-scale-subtle: 1.008;
 
   /* ============================================================
      LIGHT MODE — FOUR-LEVEL PHYSICAL 3D ELEVATION TOKENS
@@ -312,30 +323,51 @@
   }
 }
 
-/* Add missing subtle image micro-zoom on Nearby cards */
+/* Mobile & Interactive Press Feedback + Coordinated Card Transitions */
+.explore-page .explore-card,
+.top-places-page .place-card,
+.states-listing-page .state-card,
+.districts-container .district-card,
+.dpl-spots-grid .dpl-spot-card,
+.sd-acc-card,
+.sd-nearby-item {
+  transition:
+    transform var(--motion-dur-hover-return) var(--motion-ease-smooth),
+    box-shadow var(--motion-dur-hover-return) var(--motion-ease-smooth),
+    border-color var(--motion-dur-hover-return) var(--motion-ease-smooth),
+    background-color var(--motion-dur-hover-return) var(--motion-ease-smooth);
+}
+
+/* Synchronize internal image zoom return timing across card families */
+.explore-page .explore-card .card-image img,
+.top-places-page .place-card .card-image img,
+.states-listing-page .state-card img,
+.districts-container .district-card-media img,
+.dpl-spots-grid .dpl-spot-media img,
+.sd-acc-card .sd-acc-bg-img,
 .sd-nearby-thumb img {
-  transition: transform var(--motion-dur-image) var(--motion-ease-out);
+  transition: transform var(--motion-dur-image) var(--motion-ease-smooth);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .explore-page .explore-card,
-  .top-places-page .place-card,
-  .states-listing-page .state-card,
-  .districts-container .district-card,
-  .dpl-spots-grid .dpl-spot-card,
-  .sd-acc-card,
-  .sd-nearby-item {
-    transition:
-      transform var(--motion-dur-hover) var(--motion-ease-out),
-      box-shadow var(--motion-dur-hover) var(--motion-ease-out),
-      border-color var(--motion-dur-hover) var(--motion-ease-out),
-      background-color var(--motion-dur-hover) var(--motion-ease-out);
+  .explore-page .explore-card:hover,
+  .top-places-page .place-card:hover,
+  .states-listing-page .state-card:hover,
+  .districts-container .district-card:hover,
+  .dpl-spots-grid .dpl-spot-card:hover,
+  .sd-acc-card:hover,
+  .sd-nearby-item:hover {
+    transition-duration: var(--motion-dur-hover-enter);
   }
 
-  /* Animation 14 Premium + restrained perspective (Explore & Top Places) */
+  /* Animation 10 + 14 Featured Combined Hover (Explore & Top Places — restored -8px lift) */
   .explore-page .explore-card:hover,
   .top-places-page .place-card:hover {
-    transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(var(--motion-lift-featured));
+    transform:
+      perspective(var(--motion-perspective))
+      translateY(var(--motion-lift-restored))
+      rotateX(var(--motion-tilt-featured-deg))
+      scale(var(--motion-scale-featured));
     box-shadow: var(--elev-level3-hover);
     border-color: var(--elev-light-edge-strong);
   }
@@ -346,14 +378,22 @@
     border-color: var(--elev-dark-edge-hover);
   }
 
-  /* Animation 14 Moderate + restrained perspective (States, UTs, Districts) */
+  /* Animation 10 + 14 Standard Combined Hover (States, UTs, Districts — restored -8px lift) */
   .states-listing-page .state-card:hover {
-    transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(var(--motion-lift-standard));
+    transform:
+      perspective(var(--motion-perspective))
+      translateY(var(--motion-lift-restored))
+      rotateX(var(--motion-tilt-standard-deg))
+      scale(var(--motion-scale-standard));
     box-shadow: var(--elev-level2-hover);
   }
 
   .districts-container .district-card:hover {
-    transform: perspective(var(--motion-perspective)) rotateX(var(--motion-tilt-deg)) translateY(-6px);
+    transform:
+      perspective(var(--motion-perspective))
+      translateY(var(--motion-lift-restored))
+      rotateX(var(--motion-tilt-standard-deg))
+      scale(var(--motion-scale-standard));
     box-shadow: var(--elev-level2-hover);
     border-color: var(--elev-light-edge-strong);
   }
@@ -363,9 +403,13 @@
     border-color: var(--elev-dark-edge-hover);
   }
 
-  /* Animation 14 Subtle / Standard Compact Spots, Accommodations, Nearby */
+  /* Animation 10 + 14 Compact Grid Spots (Restored -8px lift with calibrated 1.015 scale) */
   .dpl-spots-grid .dpl-spot-card:hover {
-    transform: translateY(var(--motion-lift-compact));
+    transform:
+      perspective(var(--motion-perspective-compact))
+      translateY(var(--motion-lift-restored))
+      rotateX(var(--motion-tilt-compact-deg))
+      scale(var(--motion-scale-compact));
     box-shadow: var(--elev-level2-hover);
     border-color: var(--elev-light-edge-strong);
   }
@@ -375,13 +419,22 @@
     border-color: var(--elev-dark-edge-hover);
   }
 
+  /* Supporting Cards: Accommodations (preserve -4px lift + 1.04 img zoom) & Nearby (-3px + 1.05 zoom) */
   .sd-acc-card:hover {
-    transform: translateY(var(--motion-lift-compact));
+    transform:
+      perspective(var(--motion-perspective-compact))
+      translateY(var(--motion-lift-compact))
+      rotateX(var(--motion-tilt-subtle-deg))
+      scale(var(--motion-scale-subtle));
     box-shadow: var(--elev-level1-hover);
   }
 
   .sd-nearby-item:hover {
-    transform: translateY(var(--motion-lift-subtle));
+    transform:
+      perspective(var(--motion-perspective-compact))
+      translateY(var(--motion-lift-subtle))
+      rotateX(1deg)
+      scale(1.01);
     box-shadow: var(--elev-level1-hover);
   }
 
@@ -395,18 +448,22 @@
   }
 }
 
-/* Mobile & Interactive Press Feedback (Non-Protected Cards) */
-.states-listing-page .state-card:is(:active, .is-touch-active),
-.states-listing-page .state-card:has(.btn:is(:active, .is-touch-active)),
-.districts-container .district-card:is(:active, .is-touch-active),
-.districts-container .district-card:has(.district-card-btn:is(:active, .is-touch-active)),
-.explore-page .explore-card:is(:active, .is-touch-active),
-.explore-page .explore-card:has(.open-modal-btn:is(:active, .is-touch-active)),
-.top-places-page .place-card:is(:active, .is-touch-active),
-.top-places-page .place-card:has(:is(.open-place-modal, .btn-outline):is(:active, .is-touch-active)),
-.sd-nearby-item:is(:active, .is-touch-active),
-.dpl-spots-grid .dpl-spot-card:has(:is(.btn-detail, .btn-maps):is(:active, .is-touch-active)) {
+/* Mobile & Interactive Press Feedback (avoiding compounded child+parent double scale) */
+.states-listing-page .state-card:is(:active, .is-touch-active):not(:has(.btn:is(:active, .is-touch-active))),
+.districts-container .district-card:is(:active, .is-touch-active):not(:has(.district-card-btn:is(:active, .is-touch-active))),
+.explore-page .explore-card:is(:active, .is-touch-active):not(:has(.open-modal-btn:is(:active, .is-touch-active))),
+.top-places-page .place-card:is(:active, .is-touch-active):not(:has(:is(.open-place-modal, .btn-outline):is(:active, .is-touch-active))),
+.sd-nearby-item:is(:active, .is-touch-active) {
   transform: scale(var(--motion-press-scale));
+  box-shadow: var(--depth-press);
+  transition-duration: var(--motion-dur-press);
+}
+
+.states-listing-page .state-card:has(.btn:is(:active, .is-touch-active)),
+.districts-container .district-card:has(.district-card-btn:is(:active, .is-touch-active)),
+.explore-page .explore-card:has(.open-modal-btn:is(:active, .is-touch-active)),
+.top-places-page .place-card:has(:is(.open-place-modal, .btn-outline):is(:active, .is-touch-active)),
+.dpl-spots-grid .dpl-spot-card:has(:is(.btn-detail, .btn-maps):is(:active, .is-touch-active)) {
   box-shadow: var(--depth-press);
   transition-duration: var(--motion-dur-press);
 }
@@ -483,7 +540,19 @@
   }
 
   .sd-nearby-thumb img,
-  .sd-nearby-item:hover .sd-nearby-thumb img {
+  .sd-nearby-item:hover .sd-nearby-thumb img,
+  .explore-page .explore-card .card-image img,
+  .explore-page .explore-card:hover .card-image img,
+  .top-places-page .place-card .card-image img,
+  .top-places-page .place-card:hover .card-image img,
+  .states-listing-page .state-card img,
+  .states-listing-page .state-card:hover img,
+  .districts-container .district-card-media img,
+  .districts-container .district-card:hover .district-card-media img,
+  .dpl-spots-grid .dpl-spot-media img,
+  .dpl-spots-grid .dpl-spot-card:hover .dpl-spot-media img,
+  .sd-acc-card .sd-acc-bg-img,
+  .sd-acc-card:hover .sd-acc-bg-img {
     transform: none !important;
     transition: none !important;
   }

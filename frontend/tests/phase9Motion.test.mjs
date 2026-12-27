@@ -75,6 +75,11 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     const touchJs = fs.readFileSync(path.join(frontendRoot, 'src', 'utils', 'touchFeedback.js'), 'utf8');
 
     assert.equal(mainJsx.includes("./styles/motion.css"), true);
+    assert.match(motionCss, /--motion-dur-hover-enter:\s*340ms/);
+    assert.match(motionCss, /--motion-dur-hover-return:\s*290ms/);
+    assert.match(motionCss, /--motion-lift-restored:\s*-8px/);
+    assert.match(motionCss, /--motion-perspective:\s*1100px/);
+    assert.match(motionCss, /translateY\(var\(--motion-lift-restored\)\)/);
     assert.match(motionCss, /--elev-level1-rest/);
     assert.match(motionCss, /--elev-level2-rest/);
     assert.match(motionCss, /--elev-level3-rest/);
@@ -89,6 +94,17 @@ describe('Phase 9 Global Premium Card Motion & 3D Depth Suite', () => {
     assert.match(motionCss, /@media\s*\(max-width:\s*768px\)/);
     assert.match(motionCss, /@media\s*\(hover:\s*hover\)\s*and\s*\(pointer:\s*fine\)/);
     assert.match(motionCss, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+
+    // Phase 9C regression guard: restored -8px lift + perspective/scale on all five regressed card families
+    for (const sel of [
+      /\.explore-page\s+\.explore-card:hover/,
+      /\.top-places-page\s+\.place-card:hover/,
+      /\.states-listing-page\s+\.state-card:hover/,
+      /\.districts-container\s+\.district-card:hover/,
+      /\.dpl-spots-grid\s+\.dpl-spot-card:hover/
+    ]) {
+      assert.match(motionCss, sel);
+    }
 
     // Strictly no admin selectors in motion.css (excluding header comments)
     const strippedMotionCss = motionCss.replace(/\/\*[\s\S]*?\*\//g, '');
