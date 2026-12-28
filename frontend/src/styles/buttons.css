@@ -383,7 +383,6 @@
 }
 
 .search-toggle:is(:active, .is-touch-active),
-.nearest-spot-toggle:is(:active, .is-touch-active),
 .theme-toggle:is(:active, .is-touch-active),
 .hamburger:is(:active, .is-touch-active),
 .mobile-menu-close:is(:active, .is-touch-active) {
@@ -393,11 +392,20 @@
 }
 
 .search-toggle:focus-visible,
-.nearest-spot-toggle:focus-visible,
 .theme-toggle:focus-visible,
 .hamburger:focus-visible,
 .mobile-menu-close:focus-visible {
   outline: 2.5px solid var(--btn-emerald-ring);
+  outline-offset: 2px;
+}
+
+.nearest-spot-toggle:focus-visible {
+  outline: 2.5px solid #9a6b22;
+  outline-offset: 2px;
+}
+
+[data-theme="dark"] .nearest-spot-toggle:focus-visible {
+  outline: 2.5px solid #f2c879;
   outline-offset: 2px;
 }
 
@@ -1265,13 +1273,26 @@
     transform: translateY(-1.5px);
   }
 
-  .search-toggle:hover,
-  .nearest-spot-toggle:hover {
+  .search-toggle:hover {
     background: var(--btn-mist-bg);
     color: var(--btn-mist-text);
     border-color: var(--btn-mist-border);
     box-shadow: var(--shadow-sm);
     transform: scale(1.06);
+  }
+
+  .nearest-spot-toggle:hover {
+    background: #40271f;
+    color: #ffffff;
+    border-color: #40271f;
+    box-shadow: var(--shadow-sm);
+    transform: scale(1.06);
+  }
+
+  [data-theme="dark"] .nearest-spot-toggle:hover {
+    background: #40271f;
+    color: #f2c879;
+    border-color: #6b4335;
   }
 
   .theme-toggle:hover {
@@ -1525,6 +1546,19 @@
   }
 }
 
+.nearest-spot-toggle:is(:active, .is-touch-active) {
+  background: #e6d2a8;
+  color: #684817;
+  transform: scale(0.92);
+  box-shadow: var(--shadow-sm);
+  transition-duration: var(--btn-dur-press);
+}
+
+[data-theme="dark"] .nearest-spot-toggle:is(:active, .is-touch-active) {
+  background: #263852;
+  color: #f2c879;
+}
+
 /* ------------------------------------------------------------
    8. TOUCH & REDUCED MOTION SAFEGUARDS
    ------------------------------------------------------------ */
@@ -1545,6 +1579,7 @@
   .ui-btn,
   .navbar .nav-links a,
   .mobile-nav-link,
+  .nearest-spot-toggle,
   .theme-toggle .sun,
   .theme-toggle .moon,
   .btn,

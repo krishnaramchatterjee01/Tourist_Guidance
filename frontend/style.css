@@ -318,7 +318,7 @@ input {
   display: flex;
   align-items: center;
   justify-self: end;
-  gap: 8px;
+  gap: 20px;
 }
 
 .nearest-spot-wrapper {
@@ -342,9 +342,16 @@ input {
   border: 1px solid var(--border-light);
 }
 
+/* Light Mode — Match Theme Toggle glass background & border */
+.nearest-spot-toggle {
+  background: var(--bg-glass);
+  color: #9a6b22;
+  border: 1px solid var(--border-light);
+}
+
 .nearest-spot-toggle[aria-busy="true"] {
   cursor: progress;
-  opacity: 0.78;
+  opacity: 0.84;
 }
 
 .nearest-spot-status {
@@ -377,10 +384,16 @@ input {
 }
 
 [data-theme="dark"] .search-toggle,
-[data-theme="dark"] .nearest-spot-toggle,
 [data-theme="dark"] .theme-toggle {
   color: #f5f5f7;
   border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Dark Mode — Midnight Navy Nearest Spot Navigation Button */
+[data-theme="dark"] .nearest-spot-toggle {
+  background: #142033;
+  color: #f2c879;
+  border-color: rgba(242, 200, 121, 0.22);
 }
 
 /* Hamburger Button */
@@ -2529,6 +2542,10 @@ input {
     height: 26px;
   }
 
+  .nav-actions {
+    gap: 14px;
+  }
+
   .search-toggle,
   .nearest-spot-toggle,
   .theme-toggle,
@@ -2538,8 +2555,8 @@ input {
   }
 
   .nearest-spot-status {
-    right: -64px;
-    max-width: min(272px, calc(100vw - 32px));
+    right: -78px;
+    max-width: min(272px, calc(100vw - 28px));
   }
 
   .hero {
@@ -2729,7 +2746,7 @@ input {
   }
 
   .nav-actions {
-    gap: 6px;
+    gap: 13px;
   }
 
   .hero-badge-wrapper {

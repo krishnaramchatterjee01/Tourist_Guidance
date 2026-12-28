@@ -272,10 +272,20 @@ test('Navbar, NearestSpotButton, Homepage Search, and active stylesheet invarian
   assert.match(btnSrc, /activeControllerRef\.current/);
   assert.match(btnSrc, /\[location\.pathname\]/);
 
-  // Active stylesheet & touchFeedback wiring
+  // Active stylesheet, Light Theme-Toggle surface match, Dark Midnight Navy default, Burnished Copper hover, spacing & touchFeedback wiring
+  assert.match(styleCss, /\.nav-actions\s*\{[\s\S]*?gap:\s*20px;/);
+  assert.match(styleCss, /@media\s*\(max-width:\s*768px\)[\s\S]*?\.nav-actions\s*\{[\s\S]*?gap:\s*14px;/);
+  assert.match(styleCss, /@media\s*\(max-width:\s*480px\)[\s\S]*?\.nav-actions\s*\{[\s\S]*?gap:\s*13px;/);
   assert.match(styleCss, /\.nearest-spot-wrapper\s*\{[\s\S]*?position:\s*relative/);
+  assert.match(styleCss, /\.nearest-spot-toggle\s*\{[\s\S]*?background:\s*var\(--bg-glass\)[\s\S]*?color:\s*#9a6b22[\s\S]*?border:\s*1px solid var\(--border-light\)/i);
+  assert.match(styleCss, /\[data-theme="dark"\]\s+\.nearest-spot-toggle\s*\{[\s\S]*?#142033/);
   assert.match(styleCss, /\.nearest-spot-status\s*\{/);
   assert.match(styleCss, /var\(--bg-glass-heavy\)/);
-  assert.match(buttonsCss, /\.nearest-spot-toggle:focus-visible/);
+  assert.match(buttonsCss, /\.nearest-spot-toggle:hover\s*\{[\s\S]*?background:\s*#40271f[\s\S]*?color:\s*#ffffff/i);
+  assert.match(buttonsCss, /\[data-theme="dark"\]\s+\.nearest-spot-toggle:hover\s*\{[\s\S]*?background:\s*#40271f[\s\S]*?color:\s*#f2c879/i);
+  assert.match(buttonsCss, /\.nearest-spot-toggle:is\(:active,\s*\.is-touch-active\)\s*\{[\s\S]*?#e6d2a8/i);
+  assert.match(buttonsCss, /\[data-theme="dark"\]\s+\.nearest-spot-toggle:is\(:active,\s*\.is-touch-active\)\s*\{[\s\S]*?#263852/);
+  assert.match(buttonsCss, /\.nearest-spot-toggle:focus-visible\s*\{[\s\S]*?#9a6b22/i);
+  assert.match(buttonsCss, /\[data-theme="dark"\]\s+\.nearest-spot-toggle:focus-visible\s*\{[\s\S]*?#f2c879/i);
   assert.match(touchSrc, /'\.nearest-spot-toggle'/);
 });
