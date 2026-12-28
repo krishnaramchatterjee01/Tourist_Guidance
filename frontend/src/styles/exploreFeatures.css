@@ -1,0 +1,730 @@
+/* ============================================================
+   EXPLORE INDIA — PHASE 1 EXPLORE FEATURE CARD EXPERIENCE
+   - Styled after Reference A ("me.moozi.ai") 5-card stepped 3D deck
+     & Reference B (Homepage #attractions atmospheric backdrop + motion).
+   - Scoped strictly under .explore-features-section and .explore-page.
+   ============================================================ */
+
+.explore-features-section {
+  --ef-bg: #f6f4ef;
+  --ef-title-color: #111111;
+  --ef-tagline-color: #0b5688;
+  --ef-pill-bg: rgba(255, 255, 255, 0.78);
+  --ef-pill-text: #0b5688;
+  --ef-pill-border: rgba(11, 86, 136, 0.16);
+  --ef-card-rim: rgba(255, 255, 255, 0.56);
+  --ef-card-shadow:
+    0 14px 30px -10px rgba(10, 18, 30, 0.34),
+    0 28px 60px -18px rgba(10, 18, 30, 0.28);
+  --ef-card-shadow-hover:
+    0 20px 38px -10px rgba(10, 18, 30, 0.48),
+    0 40px 80px -18px rgba(10, 18, 30, 0.42);
+  position: relative;
+  width: 100%;
+  padding: 112px 0 64px;
+  background: var(--ef-bg);
+  overflow-x: clip;
+  overflow-y: hidden;
+  isolation: isolate;
+}
+
+[data-theme="dark"] .explore-features-section {
+  --ef-bg: #071117;
+  --ef-title-color: #f5f5f7;
+  --ef-tagline-color: #7dd3fc;
+  --ef-pill-bg: rgba(16, 28, 38, 0.78);
+  --ef-pill-text: #93c5fd;
+  --ef-pill-border: rgba(147, 197, 253, 0.22);
+  --ef-card-rim: rgba(255, 255, 255, 0.18);
+  --ef-card-shadow:
+    0 16px 34px -10px rgba(0, 0, 0, 0.62),
+    0 32px 68px -18px rgba(0, 0, 0, 0.7);
+  --ef-card-shadow-hover:
+    0 24px 46px -10px rgba(0, 0, 0, 0.78),
+    0 46px 92px -18px rgba(0, 0, 0, 0.85);
+}
+
+/* Preserve smooth flow into existing Curated Destinations below */
+.explore-page .explore-features-section + .directory-hero {
+  padding-top: 72px;
+}
+
+/* ------------------------------------------------------------
+   CINEMATIC 3D PARALLAX BACKGROUND LAYER
+   ------------------------------------------------------------ */
+.ef-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ef-bg-plane {
+  position: absolute;
+  inset: -4%;
+  --ef-px: 0px;
+  --ef-py: 0px;
+  transform: translate3d(var(--ef-px), var(--ef-py), 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.ef-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  opacity: 0.32;
+  filter: blur(1px) saturate(1.06) contrast(1.04);
+  animation: ef-bg-drift 28s ease-in-out infinite alternate;
+}
+
+[data-theme="dark"] .ef-bg-img {
+  opacity: 0.22;
+  filter: brightness(0.75) saturate(0.95) contrast(1.08);
+}
+
+@keyframes ef-bg-drift {
+  0% {
+    transform: scale(1.02) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.08) translate3d(0.8%, 0.6%, 0);
+  }
+}
+
+.ef-bg-atmosphere {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 54%, rgba(255, 253, 248, 0.72) 0%, rgba(246, 244, 239, 0.88) 72%, #f6f4ef 100%),
+    linear-gradient(180deg, rgba(246, 244, 239, 0.88) 0%, rgba(246, 244, 239, 0.38) 38%, rgba(246, 244, 239, 0.94) 100%);
+}
+
+[data-theme="dark"] .ef-bg-atmosphere {
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 52%, rgba(22, 52, 62, 0.38) 0%, rgba(7, 17, 23, 0.82) 68%, #071117 100%),
+    linear-gradient(180deg, rgba(7, 17, 23, 0.86) 0%, rgba(7, 17, 23, 0.44) 45%, rgba(7, 17, 23, 0.96) 100%);
+}
+
+/* ------------------------------------------------------------
+   SECTION SHELL & EDITORIAL HEADER
+   ------------------------------------------------------------ */
+.ef-shell {
+  position: relative;
+  z-index: 2;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.ef-header {
+  text-align: center;
+  margin: 0 auto 22px;
+  max-width: 680px;
+}
+
+.ef-eyebrow {
+  display: inline-block;
+  padding: 6px 16px;
+  margin-bottom: 12px;
+  border-radius: var(--radius-full, 9999px);
+  background: var(--ef-pill-bg);
+  color: var(--ef-pill-text);
+  border: 1px solid var(--ef-pill-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ef-title {
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: var(--type-hero-size, clamp(1.85rem, 1.35rem + 2.05vw, 3.2rem));
+  font-weight: 800;
+  letter-spacing: -0.024em;
+  line-height: 1.12;
+  color: var(--ef-title-color);
+  margin: 0 0 10px;
+  text-transform: uppercase;
+}
+
+.ef-tagline-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ef-tagline-line {
+  width: 34px;
+  height: 1.5px;
+  background: var(--ef-tagline-color);
+  flex-shrink: 0;
+}
+
+.ef-tagline {
+  margin: 0;
+  font-family: var(--font-editorial, 'Playfair Display', Georgia, serif);
+  font-style: italic;
+  font-size: var(--type-editorial-size, clamp(1.18rem, 1.02rem + 0.72vw, 1.75rem));
+  font-weight: 500;
+  line-height: 1.28;
+  color: var(--ef-tagline-color);
+}
+
+/* ------------------------------------------------------------
+   STEPPED 3D COVERFLOW STAGE
+   ------------------------------------------------------------ */
+.ef-stage {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  touch-action: pan-y pinch-zoom;
+  outline: none;
+}
+
+.ef-stage:focus-visible {
+  outline: 2px solid var(--ef-tagline-color);
+  outline-offset: 6px;
+  border-radius: 18px;
+}
+
+.ef-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ef-card-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  transform-origin: center center;
+  /* Centered anchor so slot transform strictly uses translate(-50%, -50%) + coverflow offset */
+  translate: -50% -50%;
+  will-change: transform, opacity;
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 620ms ease;
+}
+
+/* While GSAP owns Stage A & B timeline, prevent competing CSS slot transitions */
+.explore-features-section:not([data-animation-stage="ready"]) .ef-card-slot {
+  transition: none !important;
+}
+
+.ef-card-slot.is-wrapping-back {
+  transition:
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 540ms ease;
+}
+
+.ef-card-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #101720;
+  box-shadow: var(--ef-card-shadow);
+  transform: translate3d(0, 0, 0);
+  filter: brightness(var(--ef-card-brightness, 1));
+  transition:
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 420ms ease;
+}
+
+.ef-card-slot.is-expanded .ef-card-surface {
+  transform: translate3d(0, -14px, 0);
+  box-shadow: var(--ef-card-shadow-hover);
+  filter: brightness(1);
+}
+
+.ef-card-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.ef-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transform: scale(1);
+  transition: transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ef-card-slot.is-expanded .ef-card-img {
+  transform: scale(1.06);
+}
+
+/* Bottom cinematic dark gradient scrim echoing Reference A */
+.ef-card-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(6, 11, 16, 0.94) 0%,
+    rgba(6, 11, 16, 0.62) 38%,
+    rgba(6, 11, 16, 0.14) 70%,
+    rgba(6, 11, 16, 0.24) 100%
+  );
+  transition: background 340ms ease, opacity 340ms ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ef-card-slot.is-expanded .ef-card-scrim {
+  background: linear-gradient(
+    to top,
+    rgba(6, 10, 15, 0.96) 0%,
+    rgba(6, 10, 15, 0.88) 58%,
+    rgba(6, 10, 15, 0.56) 100%
+  );
+}
+
+/* Crisp subtle glass edge rim */
+.ef-card-rim {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1px solid var(--ef-card-rim);
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Stretched keyboard & pointer button trigger */
+.ef-card-trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  padding: 0;
+  z-index: 5;
+}
+
+.ef-card-trigger:focus-visible {
+  outline: 3px solid #f2c879;
+  outline-offset: -3px;
+}
+
+/* Top card number badge & location metadata */
+.ef-card-top-meta {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.ef-card-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 20, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.94);
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.ef-card-location {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: rgba(8, 13, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 500;
+  max-width: 68%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom Card Content & Progressive Reveal */
+.ef-card-copy {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 20px 20px 22px;
+  z-index: 3;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-height: calc(100% - 48px);
+  overflow: hidden;
+}
+
+.ef-card-header-block {
+  text-align: left;
+  transform: translate3d(0, 0, 0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ef-card-title {
+  margin: 0 0 4px;
+  font-family: var(--font-editorial, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.22rem, 1.08rem + 0.45vw, 1.56rem);
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+.ef-card-kicker {
+  margin: 0;
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ef-card-details {
+  display: block;
+  max-height: 0;
+  opacity: 0;
+  margin-top: 0;
+  overflow: hidden;
+  transition:
+    max-height 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    margin-top 240ms ease;
+}
+
+.ef-card-slot.is-expanded .ef-card-details,
+.ef-card-slot:focus-within .ef-card-details {
+  max-height: 280px;
+  opacity: 1;
+  margin-top: 10px;
+  transition:
+    max-height 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease 40ms,
+    margin-top 280ms ease;
+}
+
+.ef-card-desc {
+  margin: 0 0 10px;
+  font-family: var(--font-body, 'DM Sans', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.44;
+  color: rgba(241, 245, 249, 0.9);
+}
+
+.ef-card-highlights {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ef-card-highlight-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #f8fafc;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 260ms ease var(--ef-item-delay, 60ms),
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1) var(--ef-item-delay, 60ms);
+}
+
+.ef-card-slot.is-expanded .ef-card-highlight-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.ef-highlight-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f2c879;
+  flex-shrink: 0;
+}
+
+.ef-card-phase-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  background: rgba(242, 200, 121, 0.16);
+  border: 1px solid rgba(242, 200, 121, 0.36);
+  color: #f8e3b2;
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+/* ------------------------------------------------------------
+   CONTROLS BAR (PREV / DOTS / NEXT / PAUSE)
+   ------------------------------------------------------------ */
+.ef-controls-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.ef-nav-arrow,
+.ef-autoplay-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--ef-pill-bg);
+  color: var(--ef-title-color);
+  border: 1px solid var(--ef-pill-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow-sm);
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.ef-autoplay-toggle {
+  width: 36px;
+  height: 36px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ef-nav-arrow:hover,
+  .ef-autoplay-toggle:hover {
+    background: var(--btn-gold-grad, linear-gradient(135deg, #b38d4e 0%, #e8d5ae 100%));
+    color: #2c1e07;
+    transform: scale(1.06);
+  }
+}
+
+.ef-nav-arrow:focus-visible,
+.ef-autoplay-toggle:focus-visible,
+.ef-dot:focus-visible {
+  outline: 2.5px solid var(--ef-tagline-color);
+  outline-offset: 2px;
+}
+
+.ef-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ef-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  background: rgba(100, 116, 139, 0.38);
+  transition: width 260ms ease, background 260ms ease;
+}
+
+/* Expand hit area cleanly to >= 32px without bloating visual dot */
+.ef-dot::after {
+  content: '';
+  position: absolute;
+  inset: -12px -6px;
+}
+
+[data-theme="dark"] .ef-dot {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.ef-dot.is-active {
+  width: 24px;
+  background: var(--ef-tagline-color);
+}
+
+.ef-interaction-hint {
+  margin: 12px 0 0;
+  text-align: center;
+  font-family: var(--font-ui, 'DM Sans', sans-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-tertiary, #6e6e73);
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE BREAKPOINTS (MOBILE <= 768px & ULTRA-NARROW <= 480px)
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .explore-features-section {
+    padding: 88px 0 42px;
+  }
+
+  .explore-page .explore-features-section + .directory-hero {
+    padding-top: 42px;
+  }
+
+  .ef-shell {
+    padding: 0 12px;
+  }
+
+  .ef-header {
+    margin-bottom: 14px;
+  }
+
+  .ef-card-location {
+    font-size: 0.64rem;
+    padding: 3px 8px;
+    max-width: 72%;
+  }
+
+  .ef-card-copy {
+    padding: 12px 14px 14px;
+    max-height: calc(100% - 38px);
+  }
+
+  .ef-card-slot.is-expanded .ef-card-surface {
+    transform: translate3d(0, -8px, 0);
+  }
+
+  .ef-card-title {
+    font-size: 1.12rem;
+  }
+
+  .ef-card-desc {
+    font-size: 0.74rem;
+    line-height: 1.36;
+    margin-bottom: 7px;
+  }
+
+  .ef-card-highlights {
+    gap: 4px;
+    margin-bottom: 7px;
+  }
+
+  .ef-card-highlight-item {
+    font-size: 0.7rem;
+  }
+
+  .ef-controls-bar {
+    margin-top: 14px;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .ef-card-top-meta {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .ef-card-copy {
+    padding: 10px 12px 12px;
+    max-height: calc(100% - 34px);
+  }
+
+  .ef-card-kicker {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+
+  .ef-card-slot.is-expanded .ef-card-details {
+    margin-top: 6px;
+  }
+
+  .ef-card-desc {
+    font-size: 0.7rem;
+    line-height: 1.3;
+    margin-bottom: 5px;
+  }
+
+  .ef-card-highlights {
+    gap: 3px;
+    margin-bottom: 6px;
+  }
+
+  .ef-card-highlight-item {
+    font-size: 0.67rem;
+    line-height: 1.24;
+  }
+
+  .ef-card-phase-tag {
+    font-size: 0.62rem;
+    padding: 2px 8px;
+  }
+}
+
+/* ------------------------------------------------------------
+   ACCESSIBILITY: REDUCED MOTION SAFEGUARD
+   ------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .ef-bg-img {
+    animation: none;
+    transform: none;
+  }
+
+  .ef-bg-plane,
+  .ef-card-slot,
+  .ef-card-surface,
+  .ef-card-img,
+  .ef-card-details,
+  .ef-card-highlight-item {
+    transition: none !important;
+  }
+
+  .ef-card-slot.is-expanded .ef-card-img {
+    transform: none;
+  }
+}

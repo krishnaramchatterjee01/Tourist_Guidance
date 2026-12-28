@@ -33,6 +33,8 @@ const INTERACTIVE_SELECTOR = [
   '.mobile-menu-close',
   '.hero-video-toggle',
   '.attractions-nav-arrow',
+  '.ef-nav-arrow',
+  '.ef-autoplay-toggle',
   '.travel-diaries-nav-arrow',
   '.travel-diaries-play-pause-btn',
   '.social-link'
