@@ -12,6 +12,7 @@ import './styles/typography.css';
 import './styles/buttons.css';
 import './styles/motion.css';
 import './styles/exploreFeatures.css';
+import './styles/perfectMatch.css';
 import { initTouchFeedback } from './utils/touchFeedback';
 
 initTouchFeedback();

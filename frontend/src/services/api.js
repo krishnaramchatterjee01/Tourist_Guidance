@@ -174,6 +174,24 @@ export async function searchDestinations(query, { signal, limit = 20 } = {}) {
 }
 
 // ==========================================
+// 6b. Personalized Recommendations (Perfect Match)
+// ==========================================
+export async function getRecommendationFacets({ signal } = {}) {
+  const res = await request('/recommendations/facets', { signal });
+  return res.data || null;
+}
+
+export async function findPerfectMatches(preferences, { signal } = {}) {
+  const res = await request('/recommendations/match', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(preferences || {}),
+    signal
+  });
+  return res.data || null;
+}
+
+// ==========================================
 // 7. Centralized Image Management System (CIMS)
 // ==========================================
 export async function reportImageFailure(imageId, reason = 'Client image load failure') {

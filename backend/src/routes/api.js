@@ -6,6 +6,7 @@ import placeController from '../controllers/placeController.js';
 import collectionController from '../controllers/collectionController.js';
 import searchController from '../controllers/searchController.js';
 import imageController from '../controllers/imageController.js';
+import recommendationController from '../controllers/recommendationController.js';
 import {
   requireAdminAuth,
   getAdminAuthStatus,
@@ -92,6 +93,12 @@ router.get('/featured', collectionController.getFeatured);
 // 6. Global Search
 // ==========================================
 router.get('/search', searchController.search);
+
+// ==========================================
+// 6b. Personalized Recommendations (Perfect Match)
+// ==========================================
+router.get('/recommendations/facets', recommendationController.getRecommendationFacets);
+router.post('/recommendations/match', recommendationController.postRecommendationMatch);
 
 // ==========================================
 // 7. Centralized Image Management System (CIMS)

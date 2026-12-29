@@ -38,6 +38,9 @@ export function getLogicalPageKey(pathname = '/', search = '') {
   if (normalizedPath === '/explore' || normalizedPath === '/explore.html') {
     return 'explore';
   }
+  if (normalizedPath === '/explore/perfect-match') {
+    return 'perfect-match';
+  }
   if (normalizedPath === '/states' || normalizedPath === '/states.html') {
     return 'states';
   }

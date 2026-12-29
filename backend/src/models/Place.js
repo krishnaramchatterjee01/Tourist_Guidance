@@ -342,6 +342,87 @@ export class PlaceModel {
     });
   }
 
+  static async getRecommendationCandidates({ poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
+    return withSchemaRetry(async () => {
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      const { enrichedColumns, hasPublicAccessStatus } = capabilities;
+
+      const statusPlaceholders = PUBLIC_VISITABLE_STATUSES.map(() => '?').join(', ');
+      const pubFilter = enrichedColumns
+        ? ` WHERE COALESCE(p.publication_status, 'publishable') IN (${statusPlaceholders})`
+        : '';
+      const params = enrichedColumns ? [...PUBLIC_VISITABLE_STATUSES] : [];
+
+      const enrichedSelect = enrichedColumns
+        ? `p.secondary_categories,
+           p.publication_status,
+           p.physical_accessibility,
+           p.travel_advisory_status,
+           p.safety_notes,
+           p.visitor_info_json,
+           p.accessibility_details_json,
+           p.is_popular,
+           p.is_offbeat,
+           p.is_top_rated,`
+        : `'[]' AS secondary_categories,
+           'publishable' AS publication_status,
+           'unknown' AS physical_accessibility,
+           'insufficient_info' AS travel_advisory_status,
+           NULL AS safety_notes,
+           NULL AS visitor_info_json,
+           NULL AS accessibility_details_json,
+           0 AS is_popular,
+           0 AS is_offbeat,
+           0 AS is_top_rated,`;
+
+      const accessSelect = hasPublicAccessStatus
+        ? 'p.public_access_status,'
+        : `'unconfirmed' AS public_access_status,`;
+
+      const sql = `
+        SELECT p.id,
+               p.state_id,
+               p.district_id,
+               p.name,
+               p.slug,
+               p.category,
+               p.description,
+               p.best_time_to_visit,
+               p.image_url AS local_image_url,
+               ${enrichedSelect}
+               ${accessSelect}
+               s.name AS state_name,
+               s.slug AS state_slug,
+               d.name AS district_name,
+               d.slug AS district_slug,
+               i.id AS online_image_id,
+               i.display_url AS online_image_url,
+               COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+               ib.display_url AS backup_image_url,
+               COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url
+        FROM tourist_places p
+        LEFT JOIN states s ON p.state_id = s.id
+        LEFT JOIN districts d ON p.district_id = d.id
+        ${PLACE_IMAGE_JOINS}
+        ${pubFilter}
+        ORDER BY p.id ASC
+      `;
+
+      const [rows] = await queryWithTimeout(sql, params);
+      // Guard defensively against accidental duplicate rows from one-to-many joins
+      const deduped = new Map();
+      for (const row of rows || []) {
+        const id = Number(row?.id);
+        if (!Number.isSafeInteger(id) || id <= 0) continue;
+        if (!deduped.has(id)) {
+          deduped.set(id, row);
+        }
+      }
+      return Array.from(deduped.values());
+    });
+  }
+
   static async getByStateSlug(stateSlug, { fields = 'summary' } = {}) {
     if (!stateSlug) return [];
     const pool = getPool();

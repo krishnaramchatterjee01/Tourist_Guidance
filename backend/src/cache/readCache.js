@@ -387,7 +387,9 @@ export const CACHE_KEYS = {
   placesList: ({ category = '', page = 1, limit = 100, fields = 'summary' } = {}) =>
     `places:list:cat=${category}:page=${page}:limit=${limit}:fields=${fields}`,
   placeById: (idOrSlug) => `places:by_id:${String(idOrSlug).toLowerCase()}`,
-  collection: (name) => `collections:${name}`
+  collection: (name) => `collections:${name}`,
+  recommendationCatalog: () => 'recommendations:catalog:v1',
+  recommendationFacets: () => 'recommendations:facets:v1'
 };
 
 export const readCache = new BoundedReadCache();
