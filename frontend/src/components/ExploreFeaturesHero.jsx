@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import ExploreFeatureCard from './ExploreFeatureCard';
 import {
@@ -6,13 +7,19 @@ import {
   FEATURE_CARDS_COUNT,
   computeFeatureDeckMetrics,
   getDeckSlotTransform,
-  resolveCircularOffset
+  resolveCircularOffset,
+  resolveFeatureCardAction
 } from '../data/exploreFeaturesData';
 
 const AUTOPLAY_INTERVAL_MS = 2800;
 const TRANSITION_WRAP_MS = 700;
 const SWIPE_THRESHOLD_PX = 38;
 const IDLE_RESUME_MS = 2200;
+const DRAG_CLICK_SUPPRESS_PX = 8;
+
+// Tab-session once-only entrance flag (resets automatically on new browser tab / full reload,
+// persists across internal SPA route navigation within the same tab session without web storage).
+let hasExploreEntrancePlayedThisSession = false;
 
 function readReducedMotion() {
   if (typeof window === 'undefined' || !window.matchMedia) return false;
@@ -20,13 +27,19 @@ function readReducedMotion() {
 }
 
 export default function ExploreFeaturesHero() {
+  const navigate = useNavigate();
   const sectionRef = useRef(null);
   const bgPlaneRef = useRef(null);
   const headerRefs = useRef({ title: null, tagline: null });
   const slotRefs = useRef([]);
 
   const [reducedMotion, setReducedMotion] = useState(readReducedMotion);
-  const [stage, setStage] = useState(() => (readReducedMotion() ? 'ready' : 'entering'));
+  const [stage, setStage] = useState(() =>
+    readReducedMotion() || hasExploreEntrancePlayedThisSession ? 'ready' : 'entering'
+  );
+  const [transitionsReady, setTransitionsReady] = useState(() =>
+    readReducedMotion() || hasExploreEntrancePlayedThisSession
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [wrappingCardId, setWrappingCardId] = useState(null);
 
@@ -44,10 +57,10 @@ export default function ExploreFeaturesHero() {
   const [metrics, setMetrics] = useState(() =>
     computeFeatureDeckMetrics(typeof window !== 'undefined' ? window.innerWidth : 1440)
   );
-  const initialMetricsRef = useRef(metrics);
 
-  // Touch & interaction coordination refs
+  // Touch & pointer interaction coordination refs
   const touchStartRef = useRef({ x: 0, y: 0 });
+  const pointerDownRef = useRef({ active: false, x: 0, y: 0, moved: false });
   const gestureAxisRef = useRef(null);
   const dragXRef = useRef(0);
   const suppressClickUntilRef = useRef(0);
@@ -55,6 +68,7 @@ export default function ExploreFeaturesHero() {
   const wrapTimerRef = useRef(null);
   const cooldownTimerRef = useRef(null);
   const parallaxRafRef = useRef(null);
+  const entranceStartedRef = useRef(hasExploreEntrancePlayedThisSession);
 
   const activeFeature = EXPLORE_FEATURES[activeIndex];
 
@@ -65,7 +79,11 @@ export default function ExploreFeaturesHero() {
     const onChange = (e) => {
       const reduced = Boolean(e.matches);
       setReducedMotion(reduced);
-      if (reduced) setStage('ready');
+      if (reduced) {
+        hasExploreEntrancePlayedThisSession = true;
+        setStage('ready');
+        setTransitionsReady(true);
+      }
     };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
@@ -128,26 +146,34 @@ export default function ExploreFeaturesHero() {
     };
   }, []);
 
-  // STAGE A (Entrance) -> STAGE B (Card Assembly) via one GSAP master timeline
+  // STAGE A (Entrance) -> STAGE B (Card Assembly) via one GSAP master timeline.
+  // Runs strictly once per browser-tab session; never calls clearProps on cards before
+  // React commits stage="ready" (eliminates the flash-to-center / duplicate fan-out replay).
   useLayoutEffect(() => {
     const secEl = sectionRef.current;
     if (!secEl) return undefined;
 
-    if (reducedMotion) {
-      setStage('ready');
+    if (reducedMotion || hasExploreEntrancePlayedThisSession || entranceStartedRef.current) {
+      if (hasExploreEntrancePlayedThisSession || reducedMotion) {
+        hasExploreEntrancePlayedThisSession = true;
+        entranceStartedRef.current = true;
+        setStage((prev) => (prev === 'ready' ? prev : 'ready'));
+      }
       return undefined;
     }
 
-    setStage('entering');
+    entranceStartedRef.current = true;
     const ctx = gsap.context(() => {
-      const m = initialMetricsRef.current;
+      const m = computeFeatureDeckMetrics(
+        typeof window !== 'undefined' ? window.innerWidth : 1440
+      );
       const cards = slotRefs.current.filter(Boolean);
       const headerNodes = [
         headerRefs.current.title,
         headerRefs.current.tagline
       ].filter(Boolean);
 
-      // Prepare Stage A starting poses synchronously before paint (zero flash)
+      // Prepare Stage A starting poses synchronously before first paint (zero flash)
       if (headerNodes.length) {
         gsap.set(headerNodes, { y: 18, opacity: 0 });
       }
@@ -159,6 +185,7 @@ export default function ExploreFeaturesHero() {
           y: 44,
           scale: 0.84,
           rotationY: 0,
+          transformPerspective: 1100,
           opacity: 0,
           zIndex: slot.zIndex
         });
@@ -166,9 +193,15 @@ export default function ExploreFeaturesHero() {
 
       const tl = gsap.timeline({
         onComplete: () => {
-          gsap.set([...headerNodes, ...cards], {
-            clearProps: 'transform,opacity,zIndex'
-          });
+          hasExploreEntrancePlayedThisSession = true;
+          // Header nodes have no React inline transform/opacity, so clearing is safe.
+          // Cards keep GSAP's exact final assembled transforms until React overwrites
+          // style.transform/opacity/zIndex in the single "ready" commit (0px delta, zero jump).
+          if (headerNodes.length) {
+            gsap.set(headerNodes, { clearProps: 'transform,opacity,translate,rotate,scale' });
+          }
+          gsap.set(cards, { clearProps: 'translate,rotate,scale' });
+          gsap.killTweensOf(cards);
           setStage('ready');
         }
       });
@@ -200,7 +233,8 @@ export default function ExploreFeaturesHero() {
         0.08
       );
 
-      // Stage B: coordinated fan-out assembly into assigned 3D coverflow slots
+      // Stage B: coordinated fan-out assembly into exact 3D coverflow slots
+      // matching React's stage="ready" transform geometry and perspective
       tl.call(() => setStage('assembling'), null, 0.58);
       cards.forEach((cardEl, idx) => {
         const offset = resolveCircularOffset(idx, 0, FEATURE_CARDS_COUNT);
@@ -211,7 +245,9 @@ export default function ExploreFeaturesHero() {
             x: slot.x,
             scale: slot.scale,
             rotationY: slot.rotateY,
+            transformPerspective: 1100,
             opacity: slot.opacity,
+            zIndex: slot.zIndex,
             duration: 0.64,
             ease: 'power3.inOut'
           },
@@ -220,8 +256,32 @@ export default function ExploreFeaturesHero() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
+    return () => {
+      ctx.revert();
+      // If React StrictMode aborted the first dev mount before completion, allow the
+      // immediate paired remount to play the single entrance sequence cleanly.
+      if (!hasExploreEntrancePlayedThisSession) {
+        entranceStartedRef.current = false;
+      }
+    };
   }, [reducedMotion]);
+
+  // Enable CSS slot transitions one frame AFTER React commits stage="ready",
+  // preventing any matrix-order interpolation flicker on the GSAP -> React handoff.
+  useEffect(() => {
+    if (stage !== 'ready' || transitionsReady) return undefined;
+    let raf1 = 0;
+    let raf2 = 0;
+    raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => {
+        setTransitionsReady(true);
+      });
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
+    };
+  }, [stage, transitionsReady]);
 
   const scheduleCooldown = useCallback(() => {
     setIsCooldown(true);
@@ -363,21 +423,54 @@ export default function ExploreFeaturesHero() {
     setIsDragging(false);
   };
 
+  const handleStagePointerDown = (e) => {
+    if (e.pointerType === 'touch') return;
+    pointerDownRef.current = { active: true, x: e.clientX, y: e.clientY, moved: false };
+  };
+
+  const handleStagePointerMove = (e) => {
+    if (!pointerDownRef.current.active || e.pointerType === 'touch') return;
+    const dx = Math.abs(e.clientX - pointerDownRef.current.x);
+    const dy = Math.abs(e.clientY - pointerDownRef.current.y);
+    if (dx >= DRAG_CLICK_SUPPRESS_PX || dy >= DRAG_CLICK_SUPPRESS_PX) {
+      pointerDownRef.current.moved = true;
+    }
+  };
+
+  const handleStagePointerUp = () => {
+    if (pointerDownRef.current.moved) {
+      suppressClickUntilRef.current = Date.now() + 280;
+    }
+    pointerDownRef.current = { active: false, x: 0, y: 0, moved: false };
+  };
+
   const handleCardSelect = useCallback(
     (featureId, offset) => {
-      if (Date.now() < suppressClickUntilRef.current) return;
       const idx = EXPLORE_FEATURES.findIndex((f) => f.id === featureId);
       if (idx === -1) return;
 
-      if (offset !== 0) {
+      const feature = EXPLORE_FEATURES[idx];
+      const action = resolveFeatureCardAction({
+        feature,
+        offset,
+        stage,
+        isDragging,
+        isWrappingBack: wrappingCardId === featureId,
+        clickSuppressed: Date.now() < suppressClickUntilRef.current
+      });
+
+      if (action.type === 'ignore') return;
+      if (action.type === 'focus') {
         stepToIndex(idx);
         setExpandedId(featureId);
+      } else if (action.type === 'navigate' && action.route) {
+        navigate(action.route);
       } else {
         setExpandedId((prev) => (prev === featureId ? null : featureId));
         scheduleCooldown();
       }
     },
-    [scheduleCooldown, stepToIndex]
+    [isDragging, navigate, scheduleCooldown, stage, stepToIndex, wrappingCardId]
   );
 
   const handleHoverChange = useCallback((featureId, entering) => {
@@ -415,6 +508,7 @@ export default function ExploreFeaturesHero() {
       id="explore-features"
       className="explore-features-section"
       data-animation-stage={stage}
+      data-transitions-ready={transitionsReady ? 'true' : 'false'}
       data-active-feature={activeFeature.id}
       aria-label="Explore India Signature Experiences"
       onPointerMove={handleSectionPointerMove}
@@ -468,6 +562,10 @@ export default function ExploreFeaturesHero() {
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
           onTouchCancel={handleTouchEnd}
+          onPointerDown={handleStagePointerDown}
+          onPointerMove={handleStagePointerMove}
+          onPointerUp={handleStagePointerUp}
+          onPointerCancel={handleStagePointerUp}
           onKeyDown={handleStageKeyDown}
         >
           <div className="ef-deck">

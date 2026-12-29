@@ -10,6 +10,7 @@ export const EXPLORE_FEATURES = Object.freeze([
     number: '01',
     targetPhase: 2,
     futureRoute: '/explore/perfect-match',
+    isAvailable: true,
     kicker: 'Personalized Discovery',
     title: 'Perfect Match',
     locationLabel: 'Taj Mahal · Agra',
@@ -174,65 +175,65 @@ export function computeFeatureDeckMetrics(viewportWidth = 1440) {
   if (vw <= 359) {
     return {
       tier: 'xs-mobile',
-      cardWidth: 196,
-      cardHeight: 312,
-      step1: 68,
-      step2: 86,
-      stageHeight: 364,
+      cardWidth: 214,
+      cardHeight: 340,
+      step1: 66,
+      step2: 78,
+      stageHeight: 394,
       isMobileTier: true
     };
   }
   if (vw <= 389) {
     return {
       tier: 'sm-mobile',
-      cardWidth: 208,
-      cardHeight: 314,
-      step1: 78,
-      step2: 100,
-      stageHeight: 368,
+      cardWidth: 226,
+      cardHeight: 342,
+      step1: 76,
+      step2: 94,
+      stageHeight: 398,
       isMobileTier: true
     };
   }
   if (vw <= 480) {
     return {
       tier: 'mobile',
-      cardWidth: 218,
-      cardHeight: 326,
-      step1: 86,
-      step2: 112,
-      stageHeight: 382,
+      cardWidth: 238,
+      cardHeight: 356,
+      step1: 84,
+      step2: 104,
+      stageHeight: 416,
       isMobileTier: true
     };
   }
   if (vw <= 768) {
     return {
       tier: 'tablet-sm',
-      cardWidth: 244,
-      cardHeight: 362,
-      step1: 118,
-      step2: 208,
-      stageHeight: 422,
+      cardWidth: 266,
+      cardHeight: 394,
+      step1: 126,
+      step2: 224,
+      stageHeight: 458,
       isMobileTier: true
     };
   }
   if (vw <= 1024) {
     return {
       tier: 'tablet-lg',
-      cardWidth: 264,
-      cardHeight: 392,
-      step1: 136,
-      step2: 246,
-      stageHeight: 458,
+      cardWidth: 288,
+      cardHeight: 428,
+      step1: 148,
+      step2: 268,
+      stageHeight: 498,
       isMobileTier: false
     };
   }
   return {
     tier: 'desktop',
-    cardWidth: 292,
-    cardHeight: 428,
-    step1: 152,
-    step2: 278,
-    stageHeight: 498,
+    cardWidth: 320,
+    cardHeight: 468,
+    step1: 166,
+    step2: 304,
+    stageHeight: 544,
     isMobileTier: false
   };
 }
@@ -265,4 +266,29 @@ export function getDeckSlotTransform(offset, metrics) {
     opacity: 0.84,
     brightness: 0.62
   };
+}
+
+/**
+ * Pure decision helper determining how a card click/tap/Enter activation should behave.
+ * Protects drag, swipe, autoplay-wrap, and pre-ready states from unintended navigation,
+ * and allows navigation exclusively for live features (currently Card 01: Perfect Match).
+ */
+export function resolveFeatureCardAction({
+  feature,
+  offset = 0,
+  stage = 'ready',
+  isDragging = false,
+  isWrappingBack = false,
+  clickSuppressed = false
+} = {}) {
+  if (!feature || clickSuppressed || isDragging || isWrappingBack) {
+    return { type: 'ignore', route: null };
+  }
+  if (offset !== 0) {
+    return { type: 'focus', route: null };
+  }
+  if (feature.isAvailable && feature.futureRoute && stage === 'ready') {
+    return { type: 'navigate', route: feature.futureRoute };
+  }
+  return { type: 'toggle-preview', route: null };
 }

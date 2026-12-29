@@ -8,7 +8,8 @@ import {
   FEATURE_CARDS_COUNT,
   resolveCircularOffset,
   computeFeatureDeckMetrics,
-  getDeckSlotTransform
+  getDeckSlotTransform,
+  resolveFeatureCardAction
 } from '../src/data/exploreFeaturesData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -40,6 +41,12 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
       seenImages.add(card.image.src);
       assert.ok(card.image.attribution.length > 10);
       assert.ok(card.image.onlineImageId > 0);
+      if (card.id === 'perfect-match') {
+        assert.equal(card.isAvailable, true);
+        assert.equal(card.futureRoute, '/explore/perfect-match');
+      } else {
+        assert.equal(Boolean(card.isAvailable), false);
+      }
     }
   });
 
@@ -64,9 +71,12 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
       );
       assert.ok(m.stageHeight > m.cardHeight);
     }
+    // Enlarged card metrics remain ~8-10% above baseline while fitting all 9 responsive widths
+    assert.equal(computeFeatureDeckMetrics(1440).cardWidth, 320);
+    assert.equal(computeFeatureDeckMetrics(1440).cardHeight, 468);
   });
 
-  test('Explore.jsx mounts ExploreFeaturesHero above preserved Curated Destinations directory without broken Phase 2–6 links', () => {
+  test('Explore.jsx mounts ExploreFeaturesHero with once-only entrance, enlarged cards, and safe Perfect Match navigation', () => {
     const mainJsx = fs.readFileSync(path.join(frontendRoot, 'src', 'main.jsx'), 'utf8');
     const exploreSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'Explore.jsx'), 'utf8');
     const heroSrc = fs.readFileSync(
@@ -112,13 +122,78 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
     assert.match(heroSrc, /ArrowLeft/);
     assert.match(heroSrc, /ArrowRight/);
 
-    // No unfinished Phase 2–6 <Link> or navigation in card component
-    assert.equal(cardSrc.includes('futureRoute'), false);
+    // GSAP-safe centering: never use individual CSS translate:-50% -50% on .ef-card-slot
+    assert.equal(/\.ef-card-slot\s*\{[^}]*\btranslate\s*:/.test(cssSrc), false);
+    assert.match(cssSrc, /\.ef-card-slot\s*\{[^}]*inset:\s*0;[^}]*margin:\s*auto;/);
+    assert.match(heroSrc, /clearProps:\s*'translate,rotate,scale'/);
+
+    // Once-only tab-session entrance guard & zero-flash GSAP -> React handoff
+    assert.match(heroSrc, /hasExploreEntrancePlayedThisSession/);
+    assert.match(heroSrc, /data-transitions-ready/);
+    assert.match(heroSrc, /transformPerspective:\s*1100/);
+    assert.equal(/clearProps:\s*'transform,opacity,zIndex'/.test(heroSrc), false);
+    assert.match(cssSrc, /data-transitions-ready="false"/);
+
+    // Navigation wired exclusively for available feature card (Perfect Match) with drag/swipe guards
+    assert.match(heroSrc, /useNavigate/);
+    assert.match(heroSrc, /resolveFeatureCardAction/);
+    assert.match(heroSrc, /suppressClickUntilRef/);
+    assert.match(heroSrc, /DRAG_CLICK_SUPPRESS_PX/);
+    assert.match(cardSrc, /feature\.isAvailable/);
+    assert.match(cardSrc, /ef-card-live-tag/);
     assert.equal(cardSrc.includes('<Link'), false);
     assert.match(cardSrc, /aria-expanded/);
 
     // Scoped stylesheet uses Dark Mode & reduced-motion safeguards
     assert.match(cssSrc, /\[data-theme="dark"\]\s+\.explore-features-section/);
     assert.match(cssSrc, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  });
+
+  test('resolveFeatureCardAction navigates only on intentional ready-state clicks for Perfect Match and protects drag/swipe/flank/other cards', () => {
+    const perfectMatch = EXPLORE_FEATURES[0];
+    const otherCards = EXPLORE_FEATURES.slice(1);
+
+    // 1. Intentional click/Enter on centered Perfect Match navigates to /explore/perfect-match
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: 0, stage: 'ready' }),
+      { type: 'navigate', route: '/explore/perfect-match' }
+    );
+
+    // 2. Clicking flank Perfect Match centers it instead of jumping immediately
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: -1, stage: 'ready' }),
+      { type: 'focus', route: null }
+    );
+
+    // 3. Drag, swipe suppression, autoplay wrap, or pre-ready entrance never trigger navigation
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: 0, stage: 'ready', isDragging: true }),
+      { type: 'ignore', route: null }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: 0, stage: 'ready', clickSuppressed: true }),
+      { type: 'ignore', route: null }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: 0, stage: 'ready', isWrappingBack: true }),
+      { type: 'ignore', route: null }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: perfectMatch, offset: 0, stage: 'entering' }),
+      { type: 'toggle-preview', route: null }
+    );
+
+    // 4. All other four cards retain non-navigating preview behavior even when centered & ready
+    for (const card of otherCards) {
+      assert.deepEqual(
+        resolveFeatureCardAction({ feature: card, offset: 0, stage: 'ready' }),
+        { type: 'toggle-preview', route: null },
+        `${card.id} must remain non-navigating`
+      );
+      assert.deepEqual(
+        resolveFeatureCardAction({ feature: card, offset: 1, stage: 'ready' }),
+        { type: 'focus', route: null }
+      );
+    }
   });
 });

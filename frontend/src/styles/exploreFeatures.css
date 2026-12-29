@@ -21,7 +21,7 @@
     0 40px 80px -18px rgba(10, 18, 30, 0.42);
   position: relative;
   width: 100%;
-  padding: 96px 0 56px;
+  padding: 96px 0 52px;
   background: var(--ef-bg);
   overflow-x: clip;
   overflow-y: hidden;
@@ -193,20 +193,19 @@
 
 .ef-card-slot {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  margin: 0;
+  inset: 0;
+  margin: auto;
   transform-origin: center center;
-  /* Centered anchor so slot transform strictly uses translate(-50%, -50%) + coverflow offset */
-  translate: -50% -50%;
   will-change: transform, opacity;
   transition:
     transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
     opacity 620ms ease;
 }
 
-/* While GSAP owns Stage A & B timeline, prevent competing CSS slot transitions */
-.explore-features-section:not([data-animation-stage="ready"]) .ef-card-slot {
+/* While GSAP owns Stage A & B timeline and during the 1-frame ready handoff,
+   prevent competing CSS slot transitions that cause a duplicate fan-out replay */
+.explore-features-section:not([data-animation-stage="ready"]) .ef-card-slot,
+.explore-features-section[data-transitions-ready="false"] .ef-card-slot {
   transition: none !important;
 }
 
@@ -487,6 +486,12 @@
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.04em;
+}
+
+.ef-card-live-tag {
+  background: rgba(242, 200, 121, 0.26);
+  border-color: rgba(242, 200, 121, 0.68);
+  color: #fff6dc;
 }
 
 /* ------------------------------------------------------------

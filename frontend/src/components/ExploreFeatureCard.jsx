@@ -87,9 +87,13 @@ export default function ExploreFeatureCard({
           className="ef-card-trigger"
           aria-expanded={Boolean(isExpanded)}
           aria-controls={detailsId}
-          aria-label={`${feature.number} ${feature.title}: ${feature.kicker}. ${
-            isExpanded ? 'Hide feature preview' : 'Preview feature highlights'
-          }`}
+          aria-label={
+            feature.isAvailable && isCenter
+              ? `${feature.number} ${feature.title}: ${feature.kicker}. Open ${feature.title}`
+              : `${feature.number} ${feature.title}: ${feature.kicker}. ${
+                  isExpanded ? 'Hide feature preview' : 'Preview feature highlights'
+                }`
+          }
           onClick={(e) => onSelect?.(feature.id, offset, e)}
           onFocus={() => onFocusChange?.(feature.id, true)}
           onBlur={() => onFocusChange?.(feature.id, false)}
@@ -120,7 +124,13 @@ export default function ExploreFeatureCard({
                 </li>
               ))}
             </ul>
-            <span className="ef-card-phase-tag">Phase {feature.targetPhase} Experience</span>
+            {feature.isAvailable ? (
+              <span className="ef-card-phase-tag ef-card-live-tag">
+                Open {feature.title} &rarr;
+              </span>
+            ) : (
+              <span className="ef-card-phase-tag">Phase {feature.targetPhase} Experience</span>
+            )}
           </div>
         </div>
       </div>
