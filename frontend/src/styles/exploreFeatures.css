@@ -21,7 +21,7 @@
     0 40px 80px -18px rgba(10, 18, 30, 0.42);
   position: relative;
   width: 100%;
-  padding: 112px 0 64px;
+  padding: 96px 0 56px;
   background: var(--ef-bg);
   overflow-x: clip;
   overflow-y: hidden;
@@ -122,25 +122,8 @@
 
 .ef-header {
   text-align: center;
-  margin: 0 auto 22px;
+  margin: 0 auto 14px;
   max-width: 680px;
-}
-
-.ef-eyebrow {
-  display: inline-block;
-  padding: 6px 16px;
-  margin-bottom: 12px;
-  border-radius: var(--radius-full, 9999px);
-  background: var(--ef-pill-bg);
-  color: var(--ef-pill-text);
-  border: 1px solid var(--ef-pill-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  font-family: var(--font-ui, 'DM Sans', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .ef-title {
@@ -150,7 +133,7 @@
   letter-spacing: -0.024em;
   line-height: 1.12;
   color: var(--ef-title-color);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   text-transform: uppercase;
 }
 
@@ -514,11 +497,10 @@
   align-items: center;
   justify-content: center;
   gap: 14px;
-  margin-top: 22px;
+  margin-top: 16px;
 }
 
-.ef-nav-arrow,
-.ef-autoplay-toggle {
+.ef-nav-arrow {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -539,14 +521,8 @@
     box-shadow 200ms ease;
 }
 
-.ef-autoplay-toggle {
-  width: 36px;
-  height: 36px;
-}
-
 @media (hover: hover) and (pointer: fine) {
-  .ef-nav-arrow:hover,
-  .ef-autoplay-toggle:hover {
+  .ef-nav-arrow:hover {
     background: var(--btn-gold-grad, linear-gradient(135deg, #b38d4e 0%, #e8d5ae 100%));
     color: #2c1e07;
     transform: scale(1.06);
@@ -554,7 +530,6 @@
 }
 
 .ef-nav-arrow:focus-visible,
-.ef-autoplay-toggle:focus-visible,
 .ef-dot:focus-visible {
   outline: 2.5px solid var(--ef-tagline-color);
   outline-offset: 2px;
@@ -594,21 +569,12 @@
   background: var(--ef-tagline-color);
 }
 
-.ef-interaction-hint {
-  margin: 12px 0 0;
-  text-align: center;
-  font-family: var(--font-ui, 'DM Sans', sans-serif);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--text-tertiary, #6e6e73);
-}
-
 /* ------------------------------------------------------------
    RESPONSIVE BREAKPOINTS (MOBILE <= 768px & ULTRA-NARROW <= 480px)
    ------------------------------------------------------------ */
 @media (max-width: 768px) {
   .explore-features-section {
-    padding: 88px 0 42px;
+    padding: 80px 0 30px;
   }
 
   .explore-page .explore-features-section + .directory-hero {
@@ -620,7 +586,11 @@
   }
 
   .ef-header {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
+  }
+
+  .ef-title {
+    margin-bottom: 6px;
   }
 
   .ef-card-location {
@@ -658,8 +628,8 @@
   }
 
   .ef-controls-bar {
-    margin-top: 14px;
-    gap: 10px;
+    margin-top: 12px;
+    gap: 12px;
   }
 }
 

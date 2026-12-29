@@ -92,6 +92,17 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
     assert.match(exploreSrc, /id="explore-search-input"/);
     assert.match(exploreSrc, /family:\s*'explore-card'/);
 
+    // Removed visual clutter elements must stay absent while preserving continuous autoplay & interactions
+    assert.equal(/CURATED TRAVEL SUITE/i.test(heroSrc), false);
+    assert.equal(heroSrc.includes('ef-eyebrow'), false);
+    assert.equal(heroSrc.includes('ef-autoplay-toggle'), false);
+    assert.equal(heroSrc.includes('ef-interaction-hint'), false);
+    assert.equal(cssSrc.includes('ef-eyebrow'), false);
+    assert.equal(cssSrc.includes('ef-autoplay-toggle'), false);
+    assert.equal(cssSrc.includes('ef-interaction-hint'), false);
+    assert.match(heroSrc, /AUTOPLAY_INTERVAL_MS/);
+    assert.match(heroSrc, /isAutoplayActive/);
+
     // Hero wires GSAP Stage A & B timeline cleanly before Stage C autoplay & honors reduced motion & home bg asset
     assert.match(heroSrc, /\/images\/home-adventure-section-background\.webp/);
     assert.match(heroSrc, /gsap\.context/);

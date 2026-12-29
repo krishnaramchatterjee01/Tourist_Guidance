@@ -22,7 +22,7 @@ function readReducedMotion() {
 export default function ExploreFeaturesHero() {
   const sectionRef = useRef(null);
   const bgPlaneRef = useRef(null);
-  const headerRefs = useRef({ badge: null, title: null, tagline: null });
+  const headerRefs = useRef({ title: null, tagline: null });
   const slotRefs = useRef([]);
 
   const [reducedMotion, setReducedMotion] = useState(readReducedMotion);
@@ -33,7 +33,6 @@ export default function ExploreFeaturesHero() {
   const [hoveredId, setHoveredId] = useState(null);
   const [focusedId, setFocusedId] = useState(null);
   const [expandedId, setExpandedId] = useState(null);
-  const [isUserPaused, setIsUserPaused] = useState(false);
   const [isCooldown, setIsCooldown] = useState(false);
   const [isDocHidden, setIsDocHidden] = useState(() =>
     typeof document !== 'undefined' ? document.hidden : false
@@ -144,7 +143,6 @@ export default function ExploreFeaturesHero() {
       const m = initialMetricsRef.current;
       const cards = slotRefs.current.filter(Boolean);
       const headerNodes = [
-        headerRefs.current.badge,
         headerRefs.current.title,
         headerRefs.current.tagline
       ].filter(Boolean);
@@ -277,7 +275,6 @@ export default function ExploreFeaturesHero() {
     !focusedId &&
     !expandedId &&
     !isDragging &&
-    !isUserPaused &&
     !isCooldown &&
     !isDocHidden &&
     isSectionVisible;
@@ -439,14 +436,6 @@ export default function ExploreFeaturesHero() {
 
       <div className="ef-shell">
         <header className="ef-header">
-          <span
-            className="ef-eyebrow"
-            ref={(el) => {
-              headerRefs.current.badge = el;
-            }}
-          >
-            Curated Travel Suite
-          </span>
           <h1
             className="ef-title"
             ref={(el) => {
@@ -578,33 +567,7 @@ export default function ExploreFeaturesHero() {
               <polyline points="12 5 19 12 12 19" />
             </svg>
           </button>
-
-          <button
-            type="button"
-            className="ef-autoplay-toggle"
-            onClick={() => setIsUserPaused((p) => !p)}
-            aria-pressed={isUserPaused}
-            aria-label={isUserPaused ? 'Resume feature carousel autoplay' : 'Pause feature carousel autoplay'}
-            title={isUserPaused ? 'Resume autoplay' : 'Pause autoplay'}
-          >
-            {isUserPaused || reducedMotion ? (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <polygon points="6,4 20,12 6,20" />
-              </svg>
-            ) : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <rect x="6" y="4" width="4" height="16" rx="1.5" />
-                <rect x="14" y="4" width="4" height="16" rx="1.5" />
-              </svg>
-            )}
-          </button>
         </div>
-
-        <p className="ef-interaction-hint" aria-live="polite">
-          {metrics.isMobileTier
-            ? 'Swipe horizontally or tap any card to preview highlights'
-            : 'Hover, focus, or click any card to preview highlights'}
-        </p>
       </div>
     </section>
   );
