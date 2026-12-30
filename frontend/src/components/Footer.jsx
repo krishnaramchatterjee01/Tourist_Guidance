@@ -23,6 +23,7 @@ export default function Footer() {
             <li><Link to="/explore">Explore Destinations</Link></li>
             <li><Link to="/states">States &amp; UTs</Link></li>
             <li><Link to="/top-places">Top Places</Link></li>
+            <li><Link to="/credits">Image Credits</Link></li>
           </ul>
         </div>
 

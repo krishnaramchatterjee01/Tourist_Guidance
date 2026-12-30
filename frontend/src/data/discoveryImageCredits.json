@@ -1,0 +1,1331 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-30T11:52:32.508Z",
+  "processor": "sharp",
+  "processorVersion": "0.35.6",
+  "targetSizes": [
+    "320x480",
+    "480x720",
+    "720x1080"
+  ],
+  "qualitySettings": {
+    "avif": {
+      "quality": 56,
+      "effort": 5
+    },
+    "webp": {
+      "quality": 80,
+      "effort": 5
+    },
+    "jpeg": {
+      "quality": 85,
+      "mozjpeg": true
+    }
+  },
+  "totalCategories": 12,
+  "totalVariants": 108,
+  "totalSkippedVariants": 0,
+  "totalAssetBytes": 5957773,
+  "images": [
+    {
+      "categoryId": "heritage",
+      "categoryName": "Heritage",
+      "originalFileTitle": "File:Hawa Mahal side view.JPG",
+      "displayTitle": "Hawa Mahal side view",
+      "creator": "Chetan",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Chetan"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hawa_Mahal_side_view.JPG",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Hawa_Mahal_side_view.JPG",
+      "license": "CC BY-SA 3.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "originalDimensions": {
+        "width": 3072,
+        "height": 4608
+      },
+      "originalFileSizeBytes": 6639319,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "18dc3d52264f9d7fcb65a6e89e1bc09ea11a891a9874d94628903e0e2d56ae0f",
+      "acquiredAt": "2026-12-30T11:44:48.134Z",
+      "cropRectangle": {
+        "left": 0,
+        "top": 0,
+        "width": 3072,
+        "height": 4608
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 45
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/heritage/heritage-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 20921
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 29290
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 35442
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 42288
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 62706
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 76435
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 84442
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 132774
+        },
+        {
+          "path": "/images/discovery/heritage/heritage-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 162428
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "nature",
+      "categoryName": "Nature",
+      "originalFileTitle": "File:Valley of flowers national park, Uttarakhand, India 03 (edit).jpg",
+      "displayTitle": "Valley of flowers national park, Uttarakhand, India 03 (edit)",
+      "creator": "Original: Rohit Sharma Derivative work: UnpetitproleX",
+      "attributionChain": [
+        {
+          "role": "original",
+          "name": "Rohit Sharma"
+        },
+        {
+          "role": "derivative",
+          "name": "UnpetitproleX"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Valley_of_flowers_national_park,_Uttarakhand,_India_03_(edit).jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Valley_of_flowers_national_park%2C_Uttarakhand%2C_India_03_%28edit%29.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 6000,
+        "height": 4000
+      },
+      "originalFileSizeBytes": 28375432,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "93863f083de4aa43dddbf29643f67b7bb2d9d61eaeb793ccd66ee44d6e2b03c8",
+      "acquiredAt": "2026-12-30T11:46:37.820Z",
+      "cropRectangle": {
+        "left": 1667,
+        "top": 0,
+        "width": 2667,
+        "height": 4000
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/nature/nature-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 25074
+        },
+        {
+          "path": "/images/discovery/nature/nature-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 40772
+        },
+        {
+          "path": "/images/discovery/nature/nature-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 42907
+        },
+        {
+          "path": "/images/discovery/nature/nature-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 51596
+        },
+        {
+          "path": "/images/discovery/nature/nature-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 85536
+        },
+        {
+          "path": "/images/discovery/nature/nature-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 90962
+        },
+        {
+          "path": "/images/discovery/nature/nature-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 113297
+        },
+        {
+          "path": "/images/discovery/nature/nature-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 188406
+        },
+        {
+          "path": "/images/discovery/nature/nature-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 199243
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "mountain",
+      "categoryName": "Mountain",
+      "originalFileTitle": "File:Kanchenjunga India.jpg",
+      "displayTitle": "Kanchenjunga India",
+      "creator": "Aaron Ostrovsky",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Aaron Ostrovsky"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Kanchenjunga_India.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/3/37/Kanchenjunga_India.jpg",
+      "license": "CC BY-SA 2.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "originalDimensions": {
+        "width": 3456,
+        "height": 2304
+      },
+      "originalFileSizeBytes": 5250493,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "0c3aa36f8c3bf5177afdbcaeee2326a94d9066cd6c23a643def4f19a8a7ed722",
+      "acquiredAt": "2026-12-30T11:46:54.549Z",
+      "cropRectangle": {
+        "left": 960,
+        "top": 0,
+        "width": 1536,
+        "height": 2304
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 55
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/mountain/mountain-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 9576
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 12244
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 17908
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 18310
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 23384
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 35744
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 35600
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 44644
+        },
+        {
+          "path": "/images/discovery/mountain/mountain-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 75657
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "waterfalls",
+      "categoryName": "Waterfalls",
+      "originalFileTitle": "File:Athirappilly waterfalls Kerala, India.jpg",
+      "displayTitle": "Athirappilly waterfalls Kerala, India",
+      "creator": "CookBooc",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "CookBooc"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Athirappilly_waterfalls_Kerala,_India.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/55/Athirappilly_waterfalls_Kerala%2C_India.jpg",
+      "license": "CC BY 4.0",
+      "licenseName": "CC BY",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "originalDimensions": {
+        "width": 4000,
+        "height": 6000
+      },
+      "originalFileSizeBytes": 7654829,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "14e052a05f7bc207524e487117d3c03c4fbe16a67038ed8865cb95c89baeb836",
+      "acquiredAt": "2026-12-30T11:47:25.598Z",
+      "cropRectangle": {
+        "left": 0,
+        "top": 0,
+        "width": 4000,
+        "height": 6000
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 14180
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 17536
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 23863
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 27517
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 33610
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 47565
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 50669
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 62176
+        },
+        {
+          "path": "/images/discovery/waterfalls/waterfalls-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 92633
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "lake",
+      "categoryName": "Lake",
+      "originalFileTitle": "File:Dal lake srinagar.jpg",
+      "displayTitle": "Dal lake srinagar",
+      "creator": "Mir Auqib",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Mir Auqib"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Dal_lake_srinagar.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Dal_lake_srinagar.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 4160,
+        "height": 3120
+      },
+      "originalFileSizeBytes": 5222247,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "3ff2a1e585cfebdee157c3929f12bbd3769d0ba8afd9c3b5696ac1e21a412655",
+      "acquiredAt": "2026-12-30T11:47:37.493Z",
+      "cropRectangle": {
+        "left": 1040,
+        "top": 0,
+        "width": 2080,
+        "height": 3120
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 55
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/lake/lake-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 12092
+        },
+        {
+          "path": "/images/discovery/lake/lake-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 17650
+        },
+        {
+          "path": "/images/discovery/lake/lake-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 23535
+        },
+        {
+          "path": "/images/discovery/lake/lake-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 25782
+        },
+        {
+          "path": "/images/discovery/lake/lake-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 37246
+        },
+        {
+          "path": "/images/discovery/lake/lake-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 49330
+        },
+        {
+          "path": "/images/discovery/lake/lake-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 51144
+        },
+        {
+          "path": "/images/discovery/lake/lake-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 78904
+        },
+        {
+          "path": "/images/discovery/lake/lake-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 106274
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "wildlife-eco",
+      "categoryName": "Wildlife Eco",
+      "originalFileTitle": "File:Bengal Tiger at Jim Corbett National Park.jpg",
+      "displayTitle": "Bengal Tiger at Jim Corbett National Park",
+      "creator": "Rito1987",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Rito1987"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Bengal_Tiger_at_Jim_Corbett_National_Park.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Bengal_Tiger_at_Jim_Corbett_National_Park.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 4460,
+        "height": 2973
+      },
+      "originalFileSizeBytes": 10054627,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "797f44605c0c0de031c1f8c12cd97946d8e767a117f4d3160106579b9ca4a7c8",
+      "acquiredAt": "2026-12-30T11:47:52.915Z",
+      "cropRectangle": {
+        "left": 1239,
+        "top": 0,
+        "width": 1982,
+        "height": 2973
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 55
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 15821
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 23528
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 29900
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 27564
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 42078
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 56972
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 48450
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 79792
+        },
+        {
+          "path": "/images/discovery/wildlife-eco/wildlife-eco-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 111454
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "beaches-coast",
+      "categoryName": "Beaches & Coast",
+      "originalFileTitle": "File:Radhanagar Beach, Havelock Island,Andaman.jpg",
+      "displayTitle": "Radhanagar Beach, Havelock Island,Andaman",
+      "creator": "Amey Ghule",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Amey Ghule"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Radhanagar_Beach,_Havelock_Island,Andaman.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Radhanagar_Beach%2C_Havelock_Island%2CAndaman.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 4608,
+        "height": 3456
+      },
+      "originalFileSizeBytes": 3699854,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "3316878ae61103d0edb3cd58eb67d0a7e0788e6fa0963ea9780e92e9f1559c0d",
+      "acquiredAt": "2026-12-30T11:48:06.239Z",
+      "cropRectangle": {
+        "left": 1152,
+        "top": 0,
+        "width": 2304,
+        "height": 3456
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 60
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 6574
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 6538
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 12154
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 13517
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 13710
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 25601
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 27620
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 29578
+        },
+        {
+          "path": "/images/discovery/beaches-coast/beaches-coast-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 56217
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "spiritual",
+      "categoryName": "Spiritual",
+      "originalFileTitle": "File:Golden Temple (Harmandir Sahib), Amritsar.jpg",
+      "displayTitle": "Golden Temple (Harmandir Sahib), Amritsar",
+      "creator": "Jyoti dasila",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Jyoti dasila"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Golden_Temple_(Harmandir_Sahib),_Amritsar.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/Golden_Temple_%28Harmandir_Sahib%29%2C_Amritsar.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 6016,
+        "height": 4000
+      },
+      "originalFileSizeBytes": 2339430,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "2a48352829bc052d22ff0b1abcc11b9fe66a6094e5906303c910e845fb8ad801",
+      "acquiredAt": "2026-12-30T11:48:12.673Z",
+      "cropRectangle": {
+        "left": 1675,
+        "top": 0,
+        "width": 2667,
+        "height": 4000
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/spiritual/spiritual-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 17495
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 24646
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 30637
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 34224
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 50244
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 63583
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 70471
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 106690
+        },
+        {
+          "path": "/images/discovery/spiritual/spiritual-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 135825
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "adventure",
+      "categoryName": "Adventure",
+      "originalFileTitle": "File:Hampta pass.jpg",
+      "displayTitle": "Hampta pass",
+      "creator": "Kunalsvnit",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Kunalsvnit"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Hampta_pass.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Hampta_pass.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 4608,
+        "height": 3456
+      },
+      "originalFileSizeBytes": 1144219,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "b6848525cc296ed9b4cfc60b64e1c612c3259ad7486b0e22040489023ad0fa26",
+      "acquiredAt": "2026-12-30T11:48:15.334Z",
+      "cropRectangle": {
+        "left": 1152,
+        "top": 0,
+        "width": 2304,
+        "height": 3456
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 45
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/adventure/adventure-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 10009
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 11766
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 18743
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 18228
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 20900
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 35480
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 35217
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 38844
+        },
+        {
+          "path": "/images/discovery/adventure/adventure-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 70056
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "culture-crafts",
+      "categoryName": "Culture & Crafts",
+      "originalFileTitle": "File:Rajasthan Carpet Weaver.jpg",
+      "displayTitle": "Rajasthan Carpet Weaver",
+      "creator": "Commom Man",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Commom Man"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Rajasthan_Carpet_Weaver.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Rajasthan_Carpet_Weaver.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 3024,
+        "height": 3878
+      },
+      "originalFileSizeBytes": 3899742,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "5b981a01758698c764f54dd7d480a3fe79c17df10dc8a6128064b326a18e1ddc",
+      "acquiredAt": "2026-12-30T11:48:22.830Z",
+      "cropRectangle": {
+        "left": 220,
+        "top": 0,
+        "width": 2585,
+        "height": 3878
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 40
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-no-commons-restrictions-no-model-release-claimed",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 19489
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 29034
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 34910
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 38519
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 57152
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 71122
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 76850
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 116298
+        },
+        {
+          "path": "/images/discovery/culture-crafts/culture-crafts-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 148475
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "urban-leisure",
+      "categoryName": "Urban Leisure",
+      "originalFileTitle": "File:Sunset at marine drive mumbai.jpg",
+      "displayTitle": "Sunset at marine drive mumbai",
+      "creator": "TejasDMore",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "TejasDMore"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Sunset_at_marine_drive_mumbai.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Sunset_at_marine_drive_mumbai.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 2592,
+        "height": 1944
+      },
+      "originalFileSizeBytes": 1458470,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "cf7956ea06ce26cd9b1e9762a0d5d31ea6ab939f9a8cd64a8652e8dff83f67fd",
+      "acquiredAt": "2026-12-30T11:48:28.230Z",
+      "cropRectangle": {
+        "left": 648,
+        "top": 0,
+        "width": 1296,
+        "height": 1944
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 50
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 12126
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 19404
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 24883
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 24921
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 40290
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 52494
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 48705
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 80410
+        },
+        {
+          "path": "/images/discovery/urban-leisure/urban-leisure-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 107196
+        }
+      ],
+      "skipped": []
+    },
+    {
+      "categoryId": "tea-rural",
+      "categoryName": "Tea & Rural",
+      "originalFileTitle": "File:Tea Plantation and workers in Assam 01.jpg",
+      "displayTitle": "Tea Plantation and workers in Assam 01",
+      "creator": "Drashokk",
+      "attributionChain": [
+        {
+          "role": "creator",
+          "name": "Drashokk"
+        }
+      ],
+      "source": "Wikimedia Commons",
+      "sourcePageUrl": "https://commons.wikimedia.org/wiki/File:Tea_Plantation_and_workers_in_Assam_01.jpg",
+      "directFileUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Tea_Plantation_and_workers_in_Assam_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseName": "CC BY-SA",
+      "licenseVersion": "4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "originalDimensions": {
+        "width": 5427,
+        "height": 3667
+      },
+      "originalFileSizeBytes": 5295365,
+      "originalMimeType": "image/jpeg",
+      "originalSha256": "dcaf9b1ebfca5b29546009656516cf54eadb0e22d8ced57327606193cd43e434",
+      "acquiredAt": "2026-12-30T11:48:43.195Z",
+      "cropRectangle": {
+        "left": 1491,
+        "top": 0,
+        "width": 2445,
+        "height": 3667
+      },
+      "focalPoint": {
+        "xPercent": 50,
+        "yPercent": 55
+      },
+      "modificationStatement": "Image cropped to a 2:3 portrait composition, resized, and converted into AVIF, WebP, and JPEG variants.",
+      "rightsReviewStatus": "verified-commons-metadata-no-restrictions",
+      "usedBackup": false,
+      "selectionNote": "Approved primary verified.",
+      "outputs": [
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-320x480.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 480,
+          "bytes": 31465
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-320x480.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 480,
+          "bytes": 54696
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-320x480.jpg",
+          "format": "jpg",
+          "width": 320,
+          "height": 480,
+          "bytes": 52808
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-480x720.avif",
+          "format": "avif",
+          "width": 480,
+          "height": 720,
+          "bytes": 62184
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-480x720.webp",
+          "format": "webp",
+          "width": 480,
+          "height": 720,
+          "bytes": 109490
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-480x720.jpg",
+          "format": "jpg",
+          "width": 480,
+          "height": 720,
+          "bytes": 109324
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-720x1080.avif",
+          "format": "avif",
+          "width": 720,
+          "height": 1080,
+          "bytes": 129168
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-720x1080.webp",
+          "format": "webp",
+          "width": 720,
+          "height": 1080,
+          "bytes": 226728
+        },
+        {
+          "path": "/images/discovery/tea-rural/tea-rural-720x1080.jpg",
+          "format": "jpg",
+          "width": 720,
+          "height": 1080,
+          "bytes": 230214
+        }
+      ],
+      "skipped": []
+    }
+  ]
+}

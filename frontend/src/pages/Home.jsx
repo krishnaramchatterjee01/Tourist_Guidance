@@ -4,8 +4,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import SearchAutocomplete from '../components/SearchAutocomplete';
 import AttractionsSection from '../components/AttractionsSection';
 import TravelDiariesSection from '../components/TravelDiariesSection';
-import { getFeaturedDestinations, getDestinations } from '../services/api';
-import { normalizeAttractionSlides, selectAttractionsSource } from '../utils/attractionsCarousel';
+import { getFeaturedDestinations } from '../services/api';
+import { HOME_DISCOVERY_CATEGORIES, buildHomeDiscoverySlides } from '../data/homeDiscoveryCategories';
+import { normalizeAttractionSlides } from '../utils/attractionsCarousel';
 import {
   isScrollLocked,
   subscribeScrollLock,
@@ -96,29 +97,26 @@ export default function Home() {
   const revealSectionRef = useRef(null);
   const sectionScrollControllerRef = useRef(null);
 
-  const [featured, setFeatured] = useState({
-    explore: [],
-    topPlaces: []
-  });
+  const [topPlaces, setTopPlaces] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+
+  const exploreSlides = useMemo(
+    () => normalizeAttractionSlides(buildHomeDiscoverySlides(HOME_DISCOVERY_CATEGORIES)),
+    []
+  );
+  const topPlacesSlides = useMemo(
+    () => normalizeAttractionSlides(topPlaces),
+    [topPlaces]
+  );
 
   const fetchFeatured = useCallback((signal) => {
     setLoading(true);
     setError(null);
 
-    Promise.all([
-      getFeaturedDestinations({ signal }),
-      getDestinations({ signal }).catch((err) => {
-        if (err.name === 'AbortError') throw err;
-        return [];
-      })
-    ])
-      .then(([featuredData, exploreDestinations]) => {
-        setFeatured({
-          explore: selectAttractionsSource(exploreDestinations, featuredData.explore),
-          topPlaces: featuredData.topPlaces || []
-        });
+    getFeaturedDestinations({ signal })
+      .then((featuredData) => {
+        setTopPlaces(featuredData?.topPlaces || []);
         setLoading(false);
       })
       .catch((err) => {
@@ -260,8 +258,7 @@ export default function Home() {
 
   // Coordinated section reveals for below-the-fold sections (desktop vs mobile, A/B/focus/POP/reduced-motion safe)
   useEffect(() => {
-    if (loading || error) return undefined;
-    if (!featured.explore.length && !featured.topPlaces.length) return undefined;
+    if (!exploreSlides.length && (loading || error || !topPlaces.length)) return undefined;
 
     const rootEl = mainRef.current;
     if (!rootEl) return undefined;
@@ -472,12 +469,12 @@ export default function Home() {
       revealTimelinesRef.current.clear();
       mm.revert();
     };
-  }, [loading, error, featured.explore.length, featured.topPlaces.length, prefersReducedMotion]);
+  }, [loading, error, exploreSlides.length, topPlaces.length, prefersReducedMotion]);
 
   // Phase 4 section stepping (A) and idle boundary alignment (B) lifecycle on Home
   useEffect(() => {
     const hasReadySections =
-      !loading && !error && (featured.explore.length > 0 || featured.topPlaces.length > 0);
+      exploreSlides.length > 0 || (!loading && !error && topPlaces.length > 0);
     const eligibility = evaluateHomeSectionScrollEligibility({
       pathname: '/',
       matchesReducedMotion: prefersReducedMotion,
@@ -515,7 +512,7 @@ export default function Home() {
       }
       controller.destroy();
     };
-  }, [loading, error, featured.explore.length, featured.topPlaces.length, prefersReducedMotion, matchesFinePointer]);
+  }, [loading, error, exploreSlides.length, topPlaces.length, prefersReducedMotion, matchesFinePointer]);
 
   // Reduced-motion & pointer-capability detection synced with video playback & Phase 4
   useEffect(() => {
@@ -639,15 +636,6 @@ export default function Home() {
     return false;
   };
 
-  const exploreSlides = useMemo(
-    () => normalizeAttractionSlides(featured.explore),
-    [featured.explore]
-  );
-  const topPlacesSlides = useMemo(
-    () => normalizeAttractionSlides(featured.topPlaces),
-    [featured.topPlaces]
-  );
-
   return (
     <main ref={mainRef}>
       {/* ===== 3. HERO SECTION WITH SEARCH & CINEMATIC KASHMIR VIDEO ===== */}
@@ -690,7 +678,17 @@ export default function Home() {
         />
       </header>
 
-      {/* Loading state for carousels */}
+      {/* ===== 4. ATTRACTIONS CAROUSEL SECTION ===== */}
+      {exploreSlides.length > 0 && (
+        <AttractionsSection
+          ref={exploreSliderRef}
+          destinations={exploreSlides}
+          id="attractions"
+          discoverMoreUrl="/explore"
+        />
+      )}
+
+      {/* Loading state for Top Places collection */}
       {loading && (
         <div data-route-loading="true" style={{ textAlign: 'center', padding: '60px 20px' }}>
           <div style={{
@@ -708,7 +706,7 @@ export default function Home() {
         </div>
       )}
 
-      {/* Error state */}
+      {/* Error state for Top Places collection */}
       {error && !loading && (
         <div className="no-results-card" style={{ display: 'block', maxWidth: '600px', margin: '40px auto' }}>
           <div className="no-results-icon">⚠️</div>
@@ -718,16 +716,6 @@ export default function Home() {
             Retry Connection
           </button>
         </div>
-      )}
-
-      {/* ===== 4. ATTRACTIONS CAROUSEL SECTION ===== */}
-      {!loading && !error && exploreSlides.length > 0 && (
-        <AttractionsSection
-          ref={exploreSliderRef}
-          destinations={exploreSlides}
-          id="attractions"
-          discoverMoreUrl="/explore"
-        />
       )}
 
       {/* ===== 5. INDIA'S MOST LOVED DESTINATIONS (TRAVEL DIARIES) ===== */}

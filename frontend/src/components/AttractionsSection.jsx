@@ -10,6 +10,7 @@ import React, {
 } from 'react';
 import { Link } from 'react-router-dom';
 import SmartImage from './common/SmartImage';
+import DiscoveryCategoryPicture from './DiscoveryCategoryPicture';
 import { getEntityImageProps } from '../utils/imageFallback';
 import { syncSmoothScrollPosition } from '../utils/scrollPolicy';
 import {
@@ -777,14 +778,25 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                   }}
                 >
                   <div className="attraction-card">
-                    <SmartImage
-                      src={dest.image}
-                      alt={isCanonicalSet ? (dest.alt || title) : ''}
-                      className="attraction-card-img"
-                      loading={!shouldClone || isCanonicalSet ? 'eager' : 'lazy'}
-                      decoding="async"
-                      {...getEntityImageProps(dest)}
-                    />
+                    {dest.responsiveImages ? (
+                      <DiscoveryCategoryPicture
+                        responsiveImages={dest.responsiveImages}
+                        alt={isCanonicalSet ? (dest.alt || title) : ''}
+                        className="attraction-card-img"
+                        loading={isCanonicalSet && dest._origIndex < layout.visibleCount ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={isCanonicalSet && dest._origIndex < layout.visibleCount ? 'high' : undefined}
+                      />
+                    ) : (
+                      <SmartImage
+                        src={dest.image}
+                        alt={isCanonicalSet ? (dest.alt || title) : ''}
+                        className="attraction-card-img"
+                        loading={!shouldClone || isCanonicalSet ? 'eager' : 'lazy'}
+                        decoding="async"
+                        {...getEntityImageProps(dest)}
+                      />
+                    )}
                     <div className="attraction-card-gradient" aria-hidden="true"></div>
 
                     <button

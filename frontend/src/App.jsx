@@ -14,6 +14,7 @@ import DistrictLanding from './pages/DistrictLanding';
 import DistrictPlaces from './pages/DistrictPlaces';
 import SpotDetail from './pages/SpotDetail';
 import ComingSoon from './pages/ComingSoon';
+import Credits from './pages/Credits';
 import AdminImages from './pages/AdminImages';
 import {
   getLogicalPageKey,
@@ -260,6 +261,9 @@ export default function App() {
         {/* Coming Soon */}
         <Route path="/coming-soon" element={<ComingSoon />} />
         <Route path="/coming-soon.html" element={<ComingSoon />} />
+
+        {/* Image Credits & Attribution */}
+        <Route path="/credits" element={<Credits />} />
 
         {/* Centralized Image System Admin Dashboard */}
         <Route path="/admin/images" element={<AdminImages />} />

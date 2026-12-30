@@ -51,6 +51,9 @@ export function getLogicalPageKey(pathname = '/', search = '') {
     const title = (params.get('title') || '').trim().toLowerCase();
     return `coming-soon:${title}`;
   }
+  if (normalizedPath === '/credits') {
+    return 'credits';
+  }
   if (normalizedPath === '/admin/images') {
     return 'admin-images';
   }
