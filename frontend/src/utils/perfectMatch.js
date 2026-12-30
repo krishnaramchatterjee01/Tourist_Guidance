@@ -5,6 +5,7 @@
  */
 
 import { buildDistrictSpotDetailUrl } from './districtPlaces.js';
+import { CANONICAL_INTEREST_SLUGS } from '../data/homeDiscoveryCategories.js';
 
 export const PERFECT_MATCH_STEPS = Object.freeze([
   Object.freeze({ id: 1, key: 'interests', label: 'Interests', optional: false }),
@@ -12,9 +13,41 @@ export const PERFECT_MATCH_STEPS = Object.freeze([
   Object.freeze({ id: 3, key: 'location', label: 'Location & Entry', optional: true })
 ]);
 
-export function createInitialPreferences() {
+const CANONICAL_INTEREST_SET = new Set(CANONICAL_INTEREST_SLUGS);
+
+/**
+ * Safely parses and validates the `?interest=<slug>` query parameter.
+ * Repeated parameters are accepted only when every value normalizes to the
+ * exact same canonical slug; conflicting or invalid values fall back safely.
+ */
+export function parseInitialInterestFromSearch(search = '', allowedSlugs = CANONICAL_INTEREST_SET) {
+  const allowed = allowedSlugs instanceof Set ? allowedSlugs : new Set(allowedSlugs);
+  const params = new URLSearchParams(search || '');
+  const rawValues = params.getAll('interest');
+
+  if (rawValues.length === 0) {
+    return { interestSlug: null, hasParam: false, isValid: false };
+  }
+
+  const normalizedValues = rawValues.map((v) => String(v || '').trim().toLowerCase());
+  const first = normalizedValues[0];
+  const allIdentical = normalizedValues.every((v) => v === first);
+  if (!allIdentical || !first || !allowed.has(first)) {
+    return { interestSlug: null, hasParam: true, isValid: false };
+  }
+
+  return { interestSlug: first, hasParam: true, isValid: true };
+}
+
+export function createInitialPreferences(initialInterestSlug = null) {
+  const validInterest =
+    typeof initialInterestSlug === 'string' &&
+    CANONICAL_INTEREST_SET.has(initialInterestSlug.trim().toLowerCase())
+      ? [initialInterestSlug.trim().toLowerCase()]
+      : [];
+
   return {
-    interests: [],
+    interests: validInterest,
     seasons: [],
     familyFriendly: false,
     seniorFriendly: false,

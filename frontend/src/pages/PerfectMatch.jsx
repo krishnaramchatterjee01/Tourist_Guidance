@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { findPerfectMatches, getRecommendationFacets } from '../services/api';
 import PerfectMatchResultCard from '../components/PerfectMatchResultCard';
 import {
@@ -10,20 +10,31 @@ import {
   formatAppliedSummaryItems,
   formatGeographicScopeText,
   hasMeaningfulPreference,
+  parseInitialInterestFromSearch,
   toggleArraySelection
 } from '../utils/perfectMatch';
 
 const RESULTS_PAGE_SIZE = 12;
 
 export default function PerfectMatch() {
+  const location = useLocation();
+  const [, setSearchParams] = useSearchParams();
+  const parsedQueryInterest = useMemo(
+    () => parseInitialInterestFromSearch(location.search),
+    [location.search]
+  );
+
   const [facets, setFacets] = useState(null);
   const [facetsLoading, setFacetsLoading] = useState(true);
   const [facetsError, setFacetsError] = useState(null);
 
   // Temporary client-side state only (no localStorage / sessionStorage / DB writes)
   const [step, setStep] = useState(1);
-  const [preferences, setPreferences] = useState(createInitialPreferences);
+  const [preferences, setPreferences] = useState(() =>
+    createInitialPreferences(parsedQueryInterest.interestSlug)
+  );
   const [validationError, setValidationError] = useState(null);
+  const appliedSearchRef = useRef(location.search);
 
   const [viewMode, setViewMode] = useState('wizard'); // 'wizard' | 'review' | 'results'
   const [submitting, setSubmitting] = useState(false);
@@ -41,6 +52,13 @@ export default function PerfectMatch() {
     getRecommendationFacets({ signal })
       .then((data) => {
         setFacets(data);
+        setPreferences((prev) => {
+          if (!prev.interests.length) return prev;
+          const availableSet = new Set((data?.availableInterests || []).map((o) => o.slug));
+          if (!availableSet.size) return prev;
+          const valid = prev.interests.filter((slug) => availableSet.has(slug));
+          return valid.length === prev.interests.length ? prev : { ...prev, interests: valid };
+        });
         setFacetsLoading(false);
       })
       .catch((err) => {
@@ -49,6 +67,23 @@ export default function PerfectMatch() {
         setFacetsLoading(false);
       });
   }, []);
+
+  useEffect(() => {
+    if (appliedSearchRef.current === location.search) return;
+    appliedSearchRef.current = location.search;
+    if (parsedQueryInterest.isValid && parsedQueryInterest.interestSlug) {
+      // Valid category link overrides stale previously selected interests without altering other preferences
+      setPreferences((prev) => ({
+        ...prev,
+        interests: [parsedQueryInterest.interestSlug]
+      }));
+      setValidationError(null);
+      setMatchError(null);
+      setMatchData(null);
+      setViewMode('wizard');
+      setStep(1);
+    }
+  }, [location.search, parsedQueryInterest]);
 
   useEffect(() => {
     document.title = 'Perfect Match — Personalized Destination Discovery | Explore India';
@@ -117,6 +152,10 @@ export default function PerfectMatch() {
     setMatchData(null);
     setViewMode('wizard');
     setStep(1);
+    if (location.search) {
+      appliedSearchRef.current = '';
+      setSearchParams({}, { replace: true });
+    }
     setTimeout(focusHeading, 0);
   };
 

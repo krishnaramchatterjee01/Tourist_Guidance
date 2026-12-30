@@ -39,7 +39,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   const viewportRef = useRef(null);
   const trackRef = useRef(null);
   const cardRefs = useRef([]);
-  const linkRefs = useRef([]);
 
   const n = destinations.length;
 
@@ -53,8 +52,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   const layoutRef = useRef(layout);
   layoutRef.current = layout;
 
-  // Distinct active states so hover, focus, or click/tap cleanly pauses autoplay
-  const [selectedFlatIdx, setSelectedFlatIdx] = useState(null);
+  // Hover & focus states cleanly pause autoplay and drive decorative lift without blocking direct navigation
   const [hoveredFlatIdx, setHoveredFlatIdx] = useState(null);
   const [focusedFlatIdx, setFocusedFlatIdx] = useState(null);
   const [isSectionVisible, setIsSectionVisible] = useState(true);
@@ -82,7 +80,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
   const isDraggingRef = useRef(false);
   const gestureLockRef = useRef(null);
   const suppressClickUntilRef = useRef(0);
-  const suppressOutsideClearUntilRef = useRef(0);
 
   const shouldClone = n > layout.visibleCount;
   const allFitStationary = !layout.hasOverflow;
@@ -111,12 +108,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     return items;
   }, [destinations, n, shouldClone]);
 
-  const activeFlatIdx =
-    focusedFlatIdx !== null
-      ? focusedFlatIdx
-      : hoveredFlatIdx !== null
-      ? hoveredFlatIdx
-      : selectedFlatIdx;
+  const activeFlatIdx = focusedFlatIdx !== null ? focusedFlatIdx : hoveredFlatIdx;
 
   const setTrackTransform = useCallback((x) => {
     if (trackRef.current) {
@@ -132,7 +124,6 @@ const AttractionsSection = forwardRef(function AttractionsSection(
         if (prev === null) return null;
         return ((prev + deltaCards) % total + total) % total;
       };
-      setSelectedFlatIdx(shift);
       setHoveredFlatIdx(shift);
       setFocusedFlatIdx(shift);
     },
@@ -273,11 +264,10 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     };
   }, []);
 
-  // Autoplay pauses cleanly during user interaction, selection, offscreen, or reduced-motion
+  // Autoplay pauses cleanly during hover, focus, offscreen, or reduced-motion
   const isAutoplayPaused =
     hoveredFlatIdx !== null ||
     focusedFlatIdx !== null ||
-    selectedFlatIdx !== null ||
     prefersReducedMotion ||
     allFitStationary ||
     !isSectionVisible ||
@@ -493,11 +483,10 @@ const AttractionsSection = forwardRef(function AttractionsSection(
         autoplayTimerRef.current = null;
       }
       interruptedSlideRef.current = false;
-      suppressOutsideClearUntilRef.current = Date.now() + 450;
 
       const activeLayout = layoutRef.current;
       if (!activeLayout.hasOverflow) {
-        setSelectedFlatIdx(matchIdx);
+        setFocusedFlatIdx(matchIdx);
         if (sectionRef.current) {
           syncSmoothScrollPosition();
           sectionRef.current.scrollIntoView({
@@ -529,7 +518,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
         }
       }
 
-      setSelectedFlatIdx(targetFlatIdx);
+      setFocusedFlatIdx(targetFlatIdx);
       if (sectionRef.current) {
         syncSmoothScrollPosition();
         sectionRef.current.scrollIntoView({
@@ -657,36 +646,18 @@ const AttractionsSection = forwardRef(function AttractionsSection(
     }
   };
 
-  // Clear selection when tapping/clicking outside carousel viewport
-  useEffect(() => {
-    if (selectedFlatIdx === null) return undefined;
-    const handleOutside = (e) => {
-      if (Date.now() < suppressOutsideClearUntilRef.current) return;
-      if (viewportRef.current && !viewportRef.current.contains(e.target)) {
-        setSelectedFlatIdx(null);
-      }
-    };
-    window.addEventListener('click', handleOutside);
-    window.addEventListener('touchend', handleOutside);
-    return () => {
-      window.removeEventListener('click', handleOutside);
-      window.removeEventListener('touchend', handleOutside);
-    };
-  }, [selectedFlatIdx]);
-
-  // Card click/tap selection
-  const handleCardSelect = (flatIdx) => {
-    if (Date.now() < suppressClickUntilRef.current) return;
-    setSelectedFlatIdx((prev) => (prev === flatIdx ? null : flatIdx));
+  // Suppress accidental link activation immediately following a swipe/drag gesture
+  const handleCardClick = (e) => {
+    if (Date.now() < suppressClickUntilRef.current) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
   };
 
-  const handleTriggerKeyDown = (e, flatIdx) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      handleCardSelect(flatIdx);
-    } else if (e.key === 'Escape') {
-      setSelectedFlatIdx(null);
+  const handleCardLinkKeyDown = (e) => {
+    if (e.key === 'Escape') {
       setFocusedFlatIdx(null);
+      e.currentTarget?.blur?.();
     }
   };
 
@@ -760,7 +731,7 @@ const AttractionsSection = forwardRef(function AttractionsSection(
               const isCanonicalSet = !shouldClone || dest._setIndex === MIDDLE_SET_INDEX;
               const isRaised = activeFlatIdx === flatIdx;
               const title = dest.title || dest.destination;
-              const destUrl = dest.buttonUrl || '/explore';
+              const destUrl = dest.targetUrl || dest.buttonUrl || '/explore';
 
               return (
                 <div
@@ -799,31 +770,22 @@ const AttractionsSection = forwardRef(function AttractionsSection(
                     )}
                     <div className="attraction-card-gradient" aria-hidden="true"></div>
 
-                    <button
-                      type="button"
+                    <Link
+                      to={destUrl}
                       className="attraction-card-trigger"
                       tabIndex={isCanonicalSet ? 0 : -1}
-                      onClick={() => handleCardSelect(flatIdx)}
-                      onKeyDown={(e) => handleTriggerKeyDown(e, flatIdx)}
-                      aria-label={isCanonicalSet ? `Select ${title} attraction` : undefined}
-                      aria-pressed={isCanonicalSet ? isRaised : undefined}
+                      aria-label={isCanonicalSet ? `Explore ${title}` : undefined}
+                      onClick={handleCardClick}
+                      onDragStart={(e) => e.preventDefault()}
+                      onKeyDown={handleCardLinkKeyDown}
+                      onFocus={() => setFocusedFlatIdx(flatIdx)}
+                      onBlur={() => setFocusedFlatIdx((prev) => (prev === flatIdx ? null : prev))}
                     >
-                      {isCanonicalSet && <span className="sr-only">Select {title}</span>}
-                    </button>
+                      {isCanonicalSet && <span className="sr-only">Explore {title}</span>}
+                    </Link>
 
                     <div className="attraction-card-content">
                       <h3 className="attraction-card-name">{title}</h3>
-                      <Link
-                        to={destUrl}
-                        ref={(el) => (linkRefs.current[flatIdx] = el)}
-                        className="attraction-explore-btn"
-                        tabIndex={isCanonicalSet && isRaised ? 0 : -1}
-                        aria-hidden={!(isCanonicalSet && isRaised)}
-                        onFocus={() => setFocusedFlatIdx(flatIdx)}
-                        onBlur={() => setFocusedFlatIdx((prev) => (prev === flatIdx ? null : prev))}
-                      >
-                        Explore
-                      </Link>
                     </div>
                   </div>
                 </div>

@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import {
   PERFECT_MATCH_STEPS,
   createInitialPreferences,
+  parseInitialInterestFromSearch,
   toggleArraySelection,
   hasMeaningfulPreference,
   buildMatchPayload,
@@ -15,6 +16,7 @@ import {
   resolveResultDestinationUrl,
   formatAppliedSummaryItems
 } from '../src/utils/perfectMatch.js';
+import { CANONICAL_INTEREST_SLUGS } from '../src/data/homeDiscoveryCategories.js';
 import { getLogicalPageKey } from '../src/utils/scrollPolicy.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -128,5 +130,62 @@ describe('Phase 2 Perfect Match Frontend Suite', () => {
     // Scoped responsive & dark/reduced-motion CSS
     assert.match(cssSrc, /\[data-theme="dark"\]/);
     assert.match(cssSrc, /@media\s*\(prefers-reduced-motion:\s*reduce\)/);
+  });
+
+  test('4. URL query interest preselection validates all 11 canonical slugs, rejects invalid/conflicting params, and never auto-submits', () => {
+    assert.equal(getLogicalPageKey('/explore/perfect-match', '?interest=heritage-history'), 'perfect-match');
+
+    for (const slug of CANONICAL_INTEREST_SLUGS) {
+      const parsed = parseInitialInterestFromSearch(`?interest=${slug}`);
+      assert.deepEqual(parsed, { interestSlug: slug, hasParam: true, isValid: true });
+      const initPrefs = createInitialPreferences(parsed.interestSlug);
+      assert.deepEqual(initPrefs.interests, [slug]);
+
+      // Normal toggle allows adding another interest or deselecting the preselected one
+      const added = toggleArraySelection(initPrefs.interests, slug === 'tea-rural' ? 'heritage-history' : 'tea-rural', 6);
+      assert.equal(added.length, 2);
+      const removed = toggleArraySelection(initPrefs.interests, slug, 6);
+      assert.deepEqual(removed, []);
+    }
+
+    // Missing parameter preserves default empty selection
+    assert.deepEqual(parseInitialInterestFromSearch(''), { interestSlug: null, hasParam: false, isValid: false });
+    assert.deepEqual(createInitialPreferences(null).interests, []);
+
+    // Normalization & invalid parameters
+    assert.deepEqual(parseInitialInterestFromSearch('?interest=%20HERITAGE-HISTORY%20'), {
+      interestSlug: 'heritage-history',
+      hasParam: true,
+      isValid: true
+    });
+    assert.deepEqual(parseInitialInterestFromSearch('?interest=invalid-value'), {
+      interestSlug: null,
+      hasParam: true,
+      isValid: false
+    });
+    assert.deepEqual(createInitialPreferences('invalid-value').interests, []);
+
+    // Repeated identical valid slug accepted; conflicting repeated slugs safely ignored
+    assert.deepEqual(parseInitialInterestFromSearch('?interest=waterfalls-lakes&interest=waterfalls-lakes'), {
+      interestSlug: 'waterfalls-lakes',
+      hasParam: true,
+      isValid: true
+    });
+    assert.deepEqual(parseInitialInterestFromSearch('?interest=heritage-history&interest=nature-scenic'), {
+      interestSlug: null,
+      hasParam: true,
+      isValid: false
+    });
+
+    // Source invariants: reads query via React Router, validates against availableInterests, clears on reset, never auto-submits
+    const pageSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'PerfectMatch.jsx'), 'utf8');
+    assert.match(pageSrc, /useLocation/);
+    assert.match(pageSrc, /useSearchParams/);
+    assert.match(pageSrc, /parseInitialInterestFromSearch\(location\.search\)/);
+    assert.match(pageSrc, /setSearchParams\(\{\},\s*\{\s*replace:\s*true\s*\}\)/);
+    assert.match(pageSrc, /availableInterests/);
+    const effectMatch = pageSrc.match(/if \(appliedSearchRef\.current === location\.search\) return;[\s\S]*?\}, \[location\.search, parsedQueryInterest\]\);/);
+    assert.ok(effectMatch, 'Missing search-change sync effect');
+    assert.equal(/runMatch|findPerfectMatches/.test(effectMatch[0]), false);
   });
 });

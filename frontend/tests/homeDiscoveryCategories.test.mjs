@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import {
   CANONICAL_INTEREST_SLUGS,
   HOME_DISCOVERY_CATEGORIES,
+  PERFECT_MATCH_ROUTE,
+  buildPerfectMatchInterestUrl,
   validateHomeDiscoveryCategories,
   buildHomeDiscoverySlides
 } from '../src/data/homeDiscoveryCategories.js';
@@ -101,8 +103,22 @@ describe('Homepage Discovery Categories Data & Taxonomy Integrity', () => {
   });
 });
 
-describe('Adapter Contract, Self-Hosted Responsive Assets & Attribution Manifest', () => {
-  test('buildHomeDiscoverySlides preserves required fields, self-hosted responsive AVIF/WebP/JPEG sets, placeholder fallback, zero CIMS metadata, and temporary /explore URL', () => {
+describe('Adapter Contract, Direct Perfect Match URLs, Self-Hosted Assets & Manifest', () => {
+  test('buildPerfectMatchInterestUrl validates canonical slugs and builds safe URLs', () => {
+    for (const slug of CANONICAL_INTEREST_SLUGS) {
+      assert.equal(buildPerfectMatchInterestUrl(slug), `${PERFECT_MATCH_ROUTE}?interest=${slug}`);
+      assert.equal(buildPerfectMatchInterestUrl(`  ${slug.toUpperCase()}  `), `${PERFECT_MATCH_ROUTE}?interest=${slug}`);
+    }
+    assert.equal(buildPerfectMatchInterestUrl('invalid-slug'), null);
+    assert.equal(buildPerfectMatchInterestUrl(''), null);
+    assert.equal(buildPerfectMatchInterestUrl(null), null);
+    assert.equal(buildPerfectMatchInterestUrl('waterfalls-lakes'), '/explore/perfect-match?interest=waterfalls-lakes');
+    assert.throws(() =>
+      buildHomeDiscoverySlides([{ id: 'bad', title: 'Bad', description: 'Bad', interestSlug: 'nope' }])
+    );
+  });
+
+  test('buildHomeDiscoverySlides preserves required fields, direct Perfect Match targetUrl, self-hosted responsive AVIF/WebP/JPEG sets, placeholder fallback, and zero CIMS metadata', () => {
     const slides = normalizeAttractionSlides(buildHomeDiscoverySlides(HOME_DISCOVERY_CATEGORIES));
     assert.equal(slides.length, 12);
 
@@ -116,9 +132,8 @@ describe('Adapter Contract, Self-Hosted Responsive Assets & Attribution Manifest
       assert.equal(slide.desc, slide.description);
       assert.ok(CANONICAL_INTEREST_SLUGS.includes(slide.interestSlug));
       assert.equal(slide.category, slide.interestSlug);
-      assert.equal(slide.buttonUrl, '/explore');
-      assert.equal(slide.buttonUrl.includes('perfect-match'), false);
-      assert.equal(slide.buttonUrl.includes('?interest='), false);
+      assert.equal(slide.targetUrl, `/explore/perfect-match?interest=${slide.interestSlug}`);
+      assert.equal(slide.targetUrl.includes('/explore?'), false);
 
       // Primary image must be a unique self-hosted JPG fallback, NOT placeholder or remote Wikimedia URL
       assert.equal(slide.image, `/images/discovery/${slide.id}/${slide.id}-480x720.jpg`);
@@ -222,6 +237,14 @@ describe('Adapter Contract, Self-Hosted Responsive Assets & Attribution Manifest
     const attSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'components', 'AttractionsSection.jsx'), 'utf8');
     assert.match(attSrc, /DiscoveryCategoryPicture/);
     assert.match(attSrc, /SmartImage/);
+    assert.match(attSrc, /<Link[\s\S]*?to=\{destUrl\}[\s\S]*?className="attraction-card-trigger"/);
+    assert.match(attSrc, /dest\.targetUrl \|\| dest\.buttonUrl \|\| '\/explore'/);
+    assert.match(attSrc, /suppressClickUntilRef\.current/);
+    assert.match(attSrc, /onDragStart=\{\(e\) => e\.preventDefault\(\)\}/);
+    assert.doesNotMatch(attSrc, /attraction-explore-btn/);
+    assert.doesNotMatch(attSrc, /selectedFlatIdx/);
+    assert.doesNotMatch(attSrc, /handleCardSelect/);
+    assert.doesNotMatch(attSrc, /suppressOutsideClearUntilRef/);
   });
 });
 
