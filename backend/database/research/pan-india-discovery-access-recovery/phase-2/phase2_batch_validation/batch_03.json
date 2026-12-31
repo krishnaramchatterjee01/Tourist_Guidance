@@ -1,0 +1,268 @@
+{
+  "batch_id": "batch_03",
+  "label": "Sub-batch 03 — North / Himalayan / Northeast",
+  "destinations": [
+    "Rishikesh",
+    "Leh / Leh Ladakh",
+    "Manali",
+    "Shillong"
+  ],
+  "expected_count": 16,
+  "actual_candidate_count": 16,
+  "status_breakdown": {
+    "publishable": 11,
+    "publishable_with_advisory": 5
+  },
+  "directions_disabled_count": 0,
+  "map_verification_status_all": "map_search_only",
+  "preflight_errors": [],
+  "preflight_status": "PASS",
+  "db_execution_status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS",
+  "committed_rows": 0,
+  "candidates": [
+    {
+      "candidate_id": "PI-005",
+      "planned_source_id": "pi-rec-triveni-ghat-rishikesh",
+      "destination": "Rishikesh",
+      "name": "Triveni Ghat",
+      "slug": "triveni-ghat-rishikesh",
+      "state_id": 27,
+      "district_id": 731,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-008",
+        "SRC-009",
+        "SRC-010"
+      ]
+    },
+    {
+      "candidate_id": "PI-006",
+      "planned_source_id": "pi-rec-bharat-mandir-rishikesh",
+      "destination": "Rishikesh",
+      "name": "Shri Bharat Mandir",
+      "slug": "bharat-mandir-rishikesh",
+      "state_id": 27,
+      "district_id": 731,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-011",
+        "SRC-012"
+      ]
+    },
+    {
+      "candidate_id": "PI-007",
+      "planned_source_id": "pi-rec-kunjapuri-devi-temple",
+      "destination": "Rishikesh",
+      "name": "Kunjapuri Devi Temple",
+      "slug": "kunjapuri-devi-temple",
+      "state_id": 27,
+      "district_id": 737,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-013",
+        "SRC-009"
+      ]
+    },
+    {
+      "candidate_id": "PI-008",
+      "planned_source_id": "pi-rec-neer-garh-waterfall",
+      "destination": "Rishikesh",
+      "name": "Neer Garh Waterfall",
+      "slug": "neer-garh-waterfall",
+      "state_id": 27,
+      "district_id": 737,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-014"
+      ]
+    },
+    {
+      "candidate_id": "PI-021",
+      "planned_source_id": "pi-rec-pangong-tso",
+      "destination": "Leh / Leh Ladakh",
+      "name": "Pangong Tso",
+      "slug": "pangong-tso",
+      "state_id": 34,
+      "district_id": 779,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-038",
+        "SRC-039",
+        "SRC-040"
+      ]
+    },
+    {
+      "candidate_id": "PI-022",
+      "planned_source_id": "pi-rec-thiksey-monastery",
+      "destination": "Leh / Leh Ladakh",
+      "name": "Thiksey Monastery",
+      "slug": "thiksey-monastery",
+      "state_id": 34,
+      "district_id": 779,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-041"
+      ]
+    },
+    {
+      "candidate_id": "PI-023",
+      "planned_source_id": "pi-rec-shanti-stupa-leh",
+      "destination": "Leh / Leh Ladakh",
+      "name": "Shanti Stupa",
+      "slug": "shanti-stupa-leh",
+      "state_id": 34,
+      "district_id": 779,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-042"
+      ]
+    },
+    {
+      "candidate_id": "PI-024",
+      "planned_source_id": "pi-rec-leh-palace",
+      "destination": "Leh / Leh Ladakh",
+      "name": "Leh Palace",
+      "slug": "leh-palace",
+      "state_id": 34,
+      "district_id": 779,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-043",
+        "SRC-044",
+        "SRC-045"
+      ]
+    },
+    {
+      "candidate_id": "PI-033",
+      "planned_source_id": "pi-rec-hadimba-devi-temple",
+      "destination": "Manali",
+      "name": "Hadimba Devi Temple",
+      "slug": "hadimba-devi-temple",
+      "state_id": 9,
+      "district_id": 250,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-066",
+        "SRC-067"
+      ]
+    },
+    {
+      "candidate_id": "PI-034",
+      "planned_source_id": "pi-rec-solang-valley",
+      "destination": "Manali",
+      "name": "Solang Valley",
+      "slug": "solang-valley",
+      "state_id": 9,
+      "district_id": 250,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-067",
+        "SRC-068"
+      ]
+    },
+    {
+      "candidate_id": "PI-035",
+      "planned_source_id": "pi-rec-rohtang-pass",
+      "destination": "Manali",
+      "name": "Rohtang Pass",
+      "slug": "rohtang-pass",
+      "state_id": 9,
+      "district_id": 250,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-069",
+        "SRC-067",
+        "SRC-070"
+      ]
+    },
+    {
+      "candidate_id": "PI-036",
+      "planned_source_id": "pi-rec-vashisht-hot-springs",
+      "destination": "Manali",
+      "name": "Vashisht Hot Springs and Temple",
+      "slug": "vashisht-hot-springs",
+      "state_id": 9,
+      "district_id": 250,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-071",
+        "SRC-072"
+      ]
+    },
+    {
+      "candidate_id": "PI-049",
+      "planned_source_id": "pi-rec-elephant-falls",
+      "destination": "Shillong",
+      "name": "Elephant Falls",
+      "slug": "elephant-falls",
+      "state_id": 16,
+      "district_id": 435,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-107",
+        "SRC-108"
+      ]
+    },
+    {
+      "candidate_id": "PI-050",
+      "planned_source_id": "pi-rec-shillong-peak",
+      "destination": "Shillong",
+      "name": "Shillong Peak",
+      "slug": "shillong-peak",
+      "state_id": 16,
+      "district_id": 435,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-109",
+        "SRC-110",
+        "SRC-111"
+      ]
+    },
+    {
+      "candidate_id": "PI-051",
+      "planned_source_id": "pi-rec-wards-lake",
+      "destination": "Shillong",
+      "name": "Ward's Lake",
+      "slug": "wards-lake",
+      "state_id": 16,
+      "district_id": 435,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-112",
+        "SRC-113",
+        "SRC-114"
+      ]
+    },
+    {
+      "candidate_id": "PI-052",
+      "planned_source_id": "pi-rec-laitlum-canyons",
+      "destination": "Shillong",
+      "name": "Laitlum Canyons",
+      "slug": "laitlum-canyons",
+      "state_id": 16,
+      "district_id": 435,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-115",
+        "SRC-116",
+        "SRC-117"
+      ]
+    }
+  ]
+}

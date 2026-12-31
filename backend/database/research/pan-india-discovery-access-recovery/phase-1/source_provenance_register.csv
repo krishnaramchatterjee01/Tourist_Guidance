@@ -1,0 +1,141 @@
+source_id,source_title,publisher,source_url,source_type,publication_or_update_date,accessed_at,reliability,linked_candidates,claims_summary
+SRC-001,The City Palace Museum Udaipur,Maharana of Mewar Charitable Foundation,https://citypalacemuseum.org,official_operator,,2026-12-30,high,PI-001,"PI-001: Operator identity, museum hours, Holi closure"
+SRC-002,"City Palace, Udaipur",Wikipedia,"https://en.wikipedia.org/wiki/City_Palace,_Udaipur",encyclopedia,,2026-12-30,medium,PI-001,"PI-001: Coordinates 24°34'34""N 73°40'59""E & architectural context"
+SRC-003,Rajasthan Tourism Portal,"Dept. of Tourism, Govt. of Rajasthan",https://tourism.rajasthan.gov.in,government_tourism,,2026-12-30,high,PI-002; PI-004,PI-002: Official Udaipur destination promotion | PI-004: Official destination recognition
+SRC-004,Lake Pichola,Wikipedia,https://en.wikipedia.org/wiki/Lake_Pichola,encyclopedia,,2026-12-30,medium,PI-002,"PI-002: Coordinates, 1362 AD origin, island palaces"
+SRC-005,Sajjangarh Wildlife Sanctuary / OBMS,Govt. of Rajasthan Forest Dept.,https://obms-ticket.rajasthan.gov.in/,government_official,,2026-12-30,high,PI-003,"PI-003: 1987 sanctuary notification, 1884 history, OBMS fee structure"
+SRC-006,Monsoon Palace,Wikipedia,https://en.wikipedia.org/wiki/Monsoon_Palace,encyclopedia,,2026-12-30,medium,PI-003,"PI-003: Coordinates 24°35'38""N 73°38'20""E"
+SRC-007,Wikidata geospatial record (Q-ID pending direct check),Wikidata,https://www.wikidata.org,geospatial_registry,,2026-12-30,medium,PI-004; PI-019,"PI-004: Coordinates 24°36'10""N 73°41'07""E | PI-019: Coordinates 11°40'32""N 92°45'45""E"
+SRC-008,Rishikesh / Places of Interest,District Administration Dehradun,https://dehradun.nic.in,government_official,,2026-12-30,high,PI-005,PI-005: Dehradun district jurisdiction & evening Aarti
+SRC-009,Uttarakhand Tourism Development Board,Govt. of Uttarakhand,https://uttarakhandtourism.gov.in,government_tourism,,2026-12-30,high,PI-005; PI-007,PI-005: Official Triveni Ghat listing | PI-007: Sunrise viewpoint & trek recognition
+SRC-010,Triveni Ghat,Wikipedia,https://en.wikipedia.org/wiki/Triveni_Ghat,encyclopedia,,2026-12-30,medium,PI-005,PI-005: Mayakund Rishikesh context
+SRC-011,Shri Bharat Mandir Official Website,Shri Bharat Mandir Trust,https://shribharatmandir.org,official_operator,,2026-12-30,high,PI-006,PI-006: Dedication & Rishikesh heritage
+SRC-012,District Dehradun - Rishikesh,District Administration Dehradun,https://dehradun.nic.in,government_official,,2026-12-30,high,PI-006,PI-006: Dehradun district jurisdiction
+SRC-013,Kunjapuri Temple,District Administration Tehri Garhwal,https://tehri.nic.in,government_official,,2026-12-30,high,PI-007,"PI-007: Tehri Garhwal ownership, Shakti Peetha, 7 km from Narendra Nagar"
+SRC-014,Neergarh Waterfall Map Reference,Mapcarta,https://mapcarta.com,geospatial_aggregator,,2026-12-30,medium,PI-008,"PI-008: Tehri Garhwal / Narendra Nagar location (~30.14°N, 78.34°E)"
+SRC-015,Group of Monuments at Hampi (WHC 241),UNESCO World Heritage Centre,https://whc.unesco.org/en/list/241,intergovernmental_official,1986,2026-12-30,high,PI-009; PI-010; PI-011; PI-012,PI-009: UNESCO status & living temple core | PI-010: UNESCO status & Stone Chariot | PI-011: UNESCO Royal Centre context | PI-012: Broader UNESCO landscape setting
+SRC-016,"Virupaksha Temple, Hampi",Wikipedia,"https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi",encyclopedia,,2026-12-30,medium,PI-009,"PI-009: Coordinates 15°20'07""N 76°27'31""E"
+SRC-017,Archaeological Survey of India (ASI),"ASI, Ministry of Culture",https://asi.nic.in,government_official,,2026-12-30,high,PI-010; PI-011,PI-010: ASI management & monument ticketing | PI-011: ASI protection & combined-day ticket rule
+SRC-018,"Vitthala Temple, Hampi (Q97440907)",Wikidata,https://www.wikidata.org/wiki/Q97440907,geospatial_registry,,2026-12-30,high,PI-010,PI-010: Verified DMS coordinates
+SRC-019,"Lotus Mahal, Hampi",Wikipedia,https://en.wikipedia.org/wiki/Lotus_Mahal,encyclopedia,,2026-12-30,medium,PI-011,"PI-011: Coordinates 15°19'13""N 76°28'16""E"
+SRC-020,Matanga Hill,Mapcarta,https://mapcarta.com,geospatial_aggregator,,2026-12-30,medium,PI-012,"PI-012: Coordinates 15°19'54""N 76°28'06""E"
+SRC-021,Eravikulam National Park Official Portal,Kerala Forest and Wildlife Dept.,https://www.eravikulamnationalpark.in,government_official,,2026-12-30,high,PI-013; PI-014,"PI-013: Official fees, Rajamalai zone, Feb–Mar calving closure | PI-014: Protected zone restrictions & Feb–Mar closure"
+SRC-022,Kerala Tourism — Eravikulam National Park,"Dept. of Tourism, Govt. of Kerala",https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-013,"PI-013: 97 sq km, Nilgiri tahr, Neelakurinji"
+SRC-023,Eravikulam National Park,Wikipedia,https://en.wikipedia.org/wiki/Eravikulam_National_Park,encyclopedia,,2026-12-30,medium,PI-013,"PI-013: Coordinates 10°12'00""N 77°04'59""E"
+SRC-024,Kerala Tourism — Eravikulam & Anamudi,"Dept. of Tourism, Govt. of Kerala",https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-014,"PI-014: 2,695 m elevation, inside Eravikulam NP"
+SRC-025,Anamudi,Wikipedia,https://en.wikipedia.org/wiki/Anamudi,encyclopedia,,2026-12-30,medium,PI-014,PI-014: Coordinates & Idukki–Ernakulam border
+SRC-026,Kerala Tourism — Mattupetty,"Dept. of Tourism, Govt. of Kerala",https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-015,"PI-015: Gravity dam, boating, Indo-Swiss Dairy Farm proximity"
+SRC-027,Mattupetty Dam,Wikipedia,https://en.wikipedia.org/wiki/Mattupetty_Dam,encyclopedia,,2026-12-30,medium,PI-015,"PI-015: Coordinates 10°06'22""N 77°07'26""E"
+SRC-028,"Tata Tea Museum, Nallathanni Estate",Kerala Tourism,https://www.keralatourism.org/destination/tata-tea-museum-nallathanni-estate-munnar-idukki/528,government_tourism,,2026-12-30,high,PI-016,"PI-016: Exact URL, 2005 opening, Nallathanni Estate, demos"
+SRC-029,Tata Tea Museum,Wikipedia,https://en.wikipedia.org/wiki/Tata_Tea_Museum,encyclopedia,,2026-12-30,medium,PI-016,PI-016: Coordinates & KDHP operation
+SRC-030,A&N Admin e-Tourist Portal,Andaman & Nicobar Administration,https://www.andamannicobar.gov.in,government_official,,2026-12-30,high,PI-017,"PI-017: Official entry, camera, Sound & Light fees"
+SRC-031,Renaming of Port Blair to Sri Vijaya Puram,PIB / MHA,https://pib.gov.in,government_official,2024-09-13,2026-12-30,high,PI-017,"PI-017: Sept 13, 2024 official renaming"
+SRC-032,Cellular Jail,Wikipedia,https://en.wikipedia.org/wiki/Cellular_Jail,encyclopedia,,2026-12-30,medium,PI-017,PI-017: Coordinates & National Memorial status
+SRC-033,Blue Flag Certification - Radhanagar Beach,A&N Admin / South Andaman District,https://www.andamannicobar.gov.in,government_official,,2026-12-30,high,PI-018,"PI-018: Blue Flag status, South Andaman district, RAP exemption"
+SRC-034,Radhanagar Beach,Wikipedia,https://en.wikipedia.org/wiki/Radhanagar_Beach,encyclopedia,,2026-12-30,medium,PI-018,"PI-018: Coordinates 11°58'55""N 92°57'50""E, Swaraj Dweep"
+SRC-035,A&N Admin Tourism Portal,Andaman & Nicobar Administration,https://www.andamannicobar.gov.in,government_official,,2026-12-30,high,PI-019,PI-019: Renaming & Light & Sound booking context
+SRC-036,A&N Admin — Baratang & RAP Circulars,Andaman & Nicobar Administration,https://www.andamannicobar.gov.in,government_official,,2026-12-30,high,PI-020,"PI-020: ATR convoy, Jarawa Reserve bans, RAP exemption through Dec 31, 2027 & exclusions"
+SRC-037,District North and Middle Andaman Portal,District Admin N&M Andaman,https://northandmiddleandamandistrict.nic.in,government_official,,2026-12-30,high,PI-020,PI-020: District jurisdiction (HQ Mayabunder)
+SRC-038,LAHDC Leh Permit Portal,LAHDC / District Admin Leh,https://www.lahdclehpermit.in/,government_official,,2026-12-30,high,PI-021,"PI-021: Online registration, fee receipt, acclimatization rule"
+SRC-039,Pangong Tso — Leh District,District Admin Leh,https://leh.nic.in/,government_official,,2026-12-30,high,PI-021,"PI-021: District attribution, ~4,350 m elevation, 134 km length"
+SRC-040,Pangong Tso,Wikipedia,https://en.wikipedia.org/wiki/Pangong_Tso,encyclopedia,,2026-12-30,medium,PI-021,PI-021: Coords & Changthang geography
+SRC-041,Places of Interest — Thiksey Monastery,District Admin Leh,https://leh.nic.in/,government_official,,2026-12-30,high,PI-022,PI-022: Official district recognition & Potala resemblance
+SRC-042,Shanti Stupa,District Admin Leh,https://leh.nic.in/,government_official,,2026-12-30,high,PI-023,"PI-023: Builder, 1991 inauguration, relics, Chanspa location"
+SRC-043,"Ancient Palace, Leh (Ticketed Monument)",Archaeological Survey of India,https://asi.nic.in/,government_official,,2026-12-30,high,PI-024,PI-024: Central ASI protection & ticketed status
+SRC-044,Adarsh Smarak Designation,PIB India,https://pib.gov.in/,government_official,,2026-12-30,high,PI-024,PI-024: Adarsh Smarak status
+SRC-045,Leh Palace,UT Administration of Ladakh,https://ladakh.gov.in/,government_official,,2026-12-30,high,PI-024,PI-024: Ladakh UT protected monument confirmation
+SRC-046,Churches and Convents of Goa (Ref. 234),UNESCO World Heritage Centre,https://whc.unesco.org/en/list/234/,intergovernmental_official,1986,2026-12-30,high,PI-025,PI-025: UNESCO inscription 1986 & heritage significance
+SRC-047,Basilica of Bom Jesus,Goa Tourism,https://goatourism.gov.in/,government_tourism,,2026-12-30,high,PI-025,PI-025: Official Old Goa listing
+SRC-048,Basilica of Bom Jesus,Wikipedia,https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus,encyclopedia,,2026-12-30,medium,PI-025,PI-025: Coords & Tiswadi taluka
+SRC-049,Upper Fort Aguada — Goa Circle,Archaeological Survey of India,https://asi.nic.in/,government_official,,2026-12-30,high,PI-026,PI-026: ASI Monument status & ticketing
+SRC-050,Fort Aguada,Goa Tourism,https://goatourism.gov.in/,government_tourism,,2026-12-30,high,PI-026,PI-026: Official North Goa listing
+SRC-051,Fort Aguada,Wikipedia,https://en.wikipedia.org/wiki/Fort_Aguada,encyclopedia,,2026-12-30,medium,PI-026,PI-026: Coords & Bardez taluka
+SRC-052,Notification No. 16/29/1/2023-Rev-I/3259,"Dept. of Revenue, Govt. of Goa",https://www.goa.gov.in,government_gazette,2025-12-31,2026-12-30,high,PI-027; PI-028,PI-027: Confirms Salcete remains in South Goa | PI-028: Transfers Dharbandora taluka into Kushavati district
+SRC-053,Colva,Wikipedia,https://en.wikipedia.org/wiki/Colva,encyclopedia,,2026-12-30,medium,PI-027,PI-027: Coords & Salcete taluka
+SRC-054,Protected Areas,Goa Forest Department,https://forest.goa.gov.in,government_official,,2026-12-30,high,PI-028,PI-028: Bhagwan Mahaveer WLS jurisdiction
+SRC-055,"Mahadev Temple, Tambdi Surla",Archaeological Survey of India,https://asi.nic.in/,government_official,,2026-12-30,high,PI-028,PI-028: ASI Goa Circle protected monument
+SRC-056,"Mahadev Temple, Tambdi Surla",Wikipedia,"https://en.wikipedia.org/wiki/Mahadev_Temple,_Tambdi_Surla",encyclopedia,,2026-12-30,medium,PI-028,PI-028: Coords & Dharbandora taluka
+SRC-057,Shri Kashi Vishwanath Temple Trust Portal,Shri Kashi Vishwanath Temple Trust,https://shrikashivishwanath.org/,official_operator,,2026-12-30,high,PI-029,"PI-029: Aarti schedule, Sugam Darshan, electronics ban"
+SRC-058,Varanasi / Kashi Tourism,District Admin Varanasi,https://varanasi.nic.in/,government_official,,2026-12-30,high,PI-029,PI-029: District attribution & corridor context
+SRC-059,Dashashwamedh Ghat,District Varanasi / Kashi Portal,https://kashi.gov.in/,government_official,,2026-12-30,high,PI-030,"PI-030: Mythology, Ganga Aarti, location"
+SRC-060,Dashashwamedh Ghat,Wikipedia,https://en.wikipedia.org/wiki/Dashashwamedh_Ghat,encyclopedia,,2026-12-30,medium,PI-030,"PI-030: Coordinates 25.3075, 83.0105"
+SRC-061,ASI Sarnath Circle — Excavated Remains,ASI Sarnath Circle,https://asisarnathcircle.in/,government_official,,2026-12-30,high,PI-031,PI-031: Official ticket tariff & Circle jurisdiction
+SRC-062,Sarnath — Tourist Place,District Admin Varanasi,https://varanasi.nic.in/,government_official,,2026-12-30,high,PI-031,PI-031: Distance & First Sermon significance
+SRC-063,Dhamek Stupa,Wikipedia,https://en.wikipedia.org/wiki/Dhamek_Stupa,encyclopedia,,2026-12-30,medium,PI-031,"PI-031: Coordinates 25°22'41""N 83°01'30""E"
+SRC-064,Assi Ghat,Incredible India / Ministry of Tourism,https://www.incredibleindia.gov.in/,government_tourism,,2026-12-30,high,PI-032,PI-032: Southernmost ghat & cultural experience
+SRC-065,Assi Ghat,Wikipedia,https://en.wikipedia.org/wiki/Assi_Ghat,encyclopedia,,2026-12-30,medium,PI-032,"PI-032: Coordinates 25°17'19""N 83°00'24""E"
+SRC-066,Hidimba Devi Temple,Wikipedia,https://en.wikipedia.org/wiki/Hidimba_Devi_Temple,encyclopedia,,2026-12-30,medium,PI-033,"PI-033: Coords, 1553 CE date, Kullu district"
+SRC-067,District Administration Kullu,District Admin Kullu,https://hpkullu.nic.in/,government_official,,2026-12-30,high,PI-033; PI-034; PI-035,PI-033: Kullu jurisdiction | PI-034: Kullu jurisdiction & weather checkpoints | PI-035: Kullu jurisdiction & closure notices
+SRC-068,Solang Valley,Wikipedia,https://en.wikipedia.org/wiki/Solang_Valley,encyclopedia,,2026-12-30,medium,PI-034,PI-034: Coords & Kullu district
+SRC-069,Rohtang Pass Online Permit Portal,Govt. of Himachal Pradesh / Kullu Admin,https://rohtangpermits.hp.gov.in/,government_official,,2026-12-30,high,PI-035,PI-035: NGT permit portal & live status
+SRC-070,Rohtang Pass,Wikipedia,https://en.wikipedia.org/wiki/Rohtang_Pass,encyclopedia,,2026-12-30,medium,PI-035,"PI-035: Coords & ~3,980 m elevation"
+SRC-071,Himachal Tourism,HP Tourism,https://himachaltourism.gov.in/,government_tourism,,2026-12-30,high,PI-036,"PI-036: Local Manali sightseeing, no NGT permit"
+SRC-072,"Vashisht, Himachal Pradesh",Wikipedia,"https://en.wikipedia.org/wiki/Vashisht,_Himachal_Pradesh",encyclopedia,,2026-12-30,medium,PI-036,PI-036: Coords & Kullu district
+SRC-073,Hill Forts of Rajasthan (Ref. 247rev),UNESCO,https://whc.unesco.org/en/list/247/,intergovernmental_official,2013,2026-12-30,high,PI-037,PI-037: UNESCO inscription & Amber Fort
+SRC-074,OBMS Ticket Portal,Govt. of Rajasthan,https://obms-ticket.rajasthan.gov.in/,government_official,2026-01-01,2026-12-30,high,PI-037,"PI-037: Hours, composite pass, holidays"
+SRC-075,Amber Fort,Wikipedia,https://en.wikipedia.org/wiki/Amber_Fort,encyclopedia,,2026-12-30,medium,PI-037,PI-037: Coords & Rajasthan
+SRC-076,OBMS — Hawa Mahal,Govt. of Rajasthan,https://obms-ticket.rajasthan.gov.in/,government_official,,2026-12-30,high,PI-038,PI-038: Hours & composite pass
+SRC-077,"Rajasthan Monument Fee Hike (eff. Jan 1, 2026)",Times of India,https://timesofindia.indiatimes.com/,reputable_news,2026-01-01,2026-12-30,medium,PI-038; PI-040,PI-038: INR 100/600 fee revision | PI-040: INR 100/600 fee revision
+SRC-078,Hawa Mahal,Wikipedia,https://en.wikipedia.org/wiki/Hawa_Mahal,encyclopedia,,2026-12-30,medium,PI-038,PI-038: Coords & Rajasthan
+SRC-079,"The Jantar Mantar, Jaipur (Ref. 1338)",UNESCO,https://whc.unesco.org/en/list/1338/,intergovernmental_official,2010,2026-12-30,high,PI-039,PI-039: UNESCO Ref. 1338 & ~20 instruments
+SRC-080,OBMS — Jantar Mantar,Govt. of Rajasthan,https://obms-ticket.rajasthan.gov.in/,government_official,2026-01-01,2026-12-30,high,PI-039,PI-039: Hours & composite pass
+SRC-081,"Jantar Mantar, Jaipur",Wikipedia,"https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",encyclopedia,,2026-12-30,medium,PI-039,PI-039: Coords & Rajasthan
+SRC-082,OBMS — Nahargarh Fort,Govt. of Rajasthan,https://obms-ticket.rajasthan.gov.in/,government_official,2026-01-01,2026-12-30,high,PI-040,PI-040: 10:00-22:00 & composite pass
+SRC-083,Nahargarh Fort,Wikipedia,https://en.wikipedia.org/wiki/Nahargarh_Fort,encyclopedia,,2026-12-30,medium,PI-040,PI-040: Coords & Rajasthan
+SRC-084,Places of Interest / Alappuzha Beach,District Admin Alappuzha,https://alappuzha.nic.in,government_official,,2026-12-30,high,PI-041,"PI-041: District jurisdiction, 137-yr pier, lighthouse, parks"
+SRC-085,Alappuzha Beach,Kerala Tourism,https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-041,PI-041: Official tourism listing
+SRC-086,Alappuzha Beach (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-041,"PI-041: Approx coords 9.4929, 76.3176"
+SRC-087,Marari Beach,Kerala Tourism,https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-042,"PI-042: Description, fishing village, Alappuzha district"
+SRC-088,Marari Beach (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-042,"PI-042: Approx coords 9.6025, 76.2998"
+SRC-089,Pathiramanal,District Admin Alappuzha,https://alappuzha.nic.in,government_official,,2026-12-30,high,PI-043,"PI-043: Alappuzha jurisdiction, Vembanad Lake, boat-only, birds"
+SRC-090,Pathiramanal Island,Kerala Tourism,https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-043,PI-043: Tourism listing & boat access
+SRC-091,Pathiramanal (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-043,PI-043: Coords & Muhamma panchayat
+SRC-092,Places of Interest / Krishnapuram Palace,District Admin Alappuzha,https://alappuzha.nic.in,government_official,,2026-12-30,high,PI-044,"PI-044: Kayamkulam location, history, Gajendramoksham mural"
+SRC-093,Krishnapuram Palace,Kerala Tourism,https://www.keralatourism.org,government_tourism,,2026-12-30,high,PI-044,PI-044: Tourism listing & Archaeology Dept.
+SRC-094,Krishnapuram Palace (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-044,"PI-044: Approx coords 9.1503, 76.5086"
+SRC-095,Sri Harmandir Sahib History,SGPC,https://sgpc.net,official_operator,,2026-12-30,high,PI-045,PI-045: 1570–1604 CE history & symbolism
+SRC-096,Golden Temple / Tourist Places,District Admin Amritsar,https://amritsar.nic.in,government_official,,2026-12-30,high,PI-045,"PI-045: Amritsar jurisdiction, Akal Takht, Langar"
+SRC-097,Golden Temple (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-045,"PI-045: Coords 31.6200, 74.8765"
+SRC-098,Jallianwala Bagh,District Admin Amritsar,https://amritsar.nic.in,government_official,,2026-12-30,high,PI-046,PI-046: 13 April 1919 history & jurisdiction
+SRC-099,Jallianwala Bagh Light & Sound,Akashvani News (AIR),https://newsonair.gov.in,government_official,,2026-12-30,high,PI-046,PI-046: Light & Sound show & free access context
+SRC-100,Jallianwala Bagh (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-046,"PI-046: Approx coords 31.6205, 74.8806"
+SRC-101,Visit / Timings & Tickets,The Partition Museum,https://www.partitionmuseum.org,official_operator,,2026-12-30,high,PI-047,"PI-047: Fees, Tue–Sun hours, Mon & national holiday closures"
+SRC-102,Partition Museum,District Admin Amritsar,https://amritsar.nic.in,government_official,,2026-12-30,high,PI-047,PI-047: Town Hall Heritage Street location
+SRC-103,Partition Museum (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-047,"PI-047: Approx coords 31.6258, 74.8787"
+SRC-104,BSF resumes Beating Retreat ceremony at Attari-Wagah,The Hindu,https://www.thehindu.com,reputable_news,2025-05-21,2026-12-30,high,PI-048,"PI-048: 12-day suspension, 2025-05-21 resumption, closed gates, no handshake"
+SRC-105,Attari-Wagah retreat ceremony scaled-down protocol,Akashvani News (AIR),https://newsonair.gov.in,government_official,2025-05-21,2026-12-30,high,PI-048,"PI-048: Scaled-down protocol, no sweets/gifts"
+SRC-106,Attari-Wagah Border,District Admin Amritsar,https://amritsar.nic.in,government_official,,2026-12-30,high,PI-048,PI-048: GT Road location & Amritsar jurisdiction
+SRC-107,Elephant Falls / Tourist Places,East Khasi Hills District Admin,https://eastkhasihills.gov.in,government_official,,2026-12-30,high,PI-049,PI-049: East Khasi Hills jurisdiction & ~12 km distance
+SRC-108,Elephant Falls (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-049,"PI-049: Khasi name, 1897 quake, coords"
+SRC-109,Shillong Peak,East Khasi Hills District Admin,https://eastkhasihills.gov.in,government_official,,2026-12-30,high,PI-050,"PI-050: 1,965 m altitude, ~10 km, defense caveat"
+SRC-110,Shillong Peak,Meghalaya Tourism,https://www.meghalayatourism.in,government_tourism,,2026-12-30,high,PI-050,PI-050: ID requirement & spring ritual
+SRC-111,Shillong Peak / IAF Station,Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-050,PI-050: IAF radar station & coord discrepancy
+SRC-112,Ward's Lake,East Khasi Hills District Admin,https://eastkhasihills.gov.in,government_official,,2026-12-30,high,PI-051,"PI-051: Central Shillong, Pollock's Lake alias, bridge & boating"
+SRC-113,Ward's Lake,Meghalaya Tourism,https://www.meghalayatourism.in,government_tourism,,2026-12-30,high,PI-051,PI-051: Official listing & seasonal overview
+SRC-114,Ward's Lake (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-051,"PI-051: Approx coords 25.5750, 91.8870"
+SRC-115,Laitlum Canyons / Mawkynrew block,East Khasi Hills District Admin,https://eastkhasihills.gov.in,government_official,,2026-12-30,high,PI-052,PI-052: East Khasi Hills / Mawkynrew jurisdiction
+SRC-116,Laitlum Canyons,Incredible India / Ministry of Tourism,https://www.incredibleindia.gov.in,government_tourism,,2026-12-30,high,PI-052,PI-052: Official destination overview
+SRC-117,Laitlum Canyons coords,shillong.com,https://www.shillong.com,secondary_local,,2026-12-30,low,PI-052,"PI-052: Approx coords 25.4507, 91.8432"
+SRC-118,Hill Forts of Rajasthan — Jaisalmer Fort (247rev-006),UNESCO,https://whc.unesco.org,intergovernmental_official,2013,2026-12-30,high,PI-053,"PI-053: 2013 inscription, Trikuta Hill 76 m, 8 ha core / 89 ha buffer"
+SRC-119,Jaisalmer Fort Conservation,World Monuments Fund,https://www.wmf.org,heritage_conservation,,2026-12-30,high,PI-053,PI-053: Drainage/seepage Watch List & restoration
+SRC-120,Jaisalmer Fort / Palace Museum,Govt. of Rajasthan OBMS,https://obms-tourist.rajasthan.gov.in,government_official,,2026-12-30,high,PI-053,PI-053: Portal reference
+SRC-121,Patwon Ki Haveli — OBMS,Govt. of Rajasthan OBMS,https://obms-tourist.rajasthan.gov.in,government_official,,2026-12-30,high,PI-054,"PI-054: Hours, OBMS rates, free days"
+SRC-122,Patwon Ki Haveli,Incredible India / Ministry of Tourism,https://www.incredibleindia.gov.in,government_tourism,,2026-12-30,high,PI-054,PI-054: 1805 CE Guman Chand Patwa history
+SRC-123,Patwon Ki Haveli coords,Mapcarta,https://mapcarta.com,geospatial_aggregator,,2026-12-30,medium,PI-054,"PI-054: Approx coords 26.9166, 70.9123"
+SRC-124,Gadisar Lake,Rajasthan Tourism,https://tourism.rajasthan.gov.in,government_tourism,,2026-12-30,high,PI-055,PI-055: Official destination overview
+SRC-125,Gadisar Lake (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-055,PI-055: Rawal Jaisal & ~1367 CE rebuild
+SRC-126,Gadisar Lake coords,Mapcarta,https://mapcarta.com,geospatial_aggregator,,2026-12-30,medium,PI-055,"PI-055: Approx coords 26.9079, 70.9213"
+SRC-127,Desert National Park / Sam & Kanoi dune regulations,Times of India,https://timesofindia.indiatimes.com,reputable_news,,2026-12-30,high,PI-056,PI-056: After-sunset/laser bans & NGT penalties
+SRC-128,Sam Sand Dunes,Rajasthan Tourism,https://tourism.rajasthan.gov.in,government_tourism,,2026-12-30,high,PI-056,PI-056: Official Jaisalmer desert listing
+SRC-129,Sam Sand Dunes (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-056,"PI-056: Approx coords 26.8297, 70.5069"
+SRC-130,"Mahabaleshwar Temple, Gokarna",Karnataka Tourism,https://karnatakatourism.org,government_tourism,,2026-12-30,high,PI-057,"PI-057: Hours, free entry, Muktisthala & Atmalinga"
+SRC-131,Srikshetra Gokarna,District Admin Uttara Kannada,https://uttarakannada.nic.in,government_official,,2026-12-30,high,PI-057,PI-057: Uttara Kannada jurisdiction & Atmalinga
+SRC-132,Mahabaleshwar Temple (Wikipedia),Wikipedia,https://en.wikipedia.org,encyclopedia,,2026-12-30,medium,PI-057,PI-057: 4th c. CE Kadamba & coords
+SRC-133,Om Beach / Gokarna,District Admin Uttara Kannada,https://uttarakannada.nic.in,government_official,,2026-12-30,high,PI-058,PI-058: Jurisdiction & Om-shape
+SRC-134,Gokarna Beaches & Safety,Karnataka Tourism,https://karnatakatourism.org,government_tourism,,2026-12-30,high,PI-058,PI-058: Amenities & undercurrent cautions
+SRC-135,Om Beach,GeoNames,https://www.geonames.org,geospatial_registry,,2026-12-30,medium,PI-058,"PI-058: Coords 14.5211, 74.3215"
+SRC-136,Kudle Beach / Gokarna,District Admin Uttara Kannada,https://uttarakannada.nic.in,government_official,,2026-12-30,high,PI-059,PI-059: Jurisdiction & beach description
+SRC-137,Gokarna Beaches,Karnataka Tourism,https://karnatakatourism.org,government_tourism,,2026-12-30,high,PI-059; PI-060,PI-059: Official beach overview | PI-060: Daylight & coastal safety
+SRC-138,Kudle Beach coords,beach-on-map.com,https://beach-on-map.com,secondary_local,,2026-12-30,low,PI-059,"PI-059: Approx coords 14.5287, 74.3162"
+SRC-139,Half Moon Beach / Gokarna,District Admin Uttara Kannada,https://uttarakannada.nic.in,government_official,,2026-12-30,high,PI-060,"PI-060: Jurisdiction, crescent cove, trek/boat access"
+SRC-140,Half Moon Beach coords,tripclap.com,https://www.tripclap.com,secondary_local,,2026-12-30,low,PI-060,"PI-060: Approx coords 14.5192, 74.3183"

@@ -1,0 +1,211 @@
+{
+  "batch_id": "batch_01",
+  "label": "Sub-batch 01 — Rajasthan",
+  "destinations": [
+    "Udaipur",
+    "Jaipur",
+    "Jaisalmer"
+  ],
+  "expected_count": 12,
+  "actual_candidate_count": 12,
+  "status_breakdown": {
+    "publishable": 10,
+    "publishable_with_advisory": 2
+  },
+  "directions_disabled_count": 0,
+  "map_verification_status_all": "map_search_only",
+  "preflight_errors": [],
+  "preflight_status": "PASS",
+  "db_execution_status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS",
+  "committed_rows": 0,
+  "candidates": [
+    {
+      "candidate_id": "PI-001",
+      "planned_source_id": "pi-rec-city-palace-udaipur",
+      "destination": "Udaipur",
+      "name": "City Palace, Udaipur",
+      "slug": "city-palace-udaipur",
+      "state_id": 21,
+      "district_id": 566,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-001",
+        "SRC-002"
+      ]
+    },
+    {
+      "candidate_id": "PI-002",
+      "planned_source_id": "pi-rec-lake-pichola",
+      "destination": "Udaipur",
+      "name": "Lake Pichola",
+      "slug": "lake-pichola",
+      "state_id": 21,
+      "district_id": 566,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-003",
+        "SRC-004"
+      ]
+    },
+    {
+      "candidate_id": "PI-003",
+      "planned_source_id": "pi-rec-sajjangarh-monsoon-palace",
+      "destination": "Udaipur",
+      "name": "Sajjangarh Monsoon Palace",
+      "slug": "sajjangarh-monsoon-palace",
+      "state_id": 21,
+      "district_id": 566,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-005",
+        "SRC-006"
+      ]
+    },
+    {
+      "candidate_id": "PI-004",
+      "planned_source_id": "pi-rec-saheliyon-ki-bari",
+      "destination": "Udaipur",
+      "name": "Saheliyon Ki Bari",
+      "slug": "saheliyon-ki-bari",
+      "state_id": 21,
+      "district_id": 566,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-003",
+        "SRC-007"
+      ]
+    },
+    {
+      "candidate_id": "PI-037",
+      "planned_source_id": "pi-rec-amber-fort-jaipur",
+      "destination": "Jaipur",
+      "name": "Amber Fort",
+      "slug": "amber-fort-jaipur",
+      "state_id": 21,
+      "district_id": 546,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-073",
+        "SRC-074",
+        "SRC-075"
+      ]
+    },
+    {
+      "candidate_id": "PI-038",
+      "planned_source_id": "pi-rec-hawa-mahal-jaipur",
+      "destination": "Jaipur",
+      "name": "Hawa Mahal",
+      "slug": "hawa-mahal-jaipur",
+      "state_id": 21,
+      "district_id": 546,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-076",
+        "SRC-077",
+        "SRC-078"
+      ]
+    },
+    {
+      "candidate_id": "PI-039",
+      "planned_source_id": "pi-rec-jantar-mantar-jaipur",
+      "destination": "Jaipur",
+      "name": "Jantar Mantar, Jaipur",
+      "slug": "jantar-mantar-jaipur",
+      "state_id": 21,
+      "district_id": 546,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-079",
+        "SRC-080",
+        "SRC-081"
+      ]
+    },
+    {
+      "candidate_id": "PI-040",
+      "planned_source_id": "pi-rec-nahargarh-fort-jaipur",
+      "destination": "Jaipur",
+      "name": "Nahargarh Fort",
+      "slug": "nahargarh-fort-jaipur",
+      "state_id": 21,
+      "district_id": 546,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-082",
+        "SRC-077",
+        "SRC-083"
+      ]
+    },
+    {
+      "candidate_id": "PI-053",
+      "planned_source_id": "pi-rec-jaisalmer-fort",
+      "destination": "Jaisalmer",
+      "name": "Jaisalmer Fort",
+      "slug": "jaisalmer-fort",
+      "state_id": 21,
+      "district_id": 547,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-118",
+        "SRC-119",
+        "SRC-120"
+      ]
+    },
+    {
+      "candidate_id": "PI-054",
+      "planned_source_id": "pi-rec-patwon-ki-haveli",
+      "destination": "Jaisalmer",
+      "name": "Patwon Ki Haveli",
+      "slug": "patwon-ki-haveli",
+      "state_id": 21,
+      "district_id": 547,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-121",
+        "SRC-122",
+        "SRC-123"
+      ]
+    },
+    {
+      "candidate_id": "PI-055",
+      "planned_source_id": "pi-rec-gadisar-lake",
+      "destination": "Jaisalmer",
+      "name": "Gadisar Lake",
+      "slug": "gadisar-lake",
+      "state_id": 21,
+      "district_id": 547,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-124",
+        "SRC-125",
+        "SRC-126"
+      ]
+    },
+    {
+      "candidate_id": "PI-056",
+      "planned_source_id": "pi-rec-sam-sand-dunes",
+      "destination": "Jaisalmer",
+      "name": "Sam Sand Dunes",
+      "slug": "sam-sand-dunes",
+      "state_id": 21,
+      "district_id": 547,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-127",
+        "SRC-128",
+        "SRC-129"
+      ]
+    }
+  ]
+}

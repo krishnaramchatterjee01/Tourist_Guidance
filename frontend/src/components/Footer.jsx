@@ -20,7 +20,8 @@ export default function Footer() {
           <h4>Quick Links</h4>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/explore">Explore Destinations</Link></li>
+            <li><Link to="/discover">Discover Features</Link></li>
+            <li><Link to="/explore">Explore Directory</Link></li>
             <li><Link to="/states">States &amp; UTs</Link></li>
             <li><Link to="/top-places">Top Places</Link></li>
             <li><Link to="/credits">Image Credits</Link></li>

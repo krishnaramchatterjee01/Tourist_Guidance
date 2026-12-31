@@ -1,0 +1,13 @@
+card_no,card_id,title,canonical_interest_slug,target_url,image_assets,status
+01,heritage,Heritage,heritage-history,/explore/perfect-match?interest=heritage-history,9 AVIF/WebP/JPEG variants,PASS
+02,nature,Nature,nature-scenic,/explore/perfect-match?interest=nature-scenic,9 AVIF/WebP/JPEG variants,PASS
+03,mountain,Mountain,mountains-hills,/explore/perfect-match?interest=mountains-hills,9 AVIF/WebP/JPEG variants,PASS
+04,waterfalls,Waterfalls,waterfalls-lakes,/explore/perfect-match?interest=waterfalls-lakes,9 AVIF/WebP/JPEG variants,PASS
+05,lake,Lake,waterfalls-lakes,/explore/perfect-match?interest=waterfalls-lakes,9 AVIF/WebP/JPEG variants,PASS
+06,wildlife-eco,Wildlife Eco,wildlife-eco,/explore/perfect-match?interest=wildlife-eco,9 AVIF/WebP/JPEG variants,PASS
+07,beaches-coast,Beaches & Coast,beaches-coast,/explore/perfect-match?interest=beaches-coast,9 AVIF/WebP/JPEG variants,PASS
+08,spiritual,Spiritual,spiritual-pilgrimage,/explore/perfect-match?interest=spiritual-pilgrimage,9 AVIF/WebP/JPEG variants,PASS
+09,adventure,Adventure,adventure-trekking,/explore/perfect-match?interest=adventure-trekking,9 AVIF/WebP/JPEG variants,PASS
+10,culture-crafts,Culture & Crafts,culture-crafts,/explore/perfect-match?interest=culture-crafts,9 AVIF/WebP/JPEG variants,PASS
+11,urban-leisure,Urban Leisure,urban-leisure,/explore/perfect-match?interest=urban-leisure,9 AVIF/WebP/JPEG variants,PASS
+12,tea-rural,Tea & Rural,tea-rural,/explore/perfect-match?interest=tea-rural,9 AVIF/WebP/JPEG variants,PASS

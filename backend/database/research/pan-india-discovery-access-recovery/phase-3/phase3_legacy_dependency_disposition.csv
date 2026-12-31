@@ -1,0 +1,18 @@
+File/component,Dependency,Legacy-only or shared,Action,Reason,Validation evidence
+frontend/src/pages/Explore.jsx,"/explore, /explore.html, #explore-grid, legacy tabs/search",Legacy-only,RETAIN_TRANSITIONAL,RETIREMENT_GATE=BLOCKED (15/15 destinations have 0 live eligible places),Playwright: 16 cards load & survive refresh
+frontend/src/pages/Discover.jsx,/discover route hosting ExploreFeaturesHero,Active (Phase 2),KEEP,Sole mount point for 5-card suite,Playwright + exploreFeatures.test.mjs
+frontend/src/components/ExploreFeaturesHero.jsx,5-card cinematic carousel,Active (Shared Discover),KEEP,Protected feature suite,exploreFeatures.test.mjs + Playwright
+frontend/src/components/ExploreFeatureCard.jsx,Feature card component,Active (Shared Discover),KEEP,Protected feature suite,exploreFeatures.test.mjs
+frontend/src/data/exploreFeaturesData.js,5 feature definitions & deck math,Active (Shared Discover),KEEP,Protected feature suite,exploreFeatures.test.mjs
+frontend/src/styles/exploreFeatures.css,Discover feature suite styles,Active (Shared Discover),KEEP,Protected feature suite,main.jsx import + Playwright Light/Dark
+frontend/src/components/DestinationModal.jsx,"type=""explore"" (Legacy) & type=""top-places"" (Active)",Shared,RETAIN_BOTH_BRANCHES,"Top Places uses type=""top-places""; Legacy Explore still active while gate BLOCKED",Playwright Top Places modal opened Taj Mahal & closed on Escape
+frontend/src/App.jsx,"/discover, /explore, /explore.html, /explore/perfect-match",Shared,KEEP_NO_REDIRECT,No /explore -> /states redirect until RETIREMENT_GATE=PASS,Playwright verified all 4 routes
+frontend/src/components/Navbar.jsx,"Explore -> /discover, explicit route predicates",Shared,KEEP,"Preserves data-nav-theme=""explore"" (2x) and separates /discover, /explore/perfect-match, /explore",phase8Buttons.test.mjs + Playwright
+frontend/src/components/Footer.jsx,"Links to /discover, /explore, /states, /top-places, /credits",Shared,KEEP,Transitional access to Legacy Explore retained while gate BLOCKED,Playwright homeAudit
+frontend/src/pages/Home.jsx,"12 discovery cards + discoverMoreUrl=""/states""",Active,KEEP,Protected Homepage Discovery system,homeDiscoveryCategories.test.mjs + Playwright
+frontend/src/pages/PerfectMatch.jsx,/explore/perfect-match + Back to Discover,Active,KEEP,Protected Perfect Match wizard,perfectMatch.test.mjs + Playwright
+frontend/src/utils/scrollPolicy.js,"discover, explore, perfect-match logical keys",Shared,KEEP,All 3 routes need distinct scroll keys while /explore active,scrollPolicy.test.mjs
+"frontend/style.css & styles/{buttons,motion,typography}.css",".directory-hero, .directory-badge, .directory-title, .directory-subtitle, .directory-stats-bar, .filter-tabs, .filter-tab, .explore-btn, .explore-card","Shared (TopPlaces, States, StateRegions, SliderSection, TravelDiariesSection)",KEEP_ALL_UNMODIFIED,Active consumers confirmed across 5+ non-Explore components; Legacy Explore retained,Select-String consumer audit
+frontend/src/utils/motionReveal.js,explore-card reveal family,Shared registry,KEEP,Legacy Explore still active; retain until retirement,phase9Motion.test.mjs
+frontend/src/utils/touchFeedback.js,.filter-tab touch selector,Shared,KEEP,Used by TopPlaces.jsx filter tabs,Select-String audit
+backend/src/routes/api.js & CollectionModel,"GET /api/destinations, /api/top-places, /api/featured",Shared,KEEP,Protected APIs & collection tables,Live API 200 (16/16/object)

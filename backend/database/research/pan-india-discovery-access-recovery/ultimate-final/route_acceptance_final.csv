@@ -1,0 +1,12 @@
+route,page,status,check,result,notes
+/,Home,200 / rendered,12 discovery cards -> PM; discoverMoreUrl=/states,PASS,0 overflow across 6 viewports x Light/Dark; Back/Forward verified
+/discover,Discover,200 / rendered,5 feature cards; Card 01 -> /explore/perfect-match,PASS,0 overflow across 6 viewports x Light/Dark
+/explore,Legacy Explore,200 / rendered (NOT redirected),16 cards retained before & after refresh,PASS_TRANSITIONAL_RETAINED,Gate BLOCKED; h1Count=0 minor a11y note until retirement
+/explore/perfect-match,Perfect Match,200 / rendered,Back link -> /discover; ?interest=heritage-history preselects Heritage & History,PASS,0 overflow across 6 viewports; uses <div> not <main>
+/states,States Landing,200 / rendered,State directory landing,PASS,Pre-existing States.jsx fetchPriority React warning noted
+/states/regions,State Regions,200 / rendered,36 region cards,PASS,Verified in Phase 2 Playwright
+/top-places,Top Places,200 / rendered,16 cards; modal opens Taj Mahal & closes via Escape,PASS,0 overflow across 6 viewports x Light/Dark
+/credits,Image Credits,200 / rendered,12 attribution cards,PASS,0 overflow across 6 viewports x Light/Dark
+/state/west-bengal/darjeeling/places,Darjeeling Places (Ref),200 / rendered,78 live place cards,PASS,Reference destination verified
+/state/rajasthan/udaipur,Udaipur District (Sample),200 / rendered,District page loads; 0 tourist_places live,ROUTE_OK_CONTENT_BLOCKED,Awaiting Phase 2 DB writes
+/state/goa/kushavati,Kushavati District (Sample),200 / rendered,District page loads; 0 tourist_places live,ROUTE_OK_CONTENT_BLOCKED,Awaiting Phase 2 DB writes

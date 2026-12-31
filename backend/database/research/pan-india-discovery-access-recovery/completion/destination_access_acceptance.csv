@@ -1,0 +1,17 @@
+Destination,State,District,Eligible place count,Informational-only count,Live API visibility,Detail route status,Search alias status,Image status,Retirement readiness
+Udaipur,Rajasthan,Udaipur (566),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/rajasthan/udaipur),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Rishikesh,Uttarakhand,Dehradun (731); Tehri Garhwal (737); Pauri Garhwal (734),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (3-district split),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Hampi,Karnataka,Vijayanagara (309),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/karnataka/vijayanagara/places?search=hampi),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Munnar,Kerala,Idukki (314),0,0,API 200 / attractions=0 (Anamudi planned informational_only),NO_PLACES_LIVE,PASS (/state/kerala/idukki/places?search=munnar),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Andaman Islands,Andaman and Nicobar Islands,South Andaman (742); North and Middle Andaman (741),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/andaman-and-nicobar-islands),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Leh / Leh Ladakh,Ladakh,Leh (779),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (UT vs Leh district),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Goa,Goa,North Goa (186); South Goa (187); Kushavati (185),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (state + 3 districts),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Varanasi,Uttar Pradesh,Varanasi (726),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/uttar-pradesh/varanasi),COLLECTION_ITEM_BLOCKED_NO_ATTRIBUTION_SCHEMA,BLOCKED (<3 eligible)
+Manali,Himachal Pradesh,Kullu (250),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/himachal-pradesh/kullu/places?search=manali),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Jaipur,Rajasthan,Jaipur (546),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (Joypur WB excluded),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Alleppey / Alappuzha,Kerala,Alappuzha (312),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/kerala/alappuzha),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Amritsar,Punjab,Amritsar (503),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/punjab/amritsar),COLLECTION_ITEM_BLOCKED_NO_ATTRIBUTION_SCHEMA,BLOCKED (<3 eligible)
+Shillong,Meghalaya,East Khasi Hills (435) [Umiam -> Ri Bhoi 438],0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (Umiam -> Ri Bhoi),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Jaisalmer,Rajasthan,Jaisalmer (547),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/rajasthan/jaisalmer),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Gokarna,Karnataka,Uttara Kannada (308),0,0,API 200 / attractions=0,NO_PLACES_LIVE,PASS (/state/karnataka/uttara-kannada/places?search=gokarna),PENDING_NEW_PLACE_IMAGE_ENRICHMENT,BLOCKED (<3 eligible)
+Darjeeling (Reference Only),West Bengal,Darjeeling (6),78,0,API 200 / attractions=78,LIVE (78 cards),EXISTING_WB_COVERAGE,WB_EXISTING_PLACEHOLDERS_DEFERRED_OUT_OF_SCOPE,REFERENCE_ALREADY_COVERED

@@ -1,5 +1,6 @@
 import { getPool, queryWithTimeout } from '../config/db.js';
 import { getSchemaCapabilities, withSchemaRetry } from '../config/schemaCapabilities.js';
+import { applyCollectionItemImageOverride } from '../utils/collectionImageOverrides.js';
 
 export class CollectionModel {
   static async getBySlug(collectionSlug) {
@@ -79,7 +80,7 @@ export class CollectionModel {
         ORDER BY ci.display_order ASC
       `;
       const [rows] = await queryWithTimeout(sql, [cleanSlug]);
-      return rows;
+      return rows.map((row) => applyCollectionItemImageOverride(row));
     });
   }
 }

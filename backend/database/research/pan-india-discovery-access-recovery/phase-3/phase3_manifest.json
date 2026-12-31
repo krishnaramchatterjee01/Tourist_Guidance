@@ -1,0 +1,100 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "phase-3",
+  "generated_at": "2026-12-30",
+  "verdict": "PHASE_3_VALIDATED_RETIREMENT_BLOCKED",
+  "retirement_gate": "BLOCKED",
+  "legacy_explore_retired": false,
+  "explore_redirect_applied": false,
+  "branch": "frontend-ui-ux-enhancements",
+  "head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "git_writes_executed": 0,
+  "source_files_modified_in_phase3": 0,
+  "files_deleted_in_phase3": 0,
+  "schema_migrations_executed": 0,
+  "db_operations_executed_in_phase3": {
+    "inserts": 0,
+    "updates": 0,
+    "deletes": 0
+  },
+  "destination_readiness": {
+    "legacy_destinations_total": 15,
+    "legacy_destinations_ready": 0,
+    "legacy_destinations_blocked": 15,
+    "reference_darjeeling_eligible": 78
+  },
+  "counts": {
+    "frontend_unit_tests": "121/121 PASS (20 suites)",
+    "backend_pure_tests": "18/18 PASS (3 suites)",
+    "backend_disabled_by_policy_note": "isolatedTestEnv.js disables historical DB fixture suites",
+    "vite_build": "PASS (2.01s)",
+    "route_validation_rows": 11,
+    "search_validation_rows": 24,
+    "playwright_matrix_checks": "72/72 PASS (0 overflow)",
+    "physical_smartphone_uat": "NOT TESTED"
+  },
+  "blockers": [
+    "All 15 non-Darjeeling legacy destinations have 0 eligible live tourist_places in explore_india.",
+    "Sanctioned live MySQL write credentials (explore_ctdms_importer / explore_cims_admin) absent from environment.",
+    "10 District headquarters corrections and Indian Museum (id=47) CIMS replacement remain unapplied.",
+    "6 collection_items (18, 19, 23, 29, 48, 49) remain deferred due to missing attribution/license columns and exclusion from CIMS entity_type ENUM."
+  ],
+  "files_count": 11,
+  "files": [
+    {
+      "path": "PHASE_3_FINAL_ACCEPTANCE_REPORT.md",
+      "bytes": 5030,
+      "sha256": "c71cf4e1c2b4de01bbbf79f6f8f124a36d6bd9b3406af4170fd3c6fb69fcba8b"
+    },
+    {
+      "path": "phase3_backend_frontend_test_results.md",
+      "bytes": 1736,
+      "sha256": "2b1ac17938e7c19937f739ac92a804157a7552d7e68e40b21f1463c3ed68d7ae"
+    },
+    {
+      "path": "phase3_database_integrity_report.md",
+      "bytes": 1625,
+      "sha256": "0928aef5cc13b6d6206c1fc32ec99818e875e806f4cd804fd70e71b258959272"
+    },
+    {
+      "path": "phase3_destination_access_matrix.csv",
+      "bytes": 2552,
+      "sha256": "f0dd7df1d22d690c11fee91e6ac6196916f6a3d708d7074be6bba4b561bccaab"
+    },
+    {
+      "path": "phase3_image_acceptance_report.csv",
+      "bytes": 1452,
+      "sha256": "40776aea08f8101156436c3cd57229e6d0cf32e8ddaef46b0067c90191da5d7e"
+    },
+    {
+      "path": "phase3_legacy_dependency_disposition.csv",
+      "bytes": 3436,
+      "sha256": "9b6f54efdb662d326fa09be28d11947817dd79925da1370bebbdf82dc3b9f12d"
+    },
+    {
+      "path": "phase3_playwright_evidence.md",
+      "bytes": 2098,
+      "sha256": "84877b1e1b31317543da795286c29ffcc2b61b4606d6adf541573768360a8c3a"
+    },
+    {
+      "path": "phase3_removed_files_and_css_report.md",
+      "bytes": 914,
+      "sha256": "211e83827f2e861df245e45212925800e9a498b66717922d7c7535dac466d59c"
+    },
+    {
+      "path": "phase3_retirement_gate_report.md",
+      "bytes": 2171,
+      "sha256": "0ee70da3a2ddc7745332e1175921bd8c8cf89b09bdc682a8166f9029ddf051fe"
+    },
+    {
+      "path": "phase3_route_validation.csv",
+      "bytes": 1604,
+      "sha256": "cec853fd2c447663906d2f85e45eacf32e3a7b2fd67cedf858664a8018cd6c12"
+    },
+    {
+      "path": "phase3_search_validation.csv",
+      "bytes": 1781,
+      "sha256": "018177a53448391ab0932a63f901f6d0794a4cf79df92d142068c7983f892f23"
+    }
+  ]
+}

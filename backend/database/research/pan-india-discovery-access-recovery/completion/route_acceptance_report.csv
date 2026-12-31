@@ -1,0 +1,9 @@
+route,http_or_spa_status,h1_count,has_main,overflow_x,console_errors,notes
+/,PASS,1,true,false,0,"12 Discovery cards (11 unique PM slugs) + Travel Diaries Golden Temple & India Gate remediated at 1280px"
+/credits,PASS,1,true,false,0,"12 Discovery credits + 4 grouped Curated Collection credits (covering 6 items); verified 1440 Light & 320 Dark"
+/top-places,PASS,1,true,false,0,"16 cards; 4 targets remediated at 1280px with SmartImage attribution; modal Escape PASS"
+/discover,PASS,1,true,false,0,"5-card ExploreFeaturesHero suite (verified in prior P3 72/72 matrix; unchanged)"
+/explore,PASS_RETAINED_NOT_REDIRECTED,1,true,false,0,"16 legacy .explore-card items; h1Count=1 confirmed live with backend; RETIREMENT_GATE=BLOCKED"
+/explore/perfect-match?interest=heritage-history,PASS,1,true,false,0,"main.pm-page confirmed live; Heritage aria-pressed=true"
+/states & /states/regions,PASS_PRIOR_MATRIX,1,true,false,0,"Unchanged since P3 72/72 matrix; live /api/states returned 36 regions (HTTP 200)"
+21 District Places APIs (15 legacy + Darjeeling),HTTP_200,n/a,n/a,n/a,0,"Darjeeling=78 eligible; all 15 non-Darjeeling legacy destinations=0 eligible"

@@ -1,0 +1,189 @@
+{
+  "captured_at": "2026-12-30T16:15:00Z",
+  "source_mcp": "mysql-readonly",
+  "database": "explore_india",
+  "mysql_version": "8.0.46",
+  "storage_engines_verified": "InnoDB (all 16 tables)",
+  "credentials_included": false,
+  "baseline_counts": {
+    "states": 36,
+    "districts": 784,
+    "tourist_places": 297,
+    "tourist_place_sources": 481,
+    "accommodations": 53,
+    "tourist_place_accommodations": 269,
+    "destination_collections": 5,
+    "collection_items": 52,
+    "images": 2656,
+    "entity_images": 3151,
+    "image_replacement_history": 1163,
+    "schema_migrations": 9
+  },
+  "districts_target_snapshot": [
+    {
+      "id": 50,
+      "state_id": 1,
+      "name": "Markapuram",
+      "slug": "markapuram",
+      "headquarters": "Markapuram",
+      "action": "NO_UPDATE_ALREADY_MATCHES"
+    },
+    {
+      "id": 51,
+      "state_id": 1,
+      "name": "Polavaram",
+      "slug": "polavaram",
+      "headquarters": "Polavaram",
+      "planned_headquarters": "Rampachodavaram"
+    },
+    {
+      "id": 185,
+      "state_id": 6,
+      "name": "Kushavati",
+      "slug": "kushavati",
+      "headquarters": "Kushavati",
+      "planned_headquarters": "Quepem"
+    },
+    {
+      "id": 186,
+      "state_id": 6,
+      "name": "North Goa",
+      "slug": "north-goa",
+      "headquarters": "North Goa",
+      "planned_headquarters": "Panaji"
+    },
+    {
+      "id": 187,
+      "state_id": 6,
+      "name": "South Goa",
+      "slug": "south-goa",
+      "headquarters": "South Goa",
+      "planned_headquarters": "Margao"
+    },
+    {
+      "id": 308,
+      "state_id": 11,
+      "name": "Uttara Kannada",
+      "slug": "uttara-kannada",
+      "headquarters": "Uttara Kannada",
+      "planned_headquarters": "Karwar"
+    },
+    {
+      "id": 309,
+      "state_id": 11,
+      "name": "Vijayanagara",
+      "slug": "vijayanagara",
+      "headquarters": "Vijayanagara",
+      "planned_headquarters": "Hosapete"
+    },
+    {
+      "id": 314,
+      "state_id": 12,
+      "name": "Idukki",
+      "slug": "idukki",
+      "headquarters": "Idukki",
+      "planned_headquarters": "Painavu"
+    },
+    {
+      "id": 435,
+      "state_id": 16,
+      "name": "East Khasi Hills",
+      "slug": "east-khasi-hills",
+      "headquarters": "East Khasi Hills",
+      "planned_headquarters": "Shillong"
+    },
+    {
+      "id": 737,
+      "state_id": 27,
+      "name": "Tehri Garhwal",
+      "slug": "tehri-garhwal",
+      "headquarters": "Tehri Garhwal",
+      "planned_headquarters": "New Tehri"
+    },
+    {
+      "id": 742,
+      "state_id": 29,
+      "name": "South Andaman",
+      "slug": "south-andaman",
+      "headquarters": "Port Blair",
+      "planned_headquarters": "Sri Vijaya Puram"
+    }
+  ],
+  "protected_tourist_places_snapshot": [
+    {
+      "id": 47,
+      "source_id": "west-bengal-kolkata-indian-museum",
+      "state_id": 28,
+      "district_id": 12,
+      "name": "Indian Museum",
+      "slug": "indian-museum",
+      "publication_status": "publishable",
+      "active_entity_image_id": 3013,
+      "active_image_id": 2537,
+      "active_image_license": "GODL-India",
+      "note": "Defective Ambika Soni Gurgaon event photo — CIMS replacement verified, write blocked pending explore_cims_admin credentials"
+    },
+    {
+      "id": 143,
+      "source_id": "andhra-pradesh-prakasam-bhairavakona-rock-cut-cave-temples",
+      "state_id": 1,
+      "district_id": 41,
+      "name": "Bhairavakona Rock-Cut Cave Temples",
+      "slug": "bhairavakona-rock-cut-cave-temples",
+      "location": "Pamur Mandal, Nallamala Hills, Prakasam",
+      "publication_status": "publishable",
+      "hold_status": "CRITICAL_HOLD_DO_NOT_MODIFY"
+    }
+  ],
+  "collection_items_target_snapshot": [
+    {
+      "id": 18,
+      "collection_slug": "top-places",
+      "place_id": null,
+      "destination_name": "Golden Temple",
+      "location": "Amritsar, Punjab",
+      "defect": "Golden_Temple_Madikeri.jpg (Karnataka)"
+    },
+    {
+      "id": 19,
+      "collection_slug": "top-places",
+      "place_id": null,
+      "destination_name": "India Gate",
+      "location": "New Delhi",
+      "defect": "Ministry of Tourism media briefing photo"
+    },
+    {
+      "id": 23,
+      "collection_slug": "top-places",
+      "place_id": null,
+      "destination_name": "Qutub Minar",
+      "location": "New Delhi",
+      "defect": "Minister visit photo"
+    },
+    {
+      "id": 29,
+      "collection_slug": "top-places",
+      "place_id": null,
+      "destination_name": "Varanasi Ghats",
+      "location": "Varanasi, Uttar Pradesh",
+      "defect": "Sulabh toilet inauguration photo"
+    },
+    {
+      "id": 48,
+      "collection_slug": "home-top-slider",
+      "place_id": null,
+      "destination_name": "Golden Temple",
+      "location": "Amritsar, Punjab",
+      "defect": "Golden_Temple_Madikeri.jpg (Karnataka)"
+    },
+    {
+      "id": 49,
+      "collection_slug": "home-top-slider",
+      "place_id": null,
+      "destination_name": "India Gate",
+      "location": "New Delhi",
+      "defect": "Ministry of Tourism media briefing photo"
+    }
+  ],
+  "tourist_place_sources_for_47_and_143": []
+}

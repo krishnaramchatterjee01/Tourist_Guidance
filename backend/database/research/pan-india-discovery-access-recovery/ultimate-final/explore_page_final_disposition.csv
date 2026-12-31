@@ -1,0 +1,6 @@
+section_or_route,component,final_disposition,reason,validation_evidence
+/discover (5-card feature suite),Discover.jsx + ExploreFeaturesHero.jsx,KEEP_ACTIVE,Relocated sole mount point; Card 01 -> /explore/perfect-match,exploreFeatures.test.mjs + Playwright 6 viewports
+/explore/perfect-match,PerfectMatch.jsx,KEEP_ACTIVE_A11Y_IMPROVED,Protected wizard; root changed div -> <main> landmark,perfectMatch.test.mjs + Playwright a11y
+/explore & /explore.html (16-card directory),Explore.jsx,RETAINED_NOT_REDIRECTED_A11Y_IMPROVED,RETIREMENT_GATE=BLOCKED (15/15 destinations have 0 eligible live tourist_places); heading fixed h2 -> <h1>,Playwright 16 cards + h1Count=1
+DestinationModal (type=explore & type=top-places),DestinationModal.jsx,RETAINED_BOTH_BRANCHES,Top Places uses type=top-places; Legacy Explore remains active,Playwright modal open + Escape close
+Legacy CSS & dead-file candidates,style.css/buttons.css/motion.css/typography.css/SliderSection.jsx/legacy data,RETAINED_UNDELETED,Shared consumers confirmed and retirement gate blocked,Select-String consumer audit

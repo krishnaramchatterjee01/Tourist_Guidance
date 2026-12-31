@@ -1,0 +1,139 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "ultimate-final",
+  "generated_at": "2026-12-30",
+  "verdict": "FINAL_PROJECT_RETIREMENT_BLOCKED",
+  "retirement_gate": "BLOCKED",
+  "legacy_explore_retired": false,
+  "explore_redirect_applied": false,
+  "branch": "frontend-ui-ux-enhancements",
+  "head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "git_writes_executed": 0,
+  "files_created_in_ultimate_final": 17,
+  "files_modified_in_ultimate_final": [
+    "frontend/src/pages/Explore.jsx",
+    "frontend/src/pages/PerfectMatch.jsx"
+  ],
+  "files_deleted": 0,
+  "css_rules_deleted": 0,
+  "db_operations": {
+    "inserts": 0,
+    "updates": 0,
+    "deletes": 0,
+    "existing_reused": 0,
+    "source_rows_reused": 0,
+    "source_rows_inserted": 0,
+    "source_links_created": 0,
+    "image_replacements_applied": 0
+  },
+  "prior_manifests_verified": {
+    "phase_1": "12/12",
+    "phase_2": "16/16",
+    "phase_3": "11/11",
+    "final": "15/15"
+  },
+  "destination_eligibility": {
+    "legacy_total": 15,
+    "ready": 0,
+    "blocked": 15,
+    "reference_darjeeling_eligible": 78
+  },
+  "tests": {
+    "frontend": "121/121 PASS",
+    "backend_safe": "18/18 PASS",
+    "vite_build": "PASS",
+    "git_diff_check": "PASS",
+    "playwright_matrix": "72/72 PASS (with backend, 0 console/page errors)",
+    "targeted_a11y_recheck": "DOM PASS (Vite-only without port 5000 backend; HTTP 500 proxy errors logged for /api/destinations and /api/recommendations/facets)",
+    "physical_smartphone_uat": "NOT TESTED"
+  },
+  "remaining_blockers": [
+    "No sanctioned live MySQL write credentials (explore_ctdms_importer / explore_cims_admin).",
+    "All 15 non-Darjeeling legacy destinations have 0 eligible live tourist_places.",
+    "10 District HQ updates and Indian Museum (id=47) CIMS replacement remain unapplied.",
+    "6 collection_items (18, 19, 23, 29, 48, 49) remain unchanged (no attribution columns; outside CIMS ENUM; sidecar rejected per Section 9.3)."
+  ],
+  "files_count": 16,
+  "files": [
+    {
+      "path": "ULTIMATE_FINAL_PROJECT_COMPLETION_REPORT.md",
+      "bytes": 4599,
+      "sha256": "dcac726f84523909855d1e7c1533ec9cd85a12f060add6ffd239f992145108c3"
+    },
+    {
+      "path": "administrative_corrections_final.csv",
+      "bytes": 1954,
+      "sha256": "42d8313b2c95e132cab4054e5bce02a8bb352c5482469ce10c3285900be001f7"
+    },
+    {
+      "path": "database_integrity_final.md",
+      "bytes": 1632,
+      "sha256": "cc4461aef8f44392a6e0c5e19794bc8ac884cdc80f76eb818b61a579acf0f723"
+    },
+    {
+      "path": "explore_page_final_disposition.csv",
+      "bytes": 1071,
+      "sha256": "df9720f7d3054f1da42845154e1174c09b45c76ea9bf280271b7e9b4c829b1f8"
+    },
+    {
+      "path": "final_candidate_database_mapping.csv",
+      "bytes": 9830,
+      "sha256": "48fb36e649db0a7fbbe8478bd5cb5ec81adfc0f8ad8d1118e3ce864eee2f1615"
+    },
+    {
+      "path": "final_files_changed_manifest.json",
+      "bytes": 993,
+      "sha256": "99926c3d0b295aa78430fd8ae28afa89f74ed6e20aa3d4ecfe875aa0995c2921"
+    },
+    {
+      "path": "final_source_provenance_reconciliation.csv",
+      "bytes": 15168,
+      "sha256": "01aea01db2c8655e6a350d732b0ec4ed94911ac88b1a770840cb79d545b93dfc"
+    },
+    {
+      "path": "frontend_backend_test_results.md",
+      "bytes": 935,
+      "sha256": "3c28e45cf8c7303b5d1b49c96f8c1dacfd4a2d0a40bcfb5793084797f6a4f1f4"
+    },
+    {
+      "path": "homepage_second_section_acceptance.csv",
+      "bytes": 1503,
+      "sha256": "04bf838b6922db06ee446a0006bf6cad25cbcc68a733cce56624d205a5ef3b86"
+    },
+    {
+      "path": "image_remediation_and_attribution_final.csv",
+      "bytes": 5516,
+      "sha256": "4eaf21032ee3e0aaca746b388d23677af99b278e016d6b68c6cc7167a5482000"
+    },
+    {
+      "path": "legacy_dependency_cleanup_final.csv",
+      "bytes": 3436,
+      "sha256": "9b6f54efdb662d326fa09be28d11947817dd79925da1370bebbdf82dc3b9f12d"
+    },
+    {
+      "path": "legacy_retirement_gate_final.md",
+      "bytes": 2774,
+      "sha256": "85d2da9767324d5e919070d83b2f2faf0fbc8a3cf822b059642485a414d1b4d4"
+    },
+    {
+      "path": "pan_india_destination_access_matrix.csv",
+      "bytes": 3159,
+      "sha256": "e4426d8e41346d77fcc3885edf394f76679d39cd8a07b99c93e9e9f2f1cb0d95"
+    },
+    {
+      "path": "responsive_visual_acceptance.md",
+      "bytes": 1501,
+      "sha256": "400fd3e4931c2f5d1e60de039f4a2dbc0437a47ce1b7818bf63eb301174868b4"
+    },
+    {
+      "path": "route_acceptance_final.csv",
+      "bytes": 1604,
+      "sha256": "cec853fd2c447663906d2f85e45eacf32e3a7b2fd67cedf858664a8018cd6c12"
+    },
+    {
+      "path": "search_alias_final_validation.csv",
+      "bytes": 1781,
+      "sha256": "018177a53448391ab0932a63f901f6d0794a4cf79df92d142068c7983f892f23"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+district_id,district_name,previous_headquarters,new_headquarters,evidence,verification_result,update_result
+51,Polavaram,Polavaram,Rampachodavaram,"AP G.O.Ms.No. 517 (2025-12-30, eff. 2025-12-31) + RBI/2026-27/09 (code 02X)",VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+185,Kushavati,Kushavati,Quepem,"Goa Notification 16/29/1/2023-Rev-I/3259, Gazette Ser. I No. 39 (2025-12-31)",VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+186,North Goa,North Goa,Panaji,Goa administrative HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+187,South Goa,South Goa,Margao,Goa administrative HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+742,South Andaman,Port Blair,Sri Vijaya Puram,Official renaming 2024-09-13 (PIB / A&N Administration),VERIFIED_RENAME_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+309,Vijayanagara,Vijayanagara,Hosapete,Karnataka district HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+314,Idukki,Idukki,Painavu,Kerala district HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+435,East Khasi Hills,East Khasi Hills,Shillong,Meghalaya district HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+308,Uttara Kannada,Uttara Kannada,Karwar,Karnataka district HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+737,Tehri Garhwal,Tehri Garhwal,New Tehri,Uttarakhand district HQ verification (Phase 1 register),VERIFIED_MISMATCH_CONFIRMED_LIVE,BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS
+50,Markapuram,Markapuram,Markapuram,AP G.O.Ms.No. 524 (2025-12-30) + RBI/2026-27/09 (code 02Y),ALREADY_MATCHES_NO_UPDATE_REQUIRED,SKIPPED_NO_CHANGE_NEEDED

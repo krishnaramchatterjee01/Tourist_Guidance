@@ -684,7 +684,7 @@ export default function Home() {
           ref={exploreSliderRef}
           destinations={exploreSlides}
           id="attractions"
-          discoverMoreUrl="/explore"
+          discoverMoreUrl="/states"
         />
       )}
 

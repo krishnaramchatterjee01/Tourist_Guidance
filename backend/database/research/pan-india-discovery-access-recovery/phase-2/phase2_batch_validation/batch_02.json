@@ -1,0 +1,276 @@
+{
+  "batch_id": "batch_02",
+  "label": "Sub-batch 02 — South India",
+  "destinations": [
+    "Hampi",
+    "Munnar",
+    "Alleppey",
+    "Gokarna"
+  ],
+  "expected_count": 16,
+  "actual_candidate_count": 16,
+  "status_breakdown": {
+    "publishable": 10,
+    "publishable_with_advisory": 5,
+    "informational_only": 1
+  },
+  "directions_disabled_count": 3,
+  "map_verification_status_all": "map_search_only",
+  "preflight_errors": [],
+  "preflight_status": "PASS",
+  "db_execution_status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS",
+  "committed_rows": 0,
+  "candidates": [
+    {
+      "candidate_id": "PI-009",
+      "planned_source_id": "pi-rec-virupaksha-temple-hampi",
+      "destination": "Hampi",
+      "name": "Virupaksha Temple",
+      "slug": "virupaksha-temple-hampi",
+      "state_id": 11,
+      "district_id": 309,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-015",
+        "SRC-016"
+      ]
+    },
+    {
+      "candidate_id": "PI-010",
+      "planned_source_id": "pi-rec-vittala-temple-complex-hampi",
+      "destination": "Hampi",
+      "name": "Vittala Temple Complex",
+      "slug": "vittala-temple-complex-hampi",
+      "state_id": 11,
+      "district_id": 309,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-017",
+        "SRC-015",
+        "SRC-018"
+      ]
+    },
+    {
+      "candidate_id": "PI-011",
+      "planned_source_id": "pi-rec-lotus-mahal-zenana-enclosure-hampi",
+      "destination": "Hampi",
+      "name": "Lotus Mahal (Zenana Enclosure)",
+      "slug": "lotus-mahal-zenana-enclosure-hampi",
+      "state_id": 11,
+      "district_id": 309,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-017",
+        "SRC-015",
+        "SRC-019"
+      ]
+    },
+    {
+      "candidate_id": "PI-012",
+      "planned_source_id": "pi-rec-matanga-hill-hampi",
+      "destination": "Hampi",
+      "name": "Matanga Hill",
+      "slug": "matanga-hill-hampi",
+      "state_id": 11,
+      "district_id": 309,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-020",
+        "SRC-015"
+      ]
+    },
+    {
+      "candidate_id": "PI-013",
+      "planned_source_id": "pi-rec-eravikulam-national-park",
+      "destination": "Munnar",
+      "name": "Eravikulam National Park",
+      "slug": "eravikulam-national-park",
+      "state_id": 12,
+      "district_id": 314,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-021",
+        "SRC-022",
+        "SRC-023"
+      ]
+    },
+    {
+      "candidate_id": "PI-014",
+      "planned_source_id": "pi-rec-anamudi-peak-munnar",
+      "destination": "Munnar",
+      "name": "Anamudi Peak",
+      "slug": "anamudi-peak-munnar",
+      "state_id": 12,
+      "district_id": 314,
+      "publication_status": "informational_only",
+      "directions_enabled": false,
+      "source_ids": [
+        "SRC-024",
+        "SRC-021",
+        "SRC-025"
+      ]
+    },
+    {
+      "candidate_id": "PI-015",
+      "planned_source_id": "pi-rec-mattupetty-dam-munnar",
+      "destination": "Munnar",
+      "name": "Mattupetty Dam",
+      "slug": "mattupetty-dam-munnar",
+      "state_id": 12,
+      "district_id": 314,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-026",
+        "SRC-027"
+      ]
+    },
+    {
+      "candidate_id": "PI-016",
+      "planned_source_id": "pi-rec-kdhp-tea-museum-munnar",
+      "destination": "Munnar",
+      "name": "KDHP Tea Museum (Tata Tea Museum)",
+      "slug": "kdhp-tea-museum-munnar",
+      "state_id": 12,
+      "district_id": 314,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-028",
+        "SRC-029"
+      ]
+    },
+    {
+      "candidate_id": "PI-041",
+      "planned_source_id": "pi-rec-alappuzha-beach",
+      "destination": "Alleppey",
+      "name": "Alappuzha Beach",
+      "slug": "alappuzha-beach",
+      "state_id": 12,
+      "district_id": 312,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-084",
+        "SRC-085",
+        "SRC-086"
+      ]
+    },
+    {
+      "candidate_id": "PI-042",
+      "planned_source_id": "pi-rec-marari-beach",
+      "destination": "Alleppey",
+      "name": "Marari Beach",
+      "slug": "marari-beach",
+      "state_id": 12,
+      "district_id": 312,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-087",
+        "SRC-088"
+      ]
+    },
+    {
+      "candidate_id": "PI-043",
+      "planned_source_id": "pi-rec-pathiramanal-island",
+      "destination": "Alleppey",
+      "name": "Pathiramanal Island",
+      "slug": "pathiramanal-island",
+      "state_id": 12,
+      "district_id": 312,
+      "publication_status": "publishable",
+      "directions_enabled": false,
+      "source_ids": [
+        "SRC-089",
+        "SRC-090",
+        "SRC-091"
+      ]
+    },
+    {
+      "candidate_id": "PI-044",
+      "planned_source_id": "pi-rec-krishnapuram-palace",
+      "destination": "Alleppey",
+      "name": "Krishnapuram Palace",
+      "slug": "krishnapuram-palace",
+      "state_id": 12,
+      "district_id": 312,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-092",
+        "SRC-093",
+        "SRC-094"
+      ]
+    },
+    {
+      "candidate_id": "PI-057",
+      "planned_source_id": "pi-rec-mahabaleshwar-temple-gokarna",
+      "destination": "Gokarna",
+      "name": "Mahabaleshwar Temple",
+      "slug": "mahabaleshwar-temple-gokarna",
+      "state_id": 11,
+      "district_id": 308,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-130",
+        "SRC-131",
+        "SRC-132"
+      ]
+    },
+    {
+      "candidate_id": "PI-058",
+      "planned_source_id": "pi-rec-om-beach-gokarna",
+      "destination": "Gokarna",
+      "name": "Om Beach",
+      "slug": "om-beach-gokarna",
+      "state_id": 11,
+      "district_id": 308,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-133",
+        "SRC-134",
+        "SRC-135"
+      ]
+    },
+    {
+      "candidate_id": "PI-059",
+      "planned_source_id": "pi-rec-kudle-beach-gokarna",
+      "destination": "Gokarna",
+      "name": "Kudle Beach",
+      "slug": "kudle-beach-gokarna",
+      "state_id": 11,
+      "district_id": 308,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-136",
+        "SRC-137",
+        "SRC-138"
+      ]
+    },
+    {
+      "candidate_id": "PI-060",
+      "planned_source_id": "pi-rec-half-moon-beach-gokarna",
+      "destination": "Gokarna",
+      "name": "Half Moon Beach",
+      "slug": "half-moon-beach-gokarna",
+      "state_id": 11,
+      "district_id": 308,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": false,
+      "source_ids": [
+        "SRC-139",
+        "SRC-137",
+        "SRC-140"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "phase-1",
+  "architecture_decision": "D2_OPTION_A_CANONICAL_STATE_DISTRICT_PLACES_NO_HUB_TABLE",
+  "verified_at": "2026-12-30",
+  "destinations": [
+    {
+      "num": 1,
+      "legacy_name": "Udaipur",
+      "entity_resolution": "district",
+      "state_slug": "rajasthan",
+      "district_slugs": [
+        "udaipur"
+      ],
+      "aliases": [
+        "udaipur",
+        "city of lakes"
+      ],
+      "route_targets": [
+        "/state/rajasthan/udaipur",
+        "/state/rajasthan/udaipur/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Low (distinct from Chhota Udaipur, Gujarat)"
+    },
+    {
+      "num": 2,
+      "legacy_name": "Rishikesh",
+      "entity_resolution": "multi_district_alias",
+      "state_slug": "uttarakhand",
+      "district_slugs": [
+        "dehradun",
+        "tehri-garhwal"
+      ],
+      "optional_adjacent_district_slugs": [
+        "pauri-garhwal"
+      ],
+      "aliases": [
+        "rishikesh",
+        "yoga capital"
+      ],
+      "route_targets": [
+        "/state/uttarakhand/dehradun/places?search=rishikesh",
+        "/state/uttarakhand/tehri-garhwal/places?search=rishikesh"
+      ],
+      "db_hq_issue": "Tehri Garhwal DB HQ says Tehri Garhwal; official HQ is New Tehri",
+      "ambiguity_risk": "HIGH — spans Dehradun (west bank Mayakund), Tehri Garhwal (Tapovan/Narendra Nagar), and Pauri Garhwal (east bank Beatles Ashram/Swarg Ashram)"
+    },
+    {
+      "num": 3,
+      "legacy_name": "Hampi",
+      "entity_resolution": "sub_district_alias",
+      "state_slug": "karnataka",
+      "district_slugs": [
+        "vijayanagara"
+      ],
+      "aliases": [
+        "hampi",
+        "vijayanagara ruins"
+      ],
+      "route_targets": [
+        "/state/karnataka/vijayanagara/places?search=hampi"
+      ],
+      "db_hq_issue": "Vijayanagara DB HQ says Vijayanagara; official HQ is Hosapete (Hospet)",
+      "ambiguity_risk": "Low (carved from Ballari; keep Vijayanagara canonical)"
+    },
+    {
+      "num": 4,
+      "legacy_name": "Munnar",
+      "entity_resolution": "sub_district_alias",
+      "state_slug": "kerala",
+      "district_slugs": [
+        "idukki"
+      ],
+      "aliases": [
+        "munnar"
+      ],
+      "route_targets": [
+        "/state/kerala/idukki/places?search=munnar"
+      ],
+      "db_hq_issue": "Idukki DB HQ says Idukki; official HQ is Painavu",
+      "ambiguity_risk": "Medium (Top Station straddles TN/Theni; Eravikulam edges Ernakulam)"
+    },
+    {
+      "num": 5,
+      "legacy_name": "Andaman Islands",
+      "entity_resolution": "ut",
+      "state_slug": "andaman-and-nicobar-islands",
+      "district_slugs": [
+        "south-andaman",
+        "north-and-middle-andaman"
+      ],
+      "restricted_district_slugs": [
+        "nicobar"
+      ],
+      "aliases": [
+        "andaman",
+        "andaman islands",
+        "andaman and nicobar",
+        "port blair",
+        "sri vijaya puram",
+        "havelock",
+        "swaraj dweep"
+      ],
+      "route_targets": [
+        "/state/andaman-and-nicobar-islands"
+      ],
+      "db_hq_issue": "South Andaman DB HQ says Port Blair; officially renamed Sri Vijaya Puram on 2024-09-13",
+      "ambiguity_risk": "Medium (distinguish UT vs Nicobar tribal reserve restrictions)"
+    },
+    {
+      "num": 6,
+      "legacy_name": "Leh / Leh Ladakh",
+      "entity_resolution": "ut_and_district",
+      "state_slug": "ladakh",
+      "district_slugs": [
+        "leh"
+      ],
+      "aliases": [
+        "leh",
+        "leh ladakh",
+        "ladakh"
+      ],
+      "route_targets": [
+        "/state/ladakh",
+        "/state/ladakh/leh"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Medium (distinguish UT Ladakh from District Leh vs Kargil)"
+    },
+    {
+      "num": 7,
+      "legacy_name": "Goa",
+      "entity_resolution": "state",
+      "state_slug": "goa",
+      "district_slugs": [
+        "north-goa",
+        "south-goa",
+        "kushavati"
+      ],
+      "aliases": [
+        "goa",
+        "north goa",
+        "south goa",
+        "kushavati"
+      ],
+      "route_targets": [
+        "/state/goa"
+      ],
+      "db_hq_issue": "All 3 Goa DB HQs mirror district names; official HQs are Panaji (North Goa), Margao (South Goa), Quepem (Kushavati)",
+      "ambiguity_risk": "HIGH — Dec 31, 2025 Kushavati carve-out moved Quepem/Sanguem/Dharbandora/Canacona from South Goa to Kushavati"
+    },
+    {
+      "num": 8,
+      "legacy_name": "Varanasi",
+      "entity_resolution": "district",
+      "state_slug": "uttar-pradesh",
+      "district_slugs": [
+        "varanasi"
+      ],
+      "aliases": [
+        "varanasi",
+        "kashi",
+        "banaras",
+        "benares"
+      ],
+      "route_targets": [
+        "/state/uttar-pradesh/varanasi",
+        "/state/uttar-pradesh/varanasi/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Low (distinct from Kashi/Dakshina Kashi epithets in AP/WB)"
+    },
+    {
+      "num": 9,
+      "legacy_name": "Manali",
+      "entity_resolution": "sub_district_alias",
+      "state_slug": "himachal-pradesh",
+      "district_slugs": [
+        "kullu"
+      ],
+      "aliases": [
+        "manali"
+      ],
+      "route_targets": [
+        "/state/himachal-pradesh/kullu/places?search=manali"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Medium (Atal Tunnel exits to Lahaul and Spiti; Rohtang Pass border)"
+    },
+    {
+      "num": 10,
+      "legacy_name": "Jaipur",
+      "entity_resolution": "district",
+      "state_slug": "rajasthan",
+      "district_slugs": [
+        "jaipur"
+      ],
+      "aliases": [
+        "jaipur",
+        "pink city"
+      ],
+      "route_targets": [
+        "/state/rajasthan/jaipur",
+        "/state/rajasthan/jaipur/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "CRITICAL NAMESAKE — never confuse with Joypur C.D. Block, Purulia (WB) or Joypur, Bankura (WB)"
+    },
+    {
+      "num": 11,
+      "legacy_name": "Alleppey",
+      "entity_resolution": "district_alias",
+      "state_slug": "kerala",
+      "district_slugs": [
+        "alappuzha"
+      ],
+      "aliases": [
+        "alleppey",
+        "alappuzha"
+      ],
+      "route_targets": [
+        "/state/kerala/alappuzha",
+        "/state/kerala/alappuzha/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Low — official alias renamed 1990-02-07 via GO(P) No.133/90/RD"
+    },
+    {
+      "num": 12,
+      "legacy_name": "Amritsar",
+      "entity_resolution": "district",
+      "state_slug": "punjab",
+      "district_slugs": [
+        "amritsar"
+      ],
+      "aliases": [
+        "amritsar"
+      ],
+      "route_targets": [
+        "/state/punjab/amritsar",
+        "/state/punjab/amritsar/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Low (image trap: reject Golden_Temple_Madikeri.jpg Karnataka!)"
+    },
+    {
+      "num": 13,
+      "legacy_name": "Shillong",
+      "entity_resolution": "sub_district_alias_and_capital",
+      "state_slug": "meghalaya",
+      "district_slugs": [
+        "east-khasi-hills"
+      ],
+      "aliases": [
+        "shillong"
+      ],
+      "route_targets": [
+        "/state/meghalaya/east-khasi-hills",
+        "/state/meghalaya/east-khasi-hills/places?search=shillong"
+      ],
+      "db_hq_issue": "East Khasi Hills DB HQ says East Khasi Hills; official HQ is Shillong",
+      "ambiguity_risk": "Medium (Umiam Lake is in Ri Bhoi, NOT East Khasi Hills)"
+    },
+    {
+      "num": 14,
+      "legacy_name": "Jaisalmer",
+      "entity_resolution": "district",
+      "state_slug": "rajasthan",
+      "district_slugs": [
+        "jaisalmer"
+      ],
+      "aliases": [
+        "jaisalmer",
+        "golden city"
+      ],
+      "route_targets": [
+        "/state/rajasthan/jaisalmer",
+        "/state/rajasthan/jaisalmer/places"
+      ],
+      "db_hq_issue": null,
+      "ambiguity_risk": "Low"
+    },
+    {
+      "num": 15,
+      "legacy_name": "Gokarna",
+      "entity_resolution": "sub_district_alias",
+      "state_slug": "karnataka",
+      "district_slugs": [
+        "uttara-kannada"
+      ],
+      "aliases": [
+        "gokarna"
+      ],
+      "route_targets": [
+        "/state/karnataka/uttara-kannada/places?search=gokarna"
+      ],
+      "db_hq_issue": "Uttara Kannada DB HQ says Uttara Kannada; official HQ is Karwar",
+      "ambiguity_risk": "Low"
+    }
+  ],
+  "additional_admin_priorities_excluded_from_15": [
+    {
+      "state_slug": "andhra-pradesh",
+      "district_slug": "markapuram",
+      "district_id": 50,
+      "official_go": "G.O.Ms.No. 524 (2025-12-30, eff. 2025-12-31)",
+      "official_hq": "Markapuram",
+      "db_hq_match": true,
+      "live_boundary_drift_detected": "tourist_places.id=143 (bhairavakona-rock-cut-cave-temples) is currently under Prakasam (id=41) though Pamuru & C.S. Puram mandals moved to Markapuram (id=50)!"
+    },
+    {
+      "state_slug": "andhra-pradesh",
+      "district_slug": "polavaram",
+      "district_id": 51,
+      "official_go": "G.O.Ms.No. 517 (2025-12-30, eff. 2025-12-31)",
+      "official_hq": "Rampachodavaram",
+      "db_hq_match": false,
+      "db_hq_stored": "Polavaram"
+    }
+  ]
+}

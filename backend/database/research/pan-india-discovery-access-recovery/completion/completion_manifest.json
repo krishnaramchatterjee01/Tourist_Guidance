@@ -1,0 +1,181 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "completion",
+  "generated_at": "2026-12-30",
+  "verdict": "FINAL_PROJECT_RETIREMENT_BLOCKED",
+  "retirement_gate": "BLOCKED",
+  "legacy_explore_retired": false,
+  "explore_redirect_applied": false,
+  "branch": "frontend-ui-ux-enhancements",
+  "head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "git_writes_executed": 0,
+  "files_created_in_completion_run": [
+    "backend/src/services/images/collectionItemAttributionOverrides.json",
+    "backend/src/utils/collectionImageOverrides.js",
+    "backend/tests/collectionImageOverrides.test.js",
+    "frontend/tests/collectionCredits.test.mjs",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/FINAL_PENDING_TASK_COMPLETION_REPORT.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/administrative_corrections_final.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/candidate_database_reconciliation.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/collection_image_attribution_report.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/database_integrity_report.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/destination_access_acceptance.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/frontend_backend_test_results.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/homepage_second_section_acceptance.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/image_remediation_final.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/legacy_cleanup_disposition.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/responsive_visual_acceptance.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/retirement_gate_report.md",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/route_acceptance_report.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/search_alias_final_validation.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/source_provenance_reconciliation.csv",
+    "backend/database/research/pan-india-discovery-access-recovery/completion/completion_manifest.json"
+  ],
+  "files_modified_in_completion_run": [
+    "backend/src/models/Collection.js",
+    "backend/src/cache/readCache.js",
+    "backend/src/controllers/collectionController.js",
+    "backend/src/routes/api.js",
+    "frontend/src/services/api.js",
+    "frontend/src/pages/Credits.jsx",
+    "frontend/src/styles/credits.css"
+  ],
+  "files_deleted": [],
+  "filesystem_image_assets_changed": 0,
+  "db_operations": {
+    "inserts": 0,
+    "updates": 0,
+    "deletes": 0,
+    "existing_records_reused": 0,
+    "new_source_records_inserted": 0,
+    "existing_sources_reused": 0,
+    "new_place_source_relationships": 0,
+    "db_image_replacements": 0
+  },
+  "code_sidecar_image_replacements": {
+    "resolved_collection_items": [
+      18,
+      19,
+      23,
+      29,
+      48,
+      49
+    ],
+    "unique_commons_files": 4,
+    "attribution_endpoint": "/api/credits/collection-items",
+    "public_credits_route": "/credits",
+    "blocked_cims_targets": [
+      "tourist_places:47 (Indian Museum, Kolkata)"
+    ]
+  },
+  "prior_manifests_verified": {
+    "phase-1": "12/12",
+    "phase-2": "16/16",
+    "phase-3": "11/11",
+    "final": "15/15",
+    "ultimate-final": "16/16"
+  },
+  "tests": {
+    "frontend": "124/124 PASS (21 suites)",
+    "backend_safe": "22/22 PASS (4 suites)",
+    "backend_db_policy_suite": "phase01CoreInfrastructure.test.js blocked by DB_POLICY and role/DB isolation",
+    "vite_build": "PASS (6.12s, 101 modules)",
+    "git_diff_check": "PASS (exit 0)",
+    "live_api_shared_and_credits": "9/9 HTTP 200",
+    "live_search_aliases": "24/24 HTTP 200 (0 .html)",
+    "live_district_apis": "21/21 HTTP 200",
+    "playwright_live_checks": "PASS (0 console errors with real backend)",
+    "physical_smartphone_uat": "NOT TESTED"
+  },
+  "destination_eligibility": {
+    "legacy_total": 15,
+    "ready": 0,
+    "blocked": 15,
+    "reference_darjeeling_eligible": 78
+  },
+  "remaining_blockers": [
+    "No sanctioned live MySQL write credentials (explore_ctdms_importer / explore_cims_admin).",
+    "0/60 candidates inserted and 0/140 source links inserted; all 15 non-Darjeeling legacy destinations have 0 eligible live tourist_places.",
+    "10 District HQ updates remain unapplied (Markapuram id=50 already matches).",
+    "Indian Museum (tourist_places.id=47) CIMS image replacement remains unapplied (awaiting explore_cims_admin).",
+    "Physical smartphone UAT remains NOT TESTED."
+  ],
+  "files_count": 15,
+  "files": [
+    {
+      "path": "FINAL_PENDING_TASK_COMPLETION_REPORT.md",
+      "bytes": 5125,
+      "sha256": "b1d1018b3d7c295eb8e2af247ad9f6afaf4a72e747713b109c0835278aeb1358"
+    },
+    {
+      "path": "administrative_corrections_final.csv",
+      "bytes": 1954,
+      "sha256": "42d8313b2c95e132cab4054e5bce02a8bb352c5482469ce10c3285900be001f7"
+    },
+    {
+      "path": "candidate_database_reconciliation.csv",
+      "bytes": 9830,
+      "sha256": "48fb36e649db0a7fbbe8478bd5cb5ec81adfc0f8ad8d1118e3ce864eee2f1615"
+    },
+    {
+      "path": "collection_image_attribution_report.md",
+      "bytes": 4418,
+      "sha256": "dcace2a5d8764f28774b3dc06e8f0730785dfdf112c30b907028a8973228b364"
+    },
+    {
+      "path": "database_integrity_report.md",
+      "bytes": 1970,
+      "sha256": "1dc82bdb5afbd8381877b37342fdf57ba3dcbd195749a3f36d25f9a6c2750c7c"
+    },
+    {
+      "path": "destination_access_acceptance.csv",
+      "bytes": 3159,
+      "sha256": "e4426d8e41346d77fcc3885edf394f76679d39cd8a07b99c93e9e9f2f1cb0d95"
+    },
+    {
+      "path": "frontend_backend_test_results.md",
+      "bytes": 1196,
+      "sha256": "c1a6b7d796a1d51d7a4a9f735e44b8fba762e781d5972a7e26806a6e74ce2c0b"
+    },
+    {
+      "path": "homepage_second_section_acceptance.md",
+      "bytes": 859,
+      "sha256": "de6f18984befbe3a6d3a5942d41a6bdb8fcf8f4314b6f1ecf81fd1b3ebdaa77b"
+    },
+    {
+      "path": "image_remediation_final.csv",
+      "bytes": 5080,
+      "sha256": "15bd99cee8bd6fad6d045d92bbafe4e5ec178a617c7605e1d523c05447f806e6"
+    },
+    {
+      "path": "legacy_cleanup_disposition.csv",
+      "bytes": 3436,
+      "sha256": "9b6f54efdb662d326fa09be28d11947817dd79925da1370bebbdf82dc3b9f12d"
+    },
+    {
+      "path": "responsive_visual_acceptance.md",
+      "bytes": 2130,
+      "sha256": "eb9f9132c63b3f07b2b0dddf2be03aab094842984e731964e35a4e4e085c5e81"
+    },
+    {
+      "path": "retirement_gate_report.md",
+      "bytes": 1704,
+      "sha256": "6cd7cfc0820e5a1e4cc5c1f94aab462225a6f434d8d5407eea46c75946d55443"
+    },
+    {
+      "path": "route_acceptance_report.csv",
+      "bytes": 1149,
+      "sha256": "9125e3520e82bfcce44a98cad92d6dadfc4ded82c14051d11fb1cd1e3db92bbb"
+    },
+    {
+      "path": "search_alias_final_validation.csv",
+      "bytes": 1781,
+      "sha256": "018177a53448391ab0932a63f901f6d0794a4cf79df92d142068c7983f892f23"
+    },
+    {
+      "path": "source_provenance_reconciliation.csv",
+      "bytes": 15168,
+      "sha256": "01aea01db2c8655e6a350d732b0ec4ed94911ac88b1a770840cb79d545b93dfc"
+    }
+  ]
+}

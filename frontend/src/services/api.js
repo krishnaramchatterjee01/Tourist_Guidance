@@ -158,6 +158,11 @@ export async function getFeaturedDestinations({ signal } = {}) {
   return res.data || { unionTerritories: [], explore: [], topPlaces: [] };
 }
 
+export async function getCollectionItemCredits({ signal } = {}) {
+  const res = await request('/credits/collection-items', { signal });
+  return res.data || [];
+}
+
 // ==========================================
 // 6. Global Search
 // ==========================================
@@ -317,6 +322,7 @@ export default {
   getDestinations,
   getTopPlaces,
   getFeaturedDestinations,
+  getCollectionItemCredits,
   searchDestinations,
   reportImageFailure,
   getAdminAuthStatus,

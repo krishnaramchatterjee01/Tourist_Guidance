@@ -4,6 +4,7 @@ import {
   serializeTopPlaceItem,
   serializeSliderItem
 } from '../utils/serializer.js';
+import { getCollectionItemImageOverrides } from '../utils/collectionImageOverrides.js';
 import { CACHE_KEYS } from '../cache/readCache.js';
 import { sendCachedJson } from '../middleware/cacheHeaders.js';
 
@@ -76,8 +77,26 @@ export async function getFeatured(req, res, next) {
   }
 }
 
+export async function getCollectionImageCredits(req, res, next) {
+  try {
+    await sendCachedJson(req, res, {
+      cacheKey: CACHE_KEYS.collectionImageCredits(),
+      tags: ['collections_and_featured', 'catalog'],
+      ttlMs: 300000,
+      cacheControl: 'public, max-age=300, stale-while-revalidate=600',
+      loader: async () => ({
+        success: true,
+        data: getCollectionItemImageOverrides()
+      })
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 export default {
   getDestinations,
   getTopPlaces,
-  getFeatured
+  getFeatured,
+  getCollectionImageCredits
 };

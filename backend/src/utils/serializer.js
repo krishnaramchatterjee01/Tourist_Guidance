@@ -74,7 +74,7 @@ export function serializeState(row, districts = null) {
     name: row.name,
     slug: row.slug,
     capital: row.capital,
-    url: row.button_url || `west-bengal.html?state=${slug}`,
+    url: row.button_url && !String(row.button_url).includes('.html') ? row.button_url : `/state/${slug}`,
     image: imgContract.image,
     heroImage: imgContract.heroImage,
     heroOnlineImageId: imgContract.heroOnlineImageId,
@@ -88,7 +88,7 @@ export function serializeState(row, districts = null) {
     shortDescription: row.short_description,
     tagline: row.tagline,
     totalDistricts: totalCount,
-    buttonUrl: row.button_url || `west-bengal.html?state=${slug}`,
+    buttonUrl: row.button_url && !String(row.button_url).includes('.html') ? row.button_url : `/state/${slug}`,
     buttonText: row.button_text || (isState ? `Explore ${totalCount} Districts` : 'Explore Union Territory')
   };
 

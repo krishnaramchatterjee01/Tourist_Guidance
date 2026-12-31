@@ -1,0 +1,2455 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "phase-1",
+  "generated_at": "2026-12-30",
+  "source_access_date": "2026-12-30",
+  "url_integrity_note": "Web-search tool returned grounding redirect URLs rather than full deep slugs on some portals; canonical verified portal URLs are recorded honestly without fabricating deep sub-paths.",
+  "total_unique_sources": 140,
+  "sources": [
+    {
+      "source_id": "SRC-001",
+      "source_title": "The City Palace Museum Udaipur",
+      "publisher": "Maharana of Mewar Charitable Foundation",
+      "source_url": "https://citypalacemuseum.org",
+      "source_type": "official_operator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-001",
+          "place_slug": "city-palace-udaipur",
+          "supports": "Operator identity, museum hours, Holi closure"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-002",
+      "source_title": "City Palace, Udaipur",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/City_Palace,_Udaipur",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-001",
+          "place_slug": "city-palace-udaipur",
+          "supports": "Coordinates 24°34'34\"N 73°40'59\"E & architectural context"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-003",
+      "source_title": "Rajasthan Tourism Portal",
+      "publisher": "Dept. of Tourism, Govt. of Rajasthan",
+      "source_url": "https://tourism.rajasthan.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-002",
+          "place_slug": "lake-pichola",
+          "supports": "Official Udaipur destination promotion"
+        },
+        {
+          "candidate_id": "PI-004",
+          "place_slug": "saheliyon-ki-bari",
+          "supports": "Official destination recognition"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-004",
+      "source_title": "Lake Pichola",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Lake_Pichola",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-002",
+          "place_slug": "lake-pichola",
+          "supports": "Coordinates, 1362 AD origin, island palaces"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-005",
+      "source_title": "Sajjangarh Wildlife Sanctuary / OBMS",
+      "publisher": "Govt. of Rajasthan Forest Dept.",
+      "source_url": "https://obms-ticket.rajasthan.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-003",
+          "place_slug": "sajjangarh-monsoon-palace",
+          "supports": "1987 sanctuary notification, 1884 history, OBMS fee structure"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-006",
+      "source_title": "Monsoon Palace",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Monsoon_Palace",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-003",
+          "place_slug": "sajjangarh-monsoon-palace",
+          "supports": "Coordinates 24°35'38\"N 73°38'20\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-007",
+      "source_title": "Wikidata geospatial record (Q-ID pending direct check)",
+      "publisher": "Wikidata",
+      "source_url": "https://www.wikidata.org",
+      "source_type": "geospatial_registry",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-004",
+          "place_slug": "saheliyon-ki-bari",
+          "supports": "Coordinates 24°36'10\"N 73°41'07\"E"
+        },
+        {
+          "candidate_id": "PI-019",
+          "place_slug": "netaji-subhash-chandra-bose-island",
+          "supports": "Coordinates 11°40'32\"N 92°45'45\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-008",
+      "source_title": "Rishikesh / Places of Interest",
+      "publisher": "District Administration Dehradun",
+      "source_url": "https://dehradun.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-005",
+          "place_slug": "triveni-ghat-rishikesh",
+          "supports": "Dehradun district jurisdiction & evening Aarti"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-009",
+      "source_title": "Uttarakhand Tourism Development Board",
+      "publisher": "Govt. of Uttarakhand",
+      "source_url": "https://uttarakhandtourism.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-005",
+          "place_slug": "triveni-ghat-rishikesh",
+          "supports": "Official Triveni Ghat listing"
+        },
+        {
+          "candidate_id": "PI-007",
+          "place_slug": "kunjapuri-devi-temple",
+          "supports": "Sunrise viewpoint & trek recognition"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-010",
+      "source_title": "Triveni Ghat",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Triveni_Ghat",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-005",
+          "place_slug": "triveni-ghat-rishikesh",
+          "supports": "Mayakund Rishikesh context"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-011",
+      "source_title": "Shri Bharat Mandir Official Website",
+      "publisher": "Shri Bharat Mandir Trust",
+      "source_url": "https://shribharatmandir.org",
+      "source_type": "official_operator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-006",
+          "place_slug": "bharat-mandir-rishikesh",
+          "supports": "Dedication & Rishikesh heritage"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-012",
+      "source_title": "District Dehradun - Rishikesh",
+      "publisher": "District Administration Dehradun",
+      "source_url": "https://dehradun.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-006",
+          "place_slug": "bharat-mandir-rishikesh",
+          "supports": "Dehradun district jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-013",
+      "source_title": "Kunjapuri Temple",
+      "publisher": "District Administration Tehri Garhwal",
+      "source_url": "https://tehri.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-007",
+          "place_slug": "kunjapuri-devi-temple",
+          "supports": "Tehri Garhwal ownership, Shakti Peetha, 7 km from Narendra Nagar"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-014",
+      "source_title": "Neergarh Waterfall Map Reference",
+      "publisher": "Mapcarta",
+      "source_url": "https://mapcarta.com",
+      "source_type": "geospatial_aggregator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-008",
+          "place_slug": "neer-garh-waterfall",
+          "supports": "Tehri Garhwal / Narendra Nagar location (~30.14°N, 78.34°E)"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-015",
+      "source_title": "Group of Monuments at Hampi (WHC 241)",
+      "publisher": "UNESCO World Heritage Centre",
+      "source_url": "https://whc.unesco.org/en/list/241",
+      "source_type": "intergovernmental_official",
+      "publication_or_update_date": "1986",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-009",
+          "place_slug": "virupaksha-temple-hampi",
+          "supports": "UNESCO status & living temple core"
+        },
+        {
+          "candidate_id": "PI-010",
+          "place_slug": "vittala-temple-complex-hampi",
+          "supports": "UNESCO status & Stone Chariot"
+        },
+        {
+          "candidate_id": "PI-011",
+          "place_slug": "lotus-mahal-zenana-enclosure-hampi",
+          "supports": "UNESCO Royal Centre context"
+        },
+        {
+          "candidate_id": "PI-012",
+          "place_slug": "matanga-hill-hampi",
+          "supports": "Broader UNESCO landscape setting"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-016",
+      "source_title": "Virupaksha Temple, Hampi",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-009",
+          "place_slug": "virupaksha-temple-hampi",
+          "supports": "Coordinates 15°20'07\"N 76°27'31\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-017",
+      "source_title": "Archaeological Survey of India (ASI)",
+      "publisher": "ASI, Ministry of Culture",
+      "source_url": "https://asi.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-010",
+          "place_slug": "vittala-temple-complex-hampi",
+          "supports": "ASI management & monument ticketing"
+        },
+        {
+          "candidate_id": "PI-011",
+          "place_slug": "lotus-mahal-zenana-enclosure-hampi",
+          "supports": "ASI protection & combined-day ticket rule"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-018",
+      "source_title": "Vitthala Temple, Hampi (Q97440907)",
+      "publisher": "Wikidata",
+      "source_url": "https://www.wikidata.org/wiki/Q97440907",
+      "source_type": "geospatial_registry",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-010",
+          "place_slug": "vittala-temple-complex-hampi",
+          "supports": "Verified DMS coordinates"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-019",
+      "source_title": "Lotus Mahal, Hampi",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Lotus_Mahal",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-011",
+          "place_slug": "lotus-mahal-zenana-enclosure-hampi",
+          "supports": "Coordinates 15°19'13\"N 76°28'16\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-020",
+      "source_title": "Matanga Hill",
+      "publisher": "Mapcarta",
+      "source_url": "https://mapcarta.com",
+      "source_type": "geospatial_aggregator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-012",
+          "place_slug": "matanga-hill-hampi",
+          "supports": "Coordinates 15°19'54\"N 76°28'06\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-021",
+      "source_title": "Eravikulam National Park Official Portal",
+      "publisher": "Kerala Forest and Wildlife Dept.",
+      "source_url": "https://www.eravikulamnationalpark.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-013",
+          "place_slug": "eravikulam-national-park",
+          "supports": "Official fees, Rajamalai zone, Feb–Mar calving closure"
+        },
+        {
+          "candidate_id": "PI-014",
+          "place_slug": "anamudi-peak-munnar",
+          "supports": "Protected zone restrictions & Feb–Mar closure"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-022",
+      "source_title": "Kerala Tourism — Eravikulam National Park",
+      "publisher": "Dept. of Tourism, Govt. of Kerala",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-013",
+          "place_slug": "eravikulam-national-park",
+          "supports": "97 sq km, Nilgiri tahr, Neelakurinji"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-023",
+      "source_title": "Eravikulam National Park",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Eravikulam_National_Park",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-013",
+          "place_slug": "eravikulam-national-park",
+          "supports": "Coordinates 10°12'00\"N 77°04'59\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-024",
+      "source_title": "Kerala Tourism — Eravikulam & Anamudi",
+      "publisher": "Dept. of Tourism, Govt. of Kerala",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-014",
+          "place_slug": "anamudi-peak-munnar",
+          "supports": "2,695 m elevation, inside Eravikulam NP"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-025",
+      "source_title": "Anamudi",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Anamudi",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-014",
+          "place_slug": "anamudi-peak-munnar",
+          "supports": "Coordinates & Idukki–Ernakulam border"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-026",
+      "source_title": "Kerala Tourism — Mattupetty",
+      "publisher": "Dept. of Tourism, Govt. of Kerala",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-015",
+          "place_slug": "mattupetty-dam-munnar",
+          "supports": "Gravity dam, boating, Indo-Swiss Dairy Farm proximity"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-027",
+      "source_title": "Mattupetty Dam",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Mattupetty_Dam",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-015",
+          "place_slug": "mattupetty-dam-munnar",
+          "supports": "Coordinates 10°06'22\"N 77°07'26\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-028",
+      "source_title": "Tata Tea Museum, Nallathanni Estate",
+      "publisher": "Kerala Tourism",
+      "source_url": "https://www.keralatourism.org/destination/tata-tea-museum-nallathanni-estate-munnar-idukki/528",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-016",
+          "place_slug": "kdhp-tea-museum-munnar",
+          "supports": "Exact URL, 2005 opening, Nallathanni Estate, demos"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-029",
+      "source_title": "Tata Tea Museum",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Tata_Tea_Museum",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-016",
+          "place_slug": "kdhp-tea-museum-munnar",
+          "supports": "Coordinates & KDHP operation"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-030",
+      "source_title": "A&N Admin e-Tourist Portal",
+      "publisher": "Andaman & Nicobar Administration",
+      "source_url": "https://www.andamannicobar.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-017",
+          "place_slug": "cellular-jail-national-memorial",
+          "supports": "Official entry, camera, Sound & Light fees"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-031",
+      "source_title": "Renaming of Port Blair to Sri Vijaya Puram",
+      "publisher": "PIB / MHA",
+      "source_url": "https://pib.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": "2024-09-13",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-017",
+          "place_slug": "cellular-jail-national-memorial",
+          "supports": "Sept 13, 2024 official renaming"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-032",
+      "source_title": "Cellular Jail",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Cellular_Jail",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-017",
+          "place_slug": "cellular-jail-national-memorial",
+          "supports": "Coordinates & National Memorial status"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-033",
+      "source_title": "Blue Flag Certification - Radhanagar Beach",
+      "publisher": "A&N Admin / South Andaman District",
+      "source_url": "https://www.andamannicobar.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-018",
+          "place_slug": "radhanagar-beach-swaraj-dweep",
+          "supports": "Blue Flag status, South Andaman district, RAP exemption"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-034",
+      "source_title": "Radhanagar Beach",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Radhanagar_Beach",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-018",
+          "place_slug": "radhanagar-beach-swaraj-dweep",
+          "supports": "Coordinates 11°58'55\"N 92°57'50\"E, Swaraj Dweep"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-035",
+      "source_title": "A&N Admin Tourism Portal",
+      "publisher": "Andaman & Nicobar Administration",
+      "source_url": "https://www.andamannicobar.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-019",
+          "place_slug": "netaji-subhash-chandra-bose-island",
+          "supports": "Renaming & Light & Sound booking context"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-036",
+      "source_title": "A&N Admin — Baratang & RAP Circulars",
+      "publisher": "Andaman & Nicobar Administration",
+      "source_url": "https://www.andamannicobar.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-020",
+          "place_slug": "baratang-limestone-caves",
+          "supports": "ATR convoy, Jarawa Reserve bans, RAP exemption through Dec 31, 2027 & exclusions"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-037",
+      "source_title": "District North and Middle Andaman Portal",
+      "publisher": "District Admin N&M Andaman",
+      "source_url": "https://northandmiddleandamandistrict.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-020",
+          "place_slug": "baratang-limestone-caves",
+          "supports": "District jurisdiction (HQ Mayabunder)"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-038",
+      "source_title": "LAHDC Leh Permit Portal",
+      "publisher": "LAHDC / District Admin Leh",
+      "source_url": "https://www.lahdclehpermit.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-021",
+          "place_slug": "pangong-tso",
+          "supports": "Online registration, fee receipt, acclimatization rule"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-039",
+      "source_title": "Pangong Tso — Leh District",
+      "publisher": "District Admin Leh",
+      "source_url": "https://leh.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-021",
+          "place_slug": "pangong-tso",
+          "supports": "District attribution, ~4,350 m elevation, 134 km length"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-040",
+      "source_title": "Pangong Tso",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Pangong_Tso",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-021",
+          "place_slug": "pangong-tso",
+          "supports": "Coords & Changthang geography"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-041",
+      "source_title": "Places of Interest — Thiksey Monastery",
+      "publisher": "District Admin Leh",
+      "source_url": "https://leh.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-022",
+          "place_slug": "thiksey-monastery",
+          "supports": "Official district recognition & Potala resemblance"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-042",
+      "source_title": "Shanti Stupa",
+      "publisher": "District Admin Leh",
+      "source_url": "https://leh.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-023",
+          "place_slug": "shanti-stupa-leh",
+          "supports": "Builder, 1991 inauguration, relics, Chanspa location"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-043",
+      "source_title": "Ancient Palace, Leh (Ticketed Monument)",
+      "publisher": "Archaeological Survey of India",
+      "source_url": "https://asi.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-024",
+          "place_slug": "leh-palace",
+          "supports": "Central ASI protection & ticketed status"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-044",
+      "source_title": "Adarsh Smarak Designation",
+      "publisher": "PIB India",
+      "source_url": "https://pib.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-024",
+          "place_slug": "leh-palace",
+          "supports": "Adarsh Smarak status"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-045",
+      "source_title": "Leh Palace",
+      "publisher": "UT Administration of Ladakh",
+      "source_url": "https://ladakh.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-024",
+          "place_slug": "leh-palace",
+          "supports": "Ladakh UT protected monument confirmation"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-046",
+      "source_title": "Churches and Convents of Goa (Ref. 234)",
+      "publisher": "UNESCO World Heritage Centre",
+      "source_url": "https://whc.unesco.org/en/list/234/",
+      "source_type": "intergovernmental_official",
+      "publication_or_update_date": "1986",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-025",
+          "place_slug": "basilica-of-bom-jesus",
+          "supports": "UNESCO inscription 1986 & heritage significance"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-047",
+      "source_title": "Basilica of Bom Jesus",
+      "publisher": "Goa Tourism",
+      "source_url": "https://goatourism.gov.in/",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-025",
+          "place_slug": "basilica-of-bom-jesus",
+          "supports": "Official Old Goa listing"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-048",
+      "source_title": "Basilica of Bom Jesus",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-025",
+          "place_slug": "basilica-of-bom-jesus",
+          "supports": "Coords & Tiswadi taluka"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-049",
+      "source_title": "Upper Fort Aguada — Goa Circle",
+      "publisher": "Archaeological Survey of India",
+      "source_url": "https://asi.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-026",
+          "place_slug": "fort-aguada",
+          "supports": "ASI Monument status & ticketing"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-050",
+      "source_title": "Fort Aguada",
+      "publisher": "Goa Tourism",
+      "source_url": "https://goatourism.gov.in/",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-026",
+          "place_slug": "fort-aguada",
+          "supports": "Official North Goa listing"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-051",
+      "source_title": "Fort Aguada",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Fort_Aguada",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-026",
+          "place_slug": "fort-aguada",
+          "supports": "Coords & Bardez taluka"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-052",
+      "source_title": "Notification No. 16/29/1/2023-Rev-I/3259",
+      "publisher": "Dept. of Revenue, Govt. of Goa",
+      "source_url": "https://www.goa.gov.in",
+      "source_type": "government_gazette",
+      "publication_or_update_date": "2025-12-31",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-027",
+          "place_slug": "colva-beach",
+          "supports": "Confirms Salcete remains in South Goa"
+        },
+        {
+          "candidate_id": "PI-028",
+          "place_slug": "tambdi-surla-mahadev-temple",
+          "supports": "Transfers Dharbandora taluka into Kushavati district"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-053",
+      "source_title": "Colva",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Colva",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-027",
+          "place_slug": "colva-beach",
+          "supports": "Coords & Salcete taluka"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-054",
+      "source_title": "Protected Areas",
+      "publisher": "Goa Forest Department",
+      "source_url": "https://forest.goa.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-028",
+          "place_slug": "tambdi-surla-mahadev-temple",
+          "supports": "Bhagwan Mahaveer WLS jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-055",
+      "source_title": "Mahadev Temple, Tambdi Surla",
+      "publisher": "Archaeological Survey of India",
+      "source_url": "https://asi.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-028",
+          "place_slug": "tambdi-surla-mahadev-temple",
+          "supports": "ASI Goa Circle protected monument"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-056",
+      "source_title": "Mahadev Temple, Tambdi Surla",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple,_Tambdi_Surla",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-028",
+          "place_slug": "tambdi-surla-mahadev-temple",
+          "supports": "Coords & Dharbandora taluka"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-057",
+      "source_title": "Shri Kashi Vishwanath Temple Trust Portal",
+      "publisher": "Shri Kashi Vishwanath Temple Trust",
+      "source_url": "https://shrikashivishwanath.org/",
+      "source_type": "official_operator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-029",
+          "place_slug": "kashi-vishwanath-temple",
+          "supports": "Aarti schedule, Sugam Darshan, electronics ban"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-058",
+      "source_title": "Varanasi / Kashi Tourism",
+      "publisher": "District Admin Varanasi",
+      "source_url": "https://varanasi.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-029",
+          "place_slug": "kashi-vishwanath-temple",
+          "supports": "District attribution & corridor context"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-059",
+      "source_title": "Dashashwamedh Ghat",
+      "publisher": "District Varanasi / Kashi Portal",
+      "source_url": "https://kashi.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-030",
+          "place_slug": "dashashwamedh-ghat",
+          "supports": "Mythology, Ganga Aarti, location"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-060",
+      "source_title": "Dashashwamedh Ghat",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Dashashwamedh_Ghat",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-030",
+          "place_slug": "dashashwamedh-ghat",
+          "supports": "Coordinates 25.3075, 83.0105"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-061",
+      "source_title": "ASI Sarnath Circle — Excavated Remains",
+      "publisher": "ASI Sarnath Circle",
+      "source_url": "https://asisarnathcircle.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-031",
+          "place_slug": "sarnath-dhamek-stupa",
+          "supports": "Official ticket tariff & Circle jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-062",
+      "source_title": "Sarnath — Tourist Place",
+      "publisher": "District Admin Varanasi",
+      "source_url": "https://varanasi.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-031",
+          "place_slug": "sarnath-dhamek-stupa",
+          "supports": "Distance & First Sermon significance"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-063",
+      "source_title": "Dhamek Stupa",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Dhamek_Stupa",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-031",
+          "place_slug": "sarnath-dhamek-stupa",
+          "supports": "Coordinates 25°22'41\"N 83°01'30\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-064",
+      "source_title": "Assi Ghat",
+      "publisher": "Incredible India / Ministry of Tourism",
+      "source_url": "https://www.incredibleindia.gov.in/",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-032",
+          "place_slug": "assi-ghat",
+          "supports": "Southernmost ghat & cultural experience"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-065",
+      "source_title": "Assi Ghat",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Assi_Ghat",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-032",
+          "place_slug": "assi-ghat",
+          "supports": "Coordinates 25°17'19\"N 83°00'24\"E"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-066",
+      "source_title": "Hidimba Devi Temple",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-033",
+          "place_slug": "hadimba-devi-temple",
+          "supports": "Coords, 1553 CE date, Kullu district"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-067",
+      "source_title": "District Administration Kullu",
+      "publisher": "District Admin Kullu",
+      "source_url": "https://hpkullu.nic.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-033",
+          "place_slug": "hadimba-devi-temple",
+          "supports": "Kullu jurisdiction"
+        },
+        {
+          "candidate_id": "PI-034",
+          "place_slug": "solang-valley",
+          "supports": "Kullu jurisdiction & weather checkpoints"
+        },
+        {
+          "candidate_id": "PI-035",
+          "place_slug": "rohtang-pass",
+          "supports": "Kullu jurisdiction & closure notices"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-068",
+      "source_title": "Solang Valley",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Solang_Valley",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-034",
+          "place_slug": "solang-valley",
+          "supports": "Coords & Kullu district"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-069",
+      "source_title": "Rohtang Pass Online Permit Portal",
+      "publisher": "Govt. of Himachal Pradesh / Kullu Admin",
+      "source_url": "https://rohtangpermits.hp.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-035",
+          "place_slug": "rohtang-pass",
+          "supports": "NGT permit portal & live status"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-070",
+      "source_title": "Rohtang Pass",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Rohtang_Pass",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-035",
+          "place_slug": "rohtang-pass",
+          "supports": "Coords & ~3,980 m elevation"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-071",
+      "source_title": "Himachal Tourism",
+      "publisher": "HP Tourism",
+      "source_url": "https://himachaltourism.gov.in/",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-036",
+          "place_slug": "vashisht-hot-springs",
+          "supports": "Local Manali sightseeing, no NGT permit"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-072",
+      "source_title": "Vashisht, Himachal Pradesh",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Vashisht,_Himachal_Pradesh",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-036",
+          "place_slug": "vashisht-hot-springs",
+          "supports": "Coords & Kullu district"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-073",
+      "source_title": "Hill Forts of Rajasthan (Ref. 247rev)",
+      "publisher": "UNESCO",
+      "source_url": "https://whc.unesco.org/en/list/247/",
+      "source_type": "intergovernmental_official",
+      "publication_or_update_date": "2013",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-037",
+          "place_slug": "amber-fort-jaipur",
+          "supports": "UNESCO inscription & Amber Fort"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-074",
+      "source_title": "OBMS Ticket Portal",
+      "publisher": "Govt. of Rajasthan",
+      "source_url": "https://obms-ticket.rajasthan.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": "2026-01-01",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-037",
+          "place_slug": "amber-fort-jaipur",
+          "supports": "Hours, composite pass, holidays"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-075",
+      "source_title": "Amber Fort",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Amber_Fort",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-037",
+          "place_slug": "amber-fort-jaipur",
+          "supports": "Coords & Rajasthan"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-076",
+      "source_title": "OBMS — Hawa Mahal",
+      "publisher": "Govt. of Rajasthan",
+      "source_url": "https://obms-ticket.rajasthan.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-038",
+          "place_slug": "hawa-mahal-jaipur",
+          "supports": "Hours & composite pass"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-077",
+      "source_title": "Rajasthan Monument Fee Hike (eff. Jan 1, 2026)",
+      "publisher": "Times of India",
+      "source_url": "https://timesofindia.indiatimes.com/",
+      "source_type": "reputable_news",
+      "publication_or_update_date": "2026-01-01",
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-038",
+          "place_slug": "hawa-mahal-jaipur",
+          "supports": "INR 100/600 fee revision"
+        },
+        {
+          "candidate_id": "PI-040",
+          "place_slug": "nahargarh-fort-jaipur",
+          "supports": "INR 100/600 fee revision"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-078",
+      "source_title": "Hawa Mahal",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Hawa_Mahal",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-038",
+          "place_slug": "hawa-mahal-jaipur",
+          "supports": "Coords & Rajasthan"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-079",
+      "source_title": "The Jantar Mantar, Jaipur (Ref. 1338)",
+      "publisher": "UNESCO",
+      "source_url": "https://whc.unesco.org/en/list/1338/",
+      "source_type": "intergovernmental_official",
+      "publication_or_update_date": "2010",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-039",
+          "place_slug": "jantar-mantar-jaipur",
+          "supports": "UNESCO Ref. 1338 & ~20 instruments"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-080",
+      "source_title": "OBMS — Jantar Mantar",
+      "publisher": "Govt. of Rajasthan",
+      "source_url": "https://obms-ticket.rajasthan.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": "2026-01-01",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-039",
+          "place_slug": "jantar-mantar-jaipur",
+          "supports": "Hours & composite pass"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-081",
+      "source_title": "Jantar Mantar, Jaipur",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Jantar_Mantar,_Jaipur",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-039",
+          "place_slug": "jantar-mantar-jaipur",
+          "supports": "Coords & Rajasthan"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-082",
+      "source_title": "OBMS — Nahargarh Fort",
+      "publisher": "Govt. of Rajasthan",
+      "source_url": "https://obms-ticket.rajasthan.gov.in/",
+      "source_type": "government_official",
+      "publication_or_update_date": "2026-01-01",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-040",
+          "place_slug": "nahargarh-fort-jaipur",
+          "supports": "10:00-22:00 & composite pass"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-083",
+      "source_title": "Nahargarh Fort",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/Nahargarh_Fort",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-040",
+          "place_slug": "nahargarh-fort-jaipur",
+          "supports": "Coords & Rajasthan"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-084",
+      "source_title": "Places of Interest / Alappuzha Beach",
+      "publisher": "District Admin Alappuzha",
+      "source_url": "https://alappuzha.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-041",
+          "place_slug": "alappuzha-beach",
+          "supports": "District jurisdiction, 137-yr pier, lighthouse, parks"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-085",
+      "source_title": "Alappuzha Beach",
+      "publisher": "Kerala Tourism",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-041",
+          "place_slug": "alappuzha-beach",
+          "supports": "Official tourism listing"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-086",
+      "source_title": "Alappuzha Beach (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-041",
+          "place_slug": "alappuzha-beach",
+          "supports": "Approx coords 9.4929, 76.3176"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-087",
+      "source_title": "Marari Beach",
+      "publisher": "Kerala Tourism",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-042",
+          "place_slug": "marari-beach",
+          "supports": "Description, fishing village, Alappuzha district"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-088",
+      "source_title": "Marari Beach (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-042",
+          "place_slug": "marari-beach",
+          "supports": "Approx coords 9.6025, 76.2998"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-089",
+      "source_title": "Pathiramanal",
+      "publisher": "District Admin Alappuzha",
+      "source_url": "https://alappuzha.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-043",
+          "place_slug": "pathiramanal-island",
+          "supports": "Alappuzha jurisdiction, Vembanad Lake, boat-only, birds"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-090",
+      "source_title": "Pathiramanal Island",
+      "publisher": "Kerala Tourism",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-043",
+          "place_slug": "pathiramanal-island",
+          "supports": "Tourism listing & boat access"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-091",
+      "source_title": "Pathiramanal (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-043",
+          "place_slug": "pathiramanal-island",
+          "supports": "Coords & Muhamma panchayat"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-092",
+      "source_title": "Places of Interest / Krishnapuram Palace",
+      "publisher": "District Admin Alappuzha",
+      "source_url": "https://alappuzha.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-044",
+          "place_slug": "krishnapuram-palace",
+          "supports": "Kayamkulam location, history, Gajendramoksham mural"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-093",
+      "source_title": "Krishnapuram Palace",
+      "publisher": "Kerala Tourism",
+      "source_url": "https://www.keralatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-044",
+          "place_slug": "krishnapuram-palace",
+          "supports": "Tourism listing & Archaeology Dept."
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-094",
+      "source_title": "Krishnapuram Palace (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-044",
+          "place_slug": "krishnapuram-palace",
+          "supports": "Approx coords 9.1503, 76.5086"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-095",
+      "source_title": "Sri Harmandir Sahib History",
+      "publisher": "SGPC",
+      "source_url": "https://sgpc.net",
+      "source_type": "official_operator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-045",
+          "place_slug": "sri-harmandir-sahib",
+          "supports": "1570–1604 CE history & symbolism"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-096",
+      "source_title": "Golden Temple / Tourist Places",
+      "publisher": "District Admin Amritsar",
+      "source_url": "https://amritsar.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-045",
+          "place_slug": "sri-harmandir-sahib",
+          "supports": "Amritsar jurisdiction, Akal Takht, Langar"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-097",
+      "source_title": "Golden Temple (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-045",
+          "place_slug": "sri-harmandir-sahib",
+          "supports": "Coords 31.6200, 74.8765"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-098",
+      "source_title": "Jallianwala Bagh",
+      "publisher": "District Admin Amritsar",
+      "source_url": "https://amritsar.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-046",
+          "place_slug": "jallianwala-bagh",
+          "supports": "13 April 1919 history & jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-099",
+      "source_title": "Jallianwala Bagh Light & Sound",
+      "publisher": "Akashvani News (AIR)",
+      "source_url": "https://newsonair.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-046",
+          "place_slug": "jallianwala-bagh",
+          "supports": "Light & Sound show & free access context"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-100",
+      "source_title": "Jallianwala Bagh (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-046",
+          "place_slug": "jallianwala-bagh",
+          "supports": "Approx coords 31.6205, 74.8806"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-101",
+      "source_title": "Visit / Timings & Tickets",
+      "publisher": "The Partition Museum",
+      "source_url": "https://www.partitionmuseum.org",
+      "source_type": "official_operator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-047",
+          "place_slug": "partition-museum-amritsar",
+          "supports": "Fees, Tue–Sun hours, Mon & national holiday closures"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-102",
+      "source_title": "Partition Museum",
+      "publisher": "District Admin Amritsar",
+      "source_url": "https://amritsar.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-047",
+          "place_slug": "partition-museum-amritsar",
+          "supports": "Town Hall Heritage Street location"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-103",
+      "source_title": "Partition Museum (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-047",
+          "place_slug": "partition-museum-amritsar",
+          "supports": "Approx coords 31.6258, 74.8787"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-104",
+      "source_title": "BSF resumes Beating Retreat ceremony at Attari-Wagah",
+      "publisher": "The Hindu",
+      "source_url": "https://www.thehindu.com",
+      "source_type": "reputable_news",
+      "publication_or_update_date": "2025-05-21",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-048",
+          "place_slug": "attari-wagah-border",
+          "supports": "12-day suspension, 2025-05-21 resumption, closed gates, no handshake"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-105",
+      "source_title": "Attari-Wagah retreat ceremony scaled-down protocol",
+      "publisher": "Akashvani News (AIR)",
+      "source_url": "https://newsonair.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": "2025-05-21",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-048",
+          "place_slug": "attari-wagah-border",
+          "supports": "Scaled-down protocol, no sweets/gifts"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-106",
+      "source_title": "Attari-Wagah Border",
+      "publisher": "District Admin Amritsar",
+      "source_url": "https://amritsar.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-048",
+          "place_slug": "attari-wagah-border",
+          "supports": "GT Road location & Amritsar jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-107",
+      "source_title": "Elephant Falls / Tourist Places",
+      "publisher": "East Khasi Hills District Admin",
+      "source_url": "https://eastkhasihills.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-049",
+          "place_slug": "elephant-falls",
+          "supports": "East Khasi Hills jurisdiction & ~12 km distance"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-108",
+      "source_title": "Elephant Falls (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-049",
+          "place_slug": "elephant-falls",
+          "supports": "Khasi name, 1897 quake, coords"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-109",
+      "source_title": "Shillong Peak",
+      "publisher": "East Khasi Hills District Admin",
+      "source_url": "https://eastkhasihills.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-050",
+          "place_slug": "shillong-peak",
+          "supports": "1,965 m altitude, ~10 km, defense caveat"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-110",
+      "source_title": "Shillong Peak",
+      "publisher": "Meghalaya Tourism",
+      "source_url": "https://www.meghalayatourism.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-050",
+          "place_slug": "shillong-peak",
+          "supports": "ID requirement & spring ritual"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-111",
+      "source_title": "Shillong Peak / IAF Station",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-050",
+          "place_slug": "shillong-peak",
+          "supports": "IAF radar station & coord discrepancy"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-112",
+      "source_title": "Ward's Lake",
+      "publisher": "East Khasi Hills District Admin",
+      "source_url": "https://eastkhasihills.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-051",
+          "place_slug": "wards-lake",
+          "supports": "Central Shillong, Pollock's Lake alias, bridge & boating"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-113",
+      "source_title": "Ward's Lake",
+      "publisher": "Meghalaya Tourism",
+      "source_url": "https://www.meghalayatourism.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-051",
+          "place_slug": "wards-lake",
+          "supports": "Official listing & seasonal overview"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-114",
+      "source_title": "Ward's Lake (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-051",
+          "place_slug": "wards-lake",
+          "supports": "Approx coords 25.5750, 91.8870"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-115",
+      "source_title": "Laitlum Canyons / Mawkynrew block",
+      "publisher": "East Khasi Hills District Admin",
+      "source_url": "https://eastkhasihills.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-052",
+          "place_slug": "laitlum-canyons",
+          "supports": "East Khasi Hills / Mawkynrew jurisdiction"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-116",
+      "source_title": "Laitlum Canyons",
+      "publisher": "Incredible India / Ministry of Tourism",
+      "source_url": "https://www.incredibleindia.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-052",
+          "place_slug": "laitlum-canyons",
+          "supports": "Official destination overview"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-117",
+      "source_title": "Laitlum Canyons coords",
+      "publisher": "shillong.com",
+      "source_url": "https://www.shillong.com",
+      "source_type": "secondary_local",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "low",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-052",
+          "place_slug": "laitlum-canyons",
+          "supports": "Approx coords 25.4507, 91.8432"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-118",
+      "source_title": "Hill Forts of Rajasthan — Jaisalmer Fort (247rev-006)",
+      "publisher": "UNESCO",
+      "source_url": "https://whc.unesco.org",
+      "source_type": "intergovernmental_official",
+      "publication_or_update_date": "2013",
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-053",
+          "place_slug": "jaisalmer-fort",
+          "supports": "2013 inscription, Trikuta Hill 76 m, 8 ha core / 89 ha buffer"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-119",
+      "source_title": "Jaisalmer Fort Conservation",
+      "publisher": "World Monuments Fund",
+      "source_url": "https://www.wmf.org",
+      "source_type": "heritage_conservation",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-053",
+          "place_slug": "jaisalmer-fort",
+          "supports": "Drainage/seepage Watch List & restoration"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-120",
+      "source_title": "Jaisalmer Fort / Palace Museum",
+      "publisher": "Govt. of Rajasthan OBMS",
+      "source_url": "https://obms-tourist.rajasthan.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-053",
+          "place_slug": "jaisalmer-fort",
+          "supports": "Portal reference"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-121",
+      "source_title": "Patwon Ki Haveli — OBMS",
+      "publisher": "Govt. of Rajasthan OBMS",
+      "source_url": "https://obms-tourist.rajasthan.gov.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-054",
+          "place_slug": "patwon-ki-haveli",
+          "supports": "Hours, OBMS rates, free days"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-122",
+      "source_title": "Patwon Ki Haveli",
+      "publisher": "Incredible India / Ministry of Tourism",
+      "source_url": "https://www.incredibleindia.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-054",
+          "place_slug": "patwon-ki-haveli",
+          "supports": "1805 CE Guman Chand Patwa history"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-123",
+      "source_title": "Patwon Ki Haveli coords",
+      "publisher": "Mapcarta",
+      "source_url": "https://mapcarta.com",
+      "source_type": "geospatial_aggregator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-054",
+          "place_slug": "patwon-ki-haveli",
+          "supports": "Approx coords 26.9166, 70.9123"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-124",
+      "source_title": "Gadisar Lake",
+      "publisher": "Rajasthan Tourism",
+      "source_url": "https://tourism.rajasthan.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-055",
+          "place_slug": "gadisar-lake",
+          "supports": "Official destination overview"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-125",
+      "source_title": "Gadisar Lake (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-055",
+          "place_slug": "gadisar-lake",
+          "supports": "Rawal Jaisal & ~1367 CE rebuild"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-126",
+      "source_title": "Gadisar Lake coords",
+      "publisher": "Mapcarta",
+      "source_url": "https://mapcarta.com",
+      "source_type": "geospatial_aggregator",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-055",
+          "place_slug": "gadisar-lake",
+          "supports": "Approx coords 26.9079, 70.9213"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-127",
+      "source_title": "Desert National Park / Sam & Kanoi dune regulations",
+      "publisher": "Times of India",
+      "source_url": "https://timesofindia.indiatimes.com",
+      "source_type": "reputable_news",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-056",
+          "place_slug": "sam-sand-dunes",
+          "supports": "After-sunset/laser bans & NGT penalties"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-128",
+      "source_title": "Sam Sand Dunes",
+      "publisher": "Rajasthan Tourism",
+      "source_url": "https://tourism.rajasthan.gov.in",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-056",
+          "place_slug": "sam-sand-dunes",
+          "supports": "Official Jaisalmer desert listing"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-129",
+      "source_title": "Sam Sand Dunes (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-056",
+          "place_slug": "sam-sand-dunes",
+          "supports": "Approx coords 26.8297, 70.5069"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-130",
+      "source_title": "Mahabaleshwar Temple, Gokarna",
+      "publisher": "Karnataka Tourism",
+      "source_url": "https://karnatakatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-057",
+          "place_slug": "mahabaleshwar-temple-gokarna",
+          "supports": "Hours, free entry, Muktisthala & Atmalinga"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-131",
+      "source_title": "Srikshetra Gokarna",
+      "publisher": "District Admin Uttara Kannada",
+      "source_url": "https://uttarakannada.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-057",
+          "place_slug": "mahabaleshwar-temple-gokarna",
+          "supports": "Uttara Kannada jurisdiction & Atmalinga"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-132",
+      "source_title": "Mahabaleshwar Temple (Wikipedia)",
+      "publisher": "Wikipedia",
+      "source_url": "https://en.wikipedia.org",
+      "source_type": "encyclopedia",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-057",
+          "place_slug": "mahabaleshwar-temple-gokarna",
+          "supports": "4th c. CE Kadamba & coords"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-133",
+      "source_title": "Om Beach / Gokarna",
+      "publisher": "District Admin Uttara Kannada",
+      "source_url": "https://uttarakannada.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-058",
+          "place_slug": "om-beach-gokarna",
+          "supports": "Jurisdiction & Om-shape"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-134",
+      "source_title": "Gokarna Beaches & Safety",
+      "publisher": "Karnataka Tourism",
+      "source_url": "https://karnatakatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-058",
+          "place_slug": "om-beach-gokarna",
+          "supports": "Amenities & undercurrent cautions"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-135",
+      "source_title": "Om Beach",
+      "publisher": "GeoNames",
+      "source_url": "https://www.geonames.org",
+      "source_type": "geospatial_registry",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "medium",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-058",
+          "place_slug": "om-beach-gokarna",
+          "supports": "Coords 14.5211, 74.3215"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-136",
+      "source_title": "Kudle Beach / Gokarna",
+      "publisher": "District Admin Uttara Kannada",
+      "source_url": "https://uttarakannada.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-059",
+          "place_slug": "kudle-beach-gokarna",
+          "supports": "Jurisdiction & beach description"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-137",
+      "source_title": "Gokarna Beaches",
+      "publisher": "Karnataka Tourism",
+      "source_url": "https://karnatakatourism.org",
+      "source_type": "government_tourism",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-059",
+          "place_slug": "kudle-beach-gokarna",
+          "supports": "Official beach overview"
+        },
+        {
+          "candidate_id": "PI-060",
+          "place_slug": "half-moon-beach-gokarna",
+          "supports": "Daylight & coastal safety"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-138",
+      "source_title": "Kudle Beach coords",
+      "publisher": "beach-on-map.com",
+      "source_url": "https://beach-on-map.com",
+      "source_type": "secondary_local",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "low",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-059",
+          "place_slug": "kudle-beach-gokarna",
+          "supports": "Approx coords 14.5287, 74.3162"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-139",
+      "source_title": "Half Moon Beach / Gokarna",
+      "publisher": "District Admin Uttara Kannada",
+      "source_url": "https://uttarakannada.nic.in",
+      "source_type": "government_official",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "high",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-060",
+          "place_slug": "half-moon-beach-gokarna",
+          "supports": "Jurisdiction, crescent cove, trek/boat access"
+        }
+      ]
+    },
+    {
+      "source_id": "SRC-140",
+      "source_title": "Half Moon Beach coords",
+      "publisher": "tripclap.com",
+      "source_url": "https://www.tripclap.com",
+      "source_type": "secondary_local",
+      "publication_or_update_date": null,
+      "accessed_at": "2026-12-30",
+      "reliability": "low",
+      "claims_supported": [
+        {
+          "candidate_id": "PI-060",
+          "place_slug": "half-moon-beach-gokarna",
+          "supports": "Approx coords 14.5192, 74.3183"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+alias,search_input,canonical_result,route,ambiguity_test,result
+Udaipur,udaipur,Udaipur,/state/rajasthan/udaipur,excludes chhota-udaipur: PASS,PASS
+City of Lakes,city of lakes,Udaipur,/state/rajasthan/udaipur,excludes chhota-udaipur: PASS,PASS
+Rishikesh,rishikesh,Rishikesh (Dehradun),/state/uttarakhand/dehradun/places?search=rishikesh,"includes dehradun, tehri-garhwal, pauri-garhwal: PASS",PASS
+Hampi,hampi,Hampi (Vijayanagara),/state/karnataka/vijayanagara/places?search=hampi,resolves to vijayanagara: PASS,PASS
+Munnar,munnar,Munnar (Idukki),/state/kerala/idukki/places?search=munnar,resolves to idukki: PASS,PASS
+Andaman Islands,andaman islands,Andaman and Nicobar Islands,/state/andaman-and-nicobar-islands,"UT plus south/N&M andaman, no nicobar auto-target: PASS",PASS
+Sri Vijaya Puram,sri vijaya puram,Sri Vijaya Puram (South Andaman),/state/andaman-and-nicobar-islands/south-andaman,official rename of Port Blair: PASS,PASS
+Port Blair,port blair,Sri Vijaya Puram (South Andaman),/state/andaman-and-nicobar-islands/south-andaman,legacy name alias -> south-andaman: PASS,PASS
+Ladakh,ladakh,Ladakh,/state/ladakh,"UT first, distinct from Leh district: PASS",PASS
+Leh / Leh Ladakh,leh ladakh,Leh,/state/ladakh/leh,district Leh distinct from UT Ladakh: PASS,PASS
+Goa,goa,Goa,/state/goa,"state + north-goa, south-goa, kushavati: PASS",PASS
+Kushavati,kushavati,Kushavati,/state/goa/kushavati,Dec 2025 Goa district: PASS,PASS
+Varanasi,varanasi,Varanasi,/state/uttar-pradesh/varanasi,UP varanasi: PASS,PASS
+Kashi,kashi,Varanasi,/state/uttar-pradesh/varanasi,excludes Kashipur Rajbari WB: PASS,PASS
+Manali,manali,Manali (Kullu),/state/himachal-pradesh/kullu/places?search=manali,resolves to kullu: PASS,PASS
+Jaipur,jaipur,Jaipur,/state/rajasthan/jaipur,excludes Joypur Purulia WB: PASS,PASS
+Pink City,pink city,Jaipur,/state/rajasthan/jaipur,excludes Joypur Purulia WB: PASS,PASS
+Alleppey,alleppey,Alappuzha (Alleppey),/state/kerala/alappuzha,official alias of alappuzha: PASS,PASS
+Alappuzha,alappuzha,Alappuzha (Alleppey),/state/kerala/alappuzha,canonical district name: PASS,PASS
+Amritsar,amritsar,Amritsar,/state/punjab/amritsar,Punjab district: PASS,PASS
+Shillong,shillong,Shillong (East Khasi Hills),/state/meghalaya/east-khasi-hills,east-khasi-hills district: PASS,PASS
+Umiam Lake,umiam lake,Umiam Lake (Ri Bhoi),/state/meghalaya/ri-bhoi,"ri-bhoi only, excludes east-khasi-hills: PASS",PASS
+Jaisalmer,jaisalmer,Jaisalmer,/state/rajasthan/jaisalmer,Rajasthan district: PASS,PASS
+Gokarna,gokarna,Gokarna (Uttara Kannada),/state/karnataka/uttara-kannada/places?search=gokarna,uttara-kannada district: PASS,PASS

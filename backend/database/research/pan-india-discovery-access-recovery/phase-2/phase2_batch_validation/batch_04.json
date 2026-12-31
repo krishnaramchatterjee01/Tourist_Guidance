@@ -1,0 +1,274 @@
+{
+  "batch_id": "batch_04",
+  "label": "Sub-batch 04 — Islands / West / East / North India",
+  "destinations": [
+    "Andaman Islands",
+    "Goa",
+    "Varanasi",
+    "Amritsar"
+  ],
+  "expected_count": 16,
+  "actual_candidate_count": 16,
+  "status_breakdown": {
+    "publishable": 12,
+    "publishable_with_advisory": 4
+  },
+  "directions_disabled_count": 1,
+  "map_verification_status_all": "map_search_only",
+  "preflight_errors": [],
+  "preflight_status": "PASS",
+  "db_execution_status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS",
+  "committed_rows": 0,
+  "candidates": [
+    {
+      "candidate_id": "PI-017",
+      "planned_source_id": "pi-rec-cellular-jail-national-memorial",
+      "destination": "Andaman Islands",
+      "name": "Cellular Jail National Memorial",
+      "slug": "cellular-jail-national-memorial",
+      "state_id": 29,
+      "district_id": 742,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-030",
+        "SRC-031",
+        "SRC-032"
+      ]
+    },
+    {
+      "candidate_id": "PI-018",
+      "planned_source_id": "pi-rec-radhanagar-beach-swaraj-dweep",
+      "destination": "Andaman Islands",
+      "name": "Radhanagar Beach",
+      "slug": "radhanagar-beach-swaraj-dweep",
+      "state_id": 29,
+      "district_id": 742,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-033",
+        "SRC-034"
+      ]
+    },
+    {
+      "candidate_id": "PI-019",
+      "planned_source_id": "pi-rec-netaji-subhash-chandra-bose-island",
+      "destination": "Andaman Islands",
+      "name": "Netaji Subhash Chandra Bose Island",
+      "slug": "netaji-subhash-chandra-bose-island",
+      "state_id": 29,
+      "district_id": 742,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-035",
+        "SRC-007"
+      ]
+    },
+    {
+      "candidate_id": "PI-020",
+      "planned_source_id": "pi-rec-baratang-limestone-caves",
+      "destination": "Andaman Islands",
+      "name": "Baratang Limestone Caves",
+      "slug": "baratang-limestone-caves",
+      "state_id": 29,
+      "district_id": 741,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": false,
+      "source_ids": [
+        "SRC-036",
+        "SRC-037"
+      ]
+    },
+    {
+      "candidate_id": "PI-025",
+      "planned_source_id": "pi-rec-basilica-of-bom-jesus",
+      "destination": "Goa",
+      "name": "Basilica of Bom Jesus",
+      "slug": "basilica-of-bom-jesus",
+      "state_id": 6,
+      "district_id": 186,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-046",
+        "SRC-047",
+        "SRC-048"
+      ]
+    },
+    {
+      "candidate_id": "PI-026",
+      "planned_source_id": "pi-rec-fort-aguada",
+      "destination": "Goa",
+      "name": "Fort Aguada",
+      "slug": "fort-aguada",
+      "state_id": 6,
+      "district_id": 186,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-049",
+        "SRC-050",
+        "SRC-051"
+      ]
+    },
+    {
+      "candidate_id": "PI-027",
+      "planned_source_id": "pi-rec-colva-beach",
+      "destination": "Goa",
+      "name": "Colva Beach",
+      "slug": "colva-beach",
+      "state_id": 6,
+      "district_id": 187,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-052",
+        "SRC-053"
+      ]
+    },
+    {
+      "candidate_id": "PI-028",
+      "planned_source_id": "pi-rec-tambdi-surla-mahadev-temple",
+      "destination": "Goa",
+      "name": "Tambdi Surla Mahadev Temple",
+      "slug": "tambdi-surla-mahadev-temple",
+      "state_id": 6,
+      "district_id": 185,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-052",
+        "SRC-054",
+        "SRC-055",
+        "SRC-056"
+      ]
+    },
+    {
+      "candidate_id": "PI-029",
+      "planned_source_id": "pi-rec-kashi-vishwanath-temple",
+      "destination": "Varanasi",
+      "name": "Shri Kashi Vishwanath Temple",
+      "slug": "kashi-vishwanath-temple",
+      "state_id": 26,
+      "district_id": 726,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-057",
+        "SRC-058"
+      ]
+    },
+    {
+      "candidate_id": "PI-030",
+      "planned_source_id": "pi-rec-dashashwamedh-ghat",
+      "destination": "Varanasi",
+      "name": "Dashashwamedh Ghat",
+      "slug": "dashashwamedh-ghat",
+      "state_id": 26,
+      "district_id": 726,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-059",
+        "SRC-060"
+      ]
+    },
+    {
+      "candidate_id": "PI-031",
+      "planned_source_id": "pi-rec-sarnath-dhamek-stupa",
+      "destination": "Varanasi",
+      "name": "Sarnath Archaeological Site and Dhamek Stupa",
+      "slug": "sarnath-dhamek-stupa",
+      "state_id": 26,
+      "district_id": 726,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-061",
+        "SRC-062",
+        "SRC-063"
+      ]
+    },
+    {
+      "candidate_id": "PI-032",
+      "planned_source_id": "pi-rec-assi-ghat",
+      "destination": "Varanasi",
+      "name": "Assi Ghat",
+      "slug": "assi-ghat",
+      "state_id": 26,
+      "district_id": 726,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-064",
+        "SRC-065"
+      ]
+    },
+    {
+      "candidate_id": "PI-045",
+      "planned_source_id": "pi-rec-sri-harmandir-sahib",
+      "destination": "Amritsar",
+      "name": "Sri Harmandir Sahib",
+      "slug": "sri-harmandir-sahib",
+      "state_id": 20,
+      "district_id": 503,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-095",
+        "SRC-096",
+        "SRC-097"
+      ]
+    },
+    {
+      "candidate_id": "PI-046",
+      "planned_source_id": "pi-rec-jallianwala-bagh",
+      "destination": "Amritsar",
+      "name": "Jallianwala Bagh National Memorial",
+      "slug": "jallianwala-bagh",
+      "state_id": 20,
+      "district_id": 503,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-098",
+        "SRC-099",
+        "SRC-100"
+      ]
+    },
+    {
+      "candidate_id": "PI-047",
+      "planned_source_id": "pi-rec-partition-museum-amritsar",
+      "destination": "Amritsar",
+      "name": "Partition Museum",
+      "slug": "partition-museum-amritsar",
+      "state_id": 20,
+      "district_id": 503,
+      "publication_status": "publishable",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-101",
+        "SRC-102",
+        "SRC-103"
+      ]
+    },
+    {
+      "candidate_id": "PI-048",
+      "planned_source_id": "pi-rec-attari-wagah-border",
+      "destination": "Amritsar",
+      "name": "Attari–Wagah Border Retreat Ceremony",
+      "slug": "attari-wagah-border",
+      "state_id": 20,
+      "district_id": 503,
+      "publication_status": "publishable_with_advisory",
+      "directions_enabled": true,
+      "source_ids": [
+        "SRC-104",
+        "SRC-105",
+        "SRC-106"
+      ]
+    }
+  ]
+}

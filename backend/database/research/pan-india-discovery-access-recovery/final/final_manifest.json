@@ -1,0 +1,125 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "final-unified-execution",
+  "generated_at": "2026-12-30",
+  "verdict": "FINAL_VALIDATED_RETIREMENT_BLOCKED",
+  "retirement_gate": "BLOCKED",
+  "legacy_explore_retired": false,
+  "explore_redirect_applied": false,
+  "branch": "frontend-ui-ux-enhancements",
+  "head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "git_writes_executed": 0,
+  "files_created_in_final_run": 16,
+  "source_files_modified_in_final_run": 0,
+  "files_deleted_in_final_run": 0,
+  "schema_migrations_executed": 0,
+  "db_operations_executed": {
+    "inserts": 0,
+    "updates": 0,
+    "deletes": 0,
+    "source_relationships_created": 0,
+    "image_replacements_applied": 0
+  },
+  "route_validation_rows": 11,
+  "destination_eligibility": {
+    "legacy_destinations_total": 15,
+    "legacy_destinations_ready": 0,
+    "legacy_destinations_blocked": 15,
+    "reference_darjeeling_eligible": 78
+  },
+  "tests": {
+    "prior_manifests_sha256": "P1 12/12, P2 16/16, P3 11/11 PASS",
+    "frontend_unit_tests": "121/121 PASS (20 suites)",
+    "backend_safe_unit_tests": "18/18 PASS (3 suites)",
+    "backend_db_backed_suites": "DISABLED_BY_DB_POLICY (isolatedTestEnv.js:9)",
+    "vite_production_build": "PASS",
+    "git_diff_check": "PASS (exit 0)",
+    "playwright_chromium_matrix": "72/72 PASS (reused from P3, zero code changes)",
+    "physical_smartphone_uat": "NOT TESTED"
+  },
+  "remaining_blockers": [
+    "No sanctioned live MySQL write credentials (explore_ctdms_importer / explore_cims_admin) in environment.",
+    "All 15 non-Darjeeling legacy destinations have 0 eligible live tourist_places (0/60 candidates inserted; 0/140 source links inserted).",
+    "10 approved District headquarters corrections remain unapplied.",
+    "Indian Museum (tourist_places.id=47, ei_id=3013) remains on defective GODL-India image_id=2537.",
+    "6 collection_items (18, 19, 23, 29, 48, 49) remain deferred unchanged (place_id=NULL, no attribution columns, outside CIMS entity_type ENUM)."
+  ],
+  "files_count": 15,
+  "files": [
+    {
+      "path": "FINAL_PAN_INDIA_DISCOVERY_ACCESS_REPORT.md",
+      "bytes": 5472,
+      "sha256": "89af56202265036e3bee2fefb27d5491e7bd95a71f6be00739f2a07031225e12"
+    },
+    {
+      "path": "final_administrative_corrections.csv",
+      "bytes": 1954,
+      "sha256": "42d8313b2c95e132cab4054e5bce02a8bb352c5482469ce10c3285900be001f7"
+    },
+    {
+      "path": "final_candidate_database_mapping.csv",
+      "bytes": 9830,
+      "sha256": "48fb36e649db0a7fbbe8478bd5cb5ec81adfc0f8ad8d1118e3ce864eee2f1615"
+    },
+    {
+      "path": "final_database_integration_manifest.json",
+      "bytes": 43471,
+      "sha256": "e91555a2b1df1f29604e8c3a19897779a373c22eb710d488bc62938ef9aa5031"
+    },
+    {
+      "path": "final_database_integrity_report.md",
+      "bytes": 1631,
+      "sha256": "deb38473b85b0bb475b46dd7d56a26743ac0ab2e7a20498b64379245a07fa56c"
+    },
+    {
+      "path": "final_destination_access_matrix.csv",
+      "bytes": 3159,
+      "sha256": "e4426d8e41346d77fcc3885edf394f76679d39cd8a07b99c93e9e9f2f1cb0d95"
+    },
+    {
+      "path": "final_image_remediation_report.csv",
+      "bytes": 5516,
+      "sha256": "4eaf21032ee3e0aaca746b388d23677af99b278e016d6b68c6cc7167a5482000"
+    },
+    {
+      "path": "final_legacy_dependency_disposition.csv",
+      "bytes": 3436,
+      "sha256": "9b6f54efdb662d326fa09be28d11947817dd79925da1370bebbdf82dc3b9f12d"
+    },
+    {
+      "path": "final_playwright_evidence.md",
+      "bytes": 2233,
+      "sha256": "7c5a87365b89cd79714d639b16d5975128d5e93a08fac2e8da968f8cbc1f713b"
+    },
+    {
+      "path": "final_removed_files_and_css_report.md",
+      "bytes": 1844,
+      "sha256": "8b37153529a0f8158493333132b93d0e4fd4683fe283168238eb85d7f72c8ddf"
+    },
+    {
+      "path": "final_retirement_gate_report.md",
+      "bytes": 2177,
+      "sha256": "01445254064057284c2923af48f0233d6ade1ca43f4b87c172db3424ec879711"
+    },
+    {
+      "path": "final_route_validation.csv",
+      "bytes": 1604,
+      "sha256": "cec853fd2c447663906d2f85e45eacf32e3a7b2fd67cedf858664a8018cd6c12"
+    },
+    {
+      "path": "final_search_alias_validation.csv",
+      "bytes": 1781,
+      "sha256": "018177a53448391ab0932a63f901f6d0794a4cf79df92d142068c7983f892f23"
+    },
+    {
+      "path": "final_source_reconciliation.csv",
+      "bytes": 15168,
+      "sha256": "01aea01db2c8655e6a350d732b0ec4ed94911ac88b1a770840cb79d545b93dfc"
+    },
+    {
+      "path": "final_test_results.md",
+      "bytes": 1377,
+      "sha256": "e685b15454a7e9c9e1b4cb84a32e1e0cec26c0aca1f293d0cef5c857d4f225aa"
+    }
+  ]
+}

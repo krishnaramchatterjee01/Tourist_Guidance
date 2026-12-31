@@ -1,0 +1,99 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "phase-1",
+  "verdict": "READY_WITH_DOCUMENTED_ADVISORIES",
+  "baseline_branch": "frontend-ui-ux-enhancements",
+  "baseline_head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "created_at": "2026-12-30",
+  "source_access_date": "2026-12-30",
+  "total_deliverables_including_manifest": 13,
+  "counts": {
+    "legacy_destinations_covered": 15,
+    "total_candidates": 60,
+    "eligible_ready": 59,
+    "publishable": 43,
+    "publishable_with_advisory": 16,
+    "informational_only": 1,
+    "unique_sources": 140,
+    "image_remediation_rows": 90,
+    "collection_item_image_rows": 18,
+    "cims_entity_image_rows": 72,
+    "verified_commons_replacement_candidates": 17,
+    "live_slugs_checked_zero_collisions": 297
+  },
+  "validation_checks_passed": {
+    "all_15_destinations_present": true,
+    "min_3_eligible_per_destination": true,
+    "zero_duplicate_slugs_in_batch": true,
+    "zero_collisions_with_297_live_slugs": true,
+    "zero_duplicate_names_in_same_district": true,
+    "all_live_db_enums_valid": true,
+    "all_state_district_fks_verified": true,
+    "all_source_ids_resolved": true,
+    "jaipur_joypur_namesake_guard_passed": true,
+    "umiam_lake_ri_bhoi_exclusion_passed": true,
+    "json_csv_counts_reconciled": true
+  },
+  "files": [
+    {
+      "filename": "PHASE_1_FINAL_RESEARCH_REPORT.md",
+      "bytes": 13165,
+      "sha256": "fb46a65dd84bc3a8538384446bb36138072e5560c92ca2c8ffa1712fc3d7a6d4"
+    },
+    {
+      "filename": "pan_india_destination_candidates.json",
+      "bytes": 144608,
+      "sha256": "14e774434ea124c52daaa4c2fc24b78c299b25674c3ac40693c0b87dec574970"
+    },
+    {
+      "filename": "pan_india_destination_candidates.csv",
+      "bytes": 46351,
+      "sha256": "2cfd7e2a8a0705e801882fa03a59763ee5c292ee6f2491e8574da95fe5abc590"
+    },
+    {
+      "filename": "source_provenance_register.json",
+      "bytes": 78028,
+      "sha256": "5093d0c54b7085315cc291ad61ea7e6eff01a6e73f485d3d01297ccfa8a1ff36"
+    },
+    {
+      "filename": "source_provenance_register.csv",
+      "bytes": 25293,
+      "sha256": "64537961f4e0a5bac979379e1ea912786f93bd6e31cddb9ee7521232c0091c03"
+    },
+    {
+      "filename": "canonical_destination_mapping.json",
+      "bytes": 9157,
+      "sha256": "8721417dee64235ab64d4afe91ee1a7e566b4ce8a47d492cf70b43c4b2734780"
+    },
+    {
+      "filename": "search_alias_and_route_matrix.md",
+      "bytes": 6731,
+      "sha256": "e58475be12d98558798ae4b993e9b618c0a1e58ea57846c929d1ae8d64b05efa"
+    },
+    {
+      "filename": "administrative_verification_register.md",
+      "bytes": 7394,
+      "sha256": "c9a966a805204d9b9ac80c6d7134180384f555427f6a383a1d053ebfc93c0702"
+    },
+    {
+      "filename": "image_remediation_register.csv",
+      "bytes": 56878,
+      "sha256": "3de0e1fce4bb4acf8ecf98b225ea8e22a2de546ee75a4777db3d0b78b7720b9b"
+    },
+    {
+      "filename": "image_remediation_evidence.md",
+      "bytes": 6656,
+      "sha256": "cdf5c055220c0c54b1a1fe126be867cf360f8901d7cb322675392048a6875c8d"
+    },
+    {
+      "filename": "live_schema_mapping.md",
+      "bytes": 4614,
+      "sha256": "154fd40db034c7996fe56fb19f2bab6bd8a7276f2964c87eec31a743468f9118"
+    },
+    {
+      "filename": "phase_2_integration_readiness.md",
+      "bytes": 5028,
+      "sha256": "7dbdefb9055e45bed132d8e28090f3ff7f72301f7643f841bfb70d51e2eea0af"
+    }
+  ]
+}

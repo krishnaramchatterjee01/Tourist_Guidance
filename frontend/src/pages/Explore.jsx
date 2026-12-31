@@ -2,7 +2,6 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { getDestinations } from '../services/api';
 import DestinationModal from '../components/DestinationModal';
 import SmartImage from '../components/common/SmartImage';
-import ExploreFeaturesHero from '../components/ExploreFeaturesHero';
 import { useCardReveal } from '../hooks/useCardReveal';
 import { useHeadingReveal } from '../hooks/useHeadingReveal';
 
@@ -87,10 +86,7 @@ export default function Explore() {
 
   return (
     <div className="explore-page" ref={containerRef}>
-      {/* ===== PHASE 1: CINEMATIC FEATURE CARD EXPERIENCE ===== */}
-      <ExploreFeaturesHero />
-
-      {/* ===== DIRECTORY HERO ===== */}
+      {/* ===== DIRECTORY HERO (ExploreFeaturesHero relocated to /discover in Phase 2) ===== */}
       <header className="directory-hero" ref={heroRef}>
         <div className="ambient-glow">
           <div className="glow-1"></div>
@@ -100,7 +96,7 @@ export default function Explore() {
 
         <div className="directory-hero-content">
           <span className="directory-badge">Curated Indian Travel Experiences</span>
-          <h2 className="directory-title">Discover Your Next Adventure</h2>
+          <h1 className="directory-title">Discover Your Next Adventure</h1>
           <p className="directory-subtitle">
             Explore breathtaking getaways across India, curated by landscape and travel style.
           </p>

@@ -163,6 +163,35 @@
   margin-top: 36px;
 }
 
+.credits-section {
+  margin-top: 56px;
+}
+
+.credits-section-header {
+  max-width: 780px;
+  margin-bottom: 24px;
+}
+
+.credits-section-title {
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  margin: 0 0 10px;
+  color: var(--text-primary, #111827);
+}
+
+.credits-section-subtitle {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #4b5563);
+  margin: 0;
+}
+
+.credits-thumb-wrap-landscape {
+  aspect-ratio: 3 / 2;
+}
+
 [data-theme="dark"] .credits-page {
   background: var(--bg-primary, #0b0e14);
   color: var(--text-primary, #f3f4f6);

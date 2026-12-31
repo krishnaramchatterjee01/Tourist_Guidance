@@ -1,0 +1,146 @@
+{
+  "initiative": "pan-india-discovery-access-recovery",
+  "phase": "phase-2",
+  "generated_at": "2026-12-30",
+  "verdict": "PARTIALLY_INTEGRATED",
+  "branch": "frontend-ui-ux-enhancements",
+  "head": "e20028572a1e9979daa8ded57869ca0c17ba0c9c",
+  "git_writes_executed": 0,
+  "schema_migrations_executed": 0,
+  "counts": {
+    "candidates_validated": 60,
+    "candidates_publishable": 43,
+    "candidates_publishable_with_advisory": 16,
+    "candidates_informational_only": 1,
+    "candidates_directions_disabled": 4,
+    "sources_validated": 140,
+    "db_tourist_places_inserted": 0,
+    "db_sources_inserted": 0,
+    "db_district_hqs_updated": 0,
+    "db_image_replacements_applied": 0,
+    "commons_replacements_live_verified": 5,
+    "sub_batches": {
+      "batch_01": {
+        "preflight": "PASS",
+        "validated": 12,
+        "committed": 0,
+        "status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS"
+      },
+      "batch_02": {
+        "preflight": "PASS",
+        "validated": 16,
+        "committed": 0,
+        "status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS"
+      },
+      "batch_03": {
+        "preflight": "PASS",
+        "validated": 16,
+        "committed": 0,
+        "status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS"
+      },
+      "batch_04": {
+        "preflight": "PASS",
+        "validated": 16,
+        "committed": 0,
+        "status": "BLOCKED_NO_SANCTIONED_WRITE_CREDENTIALS"
+      }
+    },
+    "tests": {
+      "frontend_unit_tests": "121/121 PASS (20 suites)",
+      "backend_alias_tests": "4/4 PASS (1 suite)",
+      "backend_full_suite": "NOT RUN (requires isolated test DB env)",
+      "vite_production_build": "PASS",
+      "live_search_alias_api_checks": "24/24 PASS (0 .html URLs)",
+      "live_shared_api_checks": "6/6 PASS",
+      "playwright_viewports_checked": 6,
+      "physical_smartphone_uat": "NOT TESTED"
+    }
+  },
+  "blockers": [
+    "Missing sanctioned live MySQL write credentials (explore_ctdms_importer / explore_cims_admin) in environment.",
+    "collection_items (ids 18, 19, 23, 29, 48, 49) lack attribution/license columns, have place_id=NULL, and are outside CIMS entity_type ENUM (left unchanged per Section 9.5)."
+  ],
+  "files_count": 16,
+  "files": [
+    {
+      "path": "PHASE_2_FINAL_IMPLEMENTATION_REPORT.md",
+      "bytes": 10548,
+      "sha256": "e39d5353a4f233717338bd45119af86c308378776330497d1668097bc0a0be65"
+    },
+    {
+      "path": "phase2_administrative_corrections.csv",
+      "bytes": 1954,
+      "sha256": "42d8313b2c95e132cab4054e5bce02a8bb352c5482469ce10c3285900be001f7"
+    },
+    {
+      "path": "phase2_batch_validation/batch_01.json",
+      "bytes": 5431,
+      "sha256": "50fe473895906eb1a2320cfa22f1a4f6d5515c445746808851df7ae496179da9"
+    },
+    {
+      "path": "phase2_batch_validation/batch_02.json",
+      "bytes": 7313,
+      "sha256": "8d542b70c16d96e2b952195c3746b87eea97e0ca112e379410b277eedb38dfb0"
+    },
+    {
+      "path": "phase2_batch_validation/batch_03.json",
+      "bytes": 7015,
+      "sha256": "5cfe66b8ca3ed070a6215a93c85ea663640ba0c7f4f8469ba205b2967f127b0b"
+    },
+    {
+      "path": "phase2_batch_validation/batch_04.json",
+      "bytes": 7394,
+      "sha256": "3bc5bc24c10febbf91fea1bbf4e3b4ebc8252f8b67bb151f993862f0f08d4ba6"
+    },
+    {
+      "path": "phase2_candidate_database_mapping.csv",
+      "bytes": 9830,
+      "sha256": "48fb36e649db0a7fbbe8478bd5cb5ec81adfc0f8ad8d1118e3ce864eee2f1615"
+    },
+    {
+      "path": "phase2_candidate_integration_manifest.json",
+      "bytes": 43254,
+      "sha256": "927ec219ab2bfd7288842379d11a8f80d12c6bad62a4632cee6e9f6714a76876"
+    },
+    {
+      "path": "phase2_database_prechange_snapshot/prechange_snapshot.json",
+      "bytes": 5092,
+      "sha256": "193ab18653fa2222a10878fca888bfaf4368968c1f6b663986c227e3ba7ad954"
+    },
+    {
+      "path": "phase2_database_prechange_snapshot/ROLLBACK_PROCEDURE.md",
+      "bytes": 1128,
+      "sha256": "7b69a6cf643cd4a4a125df5ac0760f5d3a7b424f144e7bad725856f3350cf632"
+    },
+    {
+      "path": "phase2_image_remediation_report.csv",
+      "bytes": 5516,
+      "sha256": "4eaf21032ee3e0aaca746b388d23677af99b278e016d6b68c6cc7167a5482000"
+    },
+    {
+      "path": "phase2_regression_report.md",
+      "bytes": 2109,
+      "sha256": "a4f6fc964322c8cd75ce59d8f142952708293c7a5d2700d9f4d0eea5ce769508"
+    },
+    {
+      "path": "phase2_route_migration_report.md",
+      "bytes": 2603,
+      "sha256": "42cddb9a8708476e86820f470a9bfbf9e27a296d0527f90309a35c7e2eee4064"
+    },
+    {
+      "path": "phase2_search_alias_validation.csv",
+      "bytes": 2613,
+      "sha256": "25bf1f03b7d225ffc6e2b0d502e5c10bcdef5ca8aadf51dbdc8b758b5e6dcf51"
+    },
+    {
+      "path": "phase2_source_integration_report.csv",
+      "bytes": 15168,
+      "sha256": "01aea01db2c8655e6a350d732b0ec4ed94911ac88b1a770840cb79d545b93dfc"
+    },
+    {
+      "path": "phase2_test_results.md",
+      "bytes": 4754,
+      "sha256": "a77b4eb6692639123959c633af7de33cc89147732ca9ff28f9aacca84187325a"
+    }
+  ]
+}

@@ -20,6 +20,10 @@ describe('Phase 1 Route Scroll Policy, History Restoration & Lock Coordination',
   test('getLogicalPageKey distinguishes legacy query-routed states and districts while grouping same-list filters', () => {
     assert.equal(getLogicalPageKey('/', ''), 'home');
     assert.equal(getLogicalPageKey('/index.html', ''), 'home');
+    assert.equal(getLogicalPageKey('/discover', ''), 'discover');
+    assert.equal(getLogicalPageKey('/explore', ''), 'explore');
+    assert.equal(getLogicalPageKey('/explore.html', ''), 'explore');
+    assert.equal(getLogicalPageKey('/explore/perfect-match', ''), 'perfect-match');
 
     // Legacy state URLs distinguish ?state=
     assert.equal(getLogicalPageKey('/west-bengal.html', ''), 'state-directory:west-bengal');

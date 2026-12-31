@@ -258,11 +258,11 @@ export default function PerfectMatch() {
       (facets.availableEntryFeeOptions?.length || 0) > 0);
 
   return (
-    <div className="pm-page">
+    <main className="pm-page">
       <div className="pm-container">
         <nav className="pm-breadcrumb" aria-label="Breadcrumb">
-          <Link to="/explore" className="pm-breadcrumb-link">
-            &larr; Back to Explore
+          <Link to="/discover" className="pm-breadcrumb-link">
+            &larr; Back to Discover
           </Link>
         </nav>
 
@@ -306,7 +306,7 @@ export default function PerfectMatch() {
           <div className="pm-state-card">
             <h2>No Preference Options Available</h2>
             <p>There are currently no publicly available destination preference options to search.</p>
-            <Link to="/explore" className="btn pm-secondary-btn">Return to Explore</Link>
+            <Link to="/discover" className="btn pm-secondary-btn">Return to Discover</Link>
           </div>
         )}
 
@@ -776,6 +776,6 @@ export default function PerfectMatch() {
           </section>
         )}
       </div>
-    </div>
+    </main>
   );
 }

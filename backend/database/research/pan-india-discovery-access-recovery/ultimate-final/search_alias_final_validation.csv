@@ -1,0 +1,25 @@
+search_input,top_url,result_count,result,notes
+udaipur,/state/rajasthan/udaipur,2,PASS,No .html
+city of lakes,/state/rajasthan/udaipur,2,PASS,No .html
+rishikesh,/state/uttarakhand/dehradun/places?search=rishikesh,4,PASS,"Dehradun, Tehri Garhwal, Pauri Garhwal + Uttarakhand"
+hampi,/state/karnataka/vijayanagara/places?search=hampi,2,PASS,Vijayanagara canonical
+munnar,/state/kerala/idukki/places?search=munnar,2,PASS,Idukki canonical
+andaman islands,/state/andaman-and-nicobar-islands,3,PASS,UT + South + N&M Andaman
+sri vijaya puram,/state/andaman-and-nicobar-islands/south-andaman,2,PASS,Official Sept 2024 name
+port blair,/state/andaman-and-nicobar-islands/south-andaman,2,PASS,Legacy alias -> South Andaman
+ladakh,/state/ladakh,2,PASS,UT Ladakh distinct from Leh district
+leh ladakh,/state/ladakh/leh,2,PASS,District Leh ranked first
+goa,/state/goa,6,PASS,"State + North Goa, South Goa, Kushavati"
+kushavati,/state/goa/kushavati,1,PASS,Dec 2025 Goa district
+varanasi,/state/uttar-pradesh/varanasi,2,PASS,UP Varanasi
+kashi,/state/uttar-pradesh/varanasi,6,PASS,Varanasi first; Kashipur excluded
+manali,/state/himachal-pradesh/kullu/places?search=manali,1,PASS,Kullu canonical
+jaipur,/state/rajasthan/jaipur,2,PASS,Joypur/WB excluded
+pink city,/state/rajasthan/jaipur,2,PASS,Joypur/WB excluded
+alleppey,/state/kerala/alappuzha,1,PASS,Official alias of Alappuzha
+alappuzha,/state/kerala/alappuzha,1,PASS,Canonical district
+amritsar,/state/punjab/amritsar,2,PASS,Punjab district
+shillong,/state/meghalaya/east-khasi-hills,2,PASS,East Khasi Hills
+umiam lake,/state/meghalaya/ri-bhoi,1,PASS,Ri Bhoi only (not East Khasi Hills)
+jaisalmer,/state/rajasthan/jaisalmer,2,PASS,Rajasthan district
+gokarna,/state/karnataka/uttara-kannada/places?search=gokarna,1,PASS,Uttara Kannada canonical

@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 
 import Home from './pages/Home';
+import Discover from './pages/Discover';
 import Explore from './pages/Explore';
 import PerfectMatch from './pages/PerfectMatch';
 import States from './pages/States';
@@ -221,7 +222,10 @@ export default function App() {
         <Route path="/" element={<Home />} />
         <Route path="/index.html" element={<Home />} />
 
-        {/* Explore */}
+        {/* Discover (Phase 2 — Relocated ExploreFeaturesHero 5-card suite) */}
+        <Route path="/discover" element={<Discover />} />
+
+        {/* Explore (Transitional Legacy Directory retained during Phase 2; Perfect Match protected) */}
         <Route path="/explore" element={<Explore />} />
         <Route path="/explore.html" element={<Explore />} />
         <Route path="/explore/perfect-match" element={<PerfectMatch />} />

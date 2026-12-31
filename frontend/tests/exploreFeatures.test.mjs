@@ -76,8 +76,10 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
     assert.equal(computeFeatureDeckMetrics(1440).cardHeight, 468);
   });
 
-  test('Explore.jsx mounts ExploreFeaturesHero with once-only entrance, enlarged cards, and safe Perfect Match navigation', () => {
+  test('Discover.jsx hosts ExploreFeaturesHero with once-only entrance, enlarged cards, and safe Perfect Match navigation while Explore.jsx retains legacy directory', () => {
     const mainJsx = fs.readFileSync(path.join(frontendRoot, 'src', 'main.jsx'), 'utf8');
+    const appSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'App.jsx'), 'utf8');
+    const discoverSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'Discover.jsx'), 'utf8');
     const exploreSrc = fs.readFileSync(path.join(frontendRoot, 'src', 'pages', 'Explore.jsx'), 'utf8');
     const heroSrc = fs.readFileSync(
       path.join(frontendRoot, 'src', 'components', 'ExploreFeaturesHero.jsx'),
@@ -93,12 +95,17 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
     );
 
     assert.equal(mainJsx.includes("./styles/exploreFeatures.css"), true);
+    assert.match(appSrc, /path="\/discover"/);
+    assert.match(appSrc, /<Discover \/>/);
+    assert.match(discoverSrc, /<ExploreFeaturesHero \/>/);
 
-    // Explore.jsx renders feature showcase ABOVE existing directory-hero & #explore-grid
-    const featPos = exploreSrc.indexOf('<ExploreFeaturesHero />');
+    // Phase 2 relocation: ExploreFeaturesHero mounts solely on /discover (no double mount)
+    assert.equal(exploreSrc.includes('<ExploreFeaturesHero />'), false);
+
+    // Transitional Phase 2 preservation: Explore.jsx retains directory-hero, search, and #explore-grid
     const dirPos = exploreSrc.indexOf('className="directory-hero"');
     const gridPos = exploreSrc.indexOf('id="explore-grid"');
-    assert.ok(featPos > 0 && dirPos > featPos && gridPos > dirPos);
+    assert.ok(dirPos > 0 && gridPos > dirPos);
     assert.match(exploreSrc, /id="explore-search-input"/);
     assert.match(exploreSrc, /family:\s*'explore-card'/);
 

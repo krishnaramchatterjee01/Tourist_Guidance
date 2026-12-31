@@ -98,7 +98,12 @@ export default function Navbar() {
   };
 
   const isHomeActive = location.pathname === '/' || location.pathname === '/index.html';
-  const isExploreActive = location.pathname.startsWith('/explore');
+  const isDiscoverRoute =
+    location.pathname === '/discover' || location.pathname.startsWith('/discover/');
+  const isPerfectMatchRoute = location.pathname === '/explore/perfect-match';
+  const isLegacyExploreRoute =
+    location.pathname === '/explore' || location.pathname === '/explore.html';
+  const isExploreActive = isDiscoverRoute || isPerfectMatchRoute || isLegacyExploreRoute;
   const isStatesActive =
     location.pathname.startsWith('/states') ||
     location.pathname.startsWith('/state') ||
@@ -148,7 +153,7 @@ export default function Navbar() {
             </li>
             <li>
               <NavLink
-                to="/explore"
+                to="/discover"
                 data-nav-theme="explore"
                 className={({ isActive }) => (isActive || isExploreActive ? 'active' : '')}
               >
@@ -243,7 +248,7 @@ export default function Navbar() {
           Top Places
         </NavLink>
         <NavLink
-          to="/explore"
+          to="/discover"
           data-nav-theme="explore"
           onClick={closeMobileMenuForNav}
           className={({ isActive }) => `mobile-nav-link ${isActive || isExploreActive ? 'active' : ''}`}

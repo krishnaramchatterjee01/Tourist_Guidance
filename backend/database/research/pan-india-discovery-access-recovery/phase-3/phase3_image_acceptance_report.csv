@@ -1,0 +1,7 @@
+asset,target,current,status,notes
+"Homepage Discovery (12 categories, 108 variants)",frontend/public/images/discovery/,AVIF/WebP/JPEG + discoveryImageCredits.json,ACCEPTED_INTACT,108/108 verified by homeDiscoveryCategories.test.mjs
+Golden Temple (top-places #18 & home-top-slider #48),"collection_items:18,48",Golden_Temple_Madikeri.jpg (WRONG STATE),DEFERRED_BLOCKED_NO_ATTRIBUTION_SCHEMA,"place_id=NULL; outside CIMS ENUM; Phase 2 verified File:Harmandir_Sahib,_Amritsar,_India.jpg (CC BY-SA 4.0)"
+India Gate (top-places #19 & home-top-slider #49),"collection_items:19,49",MoT media briefing event photo,DEFERRED_BLOCKED_NO_ATTRIBUTION_SCHEMA,"place_id=NULL; outside CIMS ENUM; Phase 2 verified File:Delhi,_India,_India_Gate.jpg (CC BY 4.0, 3072x2048)"
+Qutub Minar (top-places #23),collection_items:23,Minister surprise visit photo,DEFERRED_BLOCKED_NO_ATTRIBUTION_SCHEMA,"place_id=NULL; outside CIMS ENUM; Phase 2 verified File:Qutb_Minar_,_Delhi.JPG (CC BY-SA 3.0)"
+Varanasi Ghats (top-places #29),collection_items:29,Sulabh toilet inauguration photo,DEFERRED_BLOCKED_NO_ATTRIBUTION_SCHEMA,"place_id=NULL; outside CIMS ENUM; Phase 2 verified File:Evening_Ganga_Aarti,_at_Dashashwamedh_ghat,_Varanasi.jpg (CC BY 2.0)"
+"Indian Museum, Kolkata (tp.id=47, ei_id=3013)",tourist_places:47,Ambika Soni Gurgaon GODL-India photo,BLOCKED_NO_CIMS_WRITE_CREDENTIALS,"CIMS-eligible; Phase 2 verified File:Indian_Museum,_Kolkata,_India.jpg (CC BY 4.0) + CC0 alt"

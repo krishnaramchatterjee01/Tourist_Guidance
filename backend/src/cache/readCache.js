@@ -388,6 +388,7 @@ export const CACHE_KEYS = {
     `places:list:cat=${category}:page=${page}:limit=${limit}:fields=${fields}`,
   placeById: (idOrSlug) => `places:by_id:${String(idOrSlug).toLowerCase()}`,
   collection: (name) => `collections:${name}`,
+  collectionImageCredits: () => 'collections:image-credits:v1',
   recommendationCatalog: () => 'recommendations:catalog:v1',
   recommendationFacets: () => 'recommendations:facets:v1'
 };

@@ -88,6 +88,7 @@ router.get('/places/:id', placeController.getPlaceById);
 router.get('/destinations', collectionController.getDestinations);
 router.get('/top-places', collectionController.getTopPlaces);
 router.get('/featured', collectionController.getFeatured);
+router.get('/credits/collection-items', collectionController.getCollectionImageCredits);
 
 // ==========================================
 // 6. Global Search
