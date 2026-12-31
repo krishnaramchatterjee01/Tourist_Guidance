@@ -44,6 +44,9 @@ export function getLogicalPageKey(pathname = '/', search = '') {
   if (normalizedPath === '/explore/perfect-match') {
     return 'perfect-match';
   }
+  if (normalizedPath === '/explore/hidden-gems') {
+    return 'hidden-gems';
+  }
   if (normalizedPath === '/states' || normalizedPath === '/states.html') {
     return 'states';
   }

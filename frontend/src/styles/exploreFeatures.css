@@ -77,8 +77,9 @@
   object-position: center;
   display: block;
   opacity: 0.32;
-  filter: blur(1px) saturate(1.06) contrast(1.04);
+  filter: saturate(1.06) contrast(1.04);
   animation: ef-bg-drift 28s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 [data-theme="dark"] .ef-bg-img {
@@ -196,6 +197,8 @@
   inset: 0;
   margin: auto;
   transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
   transition:
     transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -223,18 +226,33 @@
   overflow: hidden;
   background: #101720;
   box-shadow: var(--ef-card-shadow);
+  contain: layout style;
   transform: translate3d(0, 0, 0);
-  filter: brightness(var(--ef-card-brightness, 1));
   transition:
     transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1),
-    filter 420ms ease;
+    box-shadow 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Pure GPU-composited flank dimming overlay (replaces expensive per-frame filter: brightness) */
+.ef-card-surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: #060b10;
+  opacity: var(--ef-card-dim, 0);
+  transition: opacity 420ms ease;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .ef-card-slot.is-expanded .ef-card-surface {
   transform: translate3d(0, -14px, 0);
   box-shadow: var(--ef-card-shadow-hover);
-  filter: brightness(1);
+}
+
+.ef-card-slot.is-expanded .ef-card-surface::after {
+  opacity: 0;
 }
 
 .ef-card-media {
@@ -333,10 +351,8 @@
   height: 26px;
   padding: 0 9px;
   border-radius: 9999px;
-  background: rgba(8, 13, 20, 0.56);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(8, 13, 20, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   color: rgba(255, 255, 255, 0.94);
   font-family: var(--font-ui, 'DM Sans', sans-serif);
   font-size: 0.72rem;
@@ -349,11 +365,9 @@
   align-items: center;
   padding: 4px 10px;
   border-radius: 9999px;
-  background: rgba(8, 13, 20, 0.52);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.88);
+  background: rgba(8, 13, 20, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.9);
   font-family: var(--font-ui, 'DM Sans', sans-serif);
   font-size: 0.7rem;
   font-weight: 500;
@@ -693,6 +707,7 @@
   .ef-bg-plane,
   .ef-card-slot,
   .ef-card-surface,
+  .ef-card-surface::after,
   .ef-card-img,
   .ef-card-details,
   .ef-card-highlight-item {

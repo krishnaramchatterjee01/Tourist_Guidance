@@ -390,7 +390,12 @@ export const CACHE_KEYS = {
   collection: (name) => `collections:${name}`,
   collectionImageCredits: () => 'collections:image-credits:v1',
   recommendationCatalog: () => 'recommendations:catalog:v1',
-  recommendationFacets: () => 'recommendations:facets:v1'
+  recommendationFacets: () => 'recommendations:facets:v1',
+  hiddenGemsCatalog: () => 'hidden-gems:catalog:v1',
+  hiddenGemsList: ({ interests = [], state = '', district = '', season = '', page = 1, limit = 12 } = {}) =>
+    `hidden-gems:list:i=${interests.join(',')}:s=${state}:d=${district}:se=${season}:p=${page}:l=${limit}`,
+  hiddenGemsFacets: ({ interests = [], state = '', district = '', season = '' } = {}) =>
+    `hidden-gems:facets:i=${interests.join(',')}:s=${state}:d=${district}:se=${season}`
 };
 
 export const readCache = new BoundedReadCache();

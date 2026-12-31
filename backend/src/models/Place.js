@@ -423,6 +423,132 @@ export class PlaceModel {
     });
   }
 
+  static async getHiddenGemsCandidates({ poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
+    return withSchemaRetry(async () => {
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      const { enrichedColumns, hasPublicAccessStatus } = capabilities;
+
+      if (!enrichedColumns) {
+        const err = new Error('Hidden Gems classification metadata is unavailable for the active schema.');
+        err.statusCode = 503;
+        err.code = 'HIDDEN_GEMS_UNAVAILABLE';
+        throw err;
+      }
+
+      const statusPlaceholders = PUBLIC_VISITABLE_STATUSES.map(() => '?').join(', ');
+      const accessSelect = hasPublicAccessStatus
+        ? 'p.public_access_status,'
+        : `'unconfirmed' AS public_access_status,`;
+
+      const sql = `
+        SELECT p.id,
+               p.state_id,
+               p.district_id,
+               p.name,
+               p.slug,
+               p.category,
+               p.secondary_categories,
+               p.location,
+               p.nearest_town_village,
+               p.description,
+               p.about_text,
+               p.highlights,
+               p.cultural_natural_significance,
+               p.things_to_do,
+               p.nearby_attractions_json,
+               p.best_time_to_visit,
+               p.publication_status,
+               ${accessSelect}
+               p.travel_advisory_status,
+               p.physical_accessibility,
+               p.safety_notes,
+               p.visitor_info_json,
+               p.accessibility_details_json,
+               p.is_popular,
+               p.is_offbeat,
+               p.is_top_rated,
+               p.display_order,
+               p.image_url AS local_image_url,
+               s.name AS state_name,
+               s.slug AS state_slug,
+               d.name AS district_name,
+               d.slug AS district_slug,
+               i.id AS online_image_id,
+               i.display_url AS online_image_url,
+               COALESCE(i.thumbnail_url, i.display_url) AS online_thumbnail_url,
+               i.provider_name AS image_provider,
+               i.photographer_name AS image_photographer,
+               i.license_name AS image_license,
+               i.license_url AS image_license_url,
+               i.attribution_text AS image_attribution,
+               i.source_page_url AS image_source_url,
+               i.status AS image_status,
+               ib.id AS backup_online_image_id,
+               ib.display_url AS backup_image_url,
+               COALESCE(ib.thumbnail_url, ib.display_url) AS backup_thumbnail_url,
+               ib.provider_name AS backup_image_provider,
+               ib.photographer_name AS backup_image_photographer,
+               ib.license_name AS backup_image_license,
+               ib.license_url AS backup_image_license_url,
+               ib.attribution_text AS backup_image_attribution,
+               ib.source_page_url AS backup_image_source_url,
+               ib.status AS backup_image_status
+        FROM tourist_places p
+        LEFT JOIN states s ON p.state_id = s.id
+        LEFT JOIN districts d ON p.district_id = d.id
+        ${PLACE_IMAGE_JOINS}
+        WHERE p.is_offbeat = 1
+          AND p.publication_status IN (${statusPlaceholders})
+        ORDER BY p.name ASC, p.id ASC
+      `;
+
+      const [rows] = await queryWithTimeout(sql, [...PUBLIC_VISITABLE_STATUSES]);
+      const deduped = new Map();
+      for (const row of rows || []) {
+        const id = Number(row?.id);
+        if (!Number.isSafeInteger(id) || id <= 0) continue;
+        if (!deduped.has(id)) {
+          deduped.set(id, row);
+        }
+      }
+      return Array.from(deduped.values());
+    });
+  }
+
+  static async getSourcesByPlaceIds(placeIds = [], { poolOverride = null } = {}) {
+    const cleanIds = Array.from(
+      new Set(
+        (Array.isArray(placeIds) ? placeIds : [])
+          .map((v) => Number(v))
+          .filter((n) => Number.isSafeInteger(n) && n > 0)
+      )
+    );
+    if (cleanIds.length === 0) return [];
+    const pool = poolOverride || getPool();
+    return withSchemaRetry(async () => {
+      const { hasSources } = await this.hasEnrichmentSchema(pool);
+      if (!hasSources) return [];
+      const placeholders = cleanIds.map(() => '?').join(', ');
+      const [rows] = await queryWithTimeout(
+        `SELECT id,
+                place_id,
+                source_title,
+                source_url,
+                publisher,
+                source_type,
+                publication_date,
+                accessed_at,
+                last_verified_at
+           FROM tourist_place_sources
+          WHERE place_id IN (${placeholders})
+          ORDER BY place_id ASC, id ASC`,
+        cleanIds
+      );
+      return rows || [];
+    });
+  }
+
   static async getByStateSlug(stateSlug, { fields = 'summary' } = {}) {
     if (!stateSlug) return [];
     const pool = getPool();

@@ -197,6 +197,37 @@ export async function findPerfectMatches(preferences, { signal } = {}) {
 }
 
 // ==========================================
+// 6c. Hidden Gems Discovery (Read-Only)
+// ==========================================
+export async function getHiddenGems({ interests = [], state = '', district = '', season = '', page = 1, limit = 12, signal } = {}) {
+  const params = new URLSearchParams();
+  if (Array.isArray(interests) && interests.length > 0) {
+    params.set('interests', interests.join(','));
+  }
+  if (state) params.set('state', state);
+  if (district) params.set('district', district);
+  if (season) params.set('season', season);
+  if (page) params.set('page', String(page));
+  if (limit) params.set('limit', String(limit));
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await request(`/hidden-gems${qs}`, { signal });
+  return res.data || null;
+}
+
+export async function getHiddenGemsFacets({ interests = [], state = '', district = '', season = '', signal } = {}) {
+  const params = new URLSearchParams();
+  if (Array.isArray(interests) && interests.length > 0) {
+    params.set('interests', interests.join(','));
+  }
+  if (state) params.set('state', state);
+  if (district) params.set('district', district);
+  if (season) params.set('season', season);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await request(`/hidden-gems/facets${qs}`, { signal });
+  return res.data || null;
+}
+
+// ==========================================
 // 7. Centralized Image Management System (CIMS)
 // ==========================================
 export async function reportImageFailure(imageId, reason = 'Client image load failure') {

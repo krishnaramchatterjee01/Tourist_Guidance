@@ -44,6 +44,10 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
       if (card.id === 'perfect-match') {
         assert.equal(card.isAvailable, true);
         assert.equal(card.futureRoute, '/explore/perfect-match');
+      } else if (card.id === 'hidden-gems') {
+        assert.equal(card.isAvailable, true);
+        assert.equal(card.futureRoute, '/explore/hidden-gems');
+        assert.equal(/meghalaya|nongriat/i.test(card.locationLabel), false);
       } else {
         assert.equal(Boolean(card.isAvailable), false);
       }
@@ -190,8 +194,24 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
       { type: 'toggle-preview', route: null }
     );
 
-    // 4. All other four cards retain non-navigating preview behavior even when centered & ready
-    for (const card of otherCards) {
+    // 4. Card 02 (Hidden Gems) is now navigable; Cards 03–05 remain non-navigating previews
+    const hiddenGems = EXPLORE_FEATURES.find((f) => f.id === 'hidden-gems');
+    const previewOnlyCards = otherCards.filter((f) => f.id !== 'hidden-gems');
+
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: hiddenGems, offset: 0, stage: 'ready' }),
+      { type: 'navigate', route: '/explore/hidden-gems' }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: hiddenGems, offset: 0, stage: 'ready', isDragging: true }),
+      { type: 'ignore', route: null }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: hiddenGems, offset: 1, stage: 'ready' }),
+      { type: 'focus', route: null }
+    );
+
+    for (const card of previewOnlyCards) {
       assert.deepEqual(
         resolveFeatureCardAction({ feature: card, offset: 0, stage: 'ready' }),
         { type: 'toggle-preview', route: null },

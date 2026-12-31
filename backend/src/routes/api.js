@@ -7,6 +7,7 @@ import collectionController from '../controllers/collectionController.js';
 import searchController from '../controllers/searchController.js';
 import imageController from '../controllers/imageController.js';
 import recommendationController from '../controllers/recommendationController.js';
+import hiddenGemsController from '../controllers/hiddenGemsController.js';
 import {
   requireAdminAuth,
   getAdminAuthStatus,
@@ -100,6 +101,12 @@ router.get('/search', searchController.search);
 // ==========================================
 router.get('/recommendations/facets', recommendationController.getRecommendationFacets);
 router.post('/recommendations/match', recommendationController.postRecommendationMatch);
+
+// ==========================================
+// 6c. Hidden Gems Discovery (Read-Only)
+// ==========================================
+router.get('/hidden-gems/facets', hiddenGemsController.getHiddenGemsFacets);
+router.get('/hidden-gems', hiddenGemsController.getHiddenGems);
 
 // ==========================================
 // 7. Centralized Image Management System (CIMS)

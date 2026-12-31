@@ -173,20 +173,21 @@ export default function ExploreFeaturesHero() {
         headerRefs.current.tagline
       ].filter(Boolean);
 
-      // Prepare Stage A starting poses synchronously before first paint (zero flash)
+      // Prepare starting poses ALREADY spread in their 3D coverflow slots
+      // so the 5-card deck never collapses to a single center card on mount.
       if (headerNodes.length) {
-        gsap.set(headerNodes, { y: 18, opacity: 0 });
+        gsap.set(headerNodes, { y: 14, opacity: 0 });
       }
       cards.forEach((cardEl, idx) => {
         const offset = resolveCircularOffset(idx, 0, FEATURE_CARDS_COUNT);
         const slot = getDeckSlotTransform(offset, m);
         gsap.set(cardEl, {
-          x: 0,
-          y: 44,
-          scale: 0.84,
-          rotationY: 0,
+          x: slot.x * 0.9,
+          y: 26,
+          scale: slot.scale * 0.94,
+          rotationY: slot.rotateY,
           transformPerspective: 1100,
-          opacity: 0,
+          opacity: slot.opacity * 0.25,
           zIndex: slot.zIndex
         });
       });
@@ -194,9 +195,6 @@ export default function ExploreFeaturesHero() {
       const tl = gsap.timeline({
         onComplete: () => {
           hasExploreEntrancePlayedThisSession = true;
-          // Header nodes have no React inline transform/opacity, so clearing is safe.
-          // Cards keep GSAP's exact final assembled transforms until React overwrites
-          // style.transform/opacity/zIndex in the single "ready" commit (0px delta, zero jump).
           if (headerNodes.length) {
             gsap.set(headerNodes, { clearProps: 'transform,opacity,translate,rotate,scale' });
           }
@@ -212,46 +210,34 @@ export default function ExploreFeaturesHero() {
           {
             y: 0,
             opacity: 1,
-            duration: 0.5,
-            stagger: 0.06,
+            duration: 0.46,
+            stagger: 0.05,
             ease: 'power3.out'
           },
           0.02
         );
       }
 
-      // Stage A: staggered vertical entrance into condensed deck center
-      tl.to(
-        cards,
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.52,
-          stagger: 0.075,
-          ease: 'power3.out'
-        },
-        0.08
-      );
-
-      // Stage B: coordinated fan-out assembly into exact 3D coverflow slots
-      // matching React's stage="ready" transform geometry and perspective
-      tl.call(() => setStage('assembling'), null, 0.58);
+      // Single coordinated settle directly into exact 3D coverflow slots
+      // (matching React's stage="ready" transform order: perspective -> translate -> scale -> rotateY)
       cards.forEach((cardEl, idx) => {
         const offset = resolveCircularOffset(idx, 0, FEATURE_CARDS_COUNT);
         const slot = getDeckSlotTransform(offset, m);
+        const centerOutDelay = 0.04 + Math.abs(offset) * 0.055;
         tl.to(
           cardEl,
           {
             x: slot.x,
+            y: 0,
             scale: slot.scale,
             rotationY: slot.rotateY,
             transformPerspective: 1100,
             opacity: slot.opacity,
             zIndex: slot.zIndex,
-            duration: 0.64,
-            ease: 'power3.inOut'
+            duration: 0.58,
+            ease: 'power3.out'
           },
-          0.6
+          centerOutDelay
         );
       });
     }, sectionRef);
@@ -579,19 +565,19 @@ export default function ExploreFeaturesHero() {
                 expandedId === feature.id;
               const isWrappingBack = wrappingCardId === feature.id;
 
+              const cardDim = isCenter || isExpanded ? 0 : Number((1 - geom.brightness).toFixed(2));
               const slotStyle =
                 stage === 'ready'
                   ? {
-                      transform: `translate3d(${
+                      transform: `perspective(1100px) translate3d(${
                         geom.x + (isDragging ? dragDeltaX * (isCenter ? 0.36 : 0.16) : 0)
-                      }px, 0, 0) scale(${geom.scale}) perspective(1100px) rotateY(${geom.rotateY}deg)`,
+                      }px, 0, 0) scale(${geom.scale}) rotateY(${geom.rotateY}deg)`,
                       zIndex: isExpanded ? 35 : isWrappingBack ? 2 : geom.zIndex,
-                      opacity: isWrappingBack ? 0.42 : geom.opacity,
-                      '--ef-card-brightness':
-                        isCenter || isExpanded ? 1 : geom.brightness
+                      opacity: isWrappingBack ? 0.22 : geom.opacity,
+                      '--ef-card-dim': cardDim
                     }
                   : {
-                      '--ef-card-brightness': isCenter ? 1 : geom.brightness
+                      '--ef-card-dim': isCenter ? 0 : Number((1 - geom.brightness).toFixed(2))
                     };
 
               return (

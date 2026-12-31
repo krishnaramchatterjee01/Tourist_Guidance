@@ -39,11 +39,12 @@ export const EXPLORE_FEATURES = Object.freeze([
     number: '02',
     targetPhase: 3,
     futureRoute: '/explore/hidden-gems',
+    isAvailable: true,
     kicker: 'Offbeat Sanctuaries',
     title: 'Hidden Gems',
-    locationLabel: 'Nongriat · Meghalaya',
+    locationLabel: 'Offbeat Discovery',
     description:
-      'Venture beyond crowded circuits into living-root forests, misted ridges, and quiet natural retreats.',
+      'Explore publicly eligible offbeat destinations with recorded seasonal guidance, access advisories, and transparent source notes.',
     highlights: Object.freeze([
       'Lesser-known Destinations',
       'Offbeat Tourist Experiences',
