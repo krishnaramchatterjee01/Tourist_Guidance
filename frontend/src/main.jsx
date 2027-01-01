@@ -14,6 +14,7 @@ import './styles/motion.css';
 import './styles/exploreFeatures.css';
 import './styles/perfectMatch.css';
 import './styles/hiddenGems.css';
+import './styles/travelPassport.css';
 import './styles/credits.css';
 import { initTouchFeedback } from './utils/touchFeedback';
 

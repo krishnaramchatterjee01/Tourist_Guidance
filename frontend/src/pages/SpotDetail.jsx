@@ -3,6 +3,8 @@ import { Link, useParams } from 'react-router-dom';
 import { getDistrictPlaceDetail, getPlaceById } from '../services/api';
 import SmartImage from '../components/common/SmartImage';
 import RestrictionBadge from '../components/common/RestrictionBadge';
+import VisitRecordModal from '../components/passport/VisitRecordModal';
+import passportStore from '../utils/passportStore';
 import {
   buildDistrictLandingPath,
   buildDistrictPlacesUrl,
@@ -98,6 +100,9 @@ export default function SpotDetail() {
   const [detail, setDetail] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [placeVisits, setPlaceVisits] = useState([]);
+  const [visitModalOpen, setVisitModalOpen] = useState(false);
+  const [passportFeedback, setPassportFeedback] = useState(null);
   const requestTrackerRef = useRef(createLatestRequestTracker());
   const pageRef = useRef(null);
 
@@ -172,6 +177,28 @@ export default function SpotDetail() {
       document.title = 'Destination Not Found — Explore India';
     }
   }, [spot, resolvedDistrictName, resolvedStateName, loading]);
+
+  useEffect(() => {
+    let active = true;
+    setVisitModalOpen(false);
+    setPassportFeedback(null);
+    if (!spot?.id) {
+      setPlaceVisits([]);
+      return undefined;
+    }
+    passportStore
+      .getVisitsByPlaceId(spot.id)
+      .then((rows) => {
+        if (active) setPlaceVisits(Array.isArray(rows) ? rows : []);
+      })
+      .catch(() => {
+        // Never break public destination pages when IndexedDB is unavailable or blocked
+        if (active) setPlaceVisits([]);
+      });
+    return () => {
+      active = false;
+    };
+  }, [spot?.id]);
 
   useCardReveal(pageRef, {
     family: 'accommodation-card',
@@ -248,6 +275,44 @@ export default function SpotDetail() {
 
   const visitorItems = extractVisitorInfoItems(spot);
   const googleMapsUrl = buildGoogleMapsDestinationUrl(spot, resolvedDistrictName, resolvedStateName);
+  const resolvedStateId = Number(spot.stateId);
+  const resolvedDistrictId = Number(spot.districtId || district?.id);
+  const isPassportEligible =
+    (spot.publicationStatus === 'publishable' || spot.publicationStatus === 'publishable_with_advisory') &&
+    Number.isSafeInteger(Number(spot.id)) &&
+    Number(spot.id) > 0 &&
+    Number.isSafeInteger(resolvedStateId) &&
+    resolvedStateId > 0 &&
+    Number.isSafeInteger(resolvedDistrictId) &&
+    resolvedDistrictId > 0;
+  const passportDestination = isPassportEligible
+    ? {
+        id: Number(spot.id),
+        name: spot.name,
+        slug: spot.slug,
+        category: spot.category || null,
+        stateId: resolvedStateId,
+        stateName: resolvedStateName,
+        stateSlug: resolvedStateSlug,
+        districtId: resolvedDistrictId,
+        districtName: resolvedDistrictName,
+        districtSlug: resolvedDistrictSlug
+      }
+    : null;
+
+  const handleSavePassportVisit = async (action) => {
+    if (action.mode !== 'create' || !passportDestination) return;
+    const res = await passportStore.createVisit(action.payload);
+    const updated = await passportStore.getVisitsByPlaceId(passportDestination.id);
+    setPlaceVisits(Array.isArray(updated) ? updated : []);
+    setPassportFeedback({
+      tone: res.status === 'idempotent' ? 'info' : 'success',
+      message:
+        res.status === 'idempotent'
+          ? 'This visit was already recorded in your Travel Passport.'
+          : `Saved visit to ${passportDestination.name} in your local Travel Passport.`
+    });
+  };
   const travelSafety = extractTravelAndSafetyData(spot);
   const transportItems = extractTransportItems(spot);
   const hotelCards = formatHotelCards(rawAccommodations, 6);
@@ -355,28 +420,64 @@ export default function SpotDetail() {
 
             {warning && <RestrictionBadge warning={warning} id="sd-restriction-note" />}
 
-            {googleMapsUrl && (
+            {(googleMapsUrl || passportDestination) && (
               <div className="sd-hero-actions">
-                <a
-                  href={googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="sd-gmaps-btn"
-                  id="sd-view-maps-btn"
-                  data-map-mode={
-                    spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
-                      ? 'search-only'
-                      : 'verified'
-                  }
-                >
-                  <MapPinIcon />
-                  <span>
-                    {spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
-                      ? 'Search on Google Maps'
-                      : 'View on Google Maps'}
-                  </span>
-                </a>
+                {googleMapsUrl && (
+                  <a
+                    href={googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sd-gmaps-btn"
+                    id="sd-view-maps-btn"
+                    data-map-mode={
+                      spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
+                        ? 'search-only'
+                        : 'verified'
+                    }
+                  >
+                    <MapPinIcon />
+                    <span>
+                      {spot.mapVerificationStatus === 'map_search_only' || spot.directionsEnabled === false
+                        ? 'Search on Google Maps'
+                        : 'View on Google Maps'}
+                    </span>
+                  </a>
+                )}
+                {passportDestination && (
+                  <button
+                    type="button"
+                    className="sd-passport-btn"
+                    id="sd-passport-visit-btn"
+                    onClick={() => setVisitModalOpen(true)}
+                  >
+                    <span aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="16" height="16">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        <polyline points="9 11 11.5 13.5 16 9" />
+                      </svg>
+                    </span>
+                    <span>
+                      {placeVisits.length > 0
+                        ? `Visited (${placeVisits.length}) — Log Again`
+                        : 'Mark as Visited'}
+                    </span>
+                  </button>
+                )}
               </div>
+            )}
+            {passportFeedback && (
+              <p
+                className={`tp-feedback tp-feedback-${passportFeedback.tone}`}
+                id="sd-passport-feedback"
+                role="status"
+                style={{ marginTop: '10px', marginBottom: 0 }}
+              >
+                {passportFeedback.message}{' '}
+                <Link to="/explore/travel-passport" style={{ color: 'inherit', fontWeight: 600, textDecoration: 'underline' }}>
+                  Open Travel Passport
+                </Link>
+              </p>
             )}
           </div>
         </header>
@@ -640,6 +741,16 @@ export default function SpotDetail() {
           </section>
         )}
       </div>
+      {passportDestination && (
+        <VisitRecordModal
+          isOpen={visitModalOpen}
+          mode="create"
+          destination={passportDestination}
+          existingPlaceVisits={placeVisits}
+          onClose={() => setVisitModalOpen(false)}
+          onSave={handleSavePassportVisit}
+        />
+      )}
     </main>
   );
 }

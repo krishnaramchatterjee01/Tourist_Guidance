@@ -70,11 +70,12 @@ export const EXPLORE_FEATURES = Object.freeze([
     number: '03',
     targetPhase: 4,
     futureRoute: '/explore/travel-passport',
+    isAvailable: true,
     kicker: 'Journey Journal',
     title: 'Travel Passport',
-    locationLabel: 'Konark · Odisha',
+    locationLabel: 'Journey Log',
     description:
-      'Collect verified state stamps, chronicle your visited landmarks, and track personal travel milestones.',
+      'Record your journeys, collect destination-inspired digital stamps, and preserve your personal travel history across India.',
     highlights: Object.freeze([
       'Visited Places',
       'Travel History',

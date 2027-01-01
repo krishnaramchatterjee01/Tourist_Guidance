@@ -549,6 +549,93 @@ export class PlaceModel {
     });
   }
 
+  static async getPassportDestinations({ q = null, limit = 20, offset = 0, poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
+    return withSchemaRetry(async () => {
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      if (!capabilities.enrichedColumns) {
+        const err = new Error('Destination publication metadata is unavailable for the active schema.');
+        err.statusCode = 503;
+        err.code = 'PASSPORT_DESTINATIONS_UNAVAILABLE';
+        throw err;
+      }
+
+      const statusPlaceholders = PUBLIC_VISITABLE_STATUSES.map(() => '?').join(', ');
+      const clauses = [`p.publication_status IN (${statusPlaceholders})`];
+      const params = [...PUBLIC_VISITABLE_STATUSES];
+
+      if (q) {
+        const escaped = String(q).replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
+        const pattern = `%${escaped}%`;
+        clauses.push(
+          "(p.name LIKE ? ESCAPE '\\\\' OR p.slug LIKE ? ESCAPE '\\\\' OR d.name LIKE ? ESCAPE '\\\\' OR d.slug LIKE ? ESCAPE '\\\\' OR s.name LIKE ? ESCAPE '\\\\' OR s.slug LIKE ? ESCAPE '\\\\')"
+        );
+        params.push(pattern, pattern, pattern, pattern, pattern, pattern);
+      }
+
+      const safeLimit = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 50);
+      const safeOffset = Math.max(parseInt(offset, 10) || 0, 0);
+      params.push(safeLimit, safeOffset);
+
+      const sql = `
+        SELECT p.id,
+               p.name,
+               p.slug,
+               p.category,
+               p.state_id,
+               s.name AS state_name,
+               s.slug AS state_slug,
+               p.district_id,
+               d.name AS district_name,
+               d.slug AS district_slug
+        FROM tourist_places p
+        INNER JOIN states s ON p.state_id = s.id
+        INNER JOIN districts d ON p.district_id = d.id
+        WHERE ${clauses.join(' AND ')}
+        ORDER BY p.display_order ASC, p.name ASC, p.id ASC
+        LIMIT ? OFFSET ?
+      `;
+      const [rows] = await queryWithTimeout(sql, params);
+      return rows || [];
+    });
+  }
+
+  static async countPassportDestinations({ q = null, poolOverride = null } = {}) {
+    const pool = poolOverride || getPool();
+    return withSchemaRetry(async () => {
+      const capabilities = await this.hasEnrichmentSchema(pool);
+      if (!capabilities.enrichedColumns) {
+        const err = new Error('Destination publication metadata is unavailable for the active schema.');
+        err.statusCode = 503;
+        err.code = 'PASSPORT_DESTINATIONS_UNAVAILABLE';
+        throw err;
+      }
+
+      const statusPlaceholders = PUBLIC_VISITABLE_STATUSES.map(() => '?').join(', ');
+      const clauses = [`p.publication_status IN (${statusPlaceholders})`];
+      const params = [...PUBLIC_VISITABLE_STATUSES];
+
+      if (q) {
+        const escaped = String(q).replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_');
+        const pattern = `%${escaped}%`;
+        clauses.push(
+          "(p.name LIKE ? ESCAPE '\\\\' OR p.slug LIKE ? ESCAPE '\\\\' OR d.name LIKE ? ESCAPE '\\\\' OR d.slug LIKE ? ESCAPE '\\\\' OR s.name LIKE ? ESCAPE '\\\\' OR s.slug LIKE ? ESCAPE '\\\\')"
+        );
+        params.push(pattern, pattern, pattern, pattern, pattern, pattern);
+      }
+
+      const sql = `
+        SELECT COUNT(*) AS cnt
+        FROM tourist_places p
+        INNER JOIN states s ON p.state_id = s.id
+        INNER JOIN districts d ON p.district_id = d.id
+        WHERE ${clauses.join(' AND ')}
+      `;
+      const [rows] = await queryWithTimeout(sql, params);
+      return Number(rows?.[0]?.cnt || 0);
+    });
+  }
+
   static async getByStateSlug(stateSlug, { fields = 'summary' } = {}) {
     if (!stateSlug) return [];
     const pool = getPool();

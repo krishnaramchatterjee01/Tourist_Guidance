@@ -8,6 +8,7 @@ import searchController from '../controllers/searchController.js';
 import imageController from '../controllers/imageController.js';
 import recommendationController from '../controllers/recommendationController.js';
 import hiddenGemsController from '../controllers/hiddenGemsController.js';
+import passportController from '../controllers/passportController.js';
 import {
   requireAdminAuth,
   getAdminAuthStatus,
@@ -107,6 +108,11 @@ router.post('/recommendations/match', recommendationController.postRecommendatio
 // ==========================================
 router.get('/hidden-gems/facets', hiddenGemsController.getHiddenGemsFacets);
 router.get('/hidden-gems', hiddenGemsController.getHiddenGems);
+
+// ==========================================
+// 6d. Travel Passport Destination Picker (Read-Only Catalogue Only)
+// ==========================================
+router.get('/passport/destinations', passportController.getPassportDestinations);
 
 // ==========================================
 // 7. Centralized Image Management System (CIMS)

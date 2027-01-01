@@ -395,7 +395,9 @@ export const CACHE_KEYS = {
   hiddenGemsList: ({ interests = [], state = '', district = '', season = '', page = 1, limit = 12 } = {}) =>
     `hidden-gems:list:i=${interests.join(',')}:s=${state}:d=${district}:se=${season}:p=${page}:l=${limit}`,
   hiddenGemsFacets: ({ interests = [], state = '', district = '', season = '' } = {}) =>
-    `hidden-gems:facets:i=${interests.join(',')}:s=${state}:d=${district}:se=${season}`
+    `hidden-gems:facets:i=${interests.join(',')}:s=${state}:d=${district}:se=${season}`,
+  passportDestinations: ({ q = '', page = 1, limit = 20 } = {}) =>
+    `passport:destinations:q=${encodeURIComponent(String(q || '').trim().toLowerCase())}:p=${page}:l=${limit}`
 };
 
 export const readCache = new BoundedReadCache();

@@ -8,6 +8,7 @@ import Discover from './pages/Discover';
 import Explore from './pages/Explore';
 import PerfectMatch from './pages/PerfectMatch';
 import HiddenGems from './pages/HiddenGems';
+import TravelPassport from './pages/TravelPassport';
 import States from './pages/States';
 import StateRegions from './pages/StateRegions';
 import TopPlaces from './pages/TopPlaces';
@@ -231,6 +232,7 @@ export default function App() {
         <Route path="/explore.html" element={<Explore />} />
         <Route path="/explore/perfect-match" element={<PerfectMatch />} />
         <Route path="/explore/hidden-gems" element={<HiddenGems />} />
+        <Route path="/explore/travel-passport" element={<TravelPassport />} />
 
         {/* States & Union Territories Directory (Landing + Dedicated Region Cards Listing) */}
         <Route path="/states" element={<States />} />

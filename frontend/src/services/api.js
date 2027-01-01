@@ -228,6 +228,22 @@ export async function getHiddenGemsFacets({ interests = [], state = '', district
 }
 
 // ==========================================
+// 6d. Travel Passport Destination Picker (Read-Only Public Catalogue Only)
+// ==========================================
+export async function getPassportDestinations({ q = '', page = 1, limit = 20, signal } = {}) {
+  const params = new URLSearchParams();
+  if (typeof q === 'string' && q.trim()) params.set('q', q.trim());
+  if (page) params.set('page', String(page));
+  if (limit) params.set('limit', String(limit));
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const res = await request(`/passport/destinations${qs}`, { signal });
+  return {
+    items: Array.isArray(res?.data) ? res.data : [],
+    pagination: res?.pagination || { page: 1, limit: 20, total: 0, totalPages: 0 }
+  };
+}
+
+// ==========================================
 // 7. Centralized Image Management System (CIMS)
 // ==========================================
 export async function reportImageFailure(imageId, reason = 'Client image load failure') {

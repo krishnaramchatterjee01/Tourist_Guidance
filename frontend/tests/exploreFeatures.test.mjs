@@ -48,6 +48,10 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
         assert.equal(card.isAvailable, true);
         assert.equal(card.futureRoute, '/explore/hidden-gems');
         assert.equal(/meghalaya|nongriat/i.test(card.locationLabel), false);
+      } else if (card.id === 'travel-passport') {
+        assert.equal(card.isAvailable, true);
+        assert.equal(card.futureRoute, '/explore/travel-passport');
+        assert.equal(/konark|odisha/i.test(card.locationLabel), false);
       } else {
         assert.equal(Boolean(card.isAvailable), false);
       }
@@ -194,9 +198,12 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
       { type: 'toggle-preview', route: null }
     );
 
-    // 4. Card 02 (Hidden Gems) is now navigable; Cards 03–05 remain non-navigating previews
+    // 4. Cards 02 (Hidden Gems) and 03 (Travel Passport) are now navigable; Cards 04–05 remain non-navigating previews
     const hiddenGems = EXPLORE_FEATURES.find((f) => f.id === 'hidden-gems');
-    const previewOnlyCards = otherCards.filter((f) => f.id !== 'hidden-gems');
+    const travelPassport = EXPLORE_FEATURES.find((f) => f.id === 'travel-passport');
+    const previewOnlyCards = otherCards.filter(
+      (f) => f.id !== 'hidden-gems' && f.id !== 'travel-passport'
+    );
 
     assert.deepEqual(
       resolveFeatureCardAction({ feature: hiddenGems, offset: 0, stage: 'ready' }),
@@ -208,6 +215,19 @@ describe('Phase 1 Explore Feature Card Experience Suite', () => {
     );
     assert.deepEqual(
       resolveFeatureCardAction({ feature: hiddenGems, offset: 1, stage: 'ready' }),
+      { type: 'focus', route: null }
+    );
+
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: travelPassport, offset: 0, stage: 'ready' }),
+      { type: 'navigate', route: '/explore/travel-passport' }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: travelPassport, offset: 0, stage: 'ready', isDragging: true }),
+      { type: 'ignore', route: null }
+    );
+    assert.deepEqual(
+      resolveFeatureCardAction({ feature: travelPassport, offset: 1, stage: 'ready' }),
       { type: 'focus', route: null }
     );
 
